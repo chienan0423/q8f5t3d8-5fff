@@ -747,6 +747,113 @@
     #photoViewer img { max-width: 100%; max-height: 72vh; border-radius: 0.6rem; object-fit: contain; }
     #photoViewer .pv-cap { color: #FFFFFF; font-size: 0.9rem; font-weight: 700; text-align: center; }
     @media print { .ck-bar, #photoViewer { display: none !important; } }
+
+    /* ==================== 5. 🎆 祭典（花俏主題：祭りの夜市＋貼紙風）==================== */
+    html.theme-matsuri {
+      --font-display: ui-rounded, "Hiragino Maru Gothic ProN", "Yuanti TC", "PingFang TC", "Noto Sans TC", sans-serif;
+      --bg-page: #FFEFB3;
+      --bg-header: rgba(255, 239, 179, 0.97);
+      --bg-card: #FFFDF5;
+      --bg-subtle: #FFE49A;
+      --bg-pill: #FFD3E2;
+      --text-main: #1B1F4B;
+      --text-muted: #484C86;
+      --text-inverse: #FFFFFF;
+      --border-card: #1B1F4B;
+      --accent-primary: #D9262C;
+      --accent-primary-hover: #B51D22;
+      --accent-soft: #FFD6D3;
+      --accent-soft-text: #8E1218;
+      --accent-secondary: #5B2BD1;
+      --accent-secondary-soft: #E6DBFF;
+      --accent-secondary-text: #3A1A9A;
+      --station-bg: #DDF0FF;
+      --station-border: #1769E0;
+      --station-text: #0B3C8F;
+      --station-kana: #1769E0;
+      --station-hover: #BEE0FF;
+      --hotel-color: #00857C;
+      --hotel-soft: #C9F3EE;
+      --hotel-text: #005A54;
+      --warn-bg: #FFF3B0;
+      --warn-border: #E08A00;
+      --warn-text: #6B3A00;
+      --svg-bg: #FFFDF5;
+      --svg-grid: #F3DFA5;
+      --svg-label-bg: #FFFFFF;
+      --svg-walk: #6A6FA8;
+      --nav-active-bg: #D9262C;
+      --nav-active-text: #FFFFFF;
+      --stitch: #D9262C;
+      --grid: rgba(0, 0, 0, 0);
+      --board-bg: #B3171F;
+      --board-bg2: #E8342E;
+      --board-ink: #FFF8E1;
+      --board-sub: #FFE3A3;
+      --board-dim: #FFB8A8;
+      --board-led: #FFF8E1;
+      --board-red: #FFC83D;
+      --board-line: rgba(255, 248, 225, 0.38);
+      --pop-pink: #FF8FB1; --pop-teal: #00B7A8; --pop-gold: #FFC83D; --pop-ink: #1B1F4B;
+    }
+    html.theme-matsuri body {
+      background-image:
+        radial-gradient(circle at 22px 24px, #FF8FB1 4px, transparent 5px),
+        radial-gradient(circle at 78px 66px, #00B7A8 3.5px, transparent 4.5px),
+        radial-gradient(circle at 118px 22px, #E8342E 3px, transparent 4px),
+        radial-gradient(circle at 52px 100px, #FFC83D 4px, transparent 5px),
+        radial-gradient(circle at 132px 92px, #5B2BD1 2.5px, transparent 3.5px);
+      background-size: 150px 120px;
+    }
+    /* 頂端的三角旗（提灯・祭りの飾り） */
+    html.theme-matsuri body::before {
+      content: ""; display: block; height: 30px;
+      background:
+        conic-gradient(from 150deg at 18px 0, #E8342E 0 60deg, transparent 60deg),
+        conic-gradient(from 150deg at 54px 0, #FFC83D 0 60deg, transparent 60deg),
+        conic-gradient(from 150deg at 90px 0, #00B7A8 0 60deg, transparent 60deg),
+        conic-gradient(from 150deg at 126px 0, #FF8FB1 0 60deg, transparent 60deg);
+      background-size: 144px 30px; background-repeat: repeat-x;
+      border-top: 5px solid var(--pop-ink);
+    }
+    html.theme-matsuri .site-title { color: var(--pop-ink); text-shadow: 3px 3px 0 var(--pop-pink); font-weight: 900; letter-spacing: 0; }
+    html.theme-matsuri h2 { background: linear-gradient(transparent 58%, rgba(255, 200, 61, 0.85) 58%); display: inline; padding: 0 0.2em; margin-left: -0.2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    html.theme-matsuri h3 { font-weight: 900; }
+    html.theme-matsuri .card { border: 2.5px solid var(--pop-ink); border-radius: 16px; box-shadow: 6px 6px 0 var(--pop-ink); }
+    html.theme-matsuri .tab-panel > .card:nth-of-type(3n+1) { box-shadow: 6px 6px 0 var(--pop-pink); }
+    html.theme-matsuri .tab-panel > .card:nth-of-type(3n+2) { box-shadow: 6px 6px 0 var(--pop-teal); }
+    html.theme-matsuri .tab-panel > .card:nth-of-type(3n) { box-shadow: 6px 6px 0 var(--pop-gold); }
+    html.theme-matsuri .card-stitch { border-style: dashed; border-color: var(--stitch); }
+    html.theme-matsuri .subtle-box, html.theme-matsuri .warn-box { border-radius: 12px; border: 2px solid var(--pop-ink); }
+    html.theme-matsuri .warn-box { border-left-width: 6px; }
+    html.theme-matsuri .btn { border-radius: 999px; border: 2.5px solid var(--pop-ink); font-weight: 800; box-shadow: 3px 3px 0 var(--pop-ink); transition: transform 0.1s, box-shadow 0.1s; }
+    html.theme-matsuri .btn:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--pop-ink); }
+    html.theme-matsuri .btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--pop-ink); }
+    html.theme-matsuri .btn-sm { box-shadow: 2px 2px 0 var(--pop-ink); }
+    html.theme-matsuri .btn-primary { background-color: var(--accent-primary); color: #FFFFFF; }
+    html.theme-matsuri .btn-outline { background-color: #FFFFFF; color: var(--pop-ink); }
+    html.theme-matsuri .badge { border-radius: 999px; border: 2px solid var(--pop-ink); font-weight: 800; }
+    html.theme-matsuri .nav-sticky { border-bottom: 3px solid var(--pop-ink); box-shadow: 0 4px 0 var(--pop-gold); }
+    html.theme-matsuri .nav-tab { background: #FFFFFF; color: var(--pop-ink); border: 2.5px solid var(--pop-ink); border-radius: 999px; min-height: 38px; padding: 0 0.85rem; font-weight: 800; box-shadow: 2px 2px 0 var(--pop-ink); }
+    html.theme-matsuri .nav-tab.active { background: var(--nav-active-bg); color: #FFFFFF; border-color: var(--pop-ink); transform: translateY(-2px); box-shadow: 3px 4px 0 var(--pop-ink); }
+    html.theme-matsuri .step::before { background: var(--pop-gold); border: 2.5px solid var(--pop-ink); width: 0.85rem; height: 0.85rem; left: -1.3rem; }
+    html.theme-matsuri .timeline::before { width: 3px; background: var(--pop-ink); }
+    html.theme-matsuri .board { border: 3px solid var(--pop-ink); box-shadow: 7px 7px 0 var(--pop-ink); border-radius: 18px; }
+    html.theme-matsuri .board::before { background: repeating-linear-gradient(90deg, var(--pop-gold) 0 10px, var(--pop-pink) 10px 20px, var(--pop-teal) 20px 30px); height: 6px; opacity: 1; }
+    html.theme-matsuri .board-big { text-shadow: 3px 3px 0 rgba(27, 31, 75, 0.55); }
+    html.theme-matsuri .inn.active { background: linear-gradient(180deg, rgba(255, 200, 61, 0.34), rgba(255, 200, 61, 0.06)); }
+    html.theme-matsuri .inn.today .dt { color: var(--pop-gold); }
+    html.theme-matsuri .board .btn-outline { background: rgba(255, 253, 245, 0.12); color: var(--board-ink); border-color: var(--board-ink); box-shadow: 2px 2px 0 rgba(27, 31, 75, 0.6); }
+    html.theme-matsuri .field input, html.theme-matsuri .field select { border: 2px solid var(--pop-ink); border-radius: 12px; }
+    html.theme-matsuri .lg-group, html.theme-matsuri .seg { border: 2px solid var(--pop-ink); border-radius: 14px; }
+    html.theme-matsuri .seg button.on { background: var(--accent-primary); color: #FFFFFF; }
+    html.theme-matsuri .site-footer { color: var(--pop-ink); font-weight: 700; }
+    @media (prefers-reduced-motion: reduce) { html.theme-matsuri .btn { transition: none; } }
+
+    /* 導覽列：電腦版寬度夠時自動換行，不再被切掉；手機維持左右滑動 */
+    @media (min-width: 768px) {
+      #mainNav.scroll-row { flex-wrap: wrap; overflow: visible; row-gap: 0.45rem; padding-bottom: 0.3rem; }
+    }
 </style>
 </head>
 <body>
@@ -760,7 +867,7 @@
           <div class="title-row">
             <h1 class="site-title">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge">版本 v32・2026/12/08</span>
+            <span class="badge badge-hotel" id="verBadge">版本 v33・2026/12/08</span>
           </div>
           <p class="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -771,6 +878,7 @@
             <button type="button" data-theme="theme-indigo" onclick="setTheme('theme-indigo')" class="ctrl-btn theme-btn">🌊 靛藍</button>
             <button type="button" data-theme="theme-dark" onclick="setTheme('theme-dark')" class="ctrl-btn theme-btn">🌙 深色</button>
             <button type="button" data-theme="theme-transit" onclick="setTheme('theme-transit')" class="ctrl-btn theme-btn">🚆 鐵道</button>
+            <button type="button" data-theme="theme-matsuri" onclick="setTheme('theme-matsuri')" class="ctrl-btn theme-btn">🎆 祭典</button>
           </div>
 
           <div class="pill-group" role="group" aria-label="字體大小切換">
@@ -1547,7 +1655,7 @@
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v32（2026/12/08）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v33（2026/12/08）
   </footer>
 
   <script>
@@ -1719,11 +1827,11 @@
     // ==================== THEME & FONT SWITCHERS ====================
     function setTheme(themeClass) {
       const html = document.documentElement;
-      html.classList.remove('theme-leather', 'theme-indigo', 'theme-dark', 'theme-transit');
+      html.classList.remove('theme-leather', 'theme-indigo', 'theme-dark', 'theme-transit', 'theme-matsuri');
       html.classList.add(themeClass);
       try { localStorage.setItem('jp2027_theme', themeClass); } catch (e) {}
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = ({ 'theme-leather': '#EEF1E9', 'theme-indigo': '#F6F8FB', 'theme-dark': '#12161F', 'theme-transit': '#F5FBF8' })[themeClass] || '#EEF1E9';
+      if (meta) meta.content = ({ 'theme-leather': '#EEF1E9', 'theme-indigo': '#F6F8FB', 'theme-dark': '#12161F', 'theme-transit': '#F5FBF8', 'theme-matsuri': '#FFEFB3' })[themeClass] || '#EEF1E9';
 
       document.querySelectorAll('.theme-btn').forEach(btn => {
         const active = btn.dataset.theme === themeClass;
@@ -1773,6 +1881,8 @@
         }
       });
       try { localStorage.setItem('jp2027_tab', tabId); } catch (e) {}
+      const navEl = document.getElementById('mainNav'), act = navEl && navEl.querySelector('.nav-tab.active');
+      if (navEl && act && navEl.scrollWidth > navEl.clientWidth) navEl.scrollTo({ left: act.offsetLeft - (navEl.clientWidth - act.offsetWidth) / 2, behavior: 'smooth' });
       if (tabId === 'ledger' && typeof refreshFormDate === 'function') { refreshFormDate(); renderLedger(); }
       if (tabId === 'local' && typeof loadWeather === 'function') loadWeather(false);
       if (tabId === 'transit' && typeof renderTransit === 'function') renderTransit();

@@ -867,7 +867,7 @@
           <div class="title-row">
             <h1 class="site-title">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge">版本 v33・2026/12/08</span>
+            <span class="badge badge-hotel" id="verBadge">版本 v44・2026/12/09</span>
           </div>
           <p class="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -927,11 +927,13 @@
         <button type="button" role="tab" aria-selected="true" data-tab="itinerary" onclick="switchTab('itinerary')" class="nav-tab active">📅 5日行程</button>
         <button type="button" role="tab" aria-selected="false" data-tab="gloves" onclick="switchTab('gloves')" class="nav-tab">⚾ 球具朝聖地圖</button>
         <button type="button" role="tab" aria-selected="false" data-tab="japanese" onclick="switchTab('japanese')" class="nav-tab">🗣️ 球具店日文</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="jputil" onclick="switchTab('jputil')" class="nav-tab">🗾 常用實用日文</button>
         <button type="button" role="tab" aria-selected="false" data-tab="tickets" onclick="switchTab('tickets')" class="nav-tab">🎫 票券與交通分析</button>
         <button type="button" role="tab" aria-selected="false" data-tab="food" onclick="switchTab('food')" class="nav-tab">🍜 美食總覽</button>
         <button type="button" role="tab" aria-selected="false" data-tab="extras" onclick="switchTab('extras')" class="nav-tab">✨ 在地加碼</button>
         <button type="button" role="tab" aria-selected="false" data-tab="local" onclick="switchTab('local')" class="nav-tab">🌤️ 天氣・新聞</button>
         <button type="button" role="tab" aria-selected="false" data-tab="transit" onclick="switchTab('transit')" class="nav-tab">🚦 交通狀態</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="taxrefund" onclick="switchTab('taxrefund')" class="nav-tab">💴 機場退稅</button>
         <button type="button" role="tab" aria-selected="false" data-tab="ledger" onclick="switchTab('ledger')" class="nav-tab">💰 記帳</button>
         <button type="button" role="tab" aria-selected="false" data-tab="checklist" onclick="switchTab('checklist')" class="nav-tab">✅ 行前檢核清單</button>
         <button type="button" role="tab" aria-selected="false" data-tab="sos" onclick="switchTab('sos')" class="nav-tab">🆘 緊急</button>
@@ -1050,13 +1052,15 @@
         <div id="jpPhrasesContainer" class="stack-md"></div>
       </div>
 
-      <div class="stack-md">
-        <div class="flex-between">
-          <h3 style="font-size:1.1rem; font-weight:800;">👆 關鍵字指讀速查卡（點「🔊 發音」直接朗讀・點卡片放大給店員看）</h3>
-          <span class="text-muted" style="font-size:0.8rem;">適合搭配比手畫腳快速確認規格</span>
-        </div>
-        <div id="jpKeywordsContainer" class="grid-3"></div>
+    </section>
+
+    <!-- ==================== TAB: PRACTICAL JAPANESE ==================== -->
+    <section id="tab-jputil" class="tab-panel hidden">
+      <div class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);">
+        <h2 style="font-size:1.3rem; font-weight:800;">🗾 常用實用日文</h2>
+        <p class="text-muted" style="font-size:0.86rem;">指著日文給店員看、點「🔊 發音」直接朗讀，不用開口也能溝通。整句對話卡片在「🗣️ 球具店日文」分頁。</p>
       </div>
+      <div id="jpKeywordsContainer" class="stack-md"></div>
     </section>
 
     <!-- ==================== TAB 4: TICKETS & INTERACTIVE PASS CALCULATOR ==================== -->
@@ -1388,6 +1392,40 @@
         <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://transit.yahoo.co.jp/diainfo/area/6">🗾 Yahoo! 關西全部路線運行情報 ↗</a>
         <div id="trLines" class="stack-md"></div>
       </div>
+
+      <div class="card stack-md">
+        <div>
+          <h2 style="font-size:1.3rem; font-weight:800;">🚃 車種說明：特急、準特急、急行…差在哪</h2>
+          <p class="text-muted" style="font-size:0.86rem;">日本電車的「種別」決定停哪些站，名字越前面通常停越少、越快。每家公司的叫法和停站不一樣，所以同樣叫「準急」，在阪急和京阪停的站也不同。</p>
+        </div>
+        <div class="subtle-box stack-sm" style="font-size:0.86rem; line-height:1.6;">
+          <div style="font-weight:800;">三個重點</div>
+          <div>① <b>快慢順序（大致）：</b>特急 ＞ 快速急行 ＞ 急行 ＞ 準急 ＞ 區間急行 ＞ 普通（每站都停）。</div>
+          <div>② <b>要不要加錢：</b>大部分一般列車只要車票；近鐵特急、南海 Rapi:t、JR 特急要另外買特急券。表格上標示「要加價／不用加價」。</div>
+          <div>③ <b>怎麼不搭錯：</b>看月台電子看板的「種別」、顏色和「行先」（終點站），再確認這班車有停你要下的站。搭到不停的車，到下一個大站下車，換回另一個方向就好。</div>
+        </div>
+        <div id="trTypes" class="stack-md"></div>
+        <p class="text-muted" style="font-size:0.78rem;">標「已查證」的是官方或相關資料確認過，標「一般認知」的我沒有逐條對照官方，實際停站與開行時段請以車站時刻表為準。</p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: TAX REFUND ==================== -->
+    <section id="tab-taxrefund" class="tab-panel hidden">
+      <div class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);">
+        <h2 style="font-size:1.3rem; font-weight:800;">💴 關西機場退稅（2026/11 新制）</h2>
+        <p class="text-muted" style="font-size:0.86rem;">依日本觀光廳與海關官方說明整理（查詢日 2026/12/08）。重點：<strong>先付含稅價，出境前先給海關確認，託運之前完成</strong>。</p>
+        <div class="subtle-box" style="font-size:0.86rem;">1/13 時間軸：<strong>11:30</strong> 到關西機場<strong>第 1 航廈</strong> → 退稅確認 → 華航託運 → 安檢 → <strong>14:30</strong> 起飛</div>
+      </div>
+      <div class="stack-md">
+<details class="lg-group" open><summary><div class="lg-title">① 新制一句話看懂</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">2026/11/01 起買的東西都適用這套</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>以前：店裡<strong>免稅價</strong>買，護照釘收據。</li><li>現在：店裡先付<strong>含稅價</strong>，出境時給海關確認，<strong>之後才退稅</strong>。</li><li>海關確認要在<strong>購買日起 90 天內</strong>完成；你 1/9–1/13 買的，1/13 在機場辦就來得及。</li><li>同一家店、同一天，<strong>未稅 ¥5,000 以上</strong>才可退（可在店內櫃台合併多筆）。</li></ul></div></details>
+<details class="lg-group"><summary><div class="lg-title">② 買東西時（店裡）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">決定退稅順利與否的第一步</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ol style="padding-left:1.1rem;"><li>結帳前先說：<strong>「Tax refund, please.」</strong>，並出示護照。</li><li>先付<strong>含稅價</strong>（刷 J card 或現金都可，刷卡額度多留約 10%）。</li><li>收據、退稅憑證<strong>全部留好，不要丟</strong>。</li><li><strong>當場問店員：退款方式與多久會入帳</strong>（各店不同，見第⑥項）。</li><li>消耗品（食物、保養油、化妝品）<strong>在日本用掉就不能退</strong>；手套試戴可以，但別戴出去用。</li><li><strong>問店員要不要掃 QR Code 登錄退款方式</strong>：有些店用 JP Refund、Global Blue 等退稅平台，結帳時要掃 QR Code 選現金或信用卡，沒登錄的話機場可能查不到紀錄（多份網路資料提到，未經官方證實）。可用「購物日文」分頁第 ⑥ 補充那句直接問。</li></ol></div></details>
+<details class="lg-group" open><summary><div class="lg-title">③ 1/13 機場當天流程</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">CI153 14:30 起飛，建議 11:30 前到</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ol style="padding-left:1.1rem;"><li>到<strong>國際線出境大廳</strong>（航空公司託運櫃台前）。</li><li><strong>先不要託運</strong>，把有退稅的商品全部帶在身上。</li><li>到<strong>退稅確認終端機</strong>，掃護照、核對購買紀錄；若已用 Visit Japan Web 登錄，可走線上確認（見第④項）。</li><li>螢幕<strong>綠色＝完成</strong>；<strong>紅色＝要去海關櫃台</strong>，出示商品接受檢查。</li><li>完成後才去華航櫃台託運、過安檢。</li><li><strong>須在登機前完成</strong>，建議預留 30–40 分鐘，排隊與被抽查都要算進去。</li></ol></div></details>
+<details class="lg-group"><summary><div class="lg-title">④ Visit Japan Web 線上確認</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">關西機場在支援名單內（須事先設定）</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>需有 VJW 帳號。<strong>入境日本後，要先在 VJW 完成退稅所需的資料登錄</strong>（官方頁面寫法），護照資料最晚離境當天前完成；建議在日本期間就先弄好。</li><li>在國際出境大廳的指定區域連<strong>專用 Wi-Fi</strong>（第 1 航廈 <strong>4 樓</strong>及第 2 航廈 1 樓），打開 VJW，依畫面掃描或登錄護照資料，結果會顯示在自己手機上。</li><li>畫面僅英文。結果有：Completed／Not Completed（要去海關驗貨）／Not approved or expired／No Purchase Records。</li><li>辦完也要記得截圖留存。</li></ul></div></details>
+<details class="lg-group" open><summary><div class="lg-title">⑤ 注意事項（容易踩雷）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">一次講完</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li><strong>以收據為單位</strong>：同一張收據只要少帶一件或用掉一件，整張都不能退。</li><li><strong>不能託運在先</strong>：已託運的退稅品無法驗貨，整張作廢。</li><li>已使用、已丟、遺失的商品，請主動向海關人員說明。</li><li>沒確認就出境，之後可能被追繳稅款與罰款。</li><li>「Completed」只代表海關確認，<strong>不代表錢已入帳</strong>。</li><li>液體、膏狀（皮革保養油）超過 100 ml 須託運，所以保養油<strong>建議不要列入退稅</strong>，或先確認後另外處理。</li><li>手套要帶上機保護版型，可放登機箱。</li></ul></div></details>
+<details class="lg-group"><summary><div class="lg-title">⑥ 退款方式與時間（未查證）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">⚠️ 官方頁面沒有統一規定，請當場問店家</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>方式因店而異：信用卡、銀行轉帳、App、現金等，<strong>買的時候店家會告知</strong>。</li><li>入帳天數沒有全國統一說法，<strong>我沒有查到可靠數字，請不要預設幾天</strong>。</li><li>退稅代辦公司的手續費由誰付，法律上沒有一致規定；若由旅客負擔，實拿會低於稅額。</li><li>建議在記帳分頁備註「待退稅」，之後對帳。</li></ul></div></details>
+<details class="lg-group"><summary><div class="lg-title">⑦ 還沒查到的資訊</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">請出發前自己再確認</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>第 1 航廈 4 樓終端機位置：<strong>已由大阪海關官方 PDF 證實</strong>（見「⑧」）；3 樓現金退稅櫃檯仍未證實。</li><li>退稅確認的<strong>服務時間</strong>：目前沒有官方數字。</li><li>CI153 從<strong>第 1 航廈</strong>出發（你已確認）；南海電鐵、JR 都在第 1 航廈站下車。</li><li>建議 1/12 晚上先看一次關西機場官網與海關公告。</li></ul></div></details>
+<details class="lg-group"><summary><div class="lg-title">⑧ 第 1 航廈位置</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">4 樓已由大阪海關與關西機場官網證實；3 樓部分未證實，現場以指示牌為準</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li><strong>海關確認（託運前）・官方已證實</strong>：第 1 航廈 <strong>4 樓</strong>，大阪海關官方圖上標示有 <strong>12 台退稅終端機</strong>、海關人員、海關檢查區與專用 Wi-Fi 區。</li><li>官方<strong>建議用 Visit Japan Web</strong>（手機辦，不用排終端機），因為終端機可能很擠。若用自助機：掃護照、依螢幕指示操作。</li><li>關西機場官網頁面（platinumaps 地圖）可查自助機位置：4 樓可見多處「海關退稅手續自助機」圖示。</li><li><strong>官網提醒</strong>：要退稅的食品、飲料、化妝品<strong>請勿在日本境內食用、飲用或使用</strong>；可能被海關檢查，<strong>請提早抵達並預留充裕時間</strong>。</li><li>螢幕<strong>綠色</strong>＝海關確認完成，可以辦登機和託運；<strong>紅色</strong>＝須接受海關檢查。官方頁面沒有列服務時間。</li><li>官網第 3 步「領取退稅款」寫的是<strong>信用卡等方式或現金</strong>，實際怎麼退仍看店家。</li><li>官網另有一項：第 1 航廈國際線出境區的精品店（17 個品牌）選好商品可<strong>直接登機</strong>，不必辦退稅手續；是否有你要買的品項不確定，只是知道即可。</li><li><strong>現金退稅櫃檯／退款機（出境審查後）・未證實</strong>：AI 搜尋說在 3 樓，人工櫃檯約 07:00–24:00，我沒找到官方出處。</li><li><strong>自助機位置・多份網路資料一致、未經官方證實</strong>：4 樓出境大廳，報到櫃檯 <strong>B 島前方與 E 島前方</strong>（左右兩邊，各 12 台，共 24 台）；海關檢查區在機台旁。官方 PDF 只寫 12 台，現場以指示牌為準。</li><li><strong>3 樓 Cash Japan・未證實</strong>：位於出境審查後管制區，KIX CURRENCY EXCHANGE 旁；自助機與人工櫃檯時間說法不一，人工櫃檯多數寫 07:00–24:00。</li><li>專用 Wi-Fi 名稱與密碼，請看關西機場官網「查看專用 Wi-Fi 位置及連線方式」，手冊不放網路上流傳的密碼。</li><li>第二點的作用要看你買東西時店家選的退款方式，<strong>不一定用得到</strong>，請買的時候問清楚。</li><li>到機場後先找 4 樓指定區域，找不到就問航空公司或海關人員。</li></ul></div></details>
+      </div>
     </section>
 
     <!-- ==================== TAB: LOCAL WEATHER & NEWS ==================== -->
@@ -1655,7 +1693,7 @@
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v33（2026/12/08）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v44（2026/12/09）
   </footer>
 
   <script>
@@ -2034,6 +2072,15 @@
         tip: '新制下結帳先付含稅價，收據上會有 QR Code，掃了到 J-TaxRefund 登記退款方式（例如信用卡）。同一店同一天通常要滿 ¥5,000（未稅）。手套如果要先湯揉、試用，先問店員會不會影響退稅。'
       },
       {
+        id: 'jp6b',
+        tag: '⑥ 補充・退款方式與 QR 登錄',
+        title: '問退款能否退信用卡、要不要掃 QR Code 登錄、多久入帳',
+        jp: '返金（へんきん）はクレジットカードにできますか？QRコードの登録（とうろく）は必要（ひつよう）ですか？いつ頃（ごろ）入金（にゅうきん）されますか？',
+        romaji: 'Henkin wa kurejitto kādo ni dekimasu ka? QR kōdo no tōroku wa hitsuyō desu ka? Itsugoro nyūkin saremasu ka?',
+        zh: '請問退款可以退到信用卡嗎？需要掃 QR Code 登錄嗎？大概多久會入帳？',
+        tip: '有些店用 JP Refund、Global Blue 等退稅平台，結帳時要掃 QR Code 選退現金或信用卡，沒登錄的話機場可能查不到。是否能機場領現金也因店家而異。入帳天數官方沒有統一說法，請當場問清楚。'
+      },
+      {
         id: 'jp7',
         tag: '⑦ 預約アサダスポーツ（電話或 X 私訊用）',
         title: '預約參觀工坊、試戴並諮詢三壘手套',
@@ -2108,6 +2155,85 @@
       { jp: '十字（じゅうじ）ウェブ', zh: '十字球檔', note: '三壘手經典穩固球檔' },
       { jp: '小久保（こくぼ）ウェブ', zh: '小久保球檔（L字檔）', note: '兼具強度與視野的經典檔型' },
       { jp: '湯（ゆ）もみ型付（かたつ）け', zh: '湯揉開合整形', note: '職人溫水軟化塑形技術' }
+    ];
+
+    const JP_KEYWORD_GROUPS = [
+      { title: '⚾ 球具', sub: '適合搭配比手畫腳快速確認規格', items: JP_KEYWORDS },
+      { title: '🚉 車站與交通', sub: '問路、轉乘、買票', items: [
+        { jp: '〜駅（えき）はどこですか？', zh: '請問〜站在哪裡？', note: '把站名說在前面，例如「なんば駅」' },
+        { jp: '何番線（なんばんせん）ですか？', zh: '請問是幾號月台？', note: '站內找不到月台時問站員' },
+        { jp: 'この電車（でんしゃ）は〜に行（い）きますか？', zh: '這班車有到〜嗎？', note: '上車前確認，避免搭錯方向' },
+        { jp: '乗（の）り換（か）えはどこですか？', zh: '請問轉乘要去哪裡？', note: '轉乘站內問站員最快' },
+        { jp: '特急券（とっきゅうけん）は必要（ひつよう）ですか？', zh: '需要特急券嗎？', note: '搭特急前確認是否另外要票' },
+        { jp: '切符売（きっぷう）り場（ば）はどこですか？', zh: '請問售票處在哪裡？', note: '買實體票或補票時用' },
+        { jp: '精算機（せいさんき）', zh: '補票機', note: '出站時餘額不足，去這台補差額' },
+        { jp: 'ICカードにチャージしたいです。', zh: '我想幫 IC 卡儲值。', note: '給站員看，或自己在售票機操作' },
+        { jp: '出口（でぐち）／改札（かいさつ）', zh: '出口／閘門', note: '指路牌常見字' },
+        { jp: 'コインロッカーはどこですか？', zh: '請問投幣式寄物櫃在哪裡？', note: '放行李、手套戰利品時用' }
+      ] },
+      { title: '🍜 餐廳點餐', sub: '入座到結帳，直接指給店員看', items: [
+        { jp: '一人（ひとり）です。', zh: '一位。', note: '進店時店員會問人數' },
+        { jp: 'メニューを見（み）せてください。', zh: '請給我看菜單。', note: '沒有中文菜單時可請店員用手機翻譯' },
+        { jp: 'これをください。', zh: '請給我這個。', note: '指著菜單或食物樣本' },
+        { jp: 'おすすめは何（なん）ですか？', zh: '有什麼推薦的嗎？', note: '不知道點什麼時用' },
+        { jp: '牛肉（ぎゅうにく）は入（はい）っていますか？', zh: '請問裡面有牛肉嗎？', note: '點餐前先確認，湯底和高湯也可以一起問' },
+        { jp: 'お水（みず）をください。', zh: '請給我水。', note: '日本多數店家水是免費的' },
+        { jp: '持（も）ち帰（かえ）りできますか？', zh: '可以外帶嗎？', note: '外帶和內用有時價格不同' },
+        { jp: 'お会計（かいけい）をお願（ねが）いします。', zh: '請幫我結帳。', note: '多數店是到櫃台結帳' },
+        { jp: 'ごちそうさまでした。', zh: '謝謝招待。', note: '吃完離店時說一聲' }
+      ] },
+      { title: '💳 結帳付款', sub: '收銀台常用', items: [
+        { jp: 'カードは使（つか）えますか？', zh: '可以刷卡嗎？', note: '小店先問比較不尷尬' },
+        { jp: 'JCBは使（つか）えますか？', zh: '可以用 JCB 嗎？', note: '您的富邦 J 卡是 JCB' },
+        { jp: '交通系（こうつうけい）ICカードで払（はら）えますか？', zh: '可以用 ICOCA／Suica 付款嗎？', note: '便利商店和自動販賣機常可用' },
+        { jp: '現金（げんきん）で払（はら）います。', zh: '我用現金付。', note: '現金店家一定收' },
+        { jp: 'いくらですか？', zh: '多少錢？', note: '沒標價時問' },
+        { jp: 'レシートをください。', zh: '請給我收據。', note: '退稅與記帳都要用，請留好' },
+        { jp: '袋（ふくろ）はいりません。', zh: '不用袋子。', note: '日本多數店家塑膠袋要加購' }
+      ] },
+      { title: '🏨 飯店與緊急狀況', sub: '遇到事情時指給對方看', items: [
+        { jp: 'チェックインをお願（ねが）いします。', zh: '請幫我辦理入住。', note: '遞出護照和訂房資料' },
+        { jp: '荷物（にもつ）を預（あず）かってもらえますか？', zh: '可以幫我保管行李嗎？', note: '1/13 退房後或 1/9 太早到時用' },
+        { jp: 'Wi-Fiのパスワードを教（おし）えてください。', zh: '請告訴我 Wi-Fi 密碼。', note: '' },
+        { jp: '部屋（へや）の鍵（かぎ）をなくしました。', zh: '我把房間鑰匙弄丟了。', note: '到櫃台說' },
+        { jp: 'パスポートをなくしました。', zh: '我的護照遺失了。', note: '先報警取得遺失證明，再聯絡駐外館處' },
+        { jp: '財布（さいふ）をなくしました。', zh: '我的錢包遺失了。', note: '到最近的派出所（交番）報案' },
+        { jp: '病院（びょういん）はどこですか？', zh: '請問醫院在哪裡？', note: '身體不舒服時問店員或飯店' },
+        { jp: '救急車（きゅうきゅうしゃ）を呼（よ）んでください。', zh: '請幫我叫救護車。', note: '緊急電話 119（救護／消防）' },
+        { jp: '警察（けいさつ）を呼（よ）んでください。', zh: '請幫我叫警察。', note: '緊急電話 110（警察）' },
+        { jp: '助（たす）けてください。', zh: '請幫幫我。', note: '' }
+      ] },
+      { title: '💊 藥妝店', sub: '找藥、問用法、辦退稅', items: [
+        { jp: '〜を探（さが）しています。', zh: '我在找〜。', note: '把商品名或用途接在前面' },
+        { jp: '頭痛薬（ずつうやく）はありますか？', zh: '有頭痛藥嗎？', note: '藥品請認明成分，不確定時請問藥師' },
+        { jp: '胃薬（いぐすり）はありますか？', zh: '有胃藥嗎？', note: '吃多了或腸胃不舒服時用' },
+        { jp: '風邪薬（かぜぐすり）はありますか？', zh: '有感冒藥嗎？', note: '冬天旅行備用' },
+        { jp: '絆創膏（ばんそうこう）はありますか？', zh: '有 OK 繃嗎？', note: '新鞋磨腳或走很多路時用' },
+        { jp: '乾燥肌（かんそうはだ）用（よう）の保湿（ほしつ）クリームはありますか？', zh: '有乾燥肌用的保濕乳霜嗎？', note: '1 月天氣乾冷時用' },
+        { jp: 'これは何（なん）に効（き）きますか？', zh: '這個有什麼功效？', note: '指著商品問店員' },
+        { jp: '一日（いちにち）に何回（なんかい）飲（の）みますか？', zh: '一天要吃幾次？', note: '買藥一定要問清楚用量' },
+        { jp: '免税（めんぜい）の手続（てつづ）きはどこでしますか？', zh: '請問退稅手續在哪裡辦？', note: '結帳時也要問退款方式（見手冊退稅分頁）' }
+      ] },
+      { title: '🏪 便利商店', sub: '加熱、餐具、內用、借廁所', items: [
+        { jp: '温（あたた）めてください。', zh: '請幫我加熱。', note: '便當、飯糰、熱食用' },
+        { jp: '温（あたた）めなくていいです。', zh: '不用加熱。', note: '店員常會先問' },
+        { jp: 'お箸（はし）をください。', zh: '請給我筷子。', note: '也可說「スプーン（湯匙）」' },
+        { jp: '袋（ふくろ）をください。', zh: '請給我袋子。', note: '塑膠袋通常要加購' },
+        { jp: 'イートインはできますか？', zh: '可以在店內用餐嗎？', note: '有內用區的店才可以' },
+        { jp: 'トイレをお借（か）りしてもいいですか？', zh: '可以借用廁所嗎？', note: '多數便利商店可以，先問一聲' },
+        { jp: 'ATMはどこですか？', zh: '請問 ATM 在哪裡？', note: '便利商店常設 ATM，能否用海外卡請看機台標示' }
+      ] },
+      { title: '🧭 問路', sub: '迷路時，指給路人看', items: [
+        { jp: 'すみません、道（みち）に迷（まよ）いました。', zh: '不好意思，我迷路了。', note: '先說這句再問地點' },
+        { jp: '〜はどこですか？', zh: '請問〜在哪裡？', note: '把地點名稱接在前面，也可以直接指著手機地圖' },
+        { jp: 'ここから歩（ある）いて行（い）けますか？', zh: '從這裡走得到嗎？', note: '判斷要不要搭車' },
+        { jp: 'どのくらいかかりますか？', zh: '大概要多久？', note: '步行或搭車都可以問' },
+        { jp: '地図（ちず）で教（おし）えてください。', zh: '請在地圖上指給我看。', note: '拿手機地圖給對方指' },
+        { jp: 'まっすぐ・右（みぎ）・左（ひだり）', zh: '直走・右・左', note: '聽懂指路最基本的三個詞' },
+        { jp: 'もう一度（いちど）ゆっくりお願（ねが）いします。', zh: '請再說一次，慢一點。', note: '聽不懂時用' },
+        { jp: 'この近（ちか）くにトイレはありますか？', zh: '這附近有廁所嗎？', note: '' },
+        { jp: 'タクシー乗（の）り場（ば）はどこですか？', zh: '請問計程車招呼站在哪裡？', note: '行李多或趕時間時用' }
+      ] }
     ];
 
     // ==================== 5-DAY ITINERARY DATA ====================
@@ -2367,6 +2493,7 @@
           { name: '堺筋本町', kana: '堺筋線出發' },
           { name: '北浜', kana: '京阪本線轉乘' },
           { name: '伏見稲荷', kana: '千本鳥居' },
+          { name: '清水五条', kana: '清水寺步行上山' },
           { name: '祇園四条', kana: '祇園/錦市場' },
           { name: '京都', kana: 'JR線備用' },
           { name: '香里園', kana: 'Optional球具店' },
@@ -2377,13 +2504,15 @@
           nodes: [
             { id: 'hotel', x: 115, y: 330, type: 'hotel', label: '堺筋本町 / 北浜駅', kana: '京阪本線出發' },
             { id: 'inari', x: 380, y: 300, type: 'spot', label: '伏見稲荷駅・大社', kana: '千本鳥居' },
-            { id: 'kiyomizu', x: 610, y: 225, type: 'spot', label: '清水寺・二三年坂', kana: '石板坡道散步' },
+            { id: 'kgojo', x: 535, y: 318, type: 'station', label: '清水五条駅', kana: 'KH38' },
+            { id: 'kiyomizu', x: 650, y: 190, type: 'spot', label: '清水寺・二三年坂', kana: '石板坡道散步' },
             { id: 'gion', x: 560, y: 55, type: 'spot', label: '祇園四条駅・錦市場', kana: '花見小路・返大阪' },
             { id: 'best9', x: 215, y: 95, type: 'spot', label: 'BEST 9（加碼）', kana: '西大路御池站旁' }
           ],
           edges: [
             { from: 'hotel', to: 'inari', label: '京阪準急 45分', mode: 'rail' },
-            { from: 'inari', to: 'kiyomizu', label: '京阪+步行 20分', mode: 'rail' },
+            { from: 'inari', to: 'kgojo', label: '京阪本線往北', mode: 'rail' },
+            { from: 'kgojo', to: 'kiyomizu', label: '步行 19分・1.4km', mode: 'walk' },
             { from: 'kiyomizu', to: 'gion', label: '二三年坂散步 20分', mode: 'walk' },
             { from: 'gion', to: 'best9', label: '三条京阪→東西線 約26分 ¥260', mode: 'rail' },
             { from: 'best9', to: 'hotel', label: '西院→淡路轉乘→堺筋線直通 約1時12分 ¥580', mode: 'rail' },
@@ -2400,7 +2529,7 @@
           {
             time: '11:30 中午～下午',
             title: '清水寺・二年坂・三年坂',
-            desc: `從 ${st('伏見稲荷駅', 'ふしみいなり', '伏見稲荷')} 搭京阪本線往北至清水五條站步行上山參拜世界遺產「清水寺」，再沿著石板坡道二年坂、三年坂漫步下山。`,
+            desc: `從 ${st('伏見稲荷駅', 'ふしみいなり', '伏見稲荷')} 搭京阪本線往北至 ${st('清水五条駅', 'きよみずごじょう', '清水五条')}，步行約 19 分（1.4 公里，Google 地圖實測，經五条通）上山參拜世界遺產「清水寺」，再沿著石板坡道二年坂、三年坂漫步下山。`,
             maps: [
               { label: '清水寺', q: 'Kiyomizu-dera' },
               { label: '二年坂・三年坂', q: 'Sannenzaka Kyoto' }
@@ -2511,7 +2640,12 @@
           {
             time: '08:30 – 11:00',
             title: '奈良縣三宅町朝聖職人手套工坊「アサダスポーツ（Asada Sports）」',
-            desc: `採 Google Maps 建議路線（實查：約 56 分、¥950）：${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')} 搭堺筋線，步行約 6 分轉乘 JR 大阪環狀線／大和路線（Google Maps 路線圖確認：${st('動物園前駅', 'どうぶつえんまえ', '動物園前')} 步行轉乘 ${st('新今宮駅', 'しんいまみや', '新今宮')}），搭至 ${st('王寺駅', 'おうじ', '王寺')} 後步行約 2 分鐘到 ${st('新王寺駅', 'しんおうじ', '新王寺')}，轉乘近鐵田原本線至 ${st('但馬駅', 'たじま', '但馬')}（出站後步行至工坊的時間請用 Google Maps 實測為準）。班次不密，建議預留 15 分鐘轉乘緩衝。⚠️ <strong>必須預約：</strong>這是個人訂製工坊，不是一般店面，出發前 2–3 週用電話或 X 私訊約好時間（日文範本在「🗣️ 球具店日文」第 ⑦ 張），抵達時間再依對方回覆調整。`,
+            desc: `採 Google Maps 建議路線（實查：約 56 分、¥950），分四段：<br>
+              ① ${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')} 搭<b>堺筋線往天下茶屋方向</b>，到 ${st('動物園前駅', 'どうぶつえんまえ', '動物園前')} 下車。<br>
+              ② 出站後<b>步行約 6 分鐘</b>，走到 JR 的 ${st('新今宮駅', 'しんいまみや', '新今宮')}（這 6 分鐘是兩個車站之間的轉乘步行，不是走去工坊）。<br>
+              ③ 在新今宮搭 JR 大阪環狀線／大和路線，往王寺（奈良）方向，到 ${st('王寺駅', 'おうじ', '王寺')} 下車。<br>
+              ④ 出王寺站步行約 2 分鐘到 ${st('新王寺駅', 'しんおうじ', '新王寺')}，轉搭近鐵田原本線到 ${st('但馬駅', 'たじま', '但馬')}（出站後走到工坊的時間請用 Google Maps 實測為準）。<br>
+              班次不密，建議預留 15 分鐘轉乘緩衝。⚠️ <strong>必須預約：</strong>這是個人訂製工坊，不是一般店面，出發前 2–3 週用電話或 X 私訊約好時間（日文範本在「🗣️ 球具店日文」第 ⑦ 張），抵達時間再依對方回覆調整。`,
             maps: [
               { label: '堺筋本町 ➔ 但馬駅（Google Maps 路線）', q: 'Tajima Station Nara' },
               { label: 'アサダスポーツ', q: 'Asada Sports Miyake Nara' }
@@ -3194,20 +3328,27 @@
 
       const kwEl = document.getElementById('jpKeywordsContainer');
       if (kwEl) {
-        kwEl.innerHTML = JP_KEYWORDS.map(k => `
-          <div onclick='openShowModal("關鍵字指讀卡", ${JSON.stringify(k.jp)}, ${JSON.stringify(k.zh + "｜" + k.note)})'
-            role="button" tabindex="0" class="card" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click();}"
-            style="cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; gap:0.65rem; min-height:124px;">
-            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:0.5rem;">
-              <div class="text-accent" style="font-size:1.05rem; font-weight:800; line-height:1.4;">${k.jp}</div>
-              <button type="button" onclick='event.stopPropagation(); speakJapanese(${JSON.stringify(k.jp)}, 0.95, this)' class="btn btn-primary btn-sm" style="flex-shrink:0;">
-                🔊 發音
-              </button>
+        kwEl.innerHTML = JP_KEYWORD_GROUPS.map(g => `
+          <div class="stack-md">
+            <div class="flex-between">
+              <h3 style="font-size:1.1rem; font-weight:800;">${g.title}（點「🔊 發音」朗讀・點卡片放大）</h3>
+              <span class="text-muted" style="font-size:0.8rem;">${g.sub}</span>
             </div>
-            <div>
-              <div style="font-size:0.9rem; font-weight:800;">${k.zh}</div>
-              <div class="text-muted" style="font-size:0.78rem;">${k.note}（點擊卡片放大 🔍）</div>
-            </div>
+            <div class="grid-3">${g.items.map(k => `
+              <div onclick='openShowModal("關鍵字指讀卡", ${JSON.stringify(k.jp)}, ${JSON.stringify(k.zh + (k.note ? "｜" + k.note : ""))})'
+                role="button" tabindex="0" class="card" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click();}"
+                style="cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; gap:0.65rem; min-height:124px;">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:0.5rem;">
+                  <div class="text-accent" style="font-size:1.05rem; font-weight:800; line-height:1.4;">${k.jp}</div>
+                  <button type="button" onclick='event.stopPropagation(); speakJapanese(${JSON.stringify(k.jp)}, 0.95, this)' class="btn btn-primary btn-sm" style="flex-shrink:0;">
+                    🔊 發音
+                  </button>
+                </div>
+                <div>
+                  <div style="font-size:0.9rem; font-weight:800;">${k.zh}</div>
+                  <div class="text-muted" style="font-size:0.78rem;">${k.note ? k.note + '（點擊卡片放大 🔍）' : '點擊卡片放大 🔍'}</div>
+                </div>
+              </div>`).join('')}</div>
           </div>
         `).join('');
       }
@@ -4560,6 +4701,7 @@
     }
 
     function renderTransit() {
+      renderTrainTypes();
       const g = u => 'https://www.google.com/search?q=' + encodeURIComponent(u);
       const fl = document.getElementById('trFlights');
       if (fl) fl.innerHTML = TR_FLIGHTS.map(f => `
@@ -4589,6 +4731,66 @@
       const panel = document.getElementById('tab-transit');
       if (panel && !panel.classList.contains('hidden')) renderTrNow();
     }, 30000);
+
+    // ==================== 車種說明（特急・準特急・急行…）====================
+    const TT_FEE_YES = '<span class="badge badge-warn">要加價</span>';
+    const TT_FEE_NO = '<span class="badge badge-hotel">不用加價</span>';
+    const TT_FEE_OPT = '<span class="badge badge-sec">視車廂</span>';
+    const TRAIN_TYPES = [
+      { op: '南海電鐵', use: 'Day 1 關西空港 ➔ 天下茶屋／Day 5 天下茶屋 ➔ 關西空港', note: '天下茶屋不是每班都停，上車前確認這班車有停；Day 1 是週六下午抵達，Rapi:t α 只在特定時段開，所以多半是 Rapi:t β 或空港急行，請看當天時刻表。', rows: [
+        ['特急 Rapi:t α（ラピート α）', TT_FEE_YES, '全席指定，要另外買特急券。難波 ⇄ 關西空港約 36 分，只停新今宮、天下茶屋、泉佐野、臨空城。難波出發只有平日早上、關空出發只有傍晚。IC 卡不能付特急費，要另外買票。（官方資料已查證）'],
+        ['特急 Rapi:t β（ラピート β）', TT_FEE_YES, '同樣全席指定、要特急券，比 α 多停幾站（含堺、岸和田），比較慢。（官方資料已查證）'],
+        ['空港急行', TT_FEE_NO, '一般列車，普通車資就能搭，刷 IC 卡進出，自由座。比 Rapi:t 慢，停站比較多。沒搭到 Rapi:t 的備案。（一般認知，細節請看時刻表）'],
+        ['急行／區間急行／普通', TT_FEE_NO, '一般列車，停站依序變多。普通是每站都停。']
+      ] },
+      { op: '大阪 Metro', use: '每天（堺筋線最常搭）', note: '大阪 Metro 沒有快車慢車之分，每一站都停，只要看「行先」（終點站）和方向。堺筋線有直通阪急的列車，行先可能寫阪急方面的車站，上車前確認方向。', rows: [
+        ['各站停車', TT_FEE_NO, '全線每站都停，沒有特急或急行。刷 IC 卡或 JCB 卡進出。（一般認知）']
+      ] },
+      { op: '京阪電車（京阪本線）', use: 'Day 3 北浜 ⇄ 伏見稻荷、祇園四条／三条', note: '要去伏見稻荷（KH34）：只有「急行・準急・普通」會停，特急和快速急行不停。（資料來源：京阪路線資料，已查證）', rows: [
+        ['快速特急 洛楽', TT_FEE_OPT, '停站最少，只在週末開。不停伏見稻荷。'],
+        ['特急', TT_FEE_OPT, '停北浜、三条、祇園四条、七条，不停伏見稻荷。一般車廂不用加價；有一節「Premium Car」要另外買座席券，沒買不能坐。（Premium Car 為一般認知）'],
+        ['快速急行／通勤快急', TT_FEE_NO, '停北浜、三条、祇園四条，不停伏見稻荷。'],
+        ['急行', TT_FEE_NO, '停伏見稻荷，也停北浜、三条、祇園四条。去伏見稻荷常搭這種。'],
+        ['準急', TT_FEE_NO, '停伏見稻荷，停站比急行多一點。'],
+        ['區間急行', TT_FEE_NO, '主要在淀屋橋以南跑，不停三条、祇園四条，不停伏見稻荷，Day 3 通常用不到。'],
+        ['普通', TT_FEE_NO, '每站都停，最慢。']
+      ] },
+      { op: '阪急電鐵（京都線・千里線）', use: 'Day 3 加碼 BEST 9：西院 ➔ 淡路 ➔ 堺筋本町', note: '時刻表上的顏色：普通是黑色、準急是綠色、準特急是紅色（從你傳來的時刻表看到）。你的回程搭「準特急 大阪梅田行」，在淡路轉「普通 天下茶屋行」。', rows: [
+        ['特急', TT_FEE_NO, '白天主要的快車，停站少。不停西院（資料來源較不清楚，請以時刻表為準）。'],
+        ['準特急（紅色）', TT_FEE_NO, '早上、傍晚和平日通勤時段的快車，停西院。你的回程搭這種，從西院到淡路 5 站約 30 分。（已由你的 Google 地圖實測）'],
+        ['通勤特急', TT_FEE_NO, '平日早上通勤時段才開。'],
+        ['準急（綠色）', TT_FEE_NO, '白天為主，大阪梅田 ⇄ 京都河原町，停站比特急多。'],
+        ['急行', TT_FEE_NO, '深夜和平日清晨開。'],
+        ['普通（黑色）', TT_FEE_NO, '每站都停。淡路轉搭的「普通 天下茶屋行」會直通大阪 Metro 堺筋線，一路坐到堺筋本町，中間不用下車。']
+      ] },
+      { op: '近鐵電車', use: 'Day 4 奈良方向（田原本線、近鐵奈良線）', note: '近鐵分兩大類：一般列車只要車票，特急要另買特急券。你這趟走一般列車就夠了。', rows: [
+        ['特急', TT_FEE_YES, '全車對號座，沒有自由席，除車票外要另外買特急券。（近鐵官方已查證）'],
+        ['快速急行', TT_FEE_NO, '一般列車，只要車票。停站少、比較快。（近鐵官方已查證）'],
+        ['急行', TT_FEE_NO, '一般列車，只要車票。（近鐵官方已查證）'],
+        ['準急', TT_FEE_NO, '一般列車，只要車票，停站比急行多。（近鐵官方已查證）'],
+        ['區間準急／區間急行', TT_FEE_NO, '一般列車，只開部分區間，停站比急行多，請看行先。（一般認知）'],
+        ['普通', TT_FEE_NO, '每站都停。田原本線以每站停的車為主，請看時刻表。（一般認知）']
+      ] },
+      { op: 'JR 西日本', use: 'Day 4 新今宮 ➔ 王寺（大和路線）', note: '行程裡 JR 用到的都是一般列車，不用加價；只有「特急」才要另買特急券。', rows: [
+        ['大和路快速', TT_FEE_NO, '大和路線的快車，進入大阪環狀線繞行，只停主要車站。停站和普通快速不同，上車前確認有停你要下的站。（資料來源：JR 種別解說，已查證）'],
+        ['快速', TT_FEE_NO, '在 JR 難波出發，只停主要車站，普通車資即可。（已查證）'],
+        ['區間快速', TT_FEE_NO, '開行區間較短的快車，請看行先。（一般認知）'],
+        ['普通', TT_FEE_NO, '每站都停。']
+      ] },
+      { op: '京都市營地下鐵', use: 'Day 3 加碼 BEST 9：東西線（三条京阪 ⇄ 西大路御池）', note: '', rows: [
+        ['各站停車', TT_FEE_NO, '烏丸線和東西線沒有快慢車之分，每站都停。（一般認知）']
+      ] }
+    ];
+    function renderTrainTypes() {
+      const el = document.getElementById('trTypes');
+      if (!el) return;
+      el.innerHTML = TRAIN_TYPES.map(o => `
+        <details class="lg-group">
+          <summary><div class="lg-title">${o.op}</div><div></div><div class="lg-sub" style="grid-column:1/-1;">${o.use}</div></summary>
+          ${o.note ? `<div class="lg-row"><div style="font-size:0.84rem; font-weight:700;">${o.note}</div></div>` : ''}
+          ${o.rows.map(r => `<div class="lg-row"><div><div style="font-weight:800; font-size:0.92rem;">${r[0]}</div><div class="text-muted" style="font-size:0.82rem; line-height:1.55;">${r[2]}</div></div><div>${r[1]}</div></div>`).join('')}
+        </details>`).join('');
+    }
 
     // ==================== EMERGENCY FIELDS ====================
     const SOS_KEY = 'jp2027_sos';

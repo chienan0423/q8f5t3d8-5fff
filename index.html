@@ -245,7 +245,9 @@
     }
     .pill-group {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
+      max-width: 100%;
       padding: 0.25rem;
       border-radius: 0.75rem;
       background-color: var(--bg-pill);
@@ -562,36 +564,42 @@
       background: var(--stitch); transform: rotate(45deg); border: 2px solid var(--bg-page);
     }
 
-    /* The scoreboard: one memorable thing */
-    .board { position: relative; overflow: hidden; color: var(--board-ink); border-radius: 14px; padding: 1.35rem 1.1rem 0.5rem; display: flex; flex-direction: column; gap: 1rem; border: 1px solid rgba(0, 0, 0, 0.55);
+    /* The scoreboard / trip command deck: card-grid redesign */
+    .board { position: relative; overflow: hidden; color: var(--board-ink); border-radius: 16px; padding: 1.35rem 1.25rem 1.2rem; display: flex; flex-direction: column; gap: 1.05rem; border: 1px solid rgba(0, 0, 0, 0.55);
       background:
-        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.028) 0 38px, transparent 38px 76px),
-        linear-gradient(180deg, var(--board-bg2), var(--board-bg));
-      box-shadow: 0 10px 26px rgba(8, 13, 24, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.07); }
-    .board::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: repeating-linear-gradient(90deg, var(--board-red) 0 9px, transparent 9px 16px); opacity: 0.9; }
-    #tripBanner { display: flex; flex-direction: column; gap: 0.6rem; }
-    .board-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem; }
-    .board-big { font-family: var(--font-display); font-size: clamp(2.8rem, 12vw, 4rem); font-weight: 900; line-height: 1; color: var(--board-ink); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
-    .board-big small { font-size: 0.32em; font-weight: 700; margin-left: 0.3rem; color: var(--board-red); letter-spacing: 0; }
-    .board-sub { font-size: 0.88rem; color: var(--board-sub); margin-top: 0.4rem; }
-    .board-note { font-size: 0.76rem; color: var(--board-dim); }
-    .board .btn-outline { background: rgba(255, 255, 255, 0.04); color: var(--board-ink); border-color: rgba(197, 208, 228, 0.32); }
-    .board .btn-outline:hover { background: rgba(255, 255, 255, 0.12); }
+        radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.06), transparent 48%),
+        linear-gradient(165deg, var(--board-bg2), var(--board-bg));
+      box-shadow: 0 10px 26px rgba(8, 13, 24, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+    .board::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: repeating-linear-gradient(90deg, var(--board-red) 0 10px, transparent 10px 18px); opacity: 0.92; }
+    #tripBanner { display: flex; flex-direction: column; gap: 0.65rem; }
+    .board-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem; }
+    .board-hero { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.55rem 0.85rem; }
+    .board-big { font-family: var(--font-display); font-size: clamp(2.4rem, 9vw, 3.35rem); font-weight: 900; line-height: 1; color: var(--board-ink); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .board-big small { font-size: 0.36em; font-weight: 800; margin-left: 0.28rem; color: var(--board-red); letter-spacing: 0; }
+    .board-route { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.9rem; font-weight: 700; color: var(--board-sub); padding-left: 0.85rem; border-left: 1.5px solid var(--board-line); }
+    @media (max-width: 560px) { .board-route { padding-left: 0; border-left: none; width: 100%; } }
+    .board-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; font-size: 0.78rem; color: var(--board-dim); }
+    .board-ck-pill { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.16rem 0.6rem; border-radius: 999px; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--board-line); color: var(--board-sub); font-size: 0.74rem; font-weight: 800; }
+    .board .btn-outline { background: rgba(255, 255, 255, 0.06); color: var(--board-ink); border-color: rgba(197, 208, 228, 0.3); }
+    .board .btn-outline:hover { background: rgba(255, 255, 255, 0.14); border-color: var(--board-ink); }
 
-    .linescore { display: grid; grid-template-columns: 2.6rem repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--board-line); margin: 0 -0.2rem; }
-    .ls-labels, .inn { display: grid; grid-template-rows: 2.3rem 1.6rem 1.6rem 1.6rem 1.7rem; align-items: center; }
-    .ls-labels span { font-size: 0.7rem; color: var(--board-dim); padding-left: 0.2rem; }
-    .inn { position: relative; background: none; border: none; border-left: 1px solid var(--board-line); color: var(--board-sub); text-align: center; padding: 0 0.1rem; cursor: pointer; font-size: 0.74rem; min-height: 44px; transition: background 0.15s; }
-    .inn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
-    .inn .n { font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; color: var(--board-dim); font-variant-numeric: tabular-nums; }
-    .inn .pips { font-size: 0.62rem; letter-spacing: 0.08em; color: var(--board-dim); }
-    .inn .pips i { font-style: normal; color: var(--board-ink); }
-    .inn.today .dt { color: var(--board-red); font-weight: 800; }
-    .inn:hover { background: rgba(255, 255, 255, 0.05); }
-    .inn.active { background: linear-gradient(180deg, rgba(234, 83, 70, 0.2), rgba(234, 83, 70, 0.04)); color: var(--board-ink); }
-    .inn.active::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--board-red); }
-    .inn.active .n { color: var(--board-ink); }
-    .inn:focus-visible { outline-color: var(--board-red); outline-offset: -3px; }
+    .linescore { display: grid; grid-template-columns: repeat(5, minmax(142px, 1fr)); gap: 0.65rem; overflow-x: auto; padding: 0.15rem 0.1rem 0.25rem; scrollbar-width: none; }
+    .linescore::-webkit-scrollbar { display: none; }
+    .inn { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 0.45rem; text-align: left; padding: 0.8rem 0.85rem; border-radius: 12px; background: rgba(255, 255, 255, 0.045); border: 1.5px solid var(--board-line); color: var(--board-sub); cursor: pointer; min-height: 118px; transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease; }
+    .inn:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.38); transform: translateY(-2px); }
+    .inn-head { display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; width: 100%; }
+    .inn-day { font-size: 0.82rem; font-weight: 900; letter-spacing: 0.02em; color: var(--board-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .inn-tag { font-size: 0.66rem; font-weight: 800; padding: 0.08rem 0.45rem; border-radius: 999px; background: var(--board-red); color: #FFFFFF; white-space: nowrap; flex-shrink: 0; }
+    .inn-tag-today { background: rgba(255, 255, 255, 0.16); color: var(--board-ink); }
+    .inn-body { display: flex; flex-direction: column; gap: 0.22rem; width: 100%; }
+    .inn-row { display: flex; align-items: center; gap: 0.35rem; font-size: 0.82rem; font-weight: 700; color: var(--board-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .inn-row strong { color: var(--board-ink); font-weight: 800; overflow: hidden; text-overflow: ellipsis; }
+    .inn-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; width: 100%; padding-top: 0.42rem; border-top: 1px dashed var(--board-line); font-size: 0.72rem; color: var(--board-dim); }
+    .inn-pips { letter-spacing: 0.08em; font-size: 0.66rem; color: var(--board-dim); }
+    .inn-pips i { font-style: normal; color: var(--board-red); }
+    .inn.active { background: linear-gradient(155deg, rgba(234, 83, 70, 0.24), rgba(255, 255, 255, 0.07)); border-color: var(--board-red); color: var(--board-ink); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26), inset 0 0 0 1px rgba(234, 83, 70, 0.35); transform: translateY(-2px); }
+    .inn.active .inn-foot { border-top-color: rgba(255, 255, 255, 0.25); color: var(--board-sub); }
+    .inn:focus-visible { outline: 2.5px solid var(--board-red); outline-offset: 2px; }
 
     .btn-klook { background-color: #D94A06; color: #FFFFFF; }
     .btn-klook:hover { background-color: #B93D04; }
@@ -841,14 +849,293 @@
     html.theme-matsuri .board { border: 3px solid var(--pop-ink); box-shadow: 7px 7px 0 var(--pop-ink); border-radius: 18px; }
     html.theme-matsuri .board::before { background: repeating-linear-gradient(90deg, var(--pop-gold) 0 10px, var(--pop-pink) 10px 20px, var(--pop-teal) 20px 30px); height: 6px; opacity: 1; }
     html.theme-matsuri .board-big { text-shadow: 3px 3px 0 rgba(27, 31, 75, 0.55); }
-    html.theme-matsuri .inn.active { background: linear-gradient(180deg, rgba(255, 200, 61, 0.34), rgba(255, 200, 61, 0.06)); }
-    html.theme-matsuri .inn.today .dt { color: var(--pop-gold); }
+    html.theme-matsuri .inn { background: rgba(255, 253, 245, 0.1); border: 2px solid rgba(255, 248, 225, 0.45); border-radius: 14px; }
+    html.theme-matsuri .inn.active { background: rgba(255, 200, 61, 0.28); border-color: var(--pop-gold); box-shadow: 4px 4px 0 var(--pop-ink); }
+    html.theme-matsuri .inn-tag { background: var(--pop-gold); color: var(--pop-ink); }
+    html.theme-matsuri .inn-pips i { color: var(--pop-gold); }
     html.theme-matsuri .board .btn-outline { background: rgba(255, 253, 245, 0.12); color: var(--board-ink); border-color: var(--board-ink); box-shadow: 2px 2px 0 rgba(27, 31, 75, 0.6); }
     html.theme-matsuri .field input, html.theme-matsuri .field select { border: 2px solid var(--pop-ink); border-radius: 12px; }
     html.theme-matsuri .lg-group, html.theme-matsuri .seg { border: 2px solid var(--pop-ink); border-radius: 14px; }
     html.theme-matsuri .seg button.on { background: var(--accent-primary); color: #FFFFFF; }
     html.theme-matsuri .site-footer { color: var(--pop-ink); font-weight: 700; }
     @media (prefers-reduced-motion: reduce) { html.theme-matsuri .btn { transition: none; } }
+
+
+    /* ==================== 6. 🧭 戰術（海軍藍 × 暖金：名古屋戰術手冊風）==================== */
+    html.theme-tactical {
+      --font-display: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Microsoft JhengHei", sans-serif;
+      --bg-page: #F4F7FA;
+      --bg-header: #13294B;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-pill: #FFFFFF;
+      --text-main: #132644;
+      --text-muted: #475569;
+      --text-inverse: #FFFFFF;
+      --border-card: #D6E0EB;
+      --card-stitch: solid;
+      --accent-primary: #162C4E;
+      --accent-primary-hover: #0E1F38;
+      --accent-soft: #FEF6E0;
+      --accent-soft-text: #8A5A00;
+      --accent-secondary: #0C6E9E;
+      --accent-secondary-soft: #E8F4FD;
+      --accent-secondary-text: #0C5493;
+      --station-bg: #EBF5FF;
+      --station-border: #2563EB;
+      --station-text: #0C4A6E;
+      --station-kana: #1D6FA5;
+      --station-hover: #DBEAFE;
+      --hotel-color: #059669;
+      --hotel-soft: #ECFDF5;
+      --hotel-text: #047857;
+      --warn-bg: #FEF6E0;
+      --warn-border: #D4A024;
+      --warn-text: #7C4D00;
+      --svg-bg: #FFFFFF;
+      --svg-grid: #DCE6F2;
+      --svg-label-bg: rgba(255, 255, 255, 0.97);
+      --svg-walk: #64748B;
+      --nav-active-bg: #162C4E;
+      --nav-active-text: #FFFFFF;
+      --stitch: #D4A024;
+      --grid: rgba(0, 0, 0, 0);
+      --board-bg: #112240;
+      --board-bg2: #1B365D;
+      --board-ink: #FFFFFF;
+      --board-sub: #CBD5E1;
+      --board-dim: #94A3B8;
+      --board-led: #FFFFFF;
+      --board-red: #D4A024;
+      --board-line: rgba(203, 213, 225, 0.22);
+      --tac-gold: #D4A024;
+      --tac-gold-soft: #FEF6E0;
+      --tac-gold-border: #E5C163;
+      --tac-navy: #162C4E;
+    }
+    html.theme-tactical body {
+      background-image: none;
+    }
+    /* 深海軍藍戰術頁首 ＋ 暖金底線 */
+    html.theme-tactical .site-header {
+      background: linear-gradient(135deg, #10213D 0%, #1B365D 100%);
+      border-bottom: 3px solid var(--tac-gold);
+      box-shadow: 0 4px 18px rgba(16, 33, 61, 0.18);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    html.theme-tactical .site-title {
+      color: #FFFFFF;
+      font-weight: 900;
+      letter-spacing: -0.015em;
+    }
+    html.theme-tactical .subtitle {
+      color: #CBD5E1;
+    }
+    html.theme-tactical .site-header #verBadge {
+      background-color: var(--tac-gold);
+      color: #0F1F38;
+      border: 1px solid #EBC152;
+      font-weight: 800;
+    }
+    html.theme-tactical .site-header .title-row .badge-accent {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FEF3C7;
+      border: 1px solid rgba(254, 243, 199, 0.32);
+    }
+    html.theme-tactical .site-header .info-badges-bar .badge {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #F1F5F9;
+      border: 1px solid rgba(203, 213, 225, 0.28);
+    }
+    html.theme-tactical .site-header .pill-group {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    html.theme-tactical .site-header .scroll-row > span {
+      color: #CBD5E1 !important;
+    }
+    html.theme-tactical .site-header .btn-outline {
+      background-color: #FFFFFF;
+      color: var(--tac-navy);
+      border-color: #CBD5E1;
+    }
+    html.theme-tactical .site-header .btn-outline:hover {
+      background-color: var(--tac-gold-soft);
+      border-color: var(--tac-gold);
+    }
+
+    /* 潔淨白色導覽列 ＋ 深藍暖金底線選中分頁 */
+    html.theme-tactical .nav-sticky {
+      background-color: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid #D6E0EB;
+      box-shadow: 0 2px 10px rgba(15, 31, 56, 0.06);
+    }
+    html.theme-tactical .nav-tab {
+      background-color: #FFFFFF;
+      color: #334155;
+      border: 1px solid #D6E0EB;
+      border-radius: 8px;
+      min-height: 38px;
+      padding: 0 0.85rem;
+      font-weight: 700;
+    }
+    html.theme-tactical .nav-tab:hover {
+      background-color: #F1F5F9;
+      border-color: #94A3B8;
+      color: var(--tac-navy);
+    }
+    html.theme-tactical .nav-tab.active {
+      background-color: var(--tac-navy);
+      color: #FFFFFF;
+      border-color: var(--tac-navy);
+      box-shadow: inset 0 -3px 0 var(--tac-gold), 0 2px 8px rgba(22, 44, 78, 0.22);
+    }
+
+    /* 卡片與金邊重點卡 */
+    html.theme-tactical .card {
+      background-color: #FFFFFF;
+      border: 1px solid #D6E0EB;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(15, 31, 56, 0.04);
+    }
+    html.theme-tactical #dayContent > .card:first-of-type,
+    html.theme-tactical #dayContent > .card:nth-of-type(2) {
+      border-top: 3px solid var(--tac-gold);
+    }
+    html.theme-tactical .card-stitch {
+      border-style: solid;
+      border-color: #D6E0EB;
+      border-top: 3px solid var(--tac-gold);
+    }
+    html.theme-tactical .subtle-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+    }
+    html.theme-tactical .warn-box {
+      background-color: var(--tac-gold-soft);
+      border: 1px solid var(--tac-gold-border);
+      border-left: 4px solid var(--tac-gold);
+      color: #7C4D00;
+      border-radius: 10px;
+    }
+
+    /* 戰術風格標籤：暖金・冰藍・翠綠 */
+    html.theme-tactical .badge {
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    html.theme-tactical .badge-accent {
+      background-color: var(--tac-gold-soft);
+      color: #8A5A00;
+      border: 1px solid var(--tac-gold-border);
+    }
+    html.theme-tactical .badge-sec {
+      background-color: #E8F4FD;
+      color: #0C5493;
+      border: 1px solid #93C5FD;
+    }
+    html.theme-tactical .badge-hotel {
+      background-color: #ECFDF5;
+      color: #047857;
+      border: 1px solid #6EE7B7;
+    }
+    html.theme-tactical .badge-warn {
+      background-color: #FEF3C7;
+      color: #92400E;
+      border: 1px solid var(--tac-gold);
+    }
+
+    /* 計分板（戰術總覽面板） */
+    html.theme-tactical .board {
+      background: linear-gradient(135deg, #10213D 0%, #1B365D 100%);
+      border: 1px solid #0E1F38;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(16, 33, 61, 0.16);
+    }
+    html.theme-tactical .board::before {
+      height: 4px;
+      background: linear-gradient(90deg, #D4A024 0%, #F0B429 50%, #D4A024 100%);
+      opacity: 1;
+    }
+    html.theme-tactical .board-big {
+      text-shadow: none;
+    }
+    html.theme-tactical .board-big small {
+      color: #F0B429;
+    }
+    html.theme-tactical .inn {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(203, 213, 225, 0.22);
+    }
+    html.theme-tactical .inn.active {
+      background: linear-gradient(155deg, rgba(212, 160, 36, 0.24), rgba(255, 255, 255, 0.06));
+      border-color: #F0B429;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24), inset 0 0 0 1px rgba(240, 180, 41, 0.35);
+    }
+    html.theme-tactical .inn-tag {
+      background: #F0B429;
+      color: #0F1F38;
+    }
+    html.theme-tactical .inn-pips i {
+      color: #F0B429;
+    }
+
+    /* 時間軸：細灰軸線 ＋ 金心深藍外框圓點 */
+    html.theme-tactical .timeline::before {
+      background: #CBD5E1;
+      width: 2px;
+    }
+    html.theme-tactical .step::before {
+      border-radius: 50%;
+      transform: none;
+      background: #D9A326;
+      border: 2.5px solid #162C4E;
+      width: 0.78rem;
+      height: 0.78rem;
+      left: -1.25rem;
+      box-shadow: 0 0 0 3px var(--bg-page);
+    }
+
+    /* 表格與按鈕細修 */
+    html.theme-tactical th {
+      background-color: #F1F5F9;
+      color: var(--tac-navy);
+      font-weight: 800;
+    }
+    html.theme-tactical .btn-outline {
+      border-color: #CBD5E1;
+      color: var(--tac-navy);
+    }
+    html.theme-tactical .btn-outline:hover {
+      background-color: #F1F5F9;
+      border-color: var(--tac-navy);
+    }
+    html.theme-tactical .station-quick-bar {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid var(--tac-navy);
+    }
+    html.theme-tactical .station-quick-pill,
+    html.theme-tactical a.station-box {
+      border-width: 1.5px;
+      border-color: #2B82C9;
+      background-color: #EBF5FF;
+      color: #0C4A6E;
+      box-shadow: none;
+    }
+    html.theme-tactical a.station-box .st-tt {
+      background-color: #0C6E9E;
+    }
+    html.theme-tactical .lg-group > summary {
+      background-color: #F1F5F9;
+    }
+    html.theme-tactical #dayContent > .stack-md > .flex-between > h3,
+    html.theme-tactical #allFoodContainer > .stack-md > div > h3 {
+      border-left-color: var(--tac-gold);
+    }
 
     /* 導覽列：電腦版寬度夠時自動換行，不再被切掉；手機維持左右滑動 */
     @media (min-width: 768px) {
@@ -867,7 +1154,7 @@
           <div class="title-row">
             <h1 class="site-title">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge">版本 v44・2026/12/09</span>
+            <span class="badge badge-hotel" id="verBadge">版本 v47・2026/12/09</span>
           </div>
           <p class="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -879,6 +1166,7 @@
             <button type="button" data-theme="theme-dark" onclick="setTheme('theme-dark')" class="ctrl-btn theme-btn">🌙 深色</button>
             <button type="button" data-theme="theme-transit" onclick="setTheme('theme-transit')" class="ctrl-btn theme-btn">🚆 鐵道</button>
             <button type="button" data-theme="theme-matsuri" onclick="setTheme('theme-matsuri')" class="ctrl-btn theme-btn">🎆 祭典</button>
+            <button type="button" data-theme="theme-tactical" onclick="setTheme('theme-tactical')" class="ctrl-btn theme-btn">🧭 戰術</button>
           </div>
 
           <div class="pill-group" role="group" aria-label="字體大小切換">
@@ -1058,7 +1346,8 @@
     <section id="tab-jputil" class="tab-panel hidden">
       <div class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);">
         <h2 style="font-size:1.3rem; font-weight:800;">🗾 常用實用日文</h2>
-        <p class="text-muted" style="font-size:0.86rem;">指著日文給店員看、點「🔊 發音」直接朗讀，不用開口也能溝通。整句對話卡片在「🗣️ 球具店日文」分頁。</p>
+        <p class="text-muted" style="font-size:0.86rem;">指著日文給店員看、點「🔊 發音」直接朗讀，不用開口也能溝通。已加入「👂 店員可能會問的話」與對應回答（可先按發音熟悉店員語速）。整句對話卡片在「🗣️ 球具店日文」分頁。</p>
+        <div id="jpCatJumpBar" class="scroll-row" style="padding-top:0.2rem;"></div>
       </div>
       <div id="jpKeywordsContainer" class="stack-md"></div>
     </section>
@@ -1693,7 +1982,7 @@
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v44（2026/12/09）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・6 款主題・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v47（2026/12/09）
   </footer>
 
   <script>
@@ -1865,11 +2154,11 @@
     // ==================== THEME & FONT SWITCHERS ====================
     function setTheme(themeClass) {
       const html = document.documentElement;
-      html.classList.remove('theme-leather', 'theme-indigo', 'theme-dark', 'theme-transit', 'theme-matsuri');
+      html.classList.remove('theme-leather', 'theme-indigo', 'theme-dark', 'theme-transit', 'theme-matsuri', 'theme-tactical');
       html.classList.add(themeClass);
       try { localStorage.setItem('jp2027_theme', themeClass); } catch (e) {}
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = ({ 'theme-leather': '#EEF1E9', 'theme-indigo': '#F6F8FB', 'theme-dark': '#12161F', 'theme-transit': '#F5FBF8', 'theme-matsuri': '#FFEFB3' })[themeClass] || '#EEF1E9';
+      if (meta) meta.content = ({ 'theme-leather': '#EEF1E9', 'theme-indigo': '#F6F8FB', 'theme-dark': '#12161F', 'theme-transit': '#F5FBF8', 'theme-matsuri': '#FFEFB3', 'theme-tactical': '#13294B' })[themeClass] || '#EEF1E9';
 
       document.querySelectorAll('.theme-btn').forEach(btn => {
         const active = btn.dataset.theme === themeClass;
@@ -2158,6 +2447,33 @@
     ];
 
     const JP_KEYWORD_GROUPS = [
+      { title: '👂 店員可能會問的話（超商・結帳・退稅）', sub: '聽懂店員提問・附標準日文回答與發音', items: [
+        { jp: 'レジ袋（ぶくろ）はご入用（いりよう）ですか？', zh: '店員問：請問需要購物袋嗎？（要付費）', reply: '不用：大丈夫（だいじょうぶ）です／需要：お願いします', replyJp: '大丈夫です', note: '超商與藥妝結帳必問；自備購物袋直接說「大丈夫です」即可' },
+        { jp: '温（あたた）めますか？', zh: '店員問：請問便當／飯糰要微波加熱嗎？', reply: '要加熱：お願いします／不用：大丈夫（だいじょうぶ）です', replyJp: 'お願いします', note: '超商買便當、義大利麵、炸物時店員一定會問' },
+        { jp: 'お箸（はし）はおつけしますか？', zh: '店員問：請問需要附筷子嗎？（スプーン＝湯匙）', reply: '需要：はい、お願いします／不用：大丈夫です', replyJp: 'はい、お願いします', note: '買便當、沙拉、優格或布丁時常問' },
+        { jp: 'ポイントカードはお持（も）ちですか？', zh: '店員問：請問有集點卡（會員卡）嗎？', reply: 'ないです（沒有）', replyJp: 'ないです', note: '超商、藥妝、電器行結帳第一句常問，直接說沒有即可' },
+        { jp: 'お支払（しはら）い方法（ほうほう）はどうなさいますか？', zh: '店員問：請問要用什麼方式付款？', reply: 'カードで（刷卡）／ICカードで（IC卡）／現金（げんきん）で', replyJp: 'カードでお願いします', note: '用富邦 J 卡刷卡說「カードで」；刷 iPhone ICOCA 說「ICカードで」' },
+        { jp: 'タッチ決済（けっさい）ですか？', zh: '店員問：請問信用卡要用感應支付嗎？', reply: 'はい、タッチで（好，用感應的）', replyJp: 'はい、タッチで', note: '看到刷卡機亮感應符號時，將卡片或 Apple Pay 靠上感應區' },
+        { jp: '暗証番号（あんしょうばんごう）をお願（ねが）いします。', zh: '店員說：請輸入信用卡 4 位數密碼。', reply: '在刷卡機輸入 4 碼後按綠色確定鍵', replyJp: 'はい', note: '日本高金額刷卡常需輸入預借現金／卡片 4 碼 PIN，請出發前先確認' },
+        { jp: 'レシートはご入用（いりよう）ですか？', zh: '店員問：請問需要收據嗎？', reply: 'はい、ください（好，請給我）', replyJp: 'はい、ください', note: '記帳與退稅核對都需要收據，務必拿取' },
+        { jp: '年齢確認（ねんれいかくにん）の画面（がめん）をタッチしてください。', zh: '店員說：請點一下螢幕上的年齡確認按鈕。', reply: '點擊收銀台小螢幕上的「はい（已滿20歲）」', replyJp: 'はい', note: '在超商購買啤酒、沙瓦或含酒精飲料時會跳出此畫面' },
+        { jp: '免税（めんぜい）ですか？パスポートはお持（も）ちですか？', zh: '店員問：請問要辦退稅嗎？有帶護照嗎？', reply: 'はい、免税（めんぜい）でお願（ねが）いします', replyJp: 'はい、免税でお願いします', note: '同一店未稅滿 ¥5,000 時主動遞出護照正本（不接受影本或照片）' },
+        { jp: '帰国日（きこくび）はいつですか？', zh: '退稅櫃台問：請問回國日期是哪一天？', reply: '1月13日（いちがつじゅうさんにち）です', replyJp: '1月13日です', note: '辦理退稅登記時人員常會口頭確認離境日期' },
+        { jp: '消耗品（しょうもうひん）は日本国内（にほんこくない）で開封（かいふう）しないでください。', zh: '退稅人員提醒：退稅的食品／藥妝／保養油請勿在日本境內拆封使用。', reply: 'わかりました（知道了）', replyJp: 'わかりました', note: '2026/11 新制規定出境海關確認前不可拆封使用，否則整張收據無法退稅' }
+      ] },
+      { title: '👂 店員可能會問的話（餐廳・球具店・飯店）', sub: '入座點餐、挑手套、飯店櫃台常見提問', items: [
+        { jp: '何名様（なんめいさま）ですか？', zh: '餐廳店員問：請問幾位用餐？', reply: '一人（ひとり）です（一位）', replyJp: '一人です', note: '進店時比出食指「1」並說這句' },
+        { jp: '店内（てんない）でお召（め）し上（あ）がりですか？お持（も）ち帰（かえ）りですか？', zh: '店員問：請問內用還是外帶？', reply: '內用：店内で／外帶：持ち帰りで', replyJp: '店内でお願いします', note: '日本內用稅率 10%、外帶 8%，咖啡廳與速食店結帳必問' },
+        { jp: 'ご注文（ちゅうもん）はお決（き）まりですか？', zh: '店員問：請問決定好要點什麼了嗎？', reply: '好了：はい、お願いします／還沒：もう少（すこ）し待（ま）ってください', replyJp: 'はい、お願いします', note: '決定好後舉手說「すみません」就能點餐' },
+        { jp: 'アレルギーや苦手（にがて）なものはありますか？', zh: '店員問：請問有過敏或不吃的食材嗎？', reply: '牛肉（ぎゅうにく）は食（た）べられません（我不吃牛肉）', replyJp: '牛肉は食べられません', note: '拉麵、大阪燒、串炸店可趁此時確認湯底與配料無牛' },
+        { jp: '麺（めん）の硬（かた）さはどうしますか？', zh: '拉麵店員問：請問麵條硬度要怎麼選？', reply: 'ふつうで（普通）／かため（偏硬）', replyJp: 'ふつうでお願いします', note: '一風堂等豚骨拉麵店點餐時常問' },
+        { jp: 'お水（みず）はセルフサービスです。', zh: '店員說：飲用水請自取（自助式）。', reply: 'わかりました、ありがとうございます（知道了，謝謝）', replyJp: 'ありがとうございます', note: '拉麵店與平價食堂常見，水壺與杯子通常在吧台或角落' },
+        { jp: '硬式（こうしき）ですか？軟式（なんしき）ですか？', zh: '球具店員問：請問要找硬式還是軟式手套？', reply: 'ソフトボール用（よう）です（打壘球用的，軟式硬式都想看）', replyJp: 'ソフトボール用を探しています', note: '日本多用軟式或皮革紮實的硬式內野手套打慢壘' },
+        { jp: 'ポジションはどこですか？', zh: '球具店員問：請問您的守備位置是哪裡？', reply: 'サードです（三壘手）／内野手（ないやしゅ）です', replyJp: 'サードです', note: '告知三壘手後，店員會推薦球窩較深、強度高的款式' },
+        { jp: '右投（みぎな）げですか？左投（ひだりな）げですか？', zh: '球具店員問：請問是右投還是左投？', reply: '右投（みぎな）げです（右投／手套戴左手）', replyJp: '右投げです', note: '日文「右投げ」就是慣用右手投球、手套戴左手' },
+        { jp: '型付（かたつ）けはどうなさいますか？', zh: '球具店員問：手套需要做開合整形（湯揉／蒸氣）嗎？', reply: '不用：そのままで大丈夫です／需要：お願いします', replyJp: 'そのままで大丈夫です', note: '若還要辦理機場退稅，建議先維持原狀帶回台灣再整形' },
+        { jp: 'お荷物（にもつ）はお預（あず）かりしましょうか？', zh: '飯店／店員問：請問要幫您寄放行李嗎？', reply: 'はい、お願いします（好，麻煩您了）', replyJp: 'はい、お願いします', note: '1/9 提早到東橫 INN 或 1/13 退房後寄放行李時會聽到' }
+      ] },
       { title: '⚾ 球具', sub: '適合搭配比手畫腳快速確認規格', items: JP_KEYWORDS },
       { title: '🚉 車站與交通', sub: '問路、轉乘、買票', items: [
         { jp: '〜駅（えき）はどこですか？', zh: '請問〜站在哪裡？', note: '把站名說在前面，例如「なんば駅」' },
@@ -3326,16 +3642,31 @@
         `).join('');
       }
 
+      const jumpEl = document.getElementById('jpCatJumpBar');
+      if (jumpEl) {
+        jumpEl.innerHTML = JP_KEYWORD_GROUPS.map((g, gi) => {
+          const shortName = g.title.replace(/（[^）]+）/, m => m.includes('超商') ? '(超商結帳)' : (m.includes('餐廳') ? '(餐廳球具)' : ''));
+          return `<button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('jp-grp-${gi}').scrollIntoView({behavior:'smooth', block:'start'})">${shortName}</button>`;
+        }).join('');
+      }
+
       const kwEl = document.getElementById('jpKeywordsContainer');
       if (kwEl) {
-        kwEl.innerHTML = JP_KEYWORD_GROUPS.map(g => `
-          <div class="stack-md">
+        kwEl.innerHTML = JP_KEYWORD_GROUPS.map((g, gi) => `
+          <div id="jp-grp-${gi}" class="stack-md" style="scroll-margin-top:4.2rem;">
             <div class="flex-between">
               <h3 style="font-size:1.1rem; font-weight:800;">${g.title}（點「🔊 發音」朗讀・點卡片放大）</h3>
               <span class="text-muted" style="font-size:0.8rem;">${g.sub}</span>
             </div>
-            <div class="grid-3">${g.items.map(k => `
-              <div onclick='openShowModal("關鍵字指讀卡", ${JSON.stringify(k.jp)}, ${JSON.stringify(k.zh + (k.note ? "｜" + k.note : ""))})'
+            <div class="grid-3">${g.items.map(k => {
+              const modalDesc = k.zh + (k.reply ? '｜💬 怎麼回答：' + k.reply : '') + (k.note ? '｜💡 ' + k.note : '');
+              const replyBlock = k.reply ? `
+                <div class="subtle-box" style="padding:0.45rem 0.65rem; font-size:0.8rem; display:flex; align-items:center; justify-content:space-between; gap:0.4rem;">
+                  <span style="font-weight:700; color:var(--accent-secondary-text, var(--text-main));">💬 ${k.reply}</span>
+                  ${k.replyJp ? `<button type="button" onclick='event.stopPropagation(); speakJapanese(${JSON.stringify(k.replyJp)}, 0.95, this)' class="btn btn-outline btn-sm" style="flex-shrink:0; min-height:28px; padding:0.15rem 0.5rem; font-size:0.72rem;">🔊 回答</button>` : ''}
+                </div>` : '';
+              return `
+              <div onclick='openShowModal("實用日文指讀卡", ${JSON.stringify(k.jp)}, ${JSON.stringify(modalDesc)})'
                 role="button" tabindex="0" class="card" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click();}"
                 style="cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; gap:0.65rem; min-height:124px;">
                 <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:0.5rem;">
@@ -3344,11 +3675,13 @@
                     🔊 發音
                   </button>
                 </div>
-                <div>
+                <div class="stack-sm" style="gap:0.4rem;">
                   <div style="font-size:0.9rem; font-weight:800;">${k.zh}</div>
+                  ${replyBlock}
                   <div class="text-muted" style="font-size:0.78rem;">${k.note ? k.note + '（點擊卡片放大 🔍）' : '點擊卡片放大 🔍'}</div>
                 </div>
-              </div>`).join('')}</div>
+              </div>`;
+            }).join('')}</div>
           </div>
         `).join('');
       }
@@ -3657,12 +3990,27 @@
         const sb = SCOREBOARD[i] || { place: '', gear: '' };
         const active = d.day === currentDay;
         const done = d.steps.map((s, k) => !!(typeof ckData !== 'undefined' && ckData['d' + d.day + 's' + k]));
+        const doneCount = done.filter(Boolean).length;
         const pips = done.map(x => x ? '<i>●</i>' : '○').join('');
-        return `<button type="button" role="tab" aria-selected="${active}" class="inn${active ? ' active' : ''}${d.day === today ? ' today' : ''}" onclick="selectDay(${d.day})" aria-label="第 ${d.day} 天 ${label}，打卡 ${done.filter(Boolean).length} 比 ${done.length}">
-          <span class="n">${d.day}</span><span class="dt">${label}</span><span>${sb.place}</span><span>${sb.gear}</span><span class="pips">${pips}</span>
+        const tagHtml = active
+          ? '<span class="inn-tag">當前</span>'
+          : (d.day === today ? '<span class="inn-tag inn-tag-today">今天</span>' : '');
+        return `<button type="button" role="tab" aria-selected="${active}" class="inn${active ? ' active' : ''}${d.day === today ? ' today' : ''}" onclick="selectDay(${d.day})" aria-label="Day ${d.day} ${label}，${sb.place}，${sb.gear}，打卡 ${doneCount} 比 ${done.length}">
+          <div class="inn-head">
+            <span class="inn-day">DAY ${d.day} · ${label}</span>
+            ${tagHtml}
+          </div>
+          <div class="inn-body">
+            <div class="inn-row"><span>📍</span><strong>${sb.place}</strong></div>
+            <div class="inn-row"><span>⚾</span><span>${sb.gear}</span></div>
+          </div>
+          <div class="inn-foot">
+            <span>✅ 打卡 ${doneCount}/${done.length}</span>
+            <span class="inn-pips">${pips}</span>
+          </div>
         </button>`;
       }).join('');
-      container.innerHTML = `<div class="ls-labels"><span>局</span><span>日期</span><span>地點</span><span>球具</span><span>打卡</span></div>${cols}`;
+      container.innerHTML = cols;
     }
 
     function selectDay(dayNum) {
@@ -3687,22 +4035,25 @@
       const t = todayLocal();
       const day = autoDay();
       let big, sub;
-      if (day) { big = `Day ${day}`; sub = '旅程進行中，已自動切換到今天'; }
-      else if (t < TRIP_START) { big = String(Math.round((TRIP_START - t) / 86400000)) + '<small>天</small>'; sub = '後出發・2027/01/09 CI152 桃園 ➔ 關西'; }
-      else { big = '完賽'; sub = '旅程已結束，歡迎回顧'; }
+      if (day) { big = `Day ${day}<small>進行中</small>`; sub = '旅程進行中，已自動切換到今天'; }
+      else if (t < TRIP_START) { big = String(Math.round((TRIP_START - t) / 86400000)) + '<small>天後出發</small>'; sub = '2027/01/09・CI152 桃園 ➔ 關西 ✈️'; }
+      else { big = '完賽<small>紀念</small>'; sub = '旅程已結束，歡迎回顧'; }
       el.innerHTML = `
         <div class="board-top">
-          <div>
+          <div class="board-hero">
             <div class="board-big">${big}</div>
-            <div class="board-sub">${sub}</div>
+            <div class="board-route">${sub}</div>
           </div>
           <div class="controls-row">
-            <button type="button" onclick="switchTab('checklist')" class="btn btn-outline btn-sm">行前清單</button>
+            <button type="button" onclick="switchTab('checklist')" class="btn btn-outline btn-sm">📋 行前清單</button>
             <button type="button" onclick="exportPhotos()" class="btn btn-outline btn-sm">📦 匯出照片</button>
-            <button type="button" onclick="printAllDays()" class="btn btn-outline btn-sm">列印／存成 PDF</button>
+            <button type="button" onclick="printAllDays()" class="btn btn-outline btn-sm">🖨️ 列印／存成 PDF</button>
           </div>
         </div>
-        <div class="board-note">出發前 1 週請再確認球具店營業日、周遊卡票價與電車班次。<span id="ckTotal" style="margin-left:0.6rem; font-weight:800;"></span></div>`;
+        <div class="board-meta">
+          <span>💡 出發前 1 週請再確認球具店營業日、周遊卡票價與電車班次。</span>
+          <span id="ckTotal" class="board-ck-pill"></span>
+        </div>`;
       if (typeof ckProgress === 'function') ckProgress();
     }
 

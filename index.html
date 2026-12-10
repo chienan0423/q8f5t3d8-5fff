@@ -743,6 +743,30 @@
     .map-leg-walk { width: 18px; height: 0; border-top: 3px dotted var(--svg-walk); display: inline-block; }
     @media (prefers-reduced-motion: reduce) { .route-flow, .route-walk { animation: none; } }
 
+    /* 路線圖動態效果：行駛中的電車／行人、景點漣漪、海浪、雲、摩天輪、河流、鹿、路線導覽 */
+    @keyframes nodePulse { 0% { transform: scale(1); opacity: 0.6; } 70%, 100% { transform: scale(2.4); opacity: 0; } }
+    .node-pulse { transform-box: fill-box; transform-origin: center; animation: nodePulse 3.4s ease-out infinite; }
+    .node-pulse.hotel { animation-duration: 4.4s; }
+    @keyframes waveSway { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
+    .wave-sway { animation: waveSway 5.2s ease-in-out infinite; }
+    @keyframes cloudDrift { from { transform: translateX(-180px); } to { transform: translateX(1100px); } }
+    .map-cloud { animation: cloudDrift 80s linear infinite; }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    .map-spin { transform-box: fill-box; transform-origin: center; animation: spinSlow 24s linear infinite; }
+    @keyframes boatBob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-4px) rotate(3deg); } }
+    .map-boat { transform-box: fill-box; transform-origin: center bottom; animation: boatBob 3.4s ease-in-out infinite; }
+    @keyframes boatDrift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(38px); } }
+    .map-boat-drift { animation: boatDrift 26s ease-in-out infinite; }
+    .river-flow { animation: routeFlow 3.6s linear infinite; }
+    @keyframes deerStep { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(30px); } }
+    .map-deer { animation: deerStep 10s ease-in-out infinite; }
+    @keyframes tourRipple { 0% { transform: scale(0.6); opacity: 0.85; } 100% { transform: scale(3); opacity: 0; } }
+    .tour-ripple { transform-box: fill-box; transform-origin: center; animation: tourRipple 0.95s ease-out forwards; }
+    .tour-ctl { cursor: pointer; }
+    .tour-ctl:hover rect { filter: brightness(0.96); }
+    .tour-ctl:focus-visible rect { stroke-width: 3; }
+    @media (prefers-reduced-motion: reduce) { .node-pulse, .wave-sway, .map-cloud, .map-spin, .map-boat, .map-boat-drift, .river-flow, .map-deer { animation: none; } .node-pulse { opacity: 0; } }
+
     /* 記帳 v2：分組明細、行內編輯 */
     .seg { display: inline-flex; border: 1.5px solid var(--border-card); border-radius: 0.6rem; overflow: hidden; }
     .seg button { min-height: 36px; padding: 0 0.8rem; font: inherit; font-size: 0.8rem; font-weight: 700; border: 0; background: var(--bg-card); color: var(--text-main); cursor: pointer; }
@@ -1756,7 +1780,7 @@
           <div class="title-row">
             <h1 class="site-title" data-i18n="siteTitle">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent" data-i18n="editionBadge">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v55・2026/12/10</span>
+            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v56・2026/12/10</span>
           </div>
           <p class="subtitle" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -2708,7 +2732,7 @@
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer" data-i18n="siteFooter">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・6 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v55（2026/12/10）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・6 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v56（2026/12/10）
   </footer>
 
   <script>
@@ -3931,7 +3955,11 @@
       if (!el) return;
       const order = { must: 0, closed: 1, warn: 2, no: 3 };
       const rows = [...RESERVE].sort((a, b) => order[a.lv] - order[b.lv] || a.day - b.day);
-      el.innerHTML = rows.map(r => `<div class="rsv-row"><span class="badge badge-accent">Day ${r.day}</span><div class="stack-sm" style="gap:0.25rem;"><div style="font-weight:800;">${r.name}</div><div class="rsv rsv-${r.lv}"><b>${RSV_LABEL[r.lv]}</b><span>${r.t}</span></div></div></div>`).join('');
+      el.innerHTML = rows.map(r => {
+        const txt = (typeof I18N_RSV !== 'undefined' && I18N_RSV[currentLang] && I18N_RSV[currentLang][r.q]) || r.t;
+        const nm = (typeof I18N_RSV_NAMES !== 'undefined' && I18N_RSV_NAMES[currentLang] && I18N_RSV_NAMES[currentLang][r.q]) || r.name;
+        return `<div class="rsv-row"><span class="badge badge-accent">Day ${r.day}</span><div class="stack-sm" style="gap:0.25rem;"><div style="font-weight:800;">${nm}</div><div class="rsv rsv-${r.lv}"><b>${getRsvLabel(r.lv)}</b><span>${txt}</span></div></div></div>`;
+      }).join('');
     }
 
     // ==================== AMAZING PASS FACILITIES (2026) ====================
@@ -3979,15 +4007,32 @@
     function renderAmazingSpots() {
       const el = document.getElementById('amazingSpots');
       if (!el) return;
+      const amzLbl = currentLang === 'ja'
+        ? { plan: '行程内', near: '立ち寄り可', no: '1/10 利用不可', far: 'やや遠方' }
+        : (currentLang === 'en'
+          ? { plan: 'In Plan', near: 'On Route', no: 'Excluded 1/10', far: 'Farther' }
+          : AMZ_LABEL);
+      const areaTitleMap = {
+        umeda: L('梅田・中之島（Day 2 中午～下午）', '梅田・中之島エリア（Day 2 昼〜午後）', 'Umeda & Nakanoshima (Day 2 Noon–PM)'),
+        castle: L('大阪城周邊（Day 2 上午）', '大阪城周辺エリア（Day 2 午前）', 'Osaka Castle Area (Day 2 AM)'),
+        minami: L('難波・道頓堀（Day 2 傍晚）', '難波・道頓堀エリア（Day 2 夕方）', 'Namba & Dotonbori (Day 2 Eve)'),
+        tennoji: L('新世界・天王寺（Day 2 晚上）', '新世界・天王寺エリア（Day 2 夜）', 'Shinsekai & Tennoji (Day 2 Night)'),
+        bay: L('大阪灣・其他（離行程較遠）', 'ベイエリア・その他（ルートからやや離れる）', 'Osaka Bay & Others (Off Main Route)')
+      };
       el.innerHTML = AMAZING_AREAS.map(a => `
         <div class="stack-sm">
-          <div style="font-weight:800; font-size:0.92rem; padding-left:0.6rem; border-left:4px solid var(--stitch);">${a.title}</div>
-          ${AMAZING_SPOTS.filter(x => x.a === a.id).map(x => `
+          <div style="font-weight:800; font-size:0.92rem; padding-left:0.6rem; border-left:4px solid var(--stitch);">${areaTitleMap[a.id] || a.title}</div>
+          ${AMAZING_SPOTS.filter(x => x.a === a.id).map(x => {
+            const ov = typeof I18N_AMAZING !== 'undefined' && I18N_AMAZING[currentLang] && I18N_AMAZING[currentLang][x.n];
+            const nm = (ov && ov.n) || x.n;
+            const cm = (ov && ov.c !== undefined) ? ov.c : x.c;
+            return `
             <div class="rsv rsv-${AMZ_CLASS[x.st]}" style="${x.st === 'far' ? 'opacity:0.75;' : ''}">
-              <b>${AMZ_LABEL[x.st]}</b>
-              <span style="flex:1;"><strong>${x.n}</strong>${x.c ? `<br><span style="font-weight:600;">${x.c}</span>` : ''}</span>
+              <b>${amzLbl[x.st]}</b>
+              <span style="flex:1;"><strong>${nm}</strong>${cm ? `<br><span style="font-weight:600;">${cm}</span>` : ''}</span>
               <span style="flex-shrink:0; font-variant-numeric:tabular-nums;">${x.p ? '¥' + x.p.toLocaleString() : '—'}</span>
-            </div>`).join('')}
+            </div>`;
+          }).join('')}
         </div>`).join('');
     }
 
@@ -4459,16 +4504,18 @@
     function renderPassCalculator() {
       const container = document.getElementById('passCalcItems');
       if (!container) return;
-      container.innerHTML = PASS_CALC_ITEMS.map((item, idx) => `
+      container.innerHTML = PASS_CALC_ITEMS.map((item, idx) => {
+        const nm = (typeof I18N_PASS_ITEMS !== 'undefined' && I18N_PASS_ITEMS[currentLang] && I18N_PASS_ITEMS[currentLang][item.id]) || item.name;
+        return `
         <label class="subtle-box" style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; cursor:pointer; min-height:48px;">
           <span style="display:flex; align-items:center; gap:0.5rem; font-size:0.86rem; font-weight:700;">
             <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="togglePassItem(${idx})"
               style="width:18px; height:18px; accent-color:var(--accent-primary);" />
-            <span>${item.name}</span>
+            <span>${nm}</span>
           </span>
           <span style="font-weight:800; font-size:0.86rem;">¥${item.price.toLocaleString()}</span>
-        </label>
-      `).join('');
+        </label>`;
+      }).join('');
       updatePassCalcSummary();
     }
 
@@ -4600,8 +4647,8 @@
       gridSvg += `</g>`;
 
       // 精緻海浪紋生成器
-      const makeWaves = (pts) => pts.map(([wx, wy, sc]) =>
-        `<path d="M ${wx} ${wy} q ${8 * sc} ${-5 * sc} ${16 * sc} 0 t ${16 * sc} 0 t ${16 * sc} 0" fill="none" stroke="var(--station-border)" stroke-opacity="0.26" stroke-width="1.4" stroke-linecap="round"/>`
+      const makeWaves = (pts) => pts.map(([wx, wy, sc], wi) =>
+        `<g class="wave-sway" style="animation-delay:-${(wi * 1.3).toFixed(1)}s"><path d="M ${wx} ${wy} q ${8 * sc} ${-5 * sc} ${16 * sc} 0 t ${16 * sc} 0 t ${16 * sc} 0" fill="none" stroke="var(--station-border)" stroke-opacity="0.26" stroke-width="1.4" stroke-linecap="round"/></g>`
       ).join('');
 
       let geoSvg = '';
@@ -4666,10 +4713,13 @@
           ${makeWaves([[28, minY + 75, 1], [52, minY + 145, 0.9], [22, minY + 215, 1.05], [38, maxY - 42, 0.95]])}
           <!-- 迷你摩天輪＆帆船港灣剪影 -->
           <g transform="translate(56, ${minY + 165})" stroke="var(--station-border)" stroke-opacity="0.25" fill="none" stroke-width="1.5">
-            <circle cx="0" cy="0" r="18"/>
-            <circle cx="0" cy="0" r="5"/>
-            <line x1="-18" y1="0" x2="18" y2="0"/><line x1="0" y1="-18" x2="0" y2="18"/>
-            <line x1="-12" y1="-12" x2="12" y2="12"/><line x1="-12" y1="12" x2="12" y2="-12"/>
+            <g class="map-spin">
+              <circle cx="0" cy="0" r="18"/>
+              <circle cx="0" cy="0" r="5"/>
+              <line x1="-18" y1="0" x2="18" y2="0"/><line x1="0" y1="-18" x2="0" y2="18"/>
+              <line x1="-12" y1="-12" x2="12" y2="12"/><line x1="-12" y1="12" x2="12" y2="-12"/>
+              <circle cx="18" cy="0" r="2.2" fill="var(--station-border)"/><circle cx="-18" cy="0" r="2.2" fill="var(--station-border)"/><circle cx="0" cy="18" r="2.2" fill="var(--station-border)"/><circle cx="0" cy="-18" r="2.2" fill="var(--station-border)"/>
+            </g>
             <path d="M -11 26 L 0 4 L 11 26"/>
           </g>
           <!-- 淀川・大川橫貫水系 -->
@@ -4709,7 +4759,45 @@
         <rect x="8" y="${minY + 8}" width="${W - 16}" height="${H - 16}" rx="12" fill="none" stroke="var(--border-card)" stroke-opacity="0.6" stroke-width="1.2"/>
         <rect x="13" y="${minY + 13}" width="${W - 26}" height="${H - 26}" rx="9" fill="none" stroke="var(--border-card)" stroke-opacity="0.32" stroke-width="0.9" stroke-dasharray="4 4"/>`;
 
-      return gridSvg + geoSvg + frameSvg;
+      return gridSvg + geoSvg + mapAnimExtras(day, W, minY, maxY) + frameSvg;
+    }
+
+    // ---- 動態裝飾：雲、帆船、飛機、河流流動、鹿（尊重「減少動態效果」）----
+    const MAP_ANIM_OK = () => !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    function mapAnimExtras(day, W, minY, maxY) {
+      if (!MAP_ANIM_OK()) return '';
+      const H = maxY - minY;
+      let o = '';
+      // 飄動的雲（淡）
+      [[0.06, 80, 1], [0.34, 105, 0.8], [0.58, 70, 1.15]].forEach(([fy, dur, sc], k) => {
+        const y = minY + 46 + H * fy * 0.7;
+        o += `<g class="map-cloud" style="animation-duration:${dur}s; animation-delay:-${(k * 27 + 9)}s" opacity="0.5"><g transform="translate(0, ${y.toFixed(0)}) scale(${sc})"><ellipse cx="0" cy="0" rx="26" ry="8" fill="var(--svg-label-bg)"/><ellipse cx="-12" cy="-5" rx="13" ry="8" fill="var(--svg-label-bg)"/><ellipse cx="9" cy="-7" rx="15" ry="9" fill="var(--svg-label-bg)"/></g></g>`;
+      });
+      const boat = (x, y, k) => `<g transform="translate(${x}, ${y})"><g class="map-boat-drift" style="animation-delay:-${k * 9}s"><g class="map-boat"><path d="M -9 0 L 9 0 L 6 5.5 L -6 5.5 Z" fill="var(--station-border)" fill-opacity="0.55"/><path d="M 0 -15 L 0 -1.5 L 9 -1.5 Z" fill="var(--svg-label-bg)" stroke="var(--station-border)" stroke-opacity="0.5" stroke-width="0.8"/><path d="M -1.5 -12 L -1.5 -1.5 L -8 -1.5 Z" fill="var(--svg-label-bg)" fill-opacity="0.8" stroke="var(--station-border)" stroke-opacity="0.4" stroke-width="0.8"/></g></g></g>`;
+      const flowOverlay = (d) => `<path d="${d}" fill="none" stroke="var(--station-border)" stroke-opacity="0.38" stroke-width="2" stroke-dasharray="3 14" stroke-linecap="round" class="river-flow"/>`;
+      if (day === 3) {
+        o += flowOverlay(`M 488 ${minY} C 505 ${minY + H * 0.25}, 488 ${minY + H * 0.52}, 472 ${minY + H * 0.72} C 460 ${minY + H * 0.88}, 435 ${maxY - 18}, 410 ${maxY}`);
+      } else if (day === 4) {
+        o += flowOverlay(`M ${W} ${maxY - 120} C 810 ${maxY - 105}, 745 ${maxY - 118}, 675 ${maxY - 96} C 575 ${maxY - 62}, 495 ${maxY - 102}, 412 ${maxY - 76}`);
+        o += `<g transform="translate(${W - 238}, ${maxY - 36})"><text class="map-deer" font-size="15">🦌</text></g><g transform="translate(${W - 168}, ${maxY - 26})"><text class="map-deer" font-size="11" style="animation-delay:-4s">🦌</text></g>`;
+      } else {
+        // Day 1 / 2 / 5：大阪灣帆船、河流
+        o += boat(day === 2 ? 70 : 52, minY + (day === 2 ? 235 : 185), 0);
+        o += boat(day === 2 ? 130 : 96, minY + (day === 2 ? 110 : 250), 1.2);
+        if (day === 2) {
+          o += flowOverlay(`M ${W} ${minY + 35} C 810 ${minY + 55}, 720 ${minY + 72}, 610 ${minY + 102} C 450 ${minY + 148}, 310 ${minY + 106}, 175 ${minY + 128}`);
+        } else {
+          o += flowOverlay(`M ${W} ${minY + 70} C 840 ${minY + 86}, 760 ${minY + 108}, 655 ${minY + 124} C 460 ${minY + 152}, 295 ${minY + 115}, 148 ${minY + 135}`);
+          // 飛機：Day 1 降落關西空港、Day 5 從關西空港起飛
+          const land = day === 1;
+          const pd = land
+            ? `M -24 ${minY + 62} C 96 ${minY + 96}, 40 ${maxY - 140}, 132 ${maxY - 58}`
+            : `M 132 ${maxY - 58} C 40 ${maxY - 140}, 96 ${minY + 96}, -24 ${minY + 62}`;
+          o += `<path d="${pd}" fill="none" stroke="var(--station-border)" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="2 7" stroke-linecap="round"/>`;
+          o += `<g opacity="0.85"><path d="M 10 0 L -6 -3.4 L -3.6 0 L -6 3.4 Z" fill="var(--station-border)"/><path d="M 1.5 0 L -3.5 -10 L -1.2 -10 L 5 0 L -1.2 10 L -3.5 10 Z" fill="var(--station-border)" fill-opacity="0.8"/><animateMotion dur="11s" begin="-3s" repeatCount="indefinite" rotate="auto" path="${pd}"/></g>`;
+        }
+      }
+      return o;
     }
 
     function buildSvgMap(dayObj, idSuffix = '') {
@@ -4811,14 +4899,22 @@
 
       const sceneSvg = buildMapBackdrop(dayObj.day, W, minY, maxY, pfx);
 
-      const pathsSvg = routed.map(r => {
+      const ANIM = MAP_ANIM_OK();
+      const pathsSvg = routed.map((r, ri) => {
         const rail = r.e.mode === 'rail';
         const mid = colorMarkers.get(r.col);
+        const plen = r.samples.reduce((acc, q, qi) => qi ? acc + Math.hypot(q.x - r.samples[qi - 1].x, q.y - r.samples[qi - 1].y) : 0, 0) || 120;
+        const vdur = rail ? Math.min(9, Math.max(3.4, plen / 60)) : Math.min(16, Math.max(5, plen / 26));
+        const vbegin = -((ri * 1.7) % vdur).toFixed(1);
+        const veh = !ANIM ? '' : (rail
+          ? `<g><rect x="-10" y="-4.6" width="20" height="9.2" rx="3.8" fill="${r.col}" stroke="#FFFFFF" stroke-width="1.7"/><rect x="-6.5" y="-2.2" width="3.4" height="3.4" rx="0.9" fill="#FFFFFF" fill-opacity="0.92"/><rect x="-1.4" y="-2.2" width="3.4" height="3.4" rx="0.9" fill="#FFFFFF" fill-opacity="0.92"/><rect x="3.7" y="-2.2" width="3.4" height="3.4" rx="0.9" fill="#FFFFFF" fill-opacity="0.92"/><animateMotion dur="${vdur.toFixed(1)}s" begin="${vbegin}s" repeatCount="indefinite" rotate="auto"><mpath href="#${pfx}e${ri}" xlink:href="#${pfx}e${ri}"/></animateMotion></g>`
+          : `<text font-size="13" text-anchor="middle" dy="4.6">🚶<animateMotion dur="${vdur.toFixed(1)}s" begin="${vbegin}s" repeatCount="indefinite" rotate="0"><mpath href="#${pfx}e${ri}" xlink:href="#${pfx}e${ri}"/></animateMotion></text>`);
         return `
           <path d="${r.d}" fill="none" stroke="var(--svg-bg)" stroke-width="${rail ? 11 : 8.5}" stroke-linecap="round" opacity="0.92"/>
-          <path d="${r.d}" fill="none" stroke="${r.col}" stroke-width="${rail ? 5.2 : 3.5}" ${rail ? '' : 'stroke-dasharray="2,8" class="route-walk"'} marker-end="url(#${mid})" stroke-linecap="round"/>
+          <path id="${pfx}e${ri}" data-edge="${ri}" data-to="${r.b.label.replace(/"/g, '&quot;')}" data-elabel="${String(r.e.label).replace(/"/g, '&quot;')}" d="${r.d}" fill="none" stroke="${r.col}" stroke-width="${rail ? 5.2 : 3.5}" ${rail ? '' : 'stroke-dasharray="2,8" class="route-walk"'} marker-end="url(#${mid})" stroke-linecap="round"/>
           ${rail ? `<path d="${r.d}" class="route-flow" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="2" stroke-dasharray="2 16" stroke-linecap="round"/>` : ''}
-          <circle cx="${r.Q0.x.toFixed(1)}" cy="${r.Q0.y.toFixed(1)}" r="3.2" fill="var(--svg-bg)" stroke="${r.col}" stroke-width="2"/>`;
+          <circle cx="${r.Q0.x.toFixed(1)}" cy="${r.Q0.y.toFixed(1)}" r="3.2" fill="var(--svg-bg)" stroke="${r.col}" stroke-width="2"/>
+          ${veh}`;
       }).join('');
 
       const labelsSvg = routed.map(r => {
@@ -4866,6 +4962,7 @@
         return `
             <g transform="translate(${n.x}, ${n.y})">
               <line x1="0" y1="14" x2="0" y2="23" stroke="${col}" stroke-width="2" stroke-opacity="0.7"/>
+              ${MAP_ANIM_OK() ? `<circle class="node-pulse${hotel ? ' hotel' : ''}" cx="0" cy="0" r="15" fill="none" stroke="${col}" stroke-width="2.2" style="animation-delay:${hotel ? 0 : (Math.max(idx, 1) * 0.55).toFixed(2)}s"/>` : ''}
               <circle cx="0" cy="0" r="21" fill="${col}" fill-opacity="0.14"/>
               <circle cx="0" cy="0" r="16.5" fill="var(--svg-bg)"/>
               <circle cx="0" cy="0" r="14" fill="${col}" filter="url(#${pfx}pillShadow)"/>
@@ -4901,7 +4998,7 @@
           </g>`;
 
       return `
-        <svg viewBox="0 ${minY} ${W} ${H}" style="width:100%; min-width:740px; height:auto; display:block; border-radius:0.85rem; background-color:var(--svg-bg); border:1px solid var(--border-card);" role="img" aria-label="Day ${dayObj.day} 地理方位動線簡圖">
+        <svg id="${pfx}svg" viewBox="0 ${minY} ${W} ${H}" style="width:100%; min-width:740px; height:auto; display:block; border-radius:0.85rem; background-color:var(--svg-bg); border:1px solid var(--border-card);" role="img" aria-label="Day ${dayObj.day} 地理方位動線簡圖">
           <defs>
             <filter id="${pfx}pillShadow" x="-15%" y="-40%" width="130%" height="190%"><feDropShadow dx="0" dy="1.8" stdDeviation="2" flood-color="#1a1410" flood-opacity="0.16"/></filter>
             <filter id="${pfx}cardShadow" x="-12%" y="-25%" width="124%" height="165%"><feDropShadow dx="0" dy="2.5" stdDeviation="3" flood-color="#1a1410" flood-opacity="0.13"/></filter>
@@ -4931,8 +5028,101 @@
           ${pathsSvg}
           ${nodesSvg}
           ${labelsSvg}
+          <g id="${pfx}tourLayer"></g>
+          <g class="tour-ctl" role="button" tabindex="0" aria-label="${L('播放路線導覽動畫', 'ルートツアーを再生', 'Play route tour')}" onclick="mapTourToggle('${pfx}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mapTourToggle('${pfx}');}" transform="translate(${W - 238}, ${minY + 16})">
+            <rect id="${pfx}tourBg" x="0" y="0" width="122" height="30" rx="15" fill="var(--accent-primary)" stroke="var(--svg-bg)" stroke-width="2" filter="url(#${pfx}pillShadow)"/>
+            <text id="${pfx}tourTxt" x="61" y="19.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--text-inverse)">${L('▶ 路線導覽', '▶ ルートツアー', '▶ Route tour')}</text>
+          </g>
         </svg>
       `;
+    }
+
+    // ==================== 路線導覽動畫（沿著當日路線一站一站走）====================
+    const _mapTours = {};
+    function mapTourStop(pfx, finished) {
+      const t = _mapTours[pfx]; if (!t) return;
+      t.running = false;
+      if (t.raf) cancelAnimationFrame(t.raf);
+      const layer = document.getElementById(pfx + 'tourLayer');
+      const txt = document.getElementById(pfx + 'tourTxt');
+      if (txt) txt.textContent = L('▶ 路線導覽', '▶ ルートツアー', '▶ Route tour');
+      if (layer) {
+        if (finished) setTimeout(() => { if (!_mapTours[pfx] || !_mapTours[pfx].running) { const l = document.getElementById(pfx + 'tourLayer'); if (l) l.innerHTML = ''; } }, 2600);
+        else layer.innerHTML = '';
+      }
+    }
+    function mapTourToggle(pfx) {
+      const t = _mapTours[pfx];
+      if (t && t.running) { mapTourStop(pfx); return; }
+      const svg = document.getElementById(pfx + 'svg');
+      if (!svg) return;
+      const paths = [...svg.querySelectorAll('path[data-edge]')].sort((a, b) => a.dataset.edge - b.dataset.edge);
+      if (!paths.length) return;
+      const NS = 'http://www.w3.org/2000/svg';
+      const layer = document.getElementById(pfx + 'tourLayer');
+      layer.innerHTML = '';
+      const vb = svg.viewBox.baseVal;
+      const trails = paths.map(p => {
+        const len = p.getTotalLength();
+        const tr = document.createElementNS(NS, 'path');
+        tr.setAttribute('d', p.getAttribute('d'));
+        tr.setAttribute('fill', 'none'); tr.setAttribute('stroke', '#FFB300'); tr.setAttribute('stroke-width', '8');
+        tr.setAttribute('stroke-linecap', 'round'); tr.setAttribute('stroke-opacity', '0.62');
+        tr.setAttribute('stroke-dasharray', len + ' ' + (len + 4)); tr.setAttribute('stroke-dashoffset', len);
+        layer.appendChild(tr);
+        return { tr, len };
+      });
+      const marker = document.createElementNS(NS, 'g');
+      marker.innerHTML = '<circle r="16" fill="#FFB300" fill-opacity="0.28"/><circle r="10.5" fill="#FFFFFF" stroke="#E65100" stroke-width="2.4"/><text y="4.6" text-anchor="middle" font-size="12.5">⚾</text>';
+      marker.setAttribute('visibility', 'hidden');
+      layer.appendChild(marker);
+      const capW = 330, capX = vb.x + vb.width / 2 - capW / 2, capY = vb.y + vb.height - 46;
+      const cap = document.createElementNS(NS, 'g');
+      cap.innerHTML = '<rect x="' + capX + '" y="' + capY + '" width="' + capW + '" height="30" rx="15" fill="var(--svg-label-bg)" stroke="#E65100" stroke-width="1.8"/><text class="tour-cap" x="' + (capX + capW / 2) + '" y="' + (capY + 19.5) + '" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--text-main)"></text>';
+      layer.appendChild(cap);
+      const capTxt = cap.querySelector('text');
+      const txt = document.getElementById(pfx + 'tourTxt');
+      if (txt) txt.textContent = L('■ 停止導覽', '■ 停止', '■ Stop');
+      const state = { running: true, raf: 0 };
+      _mapTours[pfx] = state;
+      let idx = 0, startTs = 0, dur = 1, pause = 0;
+      const startEdge = () => {
+        const p = paths[idx], tl = trails[idx];
+        dur = Math.max(1100, Math.min(3600, tl.len * 7));
+        capTxt.textContent = (idx + 1) + '/' + paths.length + '　' + p.dataset.elabel + ' → ' + p.dataset.to;
+        startTs = 0; pause = 0;
+      };
+      const ripple = (pt) => {
+        const c = document.createElementNS(NS, 'circle');
+        c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.setAttribute('r', 14);
+        c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#E65100'); c.setAttribute('stroke-width', '3');
+        c.setAttribute('class', 'tour-ripple');
+        layer.insertBefore(c, marker);
+        setTimeout(() => c.remove(), 1000);
+      };
+      startEdge();
+      const frame = (ts) => {
+        if (!state.running) return;
+        if (!document.body.contains(svg)) { state.running = false; return; }
+        if (!startTs) startTs = ts;
+        const p = paths[idx], tl = trails[idx];
+        let k = Math.min(1, (ts - startTs) / dur);
+        const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        const pt = p.getPointAtLength(tl.len * e);
+        marker.setAttribute('visibility', 'visible');
+        marker.setAttribute('transform', 'translate(' + pt.x + ',' + pt.y + ')');
+        tl.tr.setAttribute('stroke-dashoffset', tl.len * (1 - e));
+        if (k >= 1) {
+          if (!pause) { pause = ts; ripple(p.getPointAtLength(tl.len)); }
+          if (ts - pause > 650) {
+            idx++;
+            if (idx >= paths.length) { mapTourStop(pfx, true); capTxt.textContent = L('✅ 導覽結束', '✅ ツアー終了', '✅ Tour finished'); marker.setAttribute('visibility', 'hidden'); return; }
+            startEdge();
+          }
+        }
+        state.raf = requestAnimationFrame(frame);
+      };
+      state.raf = requestAnimationFrame(frame);
     }
     // ==================== RENDER DAY SELECTOR ====================
     const SCOREBOARD = [
@@ -5296,28 +5486,56 @@
     function renderKlookCard() {
       const el = document.getElementById('klookCard');
       if (!el) return;
+      const klI18n = {
+        ja: [
+          { title: '大阪周遊パス 1日券', note: 'Day 2 使用・商品ページ直通' },
+          { title: '南海電鉄 ラピート特急券', note: 'Day 1 往路・Day 5 復路（関空 ⇄ 難波）' },
+          { title: '京都日帰りツアー（予備案）', note: 'Day 3 ツアー変更時の比較用' },
+          { title: '奈良日帰りツアー（予備案）', note: 'Day 4 ツアー変更時の比較用' },
+          { title: '日本 eSIM', note: '出発前準備' }
+        ],
+        en: [
+          { title: 'Osaka Amazing Pass (1-Day)', note: 'For Day 2 · Direct product link' },
+          { title: 'Nankai Rapi:t Limited Express', note: 'Day 1 Arrival & Day 5 Return (KIX ⇄ Namba)' },
+          { title: 'Kyoto Day Tour (Backup)', note: 'Compare guided tour option for Day 3' },
+          { title: 'Nara Day Tour (Backup)', note: 'Compare guided tour option for Day 4' },
+          { title: 'Japan eSIM', note: 'Pre-trip connectivity prep' }
+        ]
+      };
       el.innerHTML = `
         <div>
-          <span class="badge" style="background:#FDE6DA; color:#9A3303;">📲 Klook 訂票入口</span>
-          <h2 style="font-size:1.3rem; font-weight:800; margin-top:0.3rem;">用 Klook 訂票（手機有 App 可直接開啟）</h2>
+          <span class="badge" style="background:#FDE6DA; color:#9A3303;">${L('📲 Klook 訂票入口', '📲 Klook チケット予約', '📲 Klook Booking Portal')}</span>
+          <h2 style="font-size:1.3rem; font-weight:800; margin-top:0.3rem;">${L('用 Klook 訂票（手機有 App 可直接開啟）', 'Klook で予約（アプリ導入済なら直接起動）', 'Book via Klook (Opens Klook App on Mobile)')}</h2>
         </div>
         <div class="grid-2">
-          ${KLOOK_ITEMS.map(it => `
+          ${KLOOK_ITEMS.map((it, idx) => {
+            const ov = klI18n[currentLang] && klI18n[currentLang][idx];
+            const locIt = ov ? { ...it, ...ov } : it;
+            const searchSuffix = locIt.direct ? '' : L('（開啟搜尋結果，請自行挑選商品）', '（検索結果を開きます・商品を選択してください）', ' (Opens search results — pick desired option)');
+            return `
             <div class="subtle-box stack-sm">
-              <div style="font-weight:800; font-size:0.92rem;">${it.title}</div>
-              <div class="text-muted" style="font-size:0.8rem;">${it.note}${it.direct ? '' : '（開啟搜尋結果，請自行挑選商品）'}</div>
-              ${klookBtn(it, false)}
-            </div>`).join('')}
+              <div style="font-weight:800; font-size:0.92rem;">${locIt.title}</div>
+              <div class="text-muted" style="font-size:0.8rem;">${locIt.note}${searchSuffix}</div>
+              ${klookBtn(locIt, false)}
+            </div>`;
+          }).join('')}
         </div>
         <div class="warn-box">
-          📱 <strong>開 App 小技巧：</strong>請用手機 Safari 或 Chrome 開啟本手冊，點連結通常會直接跳到 Klook App；若跳到網頁，可在網頁上選「開啟 App」，或長按連結選在 Klook 開啟。從通訊軟體或檔案預覽內嵌視窗開啟時，較容易停在網頁版。<br>
-          💴 Klook 售價與是否含稅會浮動，下單前請比對官方價（周遊卡見上方試算器）。
+          ${L(
+            '📱 <strong>開 App 小技巧：</strong>請用手機 Safari 或 Chrome 開啟本手冊，點連結通常會直接跳到 Klook App；若跳到網頁，可在網頁上選「開啟 App」，或長按連結選在 Klook 開啟。從通訊軟體或檔案預覽內嵌視窗開啟時，較容易停在網頁版。<br>💴 Klook 售價與是否含稅會浮動，下單前請比對官方價（周遊卡見上方試算器）。',
+            '📱 <strong>アプリ起動のコツ：</strong>Safari や Chrome で本ハンドブックを開くとリンクから直接 Klook アプリが起動します。Web版が開いた場合は上部の「アプリで開く」を選択してください。<br>💴 Klook の価格は変動するため、購入前に公式価格（上のシミュレーター参照）と比較してください。',
+            '📱 <strong>App Tip:</strong> Open this handbook in Safari or Chrome so links jump straight into the Klook App (in-app previews from messaging apps often stay in web view).<br>💴 Klook prices & tax rules fluctuate—compare against official prices above before checkout.'
+          )}
         </div>`;
     }
     function klookDayHtml(day) {
-      const items = KLOOK_ITEMS.filter(it => it.days.includes(day));
+      const klTitles = {
+        ja: ['大阪周遊パス 1日券', '南海電鉄 ラピート特急券', '京都日帰りツアー（予備案）', '奈良日帰りツアー（予備案）', '日本 eSIM'],
+        en: ['Osaka Amazing Pass (1-Day)', 'Nankai Rapi:t Limited Express', 'Kyoto Day Tour (Backup)', 'Nara Day Tour (Backup)', 'Japan eSIM']
+      };
+      const items = KLOOK_ITEMS.map((it, idx) => ({ ...it, title: (klTitles[currentLang] && klTitles[currentLang][idx]) || it.title })).filter(it => it.days.includes(day));
       if (!items.length) return '';
-      return `<div class="klook-row"><span style="font-size:0.85rem; font-weight:800;">📲 Klook 訂票：</span>${items.map(it => klookBtn(it, true)).join('')}</div>`;
+      return `<div class="klook-row"><span style="font-size:0.85rem; font-weight:800;">${L('📲 Klook 訂票：', '📲 Klook 予約：', '📲 Klook Tickets: ')}</span>${items.map(it => klookBtn(it, true)).join('')}</div>`;
     }
 
     // ==================== BUDGET + LEDGER ====================
@@ -5328,7 +5546,7 @@
     function transportJpy() { return TRANSPORT_EXCL_PASS_JPY + PASS_PRICE; }
     function renderTransportTotals() {
       const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
-      set('transportTotal', '約 ' + fmtJ(transportJpy()));
+      set('transportTotal', L('約 ', '約 ', '~') + fmtJ(transportJpy()));
       set('transportDay2', fmtJ(PASS_PRICE));
       set('transportPassNote', fmtJ(PASS_PRICE));
     }
@@ -5380,12 +5598,12 @@
       const row = (name, main, sub) => `<tr><td style="font-weight:800;">${name}</td><td style="text-align:right; font-weight:700;">${main}</td><td style="text-align:right;" class="text-muted">${sub}</td></tr>`;
       el.innerHTML = `
         <div class="table-wrap"><table>
-          <thead><tr><th>項目</th><th style="text-align:right;">原幣金額</th><th style="text-align:right;">換算</th></tr></thead>
+          <thead><tr><th>${L('項目', '項目', 'Item')}</th><th style="text-align:right;">${L('原幣金額', '現地通貨', 'Original')}</th><th style="text-align:right;">${L('換算', '換算額', 'Converted')}</th></tr></thead>
           <tbody>
-            ${row('✈️ 機票（約）', fmtT(FLIGHT_TWD), fmtJ(flightJ))}
-            ${row('🏨 住宿（4 晚）', fmtJ(HOTEL_JPY), fmtT(HOTEL_JPY * twdPerJpy))}
-            ${row('🚃 市內交通（含周遊卡）', fmtJ(transportJpy()), fmtT(transportJpy() * twdPerJpy))}
-            <tr style="border-top:2px solid var(--border-card);"><td style="font-weight:800;">合計</td><td style="text-align:right; font-weight:800;" class="text-accent">${fmtJ(totalJ)}</td><td style="text-align:right; font-weight:800;" class="text-accent">${fmtT(totalJ * twdPerJpy)}</td></tr>
+            ${row(L('✈️ 機票（約）', '✈️ 航空券（目安）', '✈️ Flights (Est.)'), fmtT(FLIGHT_TWD), fmtJ(flightJ))}
+            ${row(L('🏨 住宿（4 晚）', '🏨 宿泊（4泊）', '🏨 Hotel (4 Nights)'), fmtJ(HOTEL_JPY), fmtT(HOTEL_JPY * twdPerJpy))}
+            ${row(L('🚃 市內交通（含周遊卡）', '🚃 現地交通（周遊パス込）', '🚃 Local Transit (incl. Pass)'), fmtJ(transportJpy()), fmtT(transportJpy() * twdPerJpy))}
+            <tr style="border-top:2px solid var(--border-card);"><td style="font-weight:800;">${L('合計', '合計', 'Total')}</td><td style="text-align:right; font-weight:800;" class="text-accent">${fmtJ(totalJ)}</td><td style="text-align:right; font-weight:800;" class="text-accent">${fmtT(totalJ * twdPerJpy)}</td></tr>
           </tbody>
         </table></div>`;
     }
@@ -6463,7 +6681,7 @@
         pageTitle: '2027 京阪神・京阪奈 5日間ひとり旅ハンドブック｜Alan グラブ工房巡礼版',
         siteTitle: '2027 京阪奈 4泊5日 ひとり旅ハンドブック',
         editionBadge: '⚾ Alan グラブ工房巡礼版',
-        verBadge: 'Version v55・2026/12/10',
+        verBadge: 'Version v56・2026/12/10',
         subtitle: '2027/01/09（土）～ 01/13（水）｜青枠の駅名をタップすると時刻表が開きます（Google／Yahoo! 切替可）',
         theme_leather: '🌸 桜抹茶', theme_indigo: '📜 羊皮紙', theme_dark: '🌙 ダーク',
         theme_transit: '⛩️ 和風', theme_matsuri: '🎆 祭典', theme_tactical: '🧭 戦術',
@@ -6476,13 +6694,13 @@
         portalNavitime: '🧭 NAVITIME Japan Travel ↗',
         portalGmaps: '📍 Googleマップ経路 ↗',
         fabSearch: '🔍 検索', fabCalc: '💴 換算',
-        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜6テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v55（2026/12/10）'
+        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜6テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v56（2026/12/10）'
       },
       en: {
         pageTitle: '2027 Kansai 5-Day Solo Handbook | Alan\'s Baseball Glove Pilgrimage',
         siteTitle: '2027 Osaka · Kyoto · Nara 5-Day Solo Handbook',
         editionBadge: '⚾ Alan\'s Glove Workshop Edition',
-        verBadge: 'Version v55 · 2026/12/10',
+        verBadge: 'Version v56 · 2026/12/10',
         subtitle: 'Jan 9 (Sat) – Jan 13 (Wed), 2027 | Tap any blue-framed station for live timetables (Google / Yahoo!)',
         theme_leather: '🌸 Sakura', theme_indigo: '📜 Parchment', theme_dark: '🌙 Dark',
         theme_transit: '⛩️ Washi', theme_matsuri: '🎆 Matsuri', theme_tactical: '🧭 Tactical',
@@ -6495,7 +6713,7 @@
         portalNavitime: '🧭 NAVITIME Japan ↗',
         portalGmaps: '📍 Google Maps ↗',
         fabSearch: '🔍 Search', fabCalc: '💴 JPY Calc',
-        siteFooter: '2027 Kansai 5-Day Solo Travel Handbook (Offline Single-File Edition) · 6 Themes · 3 Languages · Glove Pilgrimage & Live Timetables ⚾🇯🇵 · v55 (2026/12/10)'
+        siteFooter: '2027 Kansai 5-Day Solo Travel Handbook (Offline Single-File Edition) · 6 Themes · 3 Languages · Glove Pilgrimage & Live Timetables ⚾🇯🇵 · v56 (2026/12/10)'
       }
     };
 

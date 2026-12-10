@@ -1490,7 +1490,7 @@
           <div class="title-row">
             <h1 class="site-title" data-i18n="siteTitle">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent" data-i18n="editionBadge">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v57・2026/12/10</span>
+            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v60・2026/12/10</span>
           </div>
           <p class="subtitle" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -2443,7 +2443,7 @@
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer" data-i18n="siteFooter">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v57（2026/12/10）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v60（2026/12/10）
   </footer>
 
   <script>
@@ -5030,6 +5030,78 @@
     }
 
     // ==================== RENDER ACTIVE DAY CONTENT ====================
+    // ==================== 臨時新增的點 ====================
+    const MYSPOT_KEY = 'jp2027_myspots';
+    function loadMySpots() {
+      try { const a = JSON.parse(localStorage.getItem(MYSPOT_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+    }
+    function saveMySpots(list) {
+      try { localStorage.setItem(MYSPOT_KEY, JSON.stringify(list)); return true; }
+      catch (e) { showToast(L('無法儲存，請檢查瀏覽器設定', '保存できません', 'Could not save')); return false; }
+    }
+    function mySpotFormHtml() {
+      return `<details class="lg-group">
+        <summary><div class="lg-title">${L('➕ 臨時新增一個點', '➕ スポットを追加', '➕ Add a spot')}</div></summary>
+        <div class="stack-sm" style="padding:0.75rem;">
+          <input id="msName" class="search-input-box" maxlength="60" placeholder="${L('地點名稱（必填）', '場所の名前（必須）', 'Place name (required)')}">
+          <input id="msNote" class="search-input-box" maxlength="200" placeholder="${L('備註（可不填）', 'メモ（任意）', 'Note (optional)')}">
+          <div class="text-muted" style="font-size:0.8rem;">${L('時間自動記錄（日本時間）；允許定位時一併記錄 GPS。', '時刻は自動記録（日本時間）。位置情報を許可するとGPSも保存します。', 'Time is recorded automatically (Japan time), plus GPS if you allow location.')}</div>
+          <button type="button" class="btn btn-primary" onclick="addMySpot()">${L('加入今天行程', 'この日に追加', 'Add to this day')}</button>
+        </div>
+      </details>`;
+    }
+    function mySpotHtml(x) {
+      const gps = Number.isFinite(x.lat) && Number.isFinite(x.lng) ? x.lat + ',' + x.lng : '';
+      const q = encodeURIComponent(gps || x.name);
+      return `<div class="card card-stitch step stack-sm">
+        <div class="flex-between">
+          <span class="badge badge-warn">${L('臨時', '追加', 'Added')}${x.time ? ' ' + esc(x.time) : ''}</span>
+          <div class="controls-row">
+            <a class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=transit">🧭 ${L('導航', 'ルート', 'Route')}</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="delMySpot('${esc(x.id)}')">🗑️ ${L('刪除', '削除', 'Delete')}</button>
+          </div>
+        </div>
+        <h4 style="font-size:1.05rem; font-weight:800;">${esc(x.name)}</h4>
+        ${gps ? `<a class="text-muted" style="font-size:0.84rem;" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${q}">📍 ${x.lat.toFixed(5)}, ${x.lng.toFixed(5)}（±${Math.round(x.acc)} m）</a>` : ''}
+        ${x.note ? `<p class="text-muted" style="font-size:0.92rem;">${esc(x.note)}</p>` : ''}
+        ${ckBarHtml(x.id)}
+      </div>`;
+    }
+    function addMySpot() {
+      const val = id => document.getElementById(id).value.trim();
+      const name = val('msName');
+      if (!name) { showToast(L('請輸入地點名稱', '場所の名前を入力してください', 'Enter a place name')); return; }
+      const list = loadMySpots();
+      const id = 'x' + Date.now();
+      list.push({ id, day: currentDay, name, time: jstParts().hm, note: val('msNote') });
+      if (!saveMySpots(list)) return;
+      renderDayContent(currentDay); ckProgress();
+      locateMySpot(id);
+    }
+    // 先存點、再補 GPS，定位慢或失敗都不會弄丟資料
+    function locateMySpot(id) {
+      const fail = () => showToast(L('已加入，但沒有取得 GPS', '追加しました（GPSは取得できません）', 'Added without GPS'));
+      if (!navigator.geolocation) { fail(); return; }
+      showToast(L('已加入，定位中…', '追加しました。測位中…', 'Added. Locating…'));
+      navigator.geolocation.getCurrentPosition(pos => {
+        const list = loadMySpots();
+        const x = list.find(v => v.id === id);
+        if (!x) return;
+        const c = pos.coords;
+        Object.assign(x, { lat: c.latitude, lng: c.longitude, acc: c.accuracy });
+        if (!saveMySpots(list)) return;
+        if (currentDay === x.day) { renderDayContent(currentDay); ckProgress(); }
+        showToast(L('已記錄 GPS 位置', 'GPSを記録しました', 'GPS saved'));
+      }, fail, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+    }
+    function delMySpot(id) {
+      if ((PH.list[id] || []).length) { showToast(L('請先刪除這個點的照片', '先に写真を削除してください', 'Delete its photos first')); return; }
+      if (!confirm(L('刪除這個臨時點？', 'このスポットを削除しますか？', 'Delete this spot?'))) return;
+      if (!saveMySpots(loadMySpots().filter(x => x.id !== id))) return;
+      delete ckData[id]; ckSave();
+      renderDayContent(currentDay); ckProgress();
+    }
+
     function renderDayContent(dayNum) {
       const rawD = DAYS_DATA.find(item => item.day === dayNum);
       if (!rawD) return;
@@ -5047,7 +5119,7 @@
         </a>
       `).join('');
 
-      const stepsHtml = d.steps.map((s, idx) => `
+      const stepCards = d.steps.map((s, idx) => `
         <div class="card step stack-sm">
           <div class="flex-between">
             <span class="badge" style="background-color:var(--nav-active-bg); color:var(--nav-active-text);">${s.time}</span>
@@ -5064,7 +5136,21 @@
           ${s.maps.map(m => rsvHtml(m.q)).join('')}
           ${ckBarHtml('d' + d.day + 's' + idx)}
         </div>
-      `).join('');
+      `);
+      // 臨時點依時間插入原行程；沒填時間的排最後
+      const items = stepCards.map((html, i) => ({ html, start: stepStartMins((rawD.steps[i] || d.steps[i]).time) }));
+      loadMySpots().filter(x => x.day === d.day)
+        .sort((a, b) => (a.time || '99').localeCompare(b.time || '99'))
+        .forEach(x => {
+          const t = x.time ? stepStartMins(x.time) : null;
+          let at = items.length;
+          if (t !== null) {
+            const next = items.findIndex(it => it.start > t);
+            if (next >= 0) at = next;
+          }
+          items.splice(at, 0, { html: mySpotHtml(x), start: t });
+        });
+      const stepsHtml = items.map(it => it.html).join('');
 
       const foodsHtml = d.foods.map(foodCardHtml).join('');
 
@@ -5172,6 +5258,7 @@
             <h3 style="font-size:1.12rem; font-weight:800;">${L(`📍 Day ${d.day} 主行程動線（藍框車站皆可點擊直達時刻表）`, `📍 Day ${d.day} メイン行程タイムライン（青枠の駅は時刻表へ）`, `📍 Day ${d.day} Main Itinerary (Tap blue stations for timetables)`)}</h3>
             <span id="ckProg" class="badge badge-hotel"></span>
           </div>
+          ${mySpotFormHtml()}
           <div class="timeline">${stepsHtml}</div>
         </div>
 
@@ -5625,6 +5712,8 @@
     function ckTitle(id) {
       let m = id.match(/^d(\d+)s(\d+)$/);
       if (m) { const d = DAYS_DATA.find(x => x.day === +m[1]); const s = d && d.steps[+m[2]]; return s ? 'Day ' + m[1] + '・' + s.title.replace(/<[^>]+>/g, '') : id; }
+      const my = loadMySpots().find(x => x.id === id);
+      if (my) return 'Day ' + my.day + '・' + my.name;
       m = id.match(/^g(\d+)$/);
       if (m && GLOVE_SHOPS[+m[1]]) return GLOVE_SHOPS[+m[1]].name;
       return id;
@@ -6168,7 +6257,7 @@
     }
 
     // ==================== BACKUP / RESTORE ====================
-    const BACKUP_KEYS = ['jp2027_trmark', 'jp2027_checkins', 'jp2027_ledger', 'jp2027_ledger_seeded', 'jp2027_rate', 'jp2027_checklist', 'jp2027_pass', 'jp2027_sos', 'jp2027_theme', 'jp2027_font', 'jp2027_tt', 'jp2027_lang'];
+    const BACKUP_KEYS = ['jp2027_myspots', 'jp2027_trmark', 'jp2027_checkins', 'jp2027_ledger', 'jp2027_ledger_seeded', 'jp2027_rate', 'jp2027_checklist', 'jp2027_pass', 'jp2027_sos', 'jp2027_theme', 'jp2027_font', 'jp2027_tt', 'jp2027_lang'];
     function backupAll() {
       const data = { app: 'jp2027-handbook', savedAt: new Date().toISOString(), items: {} };
       try { BACKUP_KEYS.forEach(k => { const v = localStorage.getItem(k); if (v !== null) data.items[k] = v; }); } catch (e) {}
@@ -6488,7 +6577,7 @@
         pageTitle: '2027 京阪神・京阪奈 5日間ひとり旅ハンドブック｜Alan グラブ工房巡礼版',
         siteTitle: '2027 京阪奈 4泊5日 ひとり旅ハンドブック',
         editionBadge: '⚾ Alan グラブ工房巡礼版',
-        verBadge: 'Version v57・2026/12/10',
+        verBadge: 'Version v60・2026/12/10',
         subtitle: '2027/01/09（土）～ 01/13（水）｜青枠の駅名をタップすると時刻表が開きます（Google／Yahoo! 切替可）',
         theme_leather: '🌸 桜抹茶', theme_indigo: '📜 羊皮紙',
         theme_transit: '⛩️ 和風', theme_matsuri: '🎆 祭典',
@@ -6501,13 +6590,13 @@
         portalNavitime: '🧭 NAVITIME Japan Travel ↗',
         portalGmaps: '📍 Googleマップ経路 ↗',
         fabSearch: '🔍 検索', fabCalc: '💴 換算', fabTop: '⬆️ トップへ', fabHelper: '🧰 お助け',
-        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜4テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v57（2026/12/10）'
+        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜4テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v60（2026/12/10）'
       },
       en: {
         pageTitle: '2027 Kansai 5-Day Solo Handbook | Alan\'s Baseball Glove Pilgrimage',
         siteTitle: '2027 Osaka · Kyoto · Nara 5-Day Solo Handbook',
         editionBadge: '⚾ Alan\'s Glove Workshop Edition',
-        verBadge: 'Version v57 · 2026/12/10',
+        verBadge: 'Version v60 · 2026/12/10',
         subtitle: 'Jan 9 (Sat) – Jan 13 (Wed), 2027 | Tap any blue-framed station for live timetables (Google / Yahoo!)',
         theme_leather: '🌸 Sakura', theme_indigo: '📜 Parchment',
         theme_transit: '⛩️ Washi', theme_matsuri: '🎆 Matsuri',
@@ -6520,7 +6609,7 @@
         portalNavitime: '🧭 NAVITIME Japan ↗',
         portalGmaps: '📍 Google Maps ↗',
         fabSearch: '🔍 Search', fabCalc: '💴 JPY Calc', fabTop: '⬆️ Back to top', fabHelper: '🧰 Helper',
-        siteFooter: '2027 Kansai 5-Day Solo Travel Handbook (Offline Single-File Edition) · 4 Themes · 3 Languages · Glove Pilgrimage & Live Timetables ⚾🇯🇵 · v57 (2026/12/10)'
+        siteFooter: '2027 Kansai 5-Day Solo Travel Handbook (Offline Single-File Edition) · 4 Themes · 3 Languages · Glove Pilgrimage & Live Timetables ⚾🇯🇵 · v60 (2026/12/10)'
       }
     };
 

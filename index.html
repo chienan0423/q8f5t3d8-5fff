@@ -3,85 +3,97 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#EEF1E9" />
+  <meta name="theme-color" content="#FDF6F7" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%2776%27 font-size=%2780%27%3E%E2%9A%BE%3C/text%3E%3C/svg%3E" />
   <title>2027 京阪奈 5 天 4 夜獨旅手冊｜Alan 棒球工坊朝聖版</title>
   <style>
-    /* ==================== 4 THEMES CSS VARIABLES ==================== */
-    /* 1. ⚾ 記分本 (Scorebook: ivy green + chalk paper + stitch red) */
+    /* ==================== 6 THEMES CSS VARIABLES ==================== */
+    /* 1. 🌸 櫻花抹茶 (Sakura White × Uji Matcha Light Japanese Theme) */
     :root, html.theme-leather {
-      --bg-page: #EEF1E9;
-      --bg-header: rgba(238, 241, 233, 0.97);
-      --bg-card: #FBFCF8;
-      --bg-subtle: #E3E9DC;
-      --bg-pill: #DCE4D4;
-      --text-main: #17261E;
-      --text-muted: #52625A;
+      --bg-page: #FDF6F7;
+      --bg-header: #FFF8F9;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F2F7F0;
+      --bg-pill: #FCEEF1;
+      --text-main: #213429;
+      --text-muted: #586B5E;
       --text-inverse: #FFFFFF;
-      --border-card: #8FA088;
-      --card-stitch: dashed;
-      --accent-primary: #1F4D3A;
-      --accent-primary-hover: #173B2C;
-      --accent-soft: #DCEBE1;
-      --accent-soft-text: #1F4D3A;
-      --accent-secondary: #8E2226;
-      --accent-secondary-soft: #F6E3E0;
-      --accent-secondary-text: #8E2226;
-      --station-bg: #EFF6FF;
-      --station-border: #1D4ED8;
-      --station-text: #1E3A8A;
-      --station-kana: #1D4ED8;
-      --station-hover: #DBEAFE;
-      --hotel-color: #0E6A86;
-      --hotel-soft: #DDF0F6;
-      --hotel-text: #0B5169;
-      --warn-bg: #FFFBEB;
-      --warn-border: #F59E0B;
-      --warn-text: #92400E;
-      --svg-bg: #FBFCF8;
-      --svg-grid: #E1E8DA;
-      --svg-label-bg: rgba(251, 252, 248, 0.96);
-      --svg-walk: #6B7A70;
-      --nav-active-bg: #1F4D3A;
+      --border-card: #DFD2D2;
+      --card-stitch: solid;
+      --accent-primary: #2F6647;
+      --accent-primary-hover: #245037;
+      --accent-soft: #E6F2EA;
+      --accent-soft-text: #224E35;
+      --accent-secondary: #C8506B;
+      --accent-secondary-soft: #FDECF0;
+      --accent-secondary-text: #9E334C;
+      --station-bg: #EEF5FC;
+      --station-border: #2563A6;
+      --station-text: #163B6B;
+      --station-kana: #2563A6;
+      --station-hover: #DCEBFA;
+      --hotel-color: #2F6647;
+      --hotel-soft: #E5F3EA;
+      --hotel-text: #1F4A32;
+      --warn-bg: #FFF7E6;
+      --warn-border: #D99B26;
+      --warn-text: #855200;
+      --svg-bg: #FFFDFD;
+      --svg-grid: #E8DADF;
+      --svg-label-bg: rgba(255, 255, 255, 0.97);
+      --svg-walk: #74676C;
+      --nav-active-bg: #2F6647;
       --nav-active-text: #FFFFFF;
+      --sakura-pink: #D86B82;
+      --sakura-soft: #FCEAF0;
+      --matcha-deep: #245037;
+      --matcha-mid: #3E7654;
+      --matcha-mist: #EEF6EC;
     }
 
     /* 2. 🌊 靛藍 (Indigo Navy) */
     html.theme-indigo {
-      --bg-page: #F6F8FB;
-      --bg-header: rgba(246, 248, 251, 0.97);
-      --bg-card: #FFFFFF;
-      --bg-subtle: #ECF1F7;
-      --bg-pill: #E4ECF5;
-      --text-main: #172436;
-      --text-muted: #526277;
+      --bg-page: #F4EFE3;
+      --bg-header: #13264A;
+      --bg-card: #FEFCF5;
+      --bg-subtle: #F6EFDD;
+      --bg-pill: #FFFFFF;
+      --text-main: #1B2A44;
+      --text-muted: #5A6377;
       --text-inverse: #FFFFFF;
-      --border-card: #9DB0C8;
-      --card-stitch: none;
-      --accent-primary: #1F3A5F;
-      --accent-primary-hover: #162B47;
-      --accent-soft: #E8EFF8;
-      --accent-soft-text: #1F3A5F;
-      --accent-secondary: #3F6A4F;
-      --accent-secondary-soft: #EBF4EE;
-      --accent-secondary-text: #2F523C;
-      --station-bg: #EFF6FF;
-      --station-border: #1D4ED8;
-      --station-text: #1E3A8A;
-      --station-kana: #2563EB;
-      --station-hover: #DBEAFE;
-      --hotel-color: #3F6A4F;
-      --hotel-soft: #E6F4EA;
-      --hotel-text: #2B4C37;
-      --warn-bg: #FEFCE8;
-      --warn-border: #EAB308;
-      --warn-text: #854D0E;
-      --svg-bg: #FFFFFF;
-      --svg-grid: #E6EDF5;
-      --svg-label-bg: rgba(255, 255, 255, 0.96);
-      --svg-walk: #64748B;
-      --nav-active-bg: #1F3A5F;
-      --nav-active-text: #FFFFFF;
+      --border-card: #D9CBA8;
+      --card-stitch: solid;
+      --accent-primary: #2F5A49;
+      --accent-primary-hover: #234637;
+      --accent-soft: #F4E9CF;
+      --accent-soft-text: #7A5A1E;
+      --accent-secondary: #1B2B4A;
+      --accent-secondary-soft: #E7ECF6;
+      --accent-secondary-text: #1B2B4A;
+      --station-bg: #EEF3FA;
+      --station-border: #3B5C94;
+      --station-text: #1B2B4A;
+      --station-kana: #3B5C94;
+      --station-hover: #DDE7F5;
+      --hotel-color: #2F5A49;
+      --hotel-soft: #E3EFE6;
+      --hotel-text: #264A3B;
+      --warn-bg: #F8EBC8;
+      --warn-border: #B8935A;
+      --warn-text: #6B4A12;
+      --svg-bg: #FBF6E8;
+      --svg-grid: #E8DEC3;
+      --svg-label-bg: rgba(254, 252, 245, 0.97);
+      --svg-walk: #6B7280;
+      --nav-active-bg: #E4E1D6;
+      --nav-active-text: #1B2B4A;
+      --stitch: #B8935A;
+      --parch-gold: #B8935A;
+      --parch-navy: #13264A;
+      --board-bg: #13264A;
+      --board-bg2: #1D3560;
+      --board-line: rgba(231, 214, 170, 0.28);
+      --board-red: #D9B56A;
     }
 
     /* 3. 🌙 深色 (Dark Mode) */
@@ -122,42 +134,57 @@
       --nav-active-text: #12161F;
     }
 
-    /* 4. 🚆 鐵道 (Transit Emerald & High Contrast) */
+    /* 4. ⛩️ 和風 (Kyoto Washi × Torii Vermilion × Sumi × Matcha) */
     html.theme-transit {
-      --bg-page: #F5FBF8;
-      --bg-header: rgba(245, 251, 248, 0.98);
-      --bg-card: #FFFFFF;
-      --bg-subtle: #E8F4EE;
-      --bg-pill: #DCF0E6;
-      --text-main: #0F241B;
-      --text-muted: #3A5448;
-      --text-inverse: #FFFFFF;
-      --border-card: #6FB08F;
-      --card-stitch: none;
-      --accent-primary: #007A4D;
-      --accent-primary-hover: #005E3B;
-      --accent-soft: #D1FAE5;
-      --accent-soft-text: #065F46;
-      --accent-secondary: #0055B8;
-      --accent-secondary-soft: #DBEAFE;
-      --accent-secondary-text: #003E8A;
-      --station-bg: #DBEAFE;
-      --station-border: #0047AB;
-      --station-text: #002366;
-      --station-kana: #0047AB;
-      --station-hover: #BFDBFE;
-      --hotel-color: #008A3C;
-      --hotel-soft: #D1FAE5;
-      --hotel-text: #005A26;
-      --warn-bg: #FEF9C3;
-      --warn-border: #CA8A04;
-      --warn-text: #713F12;
-      --svg-bg: #FFFFFF;
-      --svg-grid: #D5E8DF;
-      --svg-label-bg: #FFFFFF;
-      --svg-walk: #475569;
-      --nav-active-bg: #007A4D;
-      --nav-active-text: #FFFFFF;
+      --font-display: "Noto Serif TC", "Songti TC", "Source Han Serif TC", "Hiragino Mincho ProN", "Yu Mincho", "PMingLiU", serif;
+      --bg-page: #F6F0E4;
+      --bg-header: #261E1B;
+      --bg-card: #FFFDF8;
+      --bg-subtle: #F2E9DA;
+      --bg-pill: #FAF5EB;
+      --text-main: #2A211C;
+      --text-muted: #66584C;
+      --text-inverse: #FFFDF8;
+      --border-card: #D8C7AF;
+      --card-stitch: solid;
+      --accent-primary: #B83227;
+      --accent-primary-hover: #96251C;
+      --accent-soft: #FAE8E4;
+      --accent-soft-text: #8F2219;
+      --accent-secondary: #3E5C45;
+      --accent-secondary-soft: #E8EFE6;
+      --accent-secondary-text: #2B4531;
+      --station-bg: #EEF4F9;
+      --station-border: #25507A;
+      --station-text: #163352;
+      --station-kana: #2E6294;
+      --station-hover: #DFECF7;
+      --hotel-color: #3D6B52;
+      --hotel-soft: #E5F0E8;
+      --hotel-text: #274D38;
+      --warn-bg: #FBF1D9;
+      --warn-border: #C48B28;
+      --warn-text: #734A08;
+      --svg-bg: #FCF8F0;
+      --svg-grid: #DFD1BC;
+      --svg-label-bg: rgba(255, 253, 248, 0.97);
+      --svg-walk: #756556;
+      --nav-active-bg: #B83227;
+      --nav-active-text: #FFFDF8;
+      --stitch: #B83227;
+      --grid: rgba(0, 0, 0, 0);
+      --board-bg: #1F1715;
+      --board-bg2: #34221D;
+      --board-ink: #FAF3E6;
+      --board-sub: #E5D4BD;
+      --board-dim: #B59E85;
+      --board-led: #FAF3E6;
+      --board-red: #E05A47;
+      --board-line: rgba(229, 200, 154, 0.26);
+      --wa-shu: #B83227;
+      --wa-gold: #C89D54;
+      --wa-matcha: #3D6B52;
+      --wa-sumi: #261E1B;
     }
 
     /* ==================== RESET & LAYOUT UTILITIES (SELF-CONTAINED OFFLINE) ==================== */
@@ -523,12 +550,12 @@
       --board-led: #F4EFE0;
       --board-red: #EA5346;
       --board-line: rgba(197, 208, 228, 0.18);
-      --stitch: #C8372D;
-      --grid: rgba(31, 77, 58, 0.06);
+      --stitch: #D86B82;
+      --grid: rgba(0, 0, 0, 0);
     }
     html.theme-dark { --stitch: #E5645A; --grid: rgba(255, 255, 255, 0.035); --board-bg: #080D18; --board-bg2: #0F1828; }
-    html.theme-indigo { --grid: rgba(31, 58, 95, 0.05); }
-    html.theme-transit { --grid: rgba(0, 122, 77, 0.06); }
+    html.theme-indigo { --grid: rgba(184, 147, 90, 0.06); }
+    html.theme-transit { --grid: rgba(0, 0, 0, 0); }
 
     body {
       background-image:
@@ -703,10 +730,17 @@
       margin-top: 1.5rem;
     }
   
-    /* 路線圖：箭頭方向的流動動畫（尊重「減少動態效果」設定） */
+    /* 路線圖：箭頭方向的流動動畫＆互動卡片效果（尊重「減少動態效果」設定） */
     @keyframes routeFlow { to { stroke-dashoffset: -18; } }
-    .route-flow { animation: routeFlow 0.9s linear infinite; }
-    .route-walk { animation: routeFlow 1.4s linear infinite; }
+    .route-flow { animation: routeFlow 0.95s linear infinite; }
+    .route-walk { animation: routeFlow 1.5s linear infinite; }
+    svg .map-node-link .map-card-bg { transition: filter 0.18s ease, stroke-width 0.18s ease; }
+    svg .map-node-link:hover .map-card-bg { filter: brightness(0.97); stroke-width: 2.5; }
+    .map-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.9rem; font-size: 0.78rem; color: var(--text-muted); }
+    .map-legend-item { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 600; }
+    .map-leg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .map-leg-line { width: 18px; height: 3.5px; border-radius: 2px; background: var(--accent-primary); display: inline-block; }
+    .map-leg-walk { width: 18px; height: 0; border-top: 3px dotted var(--svg-walk); display: inline-block; }
     @media (prefers-reduced-motion: reduce) { .route-flow, .route-walk { animation: none; } }
 
     /* 記帳 v2：分組明細、行內編輯 */
@@ -1137,6 +1171,556 @@
       border-left-color: var(--tac-gold);
     }
 
+
+    /* ==================== 📜 羊皮紙（取代舊「靛藍」：深海軍藍頁首 × 羊皮紙底 × 古銅金邊）==================== */
+    html.theme-indigo .site-header {
+      background-color: #13264A;
+      background-image: radial-gradient(rgba(231, 214, 170, 0.16) 1px, transparent 1.3px), linear-gradient(135deg, #0F1F3C 0%, #1B3560 100%);
+      background-size: 14px 14px, 100% 100%;
+      border-bottom: 3px solid var(--parch-gold);
+      box-shadow: 0 4px 18px rgba(15, 31, 60, 0.2);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    html.theme-indigo .site-title { color: #FFF8E6; font-weight: 900; }
+    html.theme-indigo .subtitle { color: #D8D2C0; }
+    html.theme-indigo .site-header #verBadge { background-color: #D9B56A; color: #13264A; border: 1px solid #E8CC8D; font-weight: 800; }
+    html.theme-indigo .site-header .title-row .badge-accent { background-color: rgba(255, 248, 230, 0.12); color: #F4E4B8; border: 1px solid rgba(244, 228, 184, 0.35); }
+    html.theme-indigo .site-header .info-badges-bar .badge { background-color: rgba(255, 248, 230, 0.1); color: #F1EBDA; border: 1px solid rgba(231, 214, 170, 0.3); }
+    html.theme-indigo .site-header .pill-group { background-color: #FEFCF5; border: 1px solid #D9CBA8; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); }
+    html.theme-indigo .site-header .scroll-row > span { color: #D8D2C0 !important; }
+    html.theme-indigo .site-header .btn-outline { background-color: #FEFCF5; color: #13264A; border-color: #D9CBA8; }
+    html.theme-indigo .site-header .btn-outline:hover { background-color: #F4E9CF; border-color: var(--parch-gold); }
+
+    html.theme-indigo .nav-sticky { background-color: rgba(254, 252, 245, 0.97); border-bottom: 1px solid #D9CBA8; box-shadow: 0 2px 10px rgba(60, 45, 15, 0.06); }
+    html.theme-indigo .nav-tab { background: transparent; color: #3B465C; border: 1px solid transparent; border-radius: 8px; min-height: 38px; padding: 0 0.8rem; font-weight: 700; }
+    html.theme-indigo .nav-tab:hover { background-color: #F1EADA; color: #13264A; }
+    html.theme-indigo .nav-tab.active { background-color: #E4E1D6; color: #13264A; border-color: #C9BFA3; box-shadow: inset 0 -3px 0 var(--parch-gold); }
+
+    html.theme-indigo .card { background-color: var(--bg-card); border: 1px solid var(--border-card); border-radius: 10px; box-shadow: 0 2px 8px rgba(90, 65, 20, 0.06); }
+    html.theme-indigo #dayContent > .card:first-of-type,
+    html.theme-indigo #dayContent > .card:nth-of-type(2) { border-top: 3px solid var(--parch-gold); }
+    html.theme-indigo .card-stitch { border-style: solid; border-color: var(--border-card); border-top: 3px solid var(--parch-gold); }
+    html.theme-indigo .subtle-box { background-color: #F6EFDD; border: 1px solid #E2D5B3; border-left: 4px solid var(--parch-gold); border-radius: 6px; }
+    html.theme-indigo .warn-box { background-color: #F8EBC8; border: 1px solid #D9B56A; border-left: 4px solid var(--parch-gold); color: #6B4A12; border-radius: 6px; }
+
+    html.theme-indigo .badge { border-radius: 5px; font-weight: 700; }
+    html.theme-indigo .badge-accent { background-color: #F4E9CF; color: #7A5A1E; border: 1px solid #C9A862; }
+    html.theme-indigo .badge-sec { background-color: #E7ECF6; color: #1B2B4A; border: 1px solid #9FB0CC; }
+    html.theme-indigo .badge-hotel { background-color: #E3EFE6; color: #264A3B; border: 1px solid #8FB59E; }
+    html.theme-indigo .badge-warn { background-color: #F8EBC8; color: #6B4A12; border: 1px solid var(--parch-gold); }
+
+    html.theme-indigo .btn-primary { background-color: #2F5A49; border-color: #2F5A49; color: #FFFFFF; }
+    html.theme-indigo .btn-primary:hover { background-color: #234637; }
+    html.theme-indigo .btn-outline { border-color: #BFB08A; color: #13264A; background-color: #FEFCF5; }
+    html.theme-indigo .btn-outline:hover { background-color: #F4E9CF; border-color: var(--parch-gold); }
+
+    html.theme-indigo .board { background: linear-gradient(135deg, #0F1F3C 0%, #1D3560 100%); border: 1px solid #0B1730; border-radius: 12px; box-shadow: 0 8px 22px rgba(15, 31, 60, 0.18); }
+    html.theme-indigo .board::before { height: 4px; background: linear-gradient(90deg, #B8935A, #E8CC8D, #B8935A); opacity: 1; }
+    html.theme-indigo .board-big small { color: #E8CC8D; }
+    html.theme-indigo .inn { background: rgba(255, 248, 230, 0.05); border-color: rgba(231, 214, 170, 0.25); }
+    html.theme-indigo .inn.active { background: linear-gradient(155deg, rgba(217, 181, 106, 0.26), rgba(255, 255, 255, 0.05)); border-color: #E8CC8D; }
+    html.theme-indigo .inn-tag { background: #E8CC8D; color: #13264A; }
+    html.theme-indigo .inn-pips i { color: #E8CC8D; }
+
+    html.theme-indigo .timeline::before { background: #C9B98F; width: 2px; }
+    html.theme-indigo .step::before { border-radius: 2px; transform: none; background: #13264A; border: 2px solid var(--bg-page); width: 0.7rem; height: 0.7rem; left: -1.2rem; }
+
+    html.theme-indigo th { background-color: #EFE6CF; color: #13264A; font-weight: 800; }
+    html.theme-indigo .station-quick-bar { background-color: #F6EFDD; border: 1px solid #D9CBA8; border-left: 4px solid var(--parch-gold); }
+    html.theme-indigo .station-quick-pill, html.theme-indigo a.station-box { border-width: 1.5px; border-color: #3B5C94; background-color: #EEF3FA; color: #1B2B4A; box-shadow: none; }
+    html.theme-indigo a.station-box .st-tt { background-color: #1B2B4A; }
+    html.theme-indigo .lg-group > summary { background-color: #F1E9D3; }
+    html.theme-indigo #dayContent > .stack-md > .flex-between > h3,
+    html.theme-indigo #allFoodContainer > .stack-md > div > h3 { border-left-color: var(--parch-gold); }
+
+    /* ==================== ⛩️ 和風（取代舊「鐵道」：京都和紙 × 鳥居朱紅 × 漆墨金線 × 青海波）==================== */
+    html.theme-transit body {
+      background-color: var(--bg-page);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg stroke='%23a68a64' stroke-opacity='0.18' stroke-width='1'%3E%3Ccircle cx='0' cy='0' r='32' fill='%23F6F0E4'/%3E%3Ccircle cx='0' cy='0' r='24' fill='none'/%3E%3Ccircle cx='0' cy='0' r='16' fill='none'/%3E%3Ccircle cx='0' cy='0' r='8' fill='none'/%3E%3Ccircle cx='64' cy='0' r='32' fill='%23F6F0E4'/%3E%3Ccircle cx='64' cy='0' r='24' fill='none'/%3E%3Ccircle cx='64' cy='0' r='16' fill='none'/%3E%3Ccircle cx='64' cy='0' r='8' fill='none'/%3E%3Ccircle cx='32' cy='16' r='32' fill='%23F6F0E4'/%3E%3Ccircle cx='32' cy='16' r='24' fill='none'/%3E%3Ccircle cx='32' cy='16' r='16' fill='none'/%3E%3Ccircle cx='32' cy='16' r='8' fill='none'/%3E%3Ccircle cx='0' cy='32' r='32' fill='%23F6F0E4'/%3E%3Ccircle cx='0' cy='32' r='24' fill='none'/%3E%3Ccircle cx='0' cy='32' r='16' fill='none'/%3E%3Ccircle cx='0' cy='32' r='8' fill='none'/%3E%3Ccircle cx='64' cy='32' r='32' fill='%23F6F0E4'/%3E%3Ccircle cx='64' cy='32' r='24' fill='none'/%3E%3Ccircle cx='64' cy='32' r='16' fill='none'/%3E%3Ccircle cx='64' cy='32' r='8' fill='none'/%3E%3Ccircle cx='32' cy='48' r='32' fill='%23F6F0E4'/%3E%3Ccircle cx='32' cy='48' r='24' fill='none'/%3E%3Ccircle cx='32' cy='48' r='16' fill='none'/%3E%3Ccircle cx='32' cy='48' r='8' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 64px 32px;
+    }
+    html.theme-transit h1, html.theme-transit h2, html.theme-transit h3 {
+      font-family: var(--font-display);
+      letter-spacing: 0.03em;
+    }
+    /* 漆墨暖簾頁首 ＋ 朱紅金箔雙重邊飾 */
+    html.theme-transit .site-header {
+      background-color: #261E1B;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23d4ae6a' stroke-opacity='0.14' stroke-width='0.9'%3E%3Ccircle cx='20' cy='0' r='20'/%3E%3Ccircle cx='20' cy='40' r='20'/%3E%3Ccircle cx='0' cy='20' r='20'/%3E%3Ccircle cx='40' cy='20' r='20'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(135deg, #201815 0%, #342520 55%, #241A17 100%);
+      background-size: 40px 40px, 100% 100%;
+      border-bottom: 3.5px solid var(--wa-shu);
+      box-shadow: 0 2px 0 var(--wa-gold), 0 6px 20px rgba(32, 24, 21, 0.24);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    html.theme-transit .site-title { color: #FAF3E6; font-weight: 900; letter-spacing: 0.04em; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35); }
+    html.theme-transit .subtitle { color: #D8C7B4; }
+    /* 朱印（印章風）版本標籤 */
+    html.theme-transit .site-header #verBadge {
+      background-color: var(--wa-shu);
+      color: #FFF9F0;
+      border: 1.5px solid #E5A092;
+      border-radius: 4px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      box-shadow: inset 0 0 0 1px rgba(255, 245, 230, 0.25);
+    }
+    html.theme-transit .site-header .title-row .badge-accent {
+      background-color: rgba(200, 157, 84, 0.18);
+      color: #F6DFAF;
+      border: 1px solid rgba(200, 157, 84, 0.48);
+    }
+    html.theme-transit .site-header .info-badges-bar .badge {
+      background-color: rgba(250, 243, 230, 0.1);
+      color: #F3E9D8;
+      border: 1px solid rgba(216, 199, 175, 0.32);
+    }
+    html.theme-transit .site-header .pill-group {
+      background-color: #FFFDF8;
+      border: 1px solid #D8C7AF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+    html.theme-transit .site-header .scroll-row > span { color: #D8C7B4 !important; }
+    html.theme-transit .site-header .btn-outline {
+      background-color: #FFFDF8;
+      color: #2A211C;
+      border-color: #D8C7AF;
+    }
+    html.theme-transit .site-header .btn-outline:hover {
+      background-color: #FAE8E4;
+      border-color: var(--wa-shu);
+      color: #8F2219;
+    }
+
+    /* 和紙導覽列 ＋ 朱紅木札選中分頁 */
+    html.theme-transit .nav-sticky {
+      background-color: rgba(252, 248, 240, 0.96);
+      border-bottom: 1.5px solid #D8C7AF;
+      box-shadow: 0 2px 10px rgba(66, 44, 24, 0.06);
+    }
+    html.theme-transit .nav-tab {
+      background: transparent;
+      color: #4A3C32;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      min-height: 38px;
+      padding: 0 0.8rem;
+      font-weight: 700;
+    }
+    html.theme-transit .nav-tab:hover {
+      background-color: #F2E7D5;
+      color: #2A211C;
+      border-color: #DECDB4;
+    }
+    html.theme-transit .nav-tab.active {
+      background-color: var(--wa-shu);
+      color: #FFFDF8;
+      border-color: #96251C;
+      box-shadow: inset 0 -2.5px 0 var(--wa-gold), 0 2px 8px rgba(184, 50, 39, 0.24);
+    }
+
+    /* 宣紙卡片與屏風金線內盒 */
+    html.theme-transit .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      box-shadow: 0 3px 12px rgba(66, 44, 24, 0.055);
+    }
+    html.theme-transit #dayContent > .card:first-of-type,
+    html.theme-transit #dayContent > .card:nth-of-type(2) {
+      border-top: 3px solid var(--wa-shu);
+    }
+    html.theme-transit .card-stitch {
+      border-style: double;
+      border-width: 3px;
+      border-color: #D5BE9C;
+      border-top: 3px solid var(--wa-shu);
+    }
+    html.theme-transit .subtle-box {
+      background-color: #F4ECDD;
+      border: 1px solid #E2D2B9;
+      border-left: 3.5px solid var(--wa-gold);
+      border-radius: 6px;
+    }
+    html.theme-transit .warn-box {
+      background-color: #FBF1D9;
+      border: 1px solid #DFBD76;
+      border-left: 4px solid #C48B28;
+      color: #734A08;
+      border-radius: 6px;
+    }
+
+    /* 傳統和色標籤：櫻霞朱紅・松葉抹茶・山吹暖金 */
+    html.theme-transit .badge { border-radius: 4px; font-weight: 700; letter-spacing: 0.015em; }
+    html.theme-transit .badge-accent { background-color: #FAE8E4; color: #8F2219; border: 1px solid #E5B0A6; }
+    html.theme-transit .badge-sec { background-color: #E8EFE6; color: #2B4531; border: 1px solid #ABC2AC; }
+    html.theme-transit .badge-hotel { background-color: #E5F0E8; color: #274D38; border: 1px solid #9AC0A8; }
+    html.theme-transit .badge-warn { background-color: #FBF1D9; color: #734A08; border: 1px solid #D4A446; }
+
+    /* 按鈕與表格 */
+    html.theme-transit .btn { border-radius: 7px; }
+    html.theme-transit .btn-primary { background-color: var(--wa-shu); border-color: #96251C; color: #FFFDF8; }
+    html.theme-transit .btn-primary:hover { background-color: #96251C; }
+    html.theme-transit .btn-hotel { background-color: var(--wa-matcha); }
+    html.theme-transit .btn-outline { background-color: #FFFDF8; color: #2A211C; border-color: #CDB99C; }
+    html.theme-transit .btn-outline:hover { background-color: #F5ECDC; border-color: var(--wa-shu); color: #8F2219; }
+    html.theme-transit th { background-color: #EFE5D3; color: #2A211C; font-weight: 800; }
+
+    /* 漆器溜塗行程總覽面板（御朱印帳風） */
+    html.theme-transit .board {
+      background:
+        radial-gradient(circle at 88% 12%, rgba(200, 157, 84, 0.16), transparent 45%),
+        radial-gradient(circle at 12% 0%, rgba(184, 50, 39, 0.18), transparent 50%),
+        linear-gradient(155deg, #34221D 0%, #1E1513 100%);
+      border: 1px solid #4A332B;
+      border-radius: 12px;
+      box-shadow: 0 10px 26px rgba(30, 21, 19, 0.24), inset 0 1px 0 rgba(229, 200, 154, 0.18);
+    }
+    html.theme-transit .board::before {
+      height: 4px;
+      background: linear-gradient(90deg, #B83227 0%, #DFB365 50%, #B83227 100%);
+      opacity: 1;
+    }
+    html.theme-transit .board-big { color: #FAF3E6; }
+    html.theme-transit .board-big small { color: #E5B769; }
+    html.theme-transit .inn {
+      background: rgba(250, 243, 230, 0.055);
+      border-color: rgba(229, 200, 154, 0.24);
+      border-radius: 10px;
+    }
+    html.theme-transit .inn:hover {
+      background: rgba(250, 243, 230, 0.1);
+      border-color: rgba(229, 200, 154, 0.5);
+    }
+    html.theme-transit .inn.active {
+      background: linear-gradient(155deg, rgba(184, 50, 39, 0.34), rgba(200, 157, 84, 0.14));
+      border-color: #E2B362;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(226, 179, 98, 0.36);
+    }
+    html.theme-transit .inn-tag { background: #B83227; color: #FFF8EE; border: 1px solid rgba(229, 200, 154, 0.5); }
+    html.theme-transit .inn-pips i { color: #E5B769; }
+
+    /* 時間軸：竹金細線 ＋ 朱印圓點 */
+    html.theme-transit .timeline::before { background: #D4BEA0; width: 2px; }
+    html.theme-transit .step::before {
+      border-radius: 50%;
+      transform: none;
+      background: var(--wa-shu);
+      border: 2.5px solid #FFFDF8;
+      width: 0.82rem;
+      height: 0.82rem;
+      left: -1.27rem;
+      box-shadow: 0 0 0 2px var(--wa-gold);
+    }
+
+    /* 藍染和風車站牌與分組細節 */
+    html.theme-transit .station-quick-bar {
+      background-color: #F4ECDD;
+      border: 1px solid #D8C7AF;
+      border-left: 4px solid #25507A;
+    }
+    html.theme-transit .station-quick-pill,
+    html.theme-transit a.station-box {
+      border-width: 1.5px;
+      border-color: #25507A;
+      background-color: #EEF4F9;
+      color: #163352;
+      box-shadow: 0 1px 2px rgba(22, 51, 82, 0.08);
+    }
+    html.theme-transit a.station-box .st-tt { background-color: #25507A; }
+    html.theme-transit .lg-group > summary { background-color: #EFE6D5; }
+    html.theme-transit #dayContent > .stack-md > .flex-between > h3,
+    html.theme-transit #allFoodContainer > .stack-md > div > h3 { border-left-color: var(--wa-shu); }
+    html.theme-transit .site-footer { color: #66584C; border-top-color: #D8C7AF; }
+
+    /* ==================== 🌸 櫻花抹茶（取代舊「記分本」：櫻花白底 × 宇治抹茶 × 亮色日式和菓子風）==================== */
+    html.theme-leather body {
+      background-color: var(--bg-page);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%23e39aaa' fill-opacity='0.14'%3E%3Cpath d='M22 14c3 1 5 4 4 8-3 0-6-2-7-5 1-1 2-2 3-3z'/%3E%3Cpath d='M72 56c3-1 6 1 7 5-3 1-6 0-8-2 0-1 0-2 1-3z'/%3E%3Ccircle cx='50' cy='26' r='1.6'/%3E%3C/g%3E%3Cg fill='%234a7c59' fill-opacity='0.11'%3E%3Cpath d='M78 18c-3 1-5 4-4 7 3 0 6-2 6-5-1-1-1-2-2-2z'/%3E%3Cpath d='M18 70c3-1 6 1 7 4-3 1-6 0-8-2 0-1 0-2 1-2z'/%3E%3Ccircle cx='44' cy='76' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 96px 96px;
+    }
+    html.theme-leather h1, html.theme-leather h2, html.theme-leather h3 {
+      font-family: var(--font-display);
+      letter-spacing: 0.025em;
+    }
+    html.theme-leather .site-header {
+      background: linear-gradient(135deg, #FFF9FA 0%, #FDF1F4 52%, #EEF6EC 100%);
+      border-bottom: 3px solid var(--accent-primary);
+      box-shadow: 0 2px 0 #ECA4B4, 0 4px 16px rgba(47, 102, 71, 0.08);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    html.theme-leather .site-title { color: #1E3A2A; font-weight: 900; }
+    html.theme-leather .subtitle { color: #546A5B; }
+    html.theme-leather .site-header #verBadge {
+      background-color: #FCE6EC;
+      color: #9E334C;
+      border: 1px solid #E6A4B4;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+    html.theme-leather .site-header .pill-group {
+      background-color: #FFFFFF;
+      border: 1px solid #DFD2D2;
+      box-shadow: 0 2px 6px rgba(47, 102, 71, 0.07);
+    }
+    html.theme-leather .nav-sticky {
+      background-color: rgba(255, 250, 251, 0.96);
+      border-bottom: 1.5px solid #E5D7D9;
+      box-shadow: 0 2px 10px rgba(47, 102, 71, 0.05);
+    }
+    html.theme-leather .nav-tab {
+      background: transparent;
+      color: #465B4E;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      min-height: 38px;
+      padding: 0 0.8rem;
+      font-weight: 700;
+    }
+    html.theme-leather .nav-tab:hover {
+      background-color: #FCEEF2;
+      color: #9E334C;
+      border-color: #F2C9D3;
+    }
+    html.theme-leather .nav-tab.active {
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      border-color: var(--accent-primary);
+      box-shadow: inset 0 -2.5px 0 #F4A8B8, 0 2px 8px rgba(47, 102, 71, 0.22);
+    }
+    html.theme-leather .card {
+      background-color: #FFFFFF;
+      border: 1px solid #E4D6D8;
+      border-radius: 12px;
+      box-shadow: 0 3px 14px rgba(47, 102, 71, 0.055);
+    }
+    html.theme-leather #dayContent > .card:first-of-type,
+    html.theme-leather #dayContent > .card:nth-of-type(2) {
+      border-top: 3px solid var(--sakura-pink);
+    }
+    html.theme-leather .card-stitch {
+      border-style: solid;
+      border-color: #E4D6D8;
+      border-top: 3px solid var(--accent-primary);
+    }
+    html.theme-leather .subtle-box {
+      background-color: #F2F7F0;
+      border: 1px solid #D7E5D4;
+      border-left: 3.5px solid #4E8664;
+      border-radius: 8px;
+    }
+    html.theme-leather .warn-box {
+      background-color: #FFF7E6;
+      border: 1px solid #E8C77B;
+      border-left: 4px solid #D99B26;
+      color: #7D4E00;
+      border-radius: 8px;
+    }
+    html.theme-leather .badge { border-radius: 6px; font-weight: 700; }
+    html.theme-leather .badge-accent { background-color: #E6F2EA; color: #224E35; border: 1px solid #B7D6C1; }
+    html.theme-leather .badge-sec { background-color: #FDECF0; color: #9E334C; border: 1px solid #F0BAC7; }
+    html.theme-leather .badge-hotel { background-color: #E5F3EA; color: #1F4A32; border: 1px solid #AED2BA; }
+    html.theme-leather .badge-warn { background-color: #FFF4D6; color: #855200; border: 1px solid #E2B34D; }
+
+    /* 亮色櫻花白 × 淡抹茶 行程總覽記分板 */
+    html.theme-leather .board {
+      background:
+        radial-gradient(circle at 90% 10%, rgba(236, 164, 180, 0.22), transparent 46%),
+        radial-gradient(circle at 8% 92%, rgba(78, 134, 100, 0.14), transparent 48%),
+        linear-gradient(145deg, #FFF9FA 0%, #FDF2F5 48%, #EEF6EC 100%);
+      color: #1F3829;
+      border: 1.5px solid #D3DEC8;
+      border-radius: 16px;
+      box-shadow: 0 6px 22px rgba(47, 102, 71, 0.09);
+    }
+    html.theme-leather .board::before {
+      height: 4.5px;
+      background: linear-gradient(90deg, #E896A8 0%, #F4B9C6 36%, #5B9670 68%, #2F6647 100%);
+      opacity: 1;
+    }
+    html.theme-leather .board-big { color: #1E3D2B; }
+    html.theme-leather .board-big small { color: #C8506B; }
+    html.theme-leather .board-route { color: #3D5B49; border-left-color: #C9D8C5; }
+    html.theme-leather .board-meta { color: #546B5C; }
+    html.theme-leather .board-ck-pill {
+      background: #FFFFFF;
+      border: 1px solid #C9D8C5;
+      color: #224E35;
+      box-shadow: 0 1px 3px rgba(47, 102, 71, 0.06);
+    }
+    html.theme-leather .board .btn-outline {
+      background: #FFFFFF;
+      color: #224E35;
+      border-color: #C4D6C2;
+    }
+    html.theme-leather .board .btn-outline:hover {
+      background: #FCEEF2;
+      border-color: #D86B82;
+      color: #9E334C;
+    }
+    html.theme-leather .inn {
+      background: rgba(255, 255, 255, 0.84);
+      border: 1.5px solid #DCE5D8;
+      color: #465E50;
+      box-shadow: 0 2px 6px rgba(47, 102, 71, 0.04);
+    }
+    html.theme-leather .inn:hover {
+      background: #FFFFFF;
+      border-color: #E297A8;
+    }
+    html.theme-leather .inn-day { color: #1E3D2B; }
+    html.theme-leather .inn-row { color: #4A6354; }
+    html.theme-leather .inn-row strong { color: #1E3D2B; }
+    html.theme-leather .inn-foot { border-top-color: #DDE6DA; color: #617869; }
+    html.theme-leather .inn-tag { background: #C8506B; color: #FFFFFF; }
+    html.theme-leather .inn-tag-today { background: #2F6647; color: #FFFFFF; }
+    html.theme-leather .inn-pips { color: #B8C7BA; }
+    html.theme-leather .inn-pips i { color: #C8506B; }
+    html.theme-leather .inn.active {
+      background: linear-gradient(155deg, #FFF2F5 0%, #FFFFFF 55%, #EFF7EE 100%);
+      border-color: #D86B82;
+      color: #1E3D2B;
+      box-shadow: 0 6px 16px rgba(200, 80, 107, 0.14), inset 0 0 0 1px rgba(216, 107, 130, 0.28);
+    }
+    html.theme-leather .inn.active .inn-foot { border-top-color: #EFC7D1; color: #4A6354; }
+    html.theme-leather .timeline::before { background: #CFE0CF; width: 2px; }
+    html.theme-leather .step::before {
+      border-radius: 50%;
+      transform: none;
+      background: var(--sakura-pink);
+      border: 2.5px solid #FFFFFF;
+      width: 0.82rem;
+      height: 0.82rem;
+      left: -1.27rem;
+      box-shadow: 0 0 0 2px var(--accent-primary);
+    }
+    html.theme-leather th { background-color: #EFF6EC; color: #1F3E2C; font-weight: 800; }
+    html.theme-leather .station-quick-bar {
+      background-color: #F4F8F2;
+      border: 1px solid #D4E2D1;
+      border-left: 4px solid #2563A6;
+    }
+    html.theme-leather .lg-group > summary { background-color: #F4F8F2; }
+    html.theme-leather #dayContent > .stack-md > .flex-between > h3,
+    html.theme-leather #allFoodContainer > .stack-md > div > h3 { border-left-color: var(--sakura-pink); }
+
+    /* ==================== 浮動快捷工具列・日圓速算・全站搜尋・大地圖檢視 ==================== */
+    .board-ck-pill-btn { cursor: pointer; transition: transform 0.15s ease, opacity 0.15s ease; }
+    .board-ck-pill-btn:hover { transform: translateY(-1px); opacity: 0.9; }
+    .board-prog-wrap { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .board-prog-track { width: 76px; height: 6px; border-radius: 999px; background: var(--board-line); overflow: hidden; display: inline-block; vertical-align: middle; }
+    .board-prog-track > i { display: block; height: 100%; background: var(--board-red); border-radius: 999px; transition: width 0.25s ease; }
+    html.theme-leather .board-prog-track { background: #DCE6DA; }
+    html.theme-leather .board-prog-track > i { background: linear-gradient(90deg, #D86B82, #2F6647); }
+
+    .fab-dock {
+      position: fixed;
+      right: 1rem;
+      bottom: 1.15rem;
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: flex-end;
+    }
+    .fab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      min-width: 46px;
+      height: 46px;
+      padding: 0 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-card);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.2s ease;
+    }
+    .fab-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22); }
+    .fab-btn.fab-primary { background: var(--accent-primary); color: var(--text-inverse); border-color: var(--accent-primary); }
+    .fab-btn.fab-top { width: 46px; padding: 0; font-size: 1rem; opacity: 0; pointer-events: none; transform: translateY(8px); }
+    .fab-btn.fab-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    .modal-box-wide { max-width: 960px; max-height: 92vh; overflow: hidden; }
+    .map-zoom-stage {
+      width: 100%;
+      max-height: 70vh;
+      overflow: auto;
+      border-radius: 0.85rem;
+      background: var(--svg-bg);
+      border: 1px solid var(--border-card);
+      padding: 0.5rem;
+      -webkit-overflow-scrolling: touch;
+    }
+    .map-zoom-inner { transform-origin: top left; transition: width 0.18s ease; }
+
+    .calc-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 0.85rem;
+      border: 2px solid var(--accent-primary);
+      background: var(--bg-subtle);
+    }
+    .calc-input-wrap input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 1.85rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+    .calc-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .calc-result-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+    @media (max-width: 480px) { .calc-result-grid { grid-template-columns: 1fr; } }
+    .calc-big { font-size: 1.45rem; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--accent-primary); }
+
+    .search-input-box {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 0.9rem;
+      border-radius: 0.8rem;
+      border: 2px solid var(--accent-primary);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .search-results {
+      max-height: 55vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding-right: 0.2rem;
+    }
+    .search-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-card);
+      background: var(--bg-subtle);
+      text-align: left;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .search-item:hover { border-color: var(--accent-primary); background: var(--bg-card); }
+    .search-item-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem; }
+    @media print { .fab-dock { display: none !important; } }
+
     /* 導覽列：電腦版寬度夠時自動換行，不再被切掉；手機維持左右滑動 */
     @media (min-width: 768px) {
       #mainNav.scroll-row { flex-wrap: wrap; overflow: visible; row-gap: 0.45rem; padding-bottom: 0.3rem; }
@@ -1154,17 +1738,17 @@
           <div class="title-row">
             <h1 class="site-title">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge">版本 v48・2026/12/09</span>
+            <span class="badge badge-hotel" id="verBadge">版本 v54・2026/12/10</span>
           </div>
           <p class="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
 
         <div class="controls-row">
           <div class="pill-group" role="group" aria-label="主題切換">
-            <button type="button" data-theme="theme-leather" onclick="setTheme('theme-leather')" class="ctrl-btn theme-btn">⚾ 記分本</button>
-            <button type="button" data-theme="theme-indigo" onclick="setTheme('theme-indigo')" class="ctrl-btn theme-btn">🌊 靛藍</button>
+            <button type="button" data-theme="theme-leather" onclick="setTheme('theme-leather')" class="ctrl-btn theme-btn">🌸 櫻花抹茶</button>
+            <button type="button" data-theme="theme-indigo" onclick="setTheme('theme-indigo')" class="ctrl-btn theme-btn">📜 羊皮紙</button>
             <button type="button" data-theme="theme-dark" onclick="setTheme('theme-dark')" class="ctrl-btn theme-btn">🌙 深色</button>
-            <button type="button" data-theme="theme-transit" onclick="setTheme('theme-transit')" class="ctrl-btn theme-btn">🚆 鐵道</button>
+            <button type="button" data-theme="theme-transit" onclick="setTheme('theme-transit')" class="ctrl-btn theme-btn">⛩️ 和風</button>
             <button type="button" data-theme="theme-matsuri" onclick="setTheme('theme-matsuri')" class="ctrl-btn theme-btn">🎆 祭典</button>
             <button type="button" data-theme="theme-tactical" onclick="setTheme('theme-tactical')" class="ctrl-btn theme-btn">🧭 戰術</button>
           </div>
@@ -1219,6 +1803,7 @@
         <button type="button" role="tab" aria-selected="false" data-tab="tickets" onclick="switchTab('tickets')" class="nav-tab">🎫 票券與交通分析</button>
         <button type="button" role="tab" aria-selected="false" data-tab="food" onclick="switchTab('food')" class="nav-tab">🍜 美食總覽</button>
         <button type="button" role="tab" aria-selected="false" data-tab="extras" onclick="switchTab('extras')" class="nav-tab">✨ 在地加碼</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="stories" onclick="switchTab('stories')" class="nav-tab">📖 景點故事</button>
         <button type="button" role="tab" aria-selected="false" data-tab="local" onclick="switchTab('local')" class="nav-tab">🌤️ 天氣・新聞</button>
         <button type="button" role="tab" aria-selected="false" data-tab="transit" onclick="switchTab('transit')" class="nav-tab">🚦 交通狀態</button>
         <button type="button" role="tab" aria-selected="false" data-tab="taxrefund" onclick="switchTab('taxrefund')" class="nav-tab">💴 機場退稅</button>
@@ -1341,6 +1926,21 @@
         <div id="jpPhrasesContainer" class="stack-md"></div>
       </div>
 
+    </section>
+
+    <!-- ==================== TAB: SPOT STORIES ==================== -->
+    <section id="tab-stories" class="tab-panel hidden">
+      <div class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);">
+        <h2 style="font-size:1.3rem; font-weight:800;">📖 景點故事</h2>
+        <p class="text-muted" style="font-size:0.86rem;">依行程順序，簡單講每個景點的來歷與小知識。標「已用公開資料核對」的（天保山、清水寺、東大寺）是我查過維基百科英文版；標「一般資料整理」的是一般公開資料，<strong>年代與數字請當參考</strong>，現場說明牌為準。</p>
+      </div>
+      <div class="stack-md">
+<details class="lg-group" open><summary><div class="lg-title">Day 1・1/9（六）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">難波、道頓堀（2 則）</div></summary><div style="padding:0.8rem 0.9rem;" class="stack-md"><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">道頓堀與固力果跑跑人</h3><span class="text-muted" style="font-size:0.78rem;">どうとんぼり</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">道頓堀是一條人工運河，名字來自開鑿者之一的商人成安道頓，工程約從 1612 年開始。後來沿岸慢慢聚集劇場和餐飲店，變成大阪最熱鬧的娛樂街。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>橋上拍「跑跑人」是經典打卡。固力果的招牌從 1935 年第一代開始，現在看到的是 2014 年換成 LED 的版本。</div><div>👀 <strong>現場可以看：</strong>先在橋上看招牌，再沿運河邊走，晚上燈光倒映在水面最好看。</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">法善寺橫丁・水掛不動（可選）</h3><span class="text-muted" style="font-size:0.78rem;">ほうぜんじよこちょう</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">道頓堀旁的兩條石板小巷，寺院一般認為在江戶時代初期創建。巷內的「水掛不動」是一尊長滿青苔的不動明王像，信眾用水澆在它身上許願，久而久之整尊像被青苔包住。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>青苔越厚，代表越多人來許過願。這裡是大阪少見的、保留老街氣氛的地方。</div><div>👀 <strong>現場可以看：</strong>舀水澆在像身上許願，澆完不用擦，也不要刮青苔。</div></div></div></div></details>
+<details class="lg-group"><summary><div class="lg-title">Day 2・1/10（日）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">大阪城、梅田、天保山（5 則）</div></summary><div style="padding:0.8rem 0.9rem;" class="stack-md"><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">大阪城</h3><span class="text-muted" style="font-size:0.78rem;">おおさかじょう</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">1583 年豐臣秀吉在石山本願寺的舊址開始建城，要做天下統一的象徵。1615 年大坂夏之陣，豐臣家滅亡，城也被燒毀。德川幕府重建後，天守又因落雷燒掉。現在看到的天守閣是 1931 年用市民捐款重建的，外觀是鋼筋混凝土。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>大阪城是「豐臣家的榮耀與落幕」的象徵，後來又成為大阪市民自己出錢重建的城。</div><div>👀 <strong>現場可以看：</strong>看石垣的巨石，有些大到難以想像是怎麼搬上去的。天守閣裡可以看豐臣秀吉的歷史展示。</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">梅田藍天大廈・空中庭園</h3><span class="text-muted" style="font-size:0.78rem;">うめだスカイビル</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">1993 年完成的大樓，是兩棟 173 公尺的高樓在頂端用「空中連廊」連在一起，設計者是建築師原廣司。頂樓的「空中庭園展望台」就在這座連廊上，是 360 度的露天展望台。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>兩棟塔樓中間挖空，像一道巨大的門。這種造型在當時很前衛。</div><div>👀 <strong>現場可以看：</strong>冬天頂層很冷，記得加外套。日落前後上去，可以同時看日景和夜景。</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">天保山・大摩天輪・聖瑪利亞號</h3><span class="text-muted" style="font-size:0.78rem;">てんぽうざん</span><span class="badge badge-hotel">已用公開資料核對</span></div><p style="font-size:0.92rem;line-height:1.75;">天保山是 1831 年（天保 2 年）為了疏浚安治川，把挖出來的土堆起來形成的小山，當時約 20 公尺高。現在標高 4.53 公尺。它曾被稱為日本最低的山，但 2014 年國土地理院承認宮城縣石巻的日和山才是最低（約 3 公尺），所以天保山現在不再是第一。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>天保山港灣區現在有海遊館、大摩天輪和觀光帆船「聖瑪利亞號」。聖瑪利亞號是仿造哥倫布 1492 年航向新大陸的旗艦所造的觀光船。</div><div>👀 <strong>現場可以看：</strong>聖瑪利亞號冬季停航的風險，手冊前面已經提醒。先確認班次再去。</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">今宮戎神社・十日戎（可選）</h3><span class="text-muted" style="font-size:0.78rem;">いまみやえびすじんじゃ</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">戎（えびす）是商業繁榮的神明，大阪人特別愛拜。十日戎是新年第一個大祭，1/9 是宵戎、1/10 是本戎、1/11 是殘福。民間說戎神耳朵比較不好，所以參拜後要去敲神殿後面的銅鑼，讓祂聽見願望。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>「福笹」是掛上小鯛魚、錢袋等吉祥物的竹枝，每年換新的。「福娘」是挑選出來協助授福笹的年輕女子。</div><div>👀 <strong>現場可以看：</strong>1/10 是最熱鬧的一天，人很多。只想感受氣氛的話，傍晚前後去。</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">通天閣・新世界（可選）</h3><span class="text-muted" style="font-size:0.78rem;">つうてんかく</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">新世界一帶是 1903 年博覽會之後開發的區域。第一代通天閣在 1912 年落成，後來因火災受損、戰時被拆除。現在的塔是 1956 年重建，由建築師內藤多仲設計，高 103 公尺。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>塔裡的「比利肯」是一尊從美國傳來的幸福神像，摸它的腳底會帶來好運。</div><div>👀 <strong>現場可以看：</strong>新世界的串炸店很多，吃的時候記得「醬汁不能二次沾」的規矩。</div></div></div></div></details>
+<details class="lg-group"><summary><div class="lg-title">Day 3・1/11（一・成人之日）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">京都（5 則）</div></summary><div style="padding:0.8rem 0.9rem;" class="stack-md"><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">伏見稻荷大社・千本鳥居</h3><span class="text-muted" style="font-size:0.78rem;">ふしみいなりたいしゃ</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">一般說法是 711 年由秦氏一族創建，供奉掌管稻米與五穀的稻荷神，後來擴大成商業繁榮的守護神。這也是全日本三萬多座稻荷神社的總本社（總數以神社本廳統計為準）。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>「千本鳥居」的每一座都是個人或企業許願後捐獻的，柱子背面刻著捐獻者名字和年月。狐狸是稻荷神的使者，常口銜鑰匙或稻穗。</div><div>👀 <strong>現場可以看：</strong>走到奧社附近人會明顯變少。鳥居柱背面可以看捐獻日期。</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">清水寺・音羽之瀧</h3><span class="text-muted" style="font-size:0.78rem;">きよみずでら</span><span class="badge badge-hotel">已用公開資料核對</span></div><p style="font-size:0.92rem;line-height:1.75;">傳說清水寺創建於 778 年。現在的本堂是 1633 年在火災後，由德川家光捐助重建。整座建築沒有用任何一根釘子，靠木頭榫接支撐「清水舞台」。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>日文有句諺語「從清水舞台跳下去」，意思是「下定決心做大事」。江戶時代有 234 件跳下舞台的紀錄，約 85.4% 的人活了下來（高度約 13 公尺）。</div><div>👀 <strong>現場可以看：</strong>舞台下方的音羽瀧有三道水流，常見說法是各自對應不同的願望，三道都喝會太貪心（這是常見說法，非官方）。清水寺在 1994 年登錄為世界遺產。</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">二年坂・三年坂（產寧坂）</h3><span class="text-muted" style="font-size:0.78rem;">にねんざか・さんねんざか</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">通往清水寺的石板坡道。三年坂又叫「產寧坂」，傳說是祈求安產的人走的路。另一個流傳很廣的說法是：在這條坡上跌倒，三年內會有災厄。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>民間的「化解」方法是買一個葫蘆（瓢箪）帶在身上，用它來吸走厄運。</div><div>👀 <strong>現場可以看：</strong>石板路在冬天潮濕容易滑，下坡時走慢一點。</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">祇園花見小路</h3><span class="text-muted" style="font-size:0.78rem;">ぎおんはなみこうじ</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">祇園是京都最有名的花街，花見小路是中心的一條石板街，兩旁是「御茶屋」和料亭。傍晚時有機會看到舞妓與藝妓走去工作。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>這一帶很多是私人土地，近年地方有發出禁止追拍、禁止擅闖私人巷弄的告示。</div><div>👀 <strong>現場可以看：</strong>想拍舞妓請保持距離，不要擋路，也不要拉扯她們。</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">錦市場</h3><span class="text-muted" style="font-size:0.78rem;">にしきいちば</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">一條約 400 公尺的窄巷市集，人稱「京都的廚房」，歷史可追溯到江戶時代初期的魚市。現在賣京漬物、豆腐、玉子燒等京都食材和小吃。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>近年市場請遊客買了小吃在店前吃完，不要邊走邊吃。</div><div>👀 <strong>現場可以看：</strong>注意店頭的告示，吃完的串或紙盒要交還店家或丟指定垃圾桶。</div></div></div></div></details>
+<details class="lg-group"><summary><div class="lg-title">Day 4・1/12（二）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">三宅町、奈良（3 則）</div></summary><div style="padding:0.8rem 0.9rem;" class="stack-md"><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">三宅町手套職人</h3><span class="text-muted" style="font-size:0.78rem;">みやけちょう</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">手冊前面的卡片寫三宅町是日本手套聖地，手套產業有百年歷史。這個說法我沒找到可靠的原始資料，所以這裡不寫具體的故事，免得講錯。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>建議到店後直接問職人：「為什麼三宅町有這麼多做手套的店？」這個問題很適合用日文單句問，也是旅行最好的紀念。</div><div>👀 <strong>現場可以看：</strong>日文：「どうして三宅町にはグラブの工房が多いのですか？」（為什麼三宅町有這麼多手套工房呢？）</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">奈良公園的鹿</h3><span class="text-muted" style="font-size:0.78rem;">ならこうえん</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">奈良的鹿被視為春日大社的神使。流傳的說法是，神明武甕槌命騎著白鹿從鹿島來到奈良，所以鹿就成了神的使者。現在奈良公園裡的鹿被指定為國家天然紀念物，是受保護的野生動物。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>鹿會點頭像鞠躬來討鹿仙貝，是遊客最愛拍的畫面。</div><div>👀 <strong>現場可以看：</strong>買鹿仙貝要拿穩，被圍的時候別舉高手；鹿也會吃紙和塑膠袋，所以手冊提醒先寄放戰利品。</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">東大寺・大佛殿</h3><span class="text-muted" style="font-size:0.78rem;">とうだいじ</span><span class="badge badge-hotel">已用公開資料核對</span></div><p style="font-size:0.92rem;line-height:1.75;">東大寺是聖武天皇發願建造的國家大寺，盧舍那大佛在 752 年舉行開眼供養。現在的大佛殿是 1709 年重建，因為經費不足，正面寬度從 11 間縮成 7 間，比創建時約小三成，但仍是世界最大級的木造建築之一。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>大佛本身目前記載的高度是 14.98 公尺（創建時約 16 公尺）。大佛殿裡的一根柱子底下有個洞，據說大小和大佛的鼻孔一樣，鑽過去可以消災。</div><div>👀 <strong>現場可以看：</strong>東大寺屬於「古都奈良的文化財」世界遺產。大佛殿內光線偏暗，人多時請依動線慢慢走。</div></div></div></div></details>
+<details class="lg-group"><summary><div class="lg-title">Day 5・1/13（三）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">難波、黑門市場（1 則）</div></summary><div style="padding:0.8rem 0.9rem;" class="stack-md"><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">黑門市場</h3><span class="text-muted" style="font-size:0.78rem;">くろもんいちば</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">「大阪的廚房」，名字一般說是來自附近圓明寺的黑色山門（寺院後來在 1912 年燒毀）。現在以生鮮海鮮和現烤小吃聞名，觀光客比本地人多。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>早上比較不擠，下午有些店會提早收。</div><div>👀 <strong>現場可以看：</strong>手冊已提醒 Day 5 難波一帶要先看店家營業日，Spotaka 週三是否營業請再確認。</div></div></div></div></details>
+      </div>
     </section>
 
     <!-- ==================== TAB: PRACTICAL JAPANESE ==================== -->
@@ -1727,7 +2327,7 @@
       </div>
       <div class="stack-md">
 <details class="lg-group" open><summary><div class="lg-title">① 先看結論</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">官方頁面寫到 2026/12/31，你 1 月出發要再確認</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>日本實體消費基本回饋<strong>最高 3%、無上限</strong>；國內與其他海外 1%。</li><li>加碼有兩種，<strong>都要登錄、都有名額</strong>：日韓泰單筆滿 NT$1,000 加碼 3%、Apple Pay 儲值 ICOCA 加碼 7%。</li><li>前提：設定<strong>帳單自動扣繳或電子帳單</strong>，否則基本回饋會掉到 0.5%。</li><li>官方公告的活動期間是 <strong>2026/4/1–12/31</strong>。2027 年是否延續，官方頁面沒寫，我也沒查到公告，<strong>請出發前上官網確認</strong>。</li></ul></div></details>
-<details class="lg-group" open><summary><div class="lg-title">② 日本實體消費（基本 3%＋加碼 3%）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">球具店、餐廳、藥妝都算一般消費</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li><strong>基本 3%</strong>：日韓泰一般消費，無上限（期間內）。</li><li><strong>加碼 3%</strong>：在日韓泰<strong>面對面單筆滿 NT$1,000</strong>，需先登錄；<strong>儲值不算</strong>。</li><li>加碼<strong>每戶每季上限 NT$1,000</strong>：累積約 NT$33,300 的合格消費就封頂（1,000 ÷ 3%）。</li><li>登錄有名額：每月 2 萬人、每季 6 萬人，額滿就沒有。</li><li>回饋<strong>每季入帳</strong>。官方舉例：4–6 月消費，8 月底前後入帳。照這個推算，1–3 月的消費約在 5 月底前後，<strong>這是我的推算，未證實</strong>。</li></ul></div></details>
+<details class="lg-group" open><summary><div class="lg-title">② 日本實體消費（基本 3%＋加碼 3%）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">球具店、餐廳、藥妝都算一般消費</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li><strong>基本 3%</strong>：日韓泰一般消費，無上限（期間內）。</li><li><strong>加碼 3%</strong>：在日韓泰<strong>面對面單筆滿 NT$1,000</strong>，需先登錄；<strong>儲值不算</strong>。</li><li>加碼<strong>每戶每季上限 NT$1,000</strong>：累積約 NT$33,300 的合格消費就封頂（1,000 ÷ 3%）。</li><li>登錄有名額：每月 2 萬人、每季 6 萬人，額滿就沒有。</li><li>⚠️ <strong>アサダスポーツ 的手套只收現金</strong>（店家 12/1 回覆），這筆刷不了 J 卡；吉川清商店的付款方式不明，到店前請先問。</li><li>回饋<strong>每季入帳</strong>。官方舉例：4–6 月消費，8 月底前後入帳。照這個推算，1–3 月的消費約在 5 月底前後，<strong>這是我的推算，未證實</strong>。</li></ul></div></details>
 <details class="lg-group" open><summary><div class="lg-title">③ Apple Pay 儲值 ICOCA（最高 10%）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">基本 3%＋加碼 7%</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>要把 J 卡<strong>綁在 Apple 錢包</strong>，用 iPhone 8 以上。</li><li><strong>單筆儲值帳單滿 NT$2,000</strong>，加碼 7% 才成立；加碼<strong>每戶上限 NT$200</strong>。</li><li>登錄名額：每月 1 萬人、每季 3 萬人。</li><li>以手冊記帳分頁的匯率 0.21 估算：NT$2,000 約 <strong>¥9,500</strong>；加碼拿滿 NT$200 要儲值約 NT$2,860（約 <strong>¥13,600</strong>）。匯率會變，請以當天帳單為準。</li><li>⚠️ 手冊先前寫「儲值 ¥5,000–6,000」，這樣<strong>不到 NT$2,000</strong>，拿不到加碼。我已在票券分頁和檢查清單改掉。</li><li>ICOCA 餘額上限為 ¥20,000，單次儲值別超過。</li></ul></div></details>
 <details class="lg-group"><summary><div class="lg-title">④ 不回饋或會被扣回的項目</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">官方列出的排除項目，跟你這趟比較有關的</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li><strong>儲值不算一般消費</strong>：不會拿到「實體加碼 3%」。</li><li>官方排除清單有「便利商店（含行動支付）」。我<strong>無法確認是否包含日本的便利商店</strong>，請不要預設日本超商有回饋。</li><li>分期、現金預借、稅費、保險費等也不回饋。</li><li><strong>退款會扣回已得回饋</strong>。官方沒寫退稅款退回信用卡時是否也會扣，<strong>請把退稅退到這張卡以前先留意帳單</strong>。</li><li>回饋金額<strong>無條件捨去到整數元</strong>；J Cash／LINE POINTS 依申辦時的選擇，LINE POINTS 最後一次累積後 180 天到期。</li></ul></div></details>
 <details class="lg-group"><summary><div class="lg-title">⑤ 手續費（未查證）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">官方頁面沒寫費率</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>官方只說「其他海外一般消費」是指系統會收國外交易手續費的交易，<strong>沒寫費率</strong>，另有手續費公告。</li><li>我沒有查到可靠的數字，所以<strong>手冊不列</strong>。要精算請看富邦手續費公告。</li><li>刷卡時如果店家問「台幣還是日幣」，<strong>選日幣</strong>，避免被店家換匯加價（DCC）。這是一般常識，不是官方頁面寫的。</li></ul></div></details>
@@ -1997,11 +2597,94 @@
     </div>
   </div>
 
+  <!-- Fullscreen Zoomable Route Map Modal -->
+  <div id="mapZoomModal" class="modal-backdrop" onclick="closeMapZoom(event)">
+    <div class="modal-box modal-box-wide" role="dialog" aria-modal="true" aria-labelledby="mapZoomTitle" onclick="event.stopPropagation()">
+      <div class="flex-between">
+        <span id="mapZoomTitle" class="badge badge-accent">🗺️ 地理方位動線簡圖</span>
+        <div class="controls-row">
+          <button type="button" onclick="stepMapZoom(-25)" class="btn btn-outline btn-sm" aria-label="縮小地圖">➖ 縮小</button>
+          <button type="button" id="mapZoomPctBtn" onclick="resetMapZoom()" class="btn btn-outline btn-sm" title="重設縮放">100%</button>
+          <button type="button" onclick="stepMapZoom(25)" class="btn btn-outline btn-sm" aria-label="放大地圖">➕ 放大</button>
+          <button type="button" onclick="closeMapZoom()" class="btn btn-primary btn-sm">✕ 關閉</button>
+        </div>
+      </div>
+      <div class="text-muted" style="font-size:0.78rem;">💡 提示：點擊「駅名標車站」可直接開時刻表，點擊「景點／飯店名牌」可直接開 Google 地圖；放大後可上下左右滑動檢視。</div>
+      <div id="mapZoomStage" class="map-zoom-stage">
+        <div id="mapZoomInner" class="map-zoom-inner"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick JPY Converter & 2026/11 Tax-Refund Calculator Modal -->
+  <div id="calcModal" class="modal-backdrop" onclick="closeCalcModal(event)">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="calcTitle" onclick="event.stopPropagation()">
+      <div class="flex-between">
+        <span id="calcTitle" class="badge badge-accent">💴 日圓速算＆退稅試算（2026/11 新制）</span>
+        <button type="button" onclick="closeCalcModal()" class="btn btn-outline btn-sm">✕ 關閉</button>
+      </div>
+      <div class="calc-input-wrap">
+        <span style="font-size:1.45rem; font-weight:900; color:var(--accent-primary);">¥</span>
+        <input id="calcJpyInput" type="number" inputmode="decimal" min="0" step="any" placeholder="輸入含稅日圓金額（例：33000）" oninput="updateCalcView()" />
+      </div>
+      <div class="calc-chips">
+        <button type="button" class="btn btn-outline btn-sm" onclick="calcAdd(500)">+¥500</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="calcAdd(1000)">+¥1,000</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="calcAdd(5000)">+¥5,000</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="calcAdd(10000)">+¥10,000</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="calcSet(5500)">退稅門檻 ¥5,500</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="calcSet(33000)">⚾ 工坊參考 ¥33,000</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="calcSet(0)">歸零</button>
+      </div>
+      <div class="flex-between">
+        <div class="seg" role="tablist" aria-label="消費稅率">
+          <button type="button" id="calcTax10" class="on" onclick="setCalcTax(0.10)">一般品 10%（球具・電器）</button>
+          <button type="button" id="calcTax8" onclick="setCalcTax(0.08)">食品飲料 8%</button>
+        </div>
+        <span id="calcRateLabel" class="text-muted" style="font-size:0.78rem; font-weight:700;"></span>
+      </div>
+      <div id="calcOutput" class="stack-sm"></div>
+      <div class="flex-between">
+        <button type="button" onclick="calcToLedger()" class="btn btn-primary">💰 一鍵帶入記帳</button>
+        <button type="button" onclick="closeCalcModal(); switchTab('taxrefund');" class="btn btn-outline btn-sm">📖 看機場退稅步驟 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Handbook Quick Search Modal -->
+  <div id="searchModal" class="modal-backdrop" onclick="closeSearchModal(event)">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="searchTitle" onclick="event.stopPropagation()">
+      <div class="flex-between">
+        <span id="searchTitle" class="badge badge-accent">🔍 全手冊快速搜尋（行程・車站・球具・美食・日文・退稅）</span>
+        <button type="button" onclick="closeSearchModal()" class="btn btn-outline btn-sm">✕ 關閉</button>
+      </div>
+      <input id="globalSearchInput" class="search-input-box" type="search" placeholder="輸入關鍵字，例：但馬、退稅、牛肉、Spotaka、刷卡、アサダ…" oninput="runGlobalSearch()" autocomplete="off" />
+      <div class="calc-chips" id="searchQuickChips">
+        <button type="button" class="btn btn-outline btn-sm" onclick="searchQuick('退稅')">💴 退稅</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="searchQuick('牛肉')">🚫 牛肉日文</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="searchQuick('但馬')">🚉 但馬／三宅町</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="searchQuick('Spotaka')">⚾ Spotaka</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="searchQuick('アサダ')">🧤 アサダ</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="searchQuick('周遊卡')">🎫 周遊卡</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="searchQuick('刷卡')">💳 刷卡／J卡</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="searchQuick('関西空港')">✈️ 關西機場</button>
+      </div>
+      <div id="globalSearchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Floating Quick Utility Dock -->
+  <div class="fab-dock" aria-label="快捷工具">
+    <button type="button" id="fabTopBtn" class="fab-btn fab-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="回到頂部" aria-label="回到頂部">⬆️</button>
+    <button type="button" class="fab-btn" onclick="openSearchModal()" title="全手冊快速搜尋（快捷鍵 /）" aria-label="全手冊快速搜尋">🔍 搜尋</button>
+    <button type="button" class="fab-btn fab-primary" onclick="openCalcModal()" title="日圓速算與退稅試算" aria-label="日圓速算與退稅試算">💴 換算</button>
+  </div>
+
   <!-- Toast -->
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・6 款主題・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v48（2026/12/09）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・6 款主題・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v54（2026/12/10）
   </footer>
 
   <script>
@@ -2022,7 +2705,7 @@
     }
 
     function refreshTTLinks() {
-      document.querySelectorAll('a[data-tt-q]').forEach(a => { a.href = yahooTimetableUrl(a.dataset.ttQ); });
+      document.querySelectorAll('a[data-tt-q]').forEach(a => { a.setAttribute('href', yahooTimetableUrl(a.dataset.ttQ)); });
     }
     function paintTTButtons() {
       document.querySelectorAll('.tt-btn').forEach(b => {
@@ -2038,10 +2721,10 @@
       refreshTTLinks();
       showToast(m === 'yahoo' ? '時刻表來源：Yahoo!路線情報' : '時刻表來源：Google 搜尋');
     }
-    // 點擊當下才計算連結，確保切換來源後立即生效
+    // 點擊當下才計算連結，確保切換來源後立即生效（同時支援 HTML 與 SVG <a>）
     document.addEventListener('click', function (e) {
       const a = e.target.closest && e.target.closest('a[data-tt-q]');
-      if (a) a.href = yahooTimetableUrl(a.dataset.ttQ);
+      if (a) a.setAttribute('href', yahooTimetableUrl(a.dataset.ttQ));
     }, true);
 
     // ==================== 大阪 Metro 路線顏色與站號 ====================
@@ -2177,7 +2860,7 @@
       html.classList.add(themeClass);
       try { localStorage.setItem('jp2027_theme', themeClass); } catch (e) {}
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = ({ 'theme-leather': '#EEF1E9', 'theme-indigo': '#F6F8FB', 'theme-dark': '#12161F', 'theme-transit': '#F5FBF8', 'theme-matsuri': '#FFEFB3', 'theme-tactical': '#13294B' })[themeClass] || '#EEF1E9';
+      if (meta) meta.content = ({ 'theme-leather': '#FDF6F7', 'theme-indigo': '#13264A', 'theme-dark': '#12161F', 'theme-transit': '#261E1B', 'theme-matsuri': '#FFEFB3', 'theme-tactical': '#13294B' })[themeClass] || '#FDF6F7';
 
       document.querySelectorAll('.theme-btn').forEach(btn => {
         const active = btn.dataset.theme === themeClass;
@@ -2280,9 +2963,9 @@
         area: '奈良縣・磯城郡三宅町（日本手套聖地）',
         stationHtml: `近鐵田原本線 ${st('但馬駅', 'たじま', '但馬')}（由 ${st('新王寺駅', 'しんおうじ', '新王寺')} 搭乘）步行可達`,
         address: '奈良縣磯城郡三宅町上但馬 166-1｜TEL 0745-56-6530／080-7474-9468',
-        hours: '約 08:00–18:00（個人工坊，<strong>一定要先約時間</strong>）',
-        closed: '依預約（Day 4 為週二平日）',
-        highlights: '三宅町手套產業已有百年歷史，這裡是職人淺田恒夫的<strong>訂製手套工坊</strong>：會量手形、依你的需求做手套，皮革偏厚、耐用。官方參考價：硬式訂製 ¥33,000 起。⚠️ 這是工坊不是一般店面，現場不一定有現貨，訂製要等製作期，請先問清楚能否寄到台灣。預約可打電話，或在 X（@asada_sports）私訊，日文訊息範本在「🗣️ 球具店日文」分頁第 ⑦ 張。',
+        hours: '平日整天營業（店家 12/1 回覆）；週末與假日不定休',
+        closed: '週末、國定假日不定休（Day 4 為週二平日，有營業）',
+        highlights: '三宅町手套產業已有百年歷史，這裡是職人淺田恒夫的<strong>訂製手套工坊</strong>：會量手形、依你的需求做手套，皮革偏厚、耐用。官方參考價：硬式訂製 ¥33,000 起。✅ <strong>店家 12/1 私訊回覆</strong>：工廠自己製造也販售，<strong>可參觀也可購買</strong>；平日整天營業，<strong>到訪前請在出發前聯絡</strong>（他們有時在工廠作業）；庫存不多，備有<strong>特價品（セール品）</strong>給急著要買的人，種類與有無依當時而定，<strong>特價品完成時會發 SNS</strong>，出發前請去看；<strong>手套、手套類付款只收現金</strong>。⚠️ 訂製要等製作期，請先問清楚能否寄到台灣。日文訊息範本在「🗣️ 球具店日文」分頁第 ⑦ 張與其後的補充。',
         q: 'Asada Sports Miyake Nara'
       },
       {
@@ -2293,8 +2976,8 @@
         stationHtml: `近鐵田原本線 ${st('但馬駅', 'たじま', '但馬')}（由 ${st('新王寺駅', 'しんおうじ', '新王寺')} 搭乘），從車站步行的時間請用 Google Maps 確認`,
         address: '〒636-0214 奈良縣磯城郡三宅町但馬 395-1｜TEL 0745-56-2427',
         hours: '9:00–18:00',
-        closed: '週日、國定假日（Day 4 為週二，有營業）',
-        highlights: '官網主打<strong>手套製造與 OEM 代工</strong>，網站有 Products、Gallery 和聯絡表單；官網消息提過 2023 年 4 月的「オーダーグラブ展示・受注会」，代表有接訂製手套。⚠️ 它看起來是製造商，<strong>不一定有一般店面或現貨，是否接受臨時參觀我沒查到</strong>，請先打電話或用官網表單確認，日文訊息範本在「🗣️ 球具店日文」分頁第 ⑧ 張。',
+        closed: '週日、國定假日（Day 4 為週二，有營業；店家回信表示 1/11–13 都可來訪）',
+        highlights: '✅ <strong>已收到店家回信</strong>：1/11–1/13 任一天都可以來店，<strong>請事前聯絡來店日期與時間</strong>。他們<strong>以接單生產為主</strong>，可購買的庫存有限，<strong>當天可能沒有現貨</strong>。官網主打手套製造與 OEM 代工，也有訂製手套。⚠️ 下一步：回信告知 1/12（二）預計幾點到，日文範本在「🗣️ 球具店日文」分頁第 ⑧ 張後面的「回覆吉川清商店」。',
         q: '吉川清商店 奈良県磯城郡三宅町但馬395-1'
       },
       {
@@ -2398,6 +3081,15 @@
         tip: '按「📋 複製日文」直接貼到 X 私訊（@asada_sports），或電話中照念。出發前 2–3 週先約好；Day 4 的時間可依對方回覆調整。'
       },
       {
+        id: 'jp7b',
+        tag: '⑦ 補充・回覆アサダスポーツ',
+        title: '告知 1/12 到訪時間，並問特價品有沒有內野手用',
+        jp: 'ご返信（へんしん）ありがとうございます。1月12日（火）の午前9時半（くじはん）ごろに工場（こうじょう）へ伺（うかが）いたいと思（おも）います。当日（とうじつ）の朝（あさ）、出発（しゅっぱつ）する前（まえ）にまたご連絡（れんらく）いたします。内野手用（ないやしゅよう）（サード）のセール品（ひん）の在庫（ざいこ）があれば、拝見（はいけん）したいです。お支払（しはら）いは現金（げんきん）で準備（じゅんび）いたします。どうぞよろしくお願（ねが）いいたします。',
+        romaji: 'Go-henshin arigatō gozaimasu. Ichigatsu jūni-nichi (ka) no gozen kuji-han goro ni kōjō e ukagaitai to omoimasu. Tōjitsu no asa, shuppatsu suru mae ni mata go-renraku itashimasu. Naiyashu-yō (sādo) no sēru-hin no zaiko ga areba, haiken shitai desu. Oshiharai wa genkin de junbi itashimasu. Dōzo yoroshiku onegai itashimasu.',
+        zh: '謝謝您的回覆。我想在 1 月 12 日（週二）上午 9 點半左右到工廠拜訪。當天早上出發前我會再聯絡您。如果有內野手用（三壘）的特價品庫存，希望能看看。付款我會準備現金。麻煩您了。',
+        tip: '9:30 是依行程表（約 08:30 從飯店出發、車程約 1 小時）暫定的時間，請依實際班次調整。出發前一天先看 @asada_sports 的 SNS，確認有沒有新的特價品。'
+      },
+      {
         id: 'jp8',
         tag: '⑧ 詢問吉川清商店（電話或官網表單用）',
         title: '詢問能否參觀工坊或店面，並聽訂製手套說明',
@@ -2405,6 +3097,15 @@
         romaji: 'Hajimemashite. Taiwan kara ryokō ni kite iru mono desu. Ichigatsu jūni-nichi (ka) no gozenchū ni, gurabu no kōbō mata wa tenpo o kengaku sasete itadaku koto wa kanō deshō ka? Ōdā gurabu ni tsuite mo, sukoshi o-hanashi o ukagaeru to ureshii desu. Gotsugō no yoi jikan o okikase kudasai.',
         zh: '您好，我是從台灣來旅行的人。請問 1 月 12 日（週二）上午，能否參觀貴公司的手套工坊或店面？也想聽聽訂製手套的相關說明。請告訴我方便的時間。',
         tip: '電話 0745-56-2427（9:00–18:00，週日與國定假日休），或用官網的「メールでのお問い合わせ」表單貼上日文。出發前 2–3 週先問，確認是否接受參觀。'
+      },
+      {
+        id: 'jp8b',
+        tag: '⑧ 補充・回覆吉川清商店',
+        title: '回信告知來店日期時間，並問有沒有三壘手手套現貨',
+        jp: 'ご返信（へんしん）ありがとうございます。台湾（たいわん）から参（まい）ります者（もの）です。1月12日（火）の午前11時（じゅういちじ）ごろにお伺（うかが）いしたいと思（おも）います。ご都合（つごう）はいかがでしょうか？サード用（よう）のグラブの在庫（ざいこ）があれば、拝見（はいけん）できればうれしいです。当日（とうじつ）は在庫（ざいこ）がない場合（ばあい）もあると承知（しょうち）しております。どうぞよろしくお願（ねが）いいたします。',
+        romaji: 'Go-henshin arigatō gozaimasu. Taiwan kara mairimasu mono desu. Ichigatsu jūni-nichi (ka) no gozen jūichi-ji goro ni o-ukagai shitai to omoimasu. Go-tsugō wa ikaga deshō ka? Sādo-yō no gurabu no zaiko ga areba, haiken dekireba ureshii desu. Tōjitsu wa zaiko ga nai baai mo aru to shōchi shite orimasu. Dōzo yoroshiku onegai itashimasu.',
+        zh: '謝謝您的回信。我是從台灣來的人，想在 1 月 12 日（週二）上午 11 點左右拜訪。請問方便嗎？如果有三壘手用手套的庫存，希望能看看。我明白當天也可能沒有庫存。麻煩您了。',
+        tip: '發信到 info@yk-baseballglove.jp（店家回信簽名檔上的信箱），或直接回覆那封信。11:00 是行程表暫定時間，若アサダスポーツ的預約時間不同請改。出發前 1–2 天可再確認一次。'
       },
       {
         id: 'jp9',
@@ -2593,13 +3294,13 @@
         ],
         map: {
           nodes: [
-            { id: 'kix', x: 100, y: 315, type: 'station', label: '関西空港駅', kana: 'CI152 抵達 ✈️' },
-            { id: 'tengachaya', x: 265, y: 270, type: 'station', label: '天下茶屋駅', kana: 'てんがちゃや' },
-            { id: 'ebisu', x: 430, y: 225, type: 'station', label: '恵美須町駅', kana: 'えびすちょう' },
-            { id: 'hotel', x: 385, y: 90, type: 'hotel', label: '東橫 INN 大阪本町 2', kana: '堺筋本町駅' },
-            { id: 'spotaka', x: 660, y: 320, type: 'spot', label: 'スポタカ ベースボール', kana: 'なんばエキカン新址' },
-            { id: 'shinsaibashi', x: 720, y: 135, type: 'spot', label: '道頓堀・心斎橋', kana: '跑跑人散步' },
-            { id: 'namba', x: 560, y: 60, type: 'station', label: 'なんば駅', kana: '回飯店從這搭' }
+            { id: 'kix', x: 118, y: 318, type: 'station', label: '関西空港駅', kana: 'CI152 抵達 ✈️' },
+            { id: 'tengachaya', x: 280, y: 272, type: 'station', label: '天下茶屋駅', kana: 'てんがちゃや' },
+            { id: 'ebisu', x: 445, y: 225, type: 'station', label: '恵美須町駅', kana: 'えびすちょう' },
+            { id: 'hotel', x: 395, y: 92, type: 'hotel', label: '東橫 INN 大阪本町 2', kana: '堺筋本町駅' },
+            { id: 'spotaka', x: 675, y: 320, type: 'spot', label: 'スポタカ ベースボール', kana: 'なんばエキカン新址' },
+            { id: 'shinsaibashi', x: 735, y: 138, type: 'spot', label: '道頓堀・心斎橋', kana: '跑跑人散步' },
+            { id: 'namba', x: 575, y: 60, type: 'station', label: 'なんば駅', kana: '回飯店從這搭' }
           ],
           edges: [
             { from: 'kix', to: 'tengachaya', label: '南海電鐵 30分', mode: 'rail' },
@@ -2837,12 +3538,12 @@
         ],
         map: {
           nodes: [
-            { id: 'hotel', x: 115, y: 330, type: 'hotel', label: '堺筋本町 / 北浜駅', kana: '京阪本線出發' },
-            { id: 'inari', x: 380, y: 300, type: 'spot', label: '伏見稲荷駅・大社', kana: '千本鳥居' },
-            { id: 'kgojo', x: 535, y: 318, type: 'station', label: '清水五条駅', kana: 'KH38' },
-            { id: 'kiyomizu', x: 650, y: 190, type: 'spot', label: '清水寺・二三年坂', kana: '石板坡道散步' },
-            { id: 'gion', x: 560, y: 55, type: 'spot', label: '祇園四条駅・錦市場', kana: '花見小路・返大阪' },
-            { id: 'best9', x: 215, y: 95, type: 'spot', label: 'BEST 9（加碼）', kana: '西大路御池站旁' }
+            { id: 'hotel', x: 132, y: 332, type: 'hotel', label: '堺筋本町 / 北浜駅', kana: '京阪本線出發' },
+            { id: 'inari', x: 390, y: 300, type: 'spot', label: '伏見稲荷駅・大社', kana: '千本鳥居' },
+            { id: 'kgojo', x: 550, y: 318, type: 'station', label: '清水五条駅', kana: 'KH38' },
+            { id: 'kiyomizu', x: 675, y: 188, type: 'spot', label: '清水寺・二三年坂', kana: '石板坡道散步' },
+            { id: 'gion', x: 575, y: 58, type: 'spot', label: '祇園四条駅・錦市場', kana: '花見小路・返大阪' },
+            { id: 'best9', x: 220, y: 96, type: 'spot', label: 'BEST 9（加碼）', kana: '西大路御池站旁' }
           ],
           edges: [
             { from: 'hotel', to: 'inari', label: '京阪準急 45分', mode: 'rail' },
@@ -2941,7 +3642,7 @@
         ticketTag: 'IC卡 單程扣款',
         scheduleType: 'weekday',
         scheduleNote: '週二適用「平日時刻表」。去程採 Google Maps 建議路線：堺筋線 ➔ 步行轉 JR（大阪環狀線／大和路線）➔ 王寺 ➔ 近鐵田原本線，實查約 56 分、¥950。⚠️ 田原本線班次不密，出發前請點下方「新王寺」「但馬」時刻表確認班次！',
-        summary: '上午前往日本棒球手套聖地「奈良縣磯城郡三宅町」拜訪職人手套工坊 アサダスポーツ（須預約），順路看手套製造商吉川清商店（是否接受參觀須先確認），中午轉往近鐵奈良（先寄放戰利品防鹿誤食），下午漫步奈良公園與東大寺大佛殿，傍晚搭近鐵奈良線返回難波／堺筋本町。⚠️ 今天是週二，志津香、麺闘庵都公休，午餐請改吃下方推薦。',
+        summary: '上午前往日本棒球手套聖地「奈良縣磯城郡三宅町」拜訪職人手套工坊 アサダスポーツ（平日整天營業，出發前先聯絡；手套只收現金），順路看手套製造商吉川清商店（店家已回信同意 1/11–13 來訪，須事先告知日期與時間；以接單生產為主，現貨有限），中午轉往近鐵奈良（先寄放戰利品防鹿誤食），下午漫步奈良公園與東大寺大佛殿，傍晚搭近鐵奈良線返回難波／堺筋本町。⚠️ 今天是週二，志津香、麺闘庵都公休，午餐請改吃下方推薦。',
         stations: [
           { name: '堺筋本町', kana: '堺筋線出發' },
           { name: '動物園前', kana: '堺筋線轉JR・步行轉乘' },
@@ -2955,12 +3656,12 @@
         ],
         map: {
           nodes: [
-            { id: 'hotel', x: 110, y: 60, type: 'hotel', label: '堺筋本町駅', kana: '堺筋線出發' },
-            { id: 'shin', x: 300, y: 235, type: 'station', label: '新今宮駅（JR）', kana: '動物園前步行轉乘' },
-            { id: 'oji', x: 530, y: 215, type: 'station', label: '王寺 ➔ 新王寺', kana: 'おうじ／しんおうじ' },
-            { id: 'asada', x: 470, y: 340, type: 'spot', label: '但馬駅・アサダスポーツ', kana: '三宅町職人手套工坊' },
-            { id: 'yoshi', x: 650, y: 310, type: 'spot', label: '吉川清商店', kana: '同在三宅町・先電話確認' },
-            { id: 'todaiji', x: 730, y: 125, type: 'spot', label: '奈良・東大寺', kana: '奈良公園・大佛殿' }
+            { id: 'hotel', x: 128, y: 65, type: 'hotel', label: '堺筋本町駅', kana: '堺筋線出發' },
+            { id: 'shin', x: 305, y: 235, type: 'station', label: '新今宮駅（JR）', kana: '動物園前步行轉乘' },
+            { id: 'oji', x: 535, y: 215, type: 'station', label: '王寺 ➔ 新王寺', kana: 'おうじ／しんおうじ' },
+            { id: 'asada', x: 470, y: 342, type: 'spot', label: '但馬駅・アサダスポーツ', kana: '三宅町職人手套工坊' },
+            { id: 'yoshi', x: 670, y: 312, type: 'spot', label: '吉川清商店', kana: '同在三宅町・先電話確認' },
+            { id: 'todaiji', x: 745, y: 128, type: 'spot', label: '奈良・東大寺', kana: '奈良公園・大佛殿' }
           ],
           edges: [
             { from: 'hotel', to: 'shin', label: '堺筋線＋步行 6分', mode: 'rail' },
@@ -2980,7 +3681,7 @@
               ② 出站後<b>步行約 6 分鐘</b>，走到 JR 的 ${st('新今宮駅', 'しんいまみや', '新今宮')}（這 6 分鐘是兩個車站之間的轉乘步行，不是走去工坊）。<br>
               ③ 在新今宮搭 JR 大阪環狀線／大和路線，往王寺（奈良）方向，到 ${st('王寺駅', 'おうじ', '王寺')} 下車。<br>
               ④ 出王寺站步行約 2 分鐘到 ${st('新王寺駅', 'しんおうじ', '新王寺')}，轉搭近鐵田原本線到 ${st('但馬駅', 'たじま', '但馬')}（出站後走到工坊的時間請用 Google Maps 實測為準）。<br>
-              班次不密，建議預留 15 分鐘轉乘緩衝。⚠️ <strong>必須預約：</strong>這是個人訂製工坊，不是一般店面，出發前 2–3 週用電話或 X 私訊約好時間（日文範本在「🗣️ 球具店日文」第 ⑦ 張），抵達時間再依對方回覆調整。`,
+              班次不密，建議預留 15 分鐘轉乘緩衝。✅ <strong>店家 12/1 回覆</strong>：工廠可參觀也可購買；平日整天營業（1/12 週二有營業），<strong>到訪前請先聯絡</strong>；庫存不多，有特價品，是否有內野手用要看當時，特價品完成時會發 SNS；<strong>手套只收現金</strong>，請備足日幣。日文範本在「🗣️ 球具店日文」第 ⑦ 張與其後的補充。`,
             maps: [
               { label: '堺筋本町 ➔ 但馬駅（Google Maps 路線）', q: 'Tajima Station Nara' },
               { label: 'アサダスポーツ', q: 'Asada Sports Miyake Nara' }
@@ -2988,8 +3689,8 @@
           },
           {
             time: '11:00 – 11:45',
-            title: '順路拜訪三宅町手套製造商「吉川清商店」（先確認能否參觀）',
-            desc: `地址：奈良縣磯城郡三宅町但馬 395-1，營業 9:00–18:00，週日與國定假日公休，Day 4 週二有營業。官網主打手套製造與 OEM，也有訂製手套的受注紀錄，但<strong>是否接受臨時參觀、現場有沒有現貨我沒查到</strong>。出發前請打電話（TEL 0745-56-2427）或用官網聯絡表單確認，日文訊息範本在「🗣️ 球具店日文」第 ⑧ 張。與 アサダスポーツ 之間的步行距離請用 Google Maps 實測；若對方不接待，這段時間可留給アサダスポーツ。`,
+            title: '順路拜訪三宅町手套製造商「吉川清商店」（店家已同意來訪，須告知時間）',
+            desc: `地址：奈良縣磯城郡三宅町但馬 395-1，營業 9:00–18:00，週日與國定假日公休，Day 4 週二有營業。官網主打手套製造與 OEM，也有訂製手套的受注紀錄，<strong>店家已回信</strong>：1/11–1/13 任一天都可以來店，<strong>請事前聯絡來店日期與時間</strong>；他們以接單生產為主，<strong>庫存有限，當天可能沒有現貨</strong>。請回信告知 1/12（二）約 11:00 到（日文範本在「🗣️ 球具店日文」分頁「回覆吉川清商店」）。與 アサダスポーツ 之間的步行距離請用 Google Maps 實測；若時間延誤，這段可縮短或改時間。`,
             maps: [{ label: '吉川清商店', q: '吉川清商店 奈良県磯城郡三宅町但馬395-1' }]
           },
           {
@@ -3067,10 +3768,10 @@
         ],
         map: {
           nodes: [
-            { id: 'hotel', x: 165, y: 110, type: 'hotel', label: '東橫 INN 大阪本町 2', kana: '堺筋本町駅' },
-            { id: 'kuromon', x: 475, y: 130, type: 'spot', label: '難波・心齋橋・黑門市場', kana: '最後補貨（⚠️Spotaka週三休）' },
-            { id: 'tengachaya', x: 350, y: 270, type: 'station', label: '天下茶屋駅', kana: '堺筋線直轉南海電鐵' },
-            { id: 'kix', x: 700, y: 310, type: 'station', label: '関西空港駅', kana: 'CI153 返程桃園 ✈️' }
+            { id: 'hotel', x: 405, y: 92, type: 'hotel', label: '東橫 INN 大阪本町 2', kana: '堺筋本町駅' },
+            { id: 'kuromon', x: 675, y: 155, type: 'spot', label: '難波・心齋橋・黑門市場', kana: '最後補貨（⚠️Spotaka週三休）' },
+            { id: 'tengachaya', x: 345, y: 252, type: 'station', label: '天下茶屋駅', kana: '堺筋線直轉南海電鐵' },
+            { id: 'kix', x: 145, y: 325, type: 'station', label: '関西空港駅', kana: 'CI153 返程桃園 ✈️' }
           ],
           edges: [
             { from: 'hotel', to: 'kuromon', label: '地鐵 5–8分', mode: 'rail' },
@@ -3156,8 +3857,8 @@
     // ==================== RESERVATION STATUS (查證於 2026/12) ====================
     // lv: must 必須預約｜warn 注意事項｜closed 當天公休｜no 不需預約
     const RESERVE = [
-      { q: 'Asada Sports Miyake Nara', day: 4, name: 'アサダスポーツ（三宅町工坊）', lv: 'must', t: '必須預約。個人訂製工坊，不是一般店面。電話 0745-56-6530／080-7474-9468，或 X（@asada_sports）私訊。' },
-      { q: '吉川清商店 奈良県磯城郡三宅町但馬395-1', day: 4, name: '吉川清商店（三宅町手套製造商）', lv: 'warn', t: '是否接受臨時參觀未確認，請先打電話 0745-56-2427 或用官網表單。營業 9:00–18:00，週日、國定假日公休。' },
+      { q: 'Asada Sports Miyake Nara', day: 4, name: 'アサダスポーツ（三宅町工坊）', lv: 'must', t: '店家已回覆：可參觀也可購買，平日整天營業，到訪前先聯絡；有特價品但種類不一定；手套只收現金。電話 0745-56-6530／080-7474-9468，或 @asada_sports 私訊。' },
+      { q: '吉川清商店 奈良県磯城郡三宅町但馬395-1', day: 4, name: '吉川清商店（三宅町手套製造商）', lv: 'warn', t: '店家已回信：1/11–13 都可來，須事前告知日期與時間；以接單生產為主，現貨有限，當天可能沒有。電話 0745-56-2427，9:00–18:00，週日、國定假日公休。' },
       { q: 'Osaka Port Santa Maria Cruise', day: 2, name: '帆船聖瑪利亞號（天保山）', lv: 'warn', t: '冬季休航風險：官方資料顯示 2027/1/12 起休航，1/10 理論上有開，出發前請確認（電話 06-6942-5511）。週日約 11:00–17:00 每小時整點出航，天氣不佳可能停駛。' },
       { q: 'Tempozan Giant Ferris Wheel', day: 2, name: '天保山大摩天輪', lv: 'no', t: '不需預約，出示周遊卡。營運時間請現場確認。' },
       { q: 'Umeda Sky Building', day: 2, name: '梅田藍天大廈 空中庭園', lv: 'warn', t: '不需預約，但周遊卡免費只限 15:00 前入場。' },
@@ -3384,7 +4085,7 @@
           { id: 'fin_card', text: '富邦 J 卡（確認開通海外刷卡與感應支付功能；設定富邦帳戶自動扣繳或電子帳單，日本消費回饋才是 3% 不是 0.5%）＋ 備用實體信用卡' },
           { id: 'fin_jcard_promo', text: '出發前上富邦官網查並登錄 2027 年第一季「J 卡日本交通卡回饋」（Apple Pay 儲值 ICOCA 單筆滿 NT$2,000，每季限量、需登錄）' },
           { id: 'fin_icoca', text: 'iPhone 錢包新增「交通卡－日本 ICOCA」，用 J 卡單筆儲值約 ¥9,500 以上（帳單滿 NT$2,000 才有加碼；JR、京阪、南海都能用；J 卡感應只當備用，限地鐵與近鐵，見票券分頁對照表）' },
-          { id: 'fin_cash', text: '日幣現金（含小額 ¥1,000 紙鈔與硬幣，供三宅町工坊、寺廟門票及寄物櫃使用）' },
+          { id: 'fin_cash', text: '日幣現金（含小額 ¥1,000 紙鈔與硬幣，供三宅町工坊、寺廟門票及寄物櫃使用；アサダスポーツ 手套只收現金，請依預算備足）' },
           { id: 'fin_ins', text: '海外旅平險＋不便險投保完成（保單電子檔存手機離線檢視），並把保險公司與信用卡掛失電話填進「🆘 緊急」分頁' },
           { id: 'tax_new', text: '了解 2026/11 退稅新制：結帳先付含稅價→收據 QR Code 到 J-TaxRefund 登記退款→出境時託運前先給海關確認（刷卡額度多留約 10%）' }
         ]
@@ -3403,8 +4104,8 @@
       {
         category: '⚾ 球具巡禮準備',
         items: [
-          { id: 'res_asada', text: '⚠️ 出發前 2–3 週預約「アサダスポーツ」1/12（二）上午的參觀時段（TEL 0745-56-6530 或 X @asada_sports 私訊，日文範本在日文分頁第 ⑦ 張）' },
-          { id: 'res_yoshikawa', text: '出發前 2–3 週詢問「吉川清商店」（三宅町）1/12（二）能否參觀（TEL 0745-56-2427，9:00–18:00，週日、國定假日休；或官網表單，日文範本在日文分頁第 ⑧ 張）' },
+          { id: 'res_asada', text: '聯絡「アサダスポーツ」告知 1/12（二）預計到訪時間（店家已回覆：平日整天營業、可參觀可購買、手套只收現金；出發前看他們的 SNS 有沒有特價品；日文範本在日文分頁第 ⑦ 張之後）' },
+          { id: 'res_yoshikawa', text: '回信給「吉川清商店」（三宅町）告知 1/12（二）預計到店時間（店家已回信：1/11–13 都可來，須事前聯絡日期與時間；接單生產為主，現貨有限。TEL 0745-56-2427；日文範本在日文分頁「回覆吉川清商店」）' },
           { id: 'glove_hours', text: '出發前 1 週內，確認「スポタカ ベースボール」「球児先生」1 月營業時間（球児先生不接受電話查詢，用 LINE／Email）' },
           { id: 'glove_notes', text: '備好手套挑選筆記（壘球三壘手／內野手用、十字檔或小久保球檔、大阪／關西工房系品牌）' },
           { id: 'glove_voice', text: '測試「🗣️ 球具店日文」分頁的 ja-JP 語音發音與大字展示功能，確保手機媒體音量正常' }
@@ -3789,7 +4490,7 @@
       }).join('');
     }
 
-    // ==================== SVG ROUTE MAP GENERATOR ====================
+    // ==================== SVG ROUTE MAP GENERATOR (ILLUSTRATED JAPANESE CARTOGRAPHY) ====================
     // ---- 路線圖排版：自動避開重疊 ----
     // 估算文字寬度（中日文與 emoji 約 1 字寬，英數約 0.6 字寬）
     function svgTextW(str, size) {
@@ -3797,14 +4498,14 @@
       for (const ch of String(str)) w += (ch.codePointAt(0) > 0x2E7F ? 1 : 0.6) * size;
       return w;
     }
-    // 每個節點實際佔用的範圍（車站＝藍框；景點／飯店＝圓點＋下方名牌）
+    // 每個節點實際佔用的範圍（車站＝駅名標卡片；景點／飯店＝雙環標記＋下方浮動名牌）
     function svgNodeGeom(n) {
       if (n.type === 'station') {
-        const w = Math.max(120, svgTextW('🚉 ' + n.label, 13.5), svgTextW(n.kana, 11)) + 28;
-        return { w, box: { x: n.x - w / 2, y: n.y - 21, w, h: 42 } };
+        const w = Math.max(138, svgTextW('🚉 ' + n.label, 13), svgTextW(n.kana + ' 🕒', 10.5)) + 30;
+        return { w, box: { x: n.x - w / 2, y: n.y - 24, w, h: 48 } };
       }
-      const w = Math.max(120, svgTextW(n.label, 13), svgTextW(n.kana, 11)) + 24;
-      return { w, box: { x: n.x - w / 2, y: n.y - 17, w, h: 75 } };
+      const w = Math.max(134, svgTextW(n.label, 12.8), svgTextW(n.kana + ' ↗', 10.5)) + 30;
+      return { w, box: { x: n.x - w / 2, y: n.y - 20, w, h: 86 } };
     }
     const qPt = (p0, p1, p2, t) => { const u = 1 - t; return { x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x, y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y }; };
     const qTan = (p0, p1, p2, t) => ({ x: 2 * (1 - t) * (p1.x - p0.x) + 2 * t * (p2.x - p1.x), y: 2 * (1 - t) * (p1.y - p0.y) + 2 * t * (p2.y - p1.y) });
@@ -3812,24 +4513,166 @@
     // 線頭線尾用：景點／飯店只算圓點與名牌本身，線才會貼著圓點收尾
     function inNodeShape(p, n, g, pad) {
       if (n.type === 'station') return inBox(p, g.box, pad);
-      if (Math.hypot(p.x - n.x, p.y - n.y) <= 15 + pad) return true;
-      return inBox(p, { x: n.x - g.w / 2, y: n.y + 20, w: g.w, h: 38 }, pad);
+      if (Math.hypot(p.x - n.x, p.y - n.y) <= 17 + pad) return true;
+      return inBox(p, { x: n.x - g.w / 2, y: n.y + 21, w: g.w, h: 44 }, pad);
     }
     const overlapArea = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
 
-    function buildSvgMap(dayObj) {
+    function routeColorOf(e) {
+      if (e.mode !== 'rail') return 'var(--svg-walk)';
+      const m = metroColorOfLabel(e.label);
+      if (m) return m;
+      if (/南海/.test(e.label)) return '#0B66B2';
+      if (/京阪/.test(e.label)) return '#2D5A88';
+      if (/近鐵|近鉄/.test(e.label)) return '#B5322C';
+      if (/阪急/.test(e.label)) return '#6B2C2F';
+      if (/JR|大和路/.test(e.label)) return '#009944';
+      return 'var(--accent-primary)';
+    }
+
+    // 依每天實際地理區域繪製專屬日式旅遊手繪風底圖（海岸線、河川、遠山層巒與地標剪影）
+    function buildMapBackdrop(day, W, minY, maxY, pfx) {
+      const H = maxY - minY;
+      const midY = minY + H * 0.5;
+      // 柔和的經緯虛線網格（保留留白感）
+      let gridSvg = `<g opacity="0.55">`;
+      for (let x = 70; x < W - 30; x += 70) {
+        gridSvg += `<line x1="${x}" y1="${minY + 14}" x2="${x}" y2="${maxY - 14}" stroke="var(--svg-grid)" stroke-width="0.8" stroke-dasharray="2 6"/>`;
+      }
+      for (let y = Math.ceil((minY + 24) / 60) * 60; y < maxY - 14; y += 60) {
+        gridSvg += `<line x1="14" y1="${y}" x2="${W - 14}" y2="${y}" stroke="var(--svg-grid)" stroke-width="0.8" stroke-dasharray="2 6"/>`;
+      }
+      gridSvg += `</g>`;
+
+      // 精緻海浪紋生成器
+      const makeWaves = (pts) => pts.map(([wx, wy, sc]) =>
+        `<path d="M ${wx} ${wy} q ${8 * sc} ${-5 * sc} ${16 * sc} 0 t ${16 * sc} 0 t ${16 * sc} 0" fill="none" stroke="var(--station-border)" stroke-opacity="0.26" stroke-width="1.4" stroke-linecap="round"/>`
+      ).join('');
+
+      let geoSvg = '';
+      if (day === 3) {
+        // Day 3：京都古都（鴨川、桂川、東山連峰、五重塔與鳥居剪影）
+        geoSvg = `
+          <!-- 桂川（西側水系） -->
+          <path d="M 110 ${minY} C 120 ${minY + H * 0.35}, 148 ${minY + H * 0.65}, 88 ${maxY}" fill="none" stroke="var(--station-border)" stroke-opacity="0.14" stroke-width="16" stroke-linecap="round"/>
+          <!-- 鴨川（貫穿京都南北的優雅水帶） -->
+          <path d="M 488 ${minY} C 505 ${minY + H * 0.25}, 488 ${minY + H * 0.52}, 472 ${minY + H * 0.72} C 460 ${minY + H * 0.88}, 435 ${maxY - 18}, 410 ${maxY}" fill="none" stroke="var(--station-border)" stroke-opacity="0.18" stroke-width="24" stroke-linecap="round"/>
+          <path d="M 488 ${minY} C 505 ${minY + H * 0.25}, 488 ${minY + H * 0.52}, 472 ${minY + H * 0.72} C 460 ${minY + H * 0.88}, 435 ${maxY - 18}, 410 ${maxY}" fill="none" stroke="var(--station-border)" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="8 10" stroke-linecap="round"/>
+          <text x="462" y="${minY + 34}" font-size="11" font-weight="800" letter-spacing="3" fill="var(--station-border)" fill-opacity="0.58">鴨川</text>
+          <!-- 東山連峰（遠・中・近三層柔和山巒） -->
+          <path d="M ${W - 340} ${maxY} C ${W - 290} ${maxY - 95}, ${W - 210} ${maxY - 115}, ${W - 140} ${maxY - 68} C ${W - 85} ${maxY - 125}, ${W - 30} ${maxY - 95}, ${W} ${maxY - 58} L ${W} ${maxY} Z" fill="url(#${pfx}hillBack)"/>
+          <path d="M ${W - 260} ${maxY} C ${W - 210} ${maxY - 65}, ${W - 145} ${maxY - 82}, ${W - 88} ${maxY - 46} C ${W - 45} ${maxY - 78}, ${W - 12} ${maxY - 52}, ${W} ${maxY - 38} L ${W} ${maxY} Z" fill="url(#${pfx}hillFront)"/>
+          <!-- 東山五重塔＆小鳥居遠景剪影 -->
+          <g transform="translate(${W - 92}, ${maxY - 102})" fill="var(--svg-walk)" fill-opacity="0.22">
+            <rect x="8" y="0" width="2" height="7"/>
+            <polygon points="9,6 2,13 16,13"/>
+            <polygon points="9,12 1,19 17,19"/>
+            <polygon points="9,18 0,25 18,25"/>
+            <polygon points="9,24 -1,31 19,31"/>
+            <rect x="4" y="31" width="10" height="8"/>
+          </g>
+          <g transform="translate(${W - 178}, ${maxY - 68})" stroke="var(--accent-primary)" stroke-opacity="0.26" fill="none" stroke-width="2" stroke-linecap="round">
+            <path d="M 0 3 Q 11 0 22 3"/>
+            <line x1="3" y1="8" x2="19" y2="8"/>
+            <line x1="6" y1="4" x2="5" y2="21"/>
+            <line x1="16" y1="4" x2="17" y2="21"/>
+          </g>
+          <text x="${W - 22}" y="${maxY - 18}" text-anchor="end" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="var(--svg-walk)" fill-opacity="0.72">東山連峰・京都古都</text>
+          <text x="24" y="${minY + 30}" font-size="11" font-weight="700" letter-spacing="2" fill="var(--svg-walk)" fill-opacity="0.5">京都西側 ◀ 西</text>`;
+      } else if (day === 4) {
+        // Day 4：大阪平野 ➔ 越過生駒山脈 ➔ 奈良盆地・若草山
+        geoSvg = `
+          <!-- 西緣大阪灣微光 -->
+          <path d="M 0 ${minY} L 76 ${minY} C 58 ${midY - 40}, 86 ${midY + 60}, 62 ${maxY} L 0 ${maxY} Z" fill="url(#${pfx}seaGrad)"/>
+          ${makeWaves([[14, midY - 25, 0.85], [10, midY + 55, 0.85]])}
+          <!-- 中央偏西：生駒・信貴山脈稜線（分隔大阪與奈良） -->
+          <path d="M 358 ${minY} C 382 ${minY + H * 0.25}, 362 ${minY + H * 0.55}, 396 ${minY + H * 0.8} C 408 ${maxY - 30}, 420 ${maxY - 10}, 435 ${maxY} L 348 ${maxY} C 330 ${minY + H * 0.72}, 346 ${minY + H * 0.35}, 322 ${minY} Z" fill="url(#${pfx}ridgeVert)"/>
+          <text x="368" y="${minY + 34}" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="2.5" fill="var(--hotel-color)" fill-opacity="0.52">生駒山脈</text>
+          <!-- 奈良盆地大和川水帶 -->
+          <path d="M 412 ${maxY - 76} C 495 ${maxY - 102}, 575 ${maxY - 62}, 675 ${maxY - 96} C 745 ${maxY - 118}, 810 ${maxY - 105}, ${W} ${maxY - 120}" fill="none" stroke="var(--station-border)" stroke-opacity="0.16" stroke-width="14" stroke-linecap="round"/>
+          <!-- 東側：若草山・春日山柔和丘陵 -->
+          <path d="M ${W - 255} ${maxY} C ${W - 205} ${maxY - 78}, ${W - 130} ${maxY - 96}, ${W - 68} ${maxY - 54} C ${W - 35} ${maxY - 82}, ${W - 10} ${maxY - 62}, ${W} ${maxY - 46} L ${W} ${maxY} Z" fill="url(#${pfx}hillBack)"/>
+          <path d="M ${W - 190} ${maxY} C ${W - 145} ${maxY - 48}, ${W - 85} ${maxY - 60}, ${W} ${maxY - 30} L ${W} ${maxY} Z" fill="url(#${pfx}hillFront)"/>
+          <!-- 東大寺大佛殿屋簷遠景剪影 -->
+          <g transform="translate(${W - 122}, ${maxY - 84})" fill="var(--svg-walk)" fill-opacity="0.22">
+            <path d="M 4 14 Q 24 2 44 14 L 40 18 L 8 18 Z"/>
+            <path d="M 0 23 Q 24 14 48 23 L 45 27 L 3 27 Z"/>
+            <rect x="8" y="27" width="32" height="9"/>
+          </g>
+          <text x="${W - 22}" y="${maxY - 18}" text-anchor="end" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="var(--svg-walk)" fill-opacity="0.72">奈良盆地・若草山</text>
+          <text x="22" y="${maxY - 18}" font-size="11" font-weight="700" letter-spacing="2" fill="var(--station-border)" fill-opacity="0.58">大阪平野 ◀ 西</text>`;
+      } else if (day === 2) {
+        // Day 2：大阪港灣（天保山摩天輪＆帆船剪影）、淀川、大阪城與生駒山
+        geoSvg = `
+          <!-- 西南大阪灣＆大阪港海岸線 -->
+          <path d="M 0 ${minY} L 185 ${minY} C 165 ${minY + H * 0.28}, 212 ${minY + H * 0.56}, 248 ${minY + H * 0.78} C 266 ${maxY - 24}, 255 ${maxY}, 270 ${maxY} L 0 ${maxY} Z" fill="url(#${pfx}seaGrad)"/>
+          <path d="M 185 ${minY} C 165 ${minY + H * 0.28}, 212 ${minY + H * 0.56}, 248 ${minY + H * 0.78} C 266 ${maxY - 24}, 255 ${maxY}, 270 ${maxY}" fill="none" stroke="var(--station-border)" stroke-opacity="0.28" stroke-width="2"/>
+          <path d="M 171 ${minY} C 151 ${minY + H * 0.28}, 197 ${minY + H * 0.56}, 233 ${minY + H * 0.78} C 250 ${maxY - 24}, 240 ${maxY}, 254 ${maxY}" fill="none" stroke="var(--station-border)" stroke-opacity="0.14" stroke-width="1.4" stroke-dasharray="6 6"/>
+          ${makeWaves([[28, minY + 75, 1], [52, minY + 145, 0.9], [22, minY + 215, 1.05], [38, maxY - 42, 0.95]])}
+          <!-- 迷你摩天輪＆帆船港灣剪影 -->
+          <g transform="translate(56, ${minY + 165})" stroke="var(--station-border)" stroke-opacity="0.25" fill="none" stroke-width="1.5">
+            <circle cx="0" cy="0" r="18"/>
+            <circle cx="0" cy="0" r="5"/>
+            <line x1="-18" y1="0" x2="18" y2="0"/><line x1="0" y1="-18" x2="0" y2="18"/>
+            <line x1="-12" y1="-12" x2="12" y2="12"/><line x1="-12" y1="12" x2="12" y2="-12"/>
+            <path d="M -11 26 L 0 4 L 11 26"/>
+          </g>
+          <!-- 淀川・大川橫貫水系 -->
+          <path d="M 175 ${minY + 128} C 310 ${minY + 106}, 450 ${minY + 148}, 610 ${minY + 102} C 720 ${minY + 72}, 810 ${minY + 55}, ${W} ${minY + 35}" fill="none" stroke="var(--station-border)" stroke-opacity="0.16" stroke-width="16" stroke-linecap="round"/>
+          <!-- 東側生駒山脈＆大阪城天守閣剪影 -->
+          <path d="M ${W - 295} ${maxY} C ${W - 235} ${maxY - 82}, ${W - 155} ${maxY - 102}, ${W - 92} ${maxY - 58} C ${W - 50} ${maxY - 88}, ${W - 15} ${maxY - 62}, ${W} ${maxY - 45} L ${W} ${maxY} Z" fill="url(#${pfx}hillBack)"/>
+          <path d="M ${W - 210} ${maxY} C ${W - 155} ${maxY - 52}, ${W - 88} ${maxY - 64}, ${W} ${maxY - 32} L ${W} ${maxY} Z" fill="url(#${pfx}hillFront)"/>
+          <g transform="translate(${W - 118}, ${maxY - 96})" fill="var(--svg-walk)" fill-opacity="0.22">
+            <polygon points="18,0 10,8 26,8"/>
+            <polygon points="18,7 6,16 30,16"/>
+            <polygon points="18,15 2,25 34,25"/>
+            <path d="M 5 25 L 31 25 L 35 37 L 1 37 Z"/>
+          </g>
+          <text x="24" y="${minY + 32}" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="var(--station-border)" fill-opacity="0.65">大阪灣・天保山港</text>
+          <text x="${W - 22}" y="${maxY - 18}" text-anchor="end" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="var(--svg-walk)" fill-opacity="0.72">東 ▶ 大阪城・生駒山</text>`;
+      } else {
+        // Day 1 & Day 5：大阪灣、關西空港人工島＋聯絡橋、大阪市區水系與生駒山脈
+        geoSvg = `
+          <!-- 西南大阪灣曲折海岸線 -->
+          <path d="M 0 ${minY} L 148 ${minY} C 132 ${minY + H * 0.25}, 182 ${minY + H * 0.52}, 228 ${minY + H * 0.74} C 258 ${maxY - 32}, 248 ${maxY - 8}, 276 ${maxY} L 0 ${maxY} Z" fill="url(#${pfx}seaGrad)"/>
+          <path d="M 148 ${minY} C 132 ${minY + H * 0.25}, 182 ${minY + H * 0.52}, 228 ${minY + H * 0.74} C 258 ${maxY - 32}, 248 ${maxY - 8}, 276 ${maxY}" fill="none" stroke="var(--station-border)" stroke-opacity="0.28" stroke-width="2"/>
+          <path d="M 134 ${minY} C 118 ${minY + H * 0.25}, 168 ${minY + H * 0.52}, 214 ${minY + H * 0.74} C 242 ${maxY - 32}, 233 ${maxY - 8}, 260 ${maxY}" fill="none" stroke="var(--station-border)" stroke-opacity="0.14" stroke-width="1.3" stroke-dasharray="6 6"/>
+          ${makeWaves([[22, minY + 78, 1], [44, minY + 150, 0.9], [18, minY + 225, 1.05], [168, maxY - 36, 0.9]])}
+          <!-- 關西空港人工島＆聯絡橋裝飾 -->
+          <ellipse cx="132" cy="${maxY - 56}" rx="78" ry="19" fill="var(--station-border)" fill-opacity="0.09" stroke="var(--station-border)" stroke-opacity="0.24" stroke-dasharray="4 4"/>
+          <!-- 道頓堀・淀川柔和河川 -->
+          <path d="M 148 ${minY + 135} C 295 ${minY + 115}, 460 ${minY + 152}, 655 ${minY + 124} C 760 ${minY + 108}, 840 ${minY + 86}, ${W} ${minY + 70}" fill="none" stroke="var(--station-border)" stroke-opacity="0.13" stroke-width="13" stroke-linecap="round"/>
+          <!-- 東側生駒山脈層巒 -->
+          <path d="M ${W - 310} ${maxY} C ${W - 245} ${maxY - 85}, ${W - 165} ${maxY - 105}, ${W - 98} ${maxY - 60} C ${W - 52} ${maxY - 90}, ${W - 16} ${maxY - 62}, ${W} ${maxY - 46} L ${W} ${maxY} Z" fill="url(#${pfx}hillBack)"/>
+          <path d="M ${W - 220} ${maxY} C ${W - 160} ${maxY - 52}, ${W - 92} ${maxY - 64}, ${W} ${maxY - 30} L ${W} ${maxY} Z" fill="url(#${pfx}hillFront)"/>
+          <text x="24" y="${minY + 32}" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="var(--station-border)" fill-opacity="0.65">大阪灣 ◀ 西</text>
+          <text x="${W - 22}" y="${maxY - 18}" text-anchor="end" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="var(--svg-walk)" fill-opacity="0.72">東 ▶ 生駒山脈</text>`;
+      }
+
+      // 外圍雙層日式地圖畫框與四角飾角
+      const frameSvg = `
+        <rect x="8" y="${minY + 8}" width="${W - 16}" height="${H - 16}" rx="12" fill="none" stroke="var(--border-card)" stroke-opacity="0.6" stroke-width="1.2"/>
+        <rect x="13" y="${minY + 13}" width="${W - 26}" height="${H - 26}" rx="9" fill="none" stroke="var(--border-card)" stroke-opacity="0.32" stroke-width="0.9" stroke-dasharray="4 4"/>`;
+
+      return gridSvg + geoSvg + frameSvg;
+    }
+
+    function buildSvgMap(dayObj, idSuffix = '') {
       const { nodes, edges } = dayObj.map;
-      const W = 880;
+      const W = 920;
+      const pfx = `m${dayObj.day}${idSuffix}_`;
       const nodeMap = {}, geom = {};
       nodes.forEach(n => { nodeMap[n.id] = n; geom[n.id] = svgNodeGeom(n); });
-      const compassBox = { x: 795, y: 18, w: 80, h: 92 };
+
       // 景點編號＝路線出現的順序（住宿與車站不編號）
       const order = [];
       edges.forEach(e => { [e.from, e.to].forEach(id => { const nd = nodeMap[id]; if (nd && nd.type === 'spot' && !order.includes(id)) order.push(id); }); });
 
-      // 依節點範圍決定圖的上下界（不再把超出 380 的節點切掉）
-      let minY = 0, maxY = 380;
-      nodes.forEach(n => { const b = geom[n.id].box; minY = Math.min(minY, b.y - 14); maxY = Math.max(maxY, b.y + b.h + 14); });
+      // 依節點範圍決定圖的上下界（保留充裕畫框空間，絕不裁切節點）
+      let minY = -8, maxY = 398;
+      nodes.forEach(n => { const b = geom[n.id].box; minY = Math.min(minY, b.y - 24); maxY = Math.max(maxY, b.y + b.h + 24); });
+      const compassCx = W - 58, compassCy = minY + 60;
+      const compassBox = { x: compassCx - 46, y: compassCy - 46, w: 92, h: 96 };
 
       // 1) 路線：遇到「來回同兩點」或「直線會穿過其他節點」就改成弧線
       const routed = edges.map(e => {
@@ -3841,150 +4684,195 @@
         const crosses = c => {
           for (let t = 0.06; t <= 0.94; t += 0.02) {
             const p = qPt(a, c, b, t);
-            if (nodes.some(n => n.id !== e.from && n.id !== e.to && inBox(p, geom[n.id].box, 6))) return true;
+            if (nodes.some(n => n.id !== e.from && n.id !== e.to && inBox(p, geom[n.id].box, 8))) return true;
           }
           return false;
         };
-        // 來回路線兩條都往「行進方向右側」彎，就會各走一邊
-        const offs = hasReverse ? [45, 80, 115, 150] : [0, 55, -55, 95, -95, 140, -140];
+        const offs = hasReverse ? [48, 84, 120, 156] : [0, 58, -58, 98, -98, 142, -142];
         let c = ctrlFor(offs[0]);
         for (const off of offs) { const cc = ctrlFor(off); if (!crosses(cc)) { c = cc; break; } }
 
         // 線頭線尾裁到節點外框邊緣，箭頭才不會被卡片蓋住
         const ga = geom[e.from], gb = geom[e.to];
         let t0 = 0, t1 = 1;
-        while (t0 < 0.45 && inNodeShape(qPt(a, c, b, t0), a, ga, 3)) t0 += 0.004;
-        while (t1 > 0.55 && inNodeShape(qPt(a, c, b, t1), b, gb, 6)) t1 -= 0.004;
+        while (t0 < 0.45 && inNodeShape(qPt(a, c, b, t0), a, ga, 4)) t0 += 0.004;
+        while (t1 > 0.55 && inNodeShape(qPt(a, c, b, t1), b, gb, 8)) t1 -= 0.004;
         const Q0 = qPt(a, c, b, t0), Q2 = qPt(a, c, b, t1);
         const k0 = (1 - t0) * (1 - t1), k1 = (1 - t0) * t1 + t0 * (1 - t1), k2 = t0 * t1;
         const Q1 = { x: k0 * a.x + k1 * c.x + k2 * b.x, y: k0 * a.y + k1 * c.y + k2 * b.y };
-        return { e, a, b, c, t0, t1, d: `M ${Q0.x.toFixed(1)} ${Q0.y.toFixed(1)} Q ${Q1.x.toFixed(1)} ${Q1.y.toFixed(1)} ${Q2.x.toFixed(1)} ${Q2.y.toFixed(1)}` };
+        return { e, a, b, c, t0, t1, Q0, Q2, col: routeColorOf(e), d: `M ${Q0.x.toFixed(1)} ${Q0.y.toFixed(1)} Q ${Q1.x.toFixed(1)} ${Q1.y.toFixed(1)} ${Q2.x.toFixed(1)} ${Q2.y.toFixed(1)}` };
       }).filter(Boolean);
 
       // 2) 路線標籤：沿線找一個不壓到節點、羅盤或其他標籤的位置
-      const obstacles = nodes.map(n => { const b = geom[n.id].box; return { x: b.x - 4, y: b.y - 4, w: b.w + 8, h: b.h + 8 }; });
+      const obstacles = nodes.map(n => { const b = geom[n.id].box; return { x: b.x - 5, y: b.y - 5, w: b.w + 10, h: b.h + 10 }; });
       obstacles.push(compassBox);
-      // 箭頭附近留白，標籤不要蓋到箭頭
       routed.forEach(r => {
         const end = qPt(r.a, r.c, r.b, r.t1), st0 = qPt(r.a, r.c, r.b, r.t0);
-        obstacles.push({ x: end.x - 11, y: end.y - 11, w: 22, h: 22 }, { x: st0.x - 6, y: st0.y - 6, w: 12, h: 12 });
+        obstacles.push({ x: end.x - 13, y: end.y - 13, w: 26, h: 26 }, { x: st0.x - 7, y: st0.y - 7, w: 14, h: 14 });
         r.samples = [];
         for (let t = r.t0; t <= r.t1; t += 0.02) r.samples.push(qPt(r.a, r.c, r.b, t));
       });
       const placed = [];
-      const ss = [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82];
-      const perps = [0, 16, -16, 30, -30, 44, -44];
+      const ss = [0.5, 0.43, 0.57, 0.35, 0.65, 0.27, 0.73, 0.19, 0.81];
+      const perps = [0, 18, -18, 34, -34, 50, -50];
       routed.forEach(r => {
-        const lw = Math.max(70, svgTextW(r.e.label, 12) + 24), lh = 24;
+        const lw = Math.max(76, svgTextW(r.e.label, 11.5) + 34), lh = 25;
         let best = null;
         for (const s of ss) {
           const t = r.t0 + (r.t1 - r.t0) * s;
           const p = qPt(r.a, r.c, r.b, t), tg = qTan(r.a, r.c, r.b, t), tl = Math.hypot(tg.x, tg.y) || 1;
           for (const off of perps) {
-            const cx = p.x - tg.y / tl * off, cy = p.y + tg.x / tl * off;
+            const cx = Math.max(18 + lw / 2, Math.min(W - 18 - lw / 2, p.x - tg.y / tl * off));
+            const cy = p.y + tg.x / tl * off;
             const box = { x: cx - lw / 2, y: cy - lh / 2, w: lw, h: lh };
             let score = 0;
             obstacles.forEach(o => { score += overlapArea(box, o); });
-            placed.forEach(o => { score += overlapArea(box, o) * 2; });
-            routed.forEach(o => { if (o !== r) o.samples.forEach(q => { if (inBox(q, box, 2)) score += 60; }); });
-            if (box.x < 4 || box.x + box.w > W - 4 || box.y < minY + 4 || box.y + box.h > maxY - 4) score += 5000;
-            score += Math.abs(off) * 0.5 + Math.abs(s - 0.5) * 20; // 同分時偏好貼線、靠中間
+            placed.forEach(o => { score += overlapArea(box, o) * 2.5; });
+            routed.forEach(o => { if (o !== r) o.samples.forEach(q => { if (inBox(q, box, 2)) score += 65; }); });
+            if (box.x < 16 || box.x + box.w > W - 16 || box.y < minY + 16 || box.y + box.h > maxY - 16) score += 5000;
+            score += Math.abs(off) * 0.5 + Math.abs(s - 0.5) * 22 + Math.abs(cx - (p.x - tg.y / tl * off)) * 2;
             if (!best || score < best.score) best = { score, box, cx, cy };
           }
         }
         placed.push(best.box);
         r.label = { cx: best.cx, cy: best.cy, w: lw };
       });
-      placed.forEach(b => { minY = Math.min(minY, b.y - 8); maxY = Math.max(maxY, b.y + b.h + 8); });
+      placed.forEach(b => { minY = Math.min(minY, b.y - 18); maxY = Math.max(maxY, b.y + b.h + 18); });
       minY = Math.floor(minY); maxY = Math.ceil(maxY);
       const H = maxY - minY;
 
-      // 背景：淡點格＋西側海（大阪灣）＋東側山脈，方位與右上角羅盤一致（上北）
-      let gridSvg = '';
-      for (let x = 30; x < W; x += 40) for (let y = 30 + Math.floor((minY - 30) / 40) * 40; y < maxY; y += 40) gridSvg += `<circle cx="${x}" cy="${y}" r="1.2" fill="var(--svg-grid)"/>`;
-      let wave = '';
-      for (let y = minY + 50; y < maxY - 20; y += 46) wave += `<path d="M ${14 + (y % 3) * 6} ${y} q 10 -7 20 0 t 20 0 t 20 0 t 20 0" fill="none" stroke="var(--station-border)" stroke-opacity="0.28" stroke-width="1.6" stroke-linecap="round"/>`;
-      const sceneSvg = `
-          <defs>
-            <linearGradient id="seaGrad" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stop-color="var(--station-border)" stop-opacity="0.2"/>
-              <stop offset="1" stop-color="var(--station-border)" stop-opacity="0"/>
-            </linearGradient>
-            <linearGradient id="hillGrad" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stop-color="var(--svg-walk)" stop-opacity="0.2"/>
-              <stop offset="1" stop-color="var(--svg-walk)" stop-opacity="0.06"/>
-            </linearGradient>
-          </defs>
-          <rect x="0" y="${minY}" width="150" height="${H}" fill="url(#seaGrad)"/>
-          ${wave}
-          <text x="14" y="${minY + 22}" font-size="12" font-weight="800" letter-spacing="3" fill="var(--station-border)" fill-opacity="0.55">大阪灣 ◀ 西</text>
-          <path d="M ${W - 330} ${maxY} L ${W - 255} ${maxY - 62} L ${W - 215} ${maxY - 38} L ${W - 150} ${maxY - 96} L ${W - 95} ${maxY - 52} L ${W - 55} ${maxY - 74} L ${W} ${maxY - 30} L ${W} ${maxY} Z" fill="url(#hillGrad)"/>
-          <text x="${W - 14}" y="${maxY - 10}" text-anchor="end" font-size="12" font-weight="800" letter-spacing="2" fill="var(--svg-walk)" fill-opacity="0.8">東 ▶ 生駒・東山</text>`;
+      // 動態產生每條路線對應顏色的俐落箭頭（修正過去箭頭與路線不同色的問題）
+      const colorMarkers = new Map();
+      routed.forEach(r => {
+        if (!colorMarkers.has(r.col)) colorMarkers.set(r.col, `${pfx}arr_${colorMarkers.size}`);
+      });
+      let markersSvg = '';
+      colorMarkers.forEach((mid, col) => {
+        markersSvg += `
+            <marker id="${mid}" viewBox="0 0 10 10" refX="7.6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
+              <path d="M 0.5 1.2 L 9.5 5 L 0.5 8.8 L 2.8 5 Z" fill="${col}"/>
+            </marker>`;
+      });
 
-      const colorOf = e => e.mode === 'rail' ? (metroColorOfLabel(e.label) || 'var(--accent-primary)') : 'var(--svg-walk)';
+      const sceneSvg = buildMapBackdrop(dayObj.day, W, minY, maxY, pfx);
+
       const pathsSvg = routed.map(r => {
         const rail = r.e.mode === 'rail';
-        return `<path d="${r.d}" fill="none" stroke="var(--svg-bg)" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
-          <path d="${r.d}" fill="none" stroke="${colorOf(r.e)}" stroke-width="${rail ? 5 : 4}" ${rail ? '' : 'stroke-dasharray="1,9" class="route-walk"'} marker-end="url(#arrow-${rail ? 'rail' : 'walk'})" stroke-linecap="round"/>
-          ${rail ? `<path d="${r.d}" class="route-flow" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="2" stroke-dasharray="1 17" stroke-linecap="round"/>` : ''}`;
+        const mid = colorMarkers.get(r.col);
+        return `
+          <path d="${r.d}" fill="none" stroke="var(--svg-bg)" stroke-width="${rail ? 11 : 8.5}" stroke-linecap="round" opacity="0.92"/>
+          <path d="${r.d}" fill="none" stroke="${r.col}" stroke-width="${rail ? 5.2 : 3.5}" ${rail ? '' : 'stroke-dasharray="2,8" class="route-walk"'} marker-end="url(#${mid})" stroke-linecap="round"/>
+          ${rail ? `<path d="${r.d}" class="route-flow" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="2" stroke-dasharray="2 16" stroke-linecap="round"/>` : ''}
+          <circle cx="${r.Q0.x.toFixed(1)}" cy="${r.Q0.y.toFixed(1)}" r="3.2" fill="var(--svg-bg)" stroke="${r.col}" stroke-width="2"/>`;
       }).join('');
-      const labelsSvg = routed.map(r => `
-          <g transform="translate(${r.label.cx.toFixed(1)}, ${r.label.cy.toFixed(1)})">
-            <rect x="${(-r.label.w / 2).toFixed(1)}" y="-12" width="${r.label.w.toFixed(1)}" height="24" rx="12" fill="var(--svg-label-bg)" stroke="${colorOf(r.e)}" stroke-width="2" filter="url(#pillShadow)"/>
-            <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="${colorOf(r.e)}">${r.e.label}</text>
-          </g>`).join('');
 
+      const labelsSvg = routed.map(r => {
+        const rail = r.e.mode === 'rail';
+        const lw = r.label.w;
+        const dotX = (-lw / 2 + 12.5).toFixed(1);
+        return `
+          <g transform="translate(${r.label.cx.toFixed(1)}, ${r.label.cy.toFixed(1)})">
+            <rect x="${(-lw / 2).toFixed(1)}" y="-12.5" width="${lw.toFixed(1)}" height="25" rx="12.5" fill="var(--svg-label-bg)" stroke="${r.col}" stroke-width="1.7" filter="url(#${pfx}pillShadow)"/>
+            ${rail
+              ? `<circle cx="${dotX}" cy="0" r="4.2" fill="${r.col}"/>`
+              : `<circle cx="${dotX}" cy="0" r="3.8" fill="none" stroke="${r.col}" stroke-width="2" stroke-dasharray="2 1.6"/>`}
+            <text x="6" y="4" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-main)">${r.e.label}</text>
+          </g>`;
+      }).join('');
+
+      // 節點卡片的圓角裁切定義（讓車站頂條與景點側條貼合圓角）
+      let clipDefs = '';
       const nodesSvg = nodes.map(n => {
         const w = geom[n.id].w;
+        const cid = `${pfx}clip_${n.id}`;
         if (n.type === 'station') {
+          clipDefs += `<clipPath id="${cid}"><rect x="${(-w / 2).toFixed(1)}" y="-24" width="${w.toFixed(1)}" height="48" rx="10"/></clipPath>`;
+          const stQ = n.label.includes('新王寺') ? '新王寺' : n.label.replace(/[／/➔→（(].*$/, '').replace(/駅$/, '').trim();
+          const stUrl = yahooTimetableUrl(stQ);
           return `
             <g transform="translate(${n.x}, ${n.y})">
-              <rect x="${(-w / 2).toFixed(1)}" y="-21" width="${w.toFixed(1)}" height="42" rx="10" fill="var(--station-bg)" stroke="var(--station-border)" stroke-width="3" filter="url(#pillShadow)"/>
-              <text x="0" y="-2" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--station-text)">🚉 ${n.label}</text>
-              <text x="0" y="13" text-anchor="middle" font-size="11" font-weight="600" fill="var(--station-kana)">${n.kana}</text>
+              <a class="map-node-link" href="${stUrl}" data-tt-q="${stQ}" target="_blank" rel="noopener noreferrer" style="cursor:pointer">
+                <title>開啟「${stQ}」車站時刻表</title>
+                <g filter="url(#${pfx}cardShadow)">
+                  <rect class="map-card-bg" x="${(-w / 2).toFixed(1)}" y="-24" width="${w.toFixed(1)}" height="48" rx="10" fill="var(--station-bg)" stroke="var(--station-border)" stroke-width="2"/>
+                  <rect x="${(-w / 2).toFixed(1)}" y="-24" width="${w.toFixed(1)}" height="6.5" fill="var(--station-border)" clip-path="url(#${cid})"/>
+                </g>
+                <text x="0" y="0" text-anchor="middle" font-size="13" font-weight="800" fill="var(--station-text)">🚉 ${n.label}</text>
+                <text x="0" y="15.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--station-kana)">${n.kana} 🕒</text>
+              </a>
             </g>`;
         }
         const hotel = n.type === 'hotel';
-        const col = hotel ? 'var(--hotel-color)' : 'var(--nav-active-bg)';
+        const col = hotel ? 'var(--hotel-color)' : 'var(--accent-primary)';
         const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(n.label.replace(/[／/].*$/, '').trim());
         const idx = order.indexOf(n.id) + 1;
         const badge = hotel ? '🏨' : idx;
+        clipDefs += `<clipPath id="${cid}"><rect x="${(-w / 2).toFixed(1)}" y="22" width="${w.toFixed(1)}" height="42" rx="9"/></clipPath>`;
         return `
             <g transform="translate(${n.x}, ${n.y})">
-              <circle cx="0" cy="0" r="18" fill="var(--svg-bg)" opacity="0.95"/>
-              <circle cx="0" cy="0" r="15" fill="${col}" stroke="var(--svg-bg)" stroke-width="2.5" filter="url(#pillShadow)"/>
-              <text x="0" y="${hotel ? 5 : 5.5}" text-anchor="middle" font-size="${hotel ? 14 : 15}" font-weight="800" fill="${hotel ? 'var(--bg-page)' : 'var(--nav-active-text)'}">${badge}</text>
-              <a href="${mapUrl}" target="_blank" rel="noopener" style="cursor:pointer">
+              <line x1="0" y1="14" x2="0" y2="23" stroke="${col}" stroke-width="2" stroke-opacity="0.7"/>
+              <circle cx="0" cy="0" r="21" fill="${col}" fill-opacity="0.14"/>
+              <circle cx="0" cy="0" r="16.5" fill="var(--svg-bg)"/>
+              <circle cx="0" cy="0" r="14" fill="${col}" filter="url(#${pfx}pillShadow)"/>
+              <text x="0" y="${hotel ? 4.8 : 5.2}" text-anchor="middle" font-size="${hotel ? 13.5 : 14.5}" font-weight="900" fill="${hotel ? '#FFFFFF' : 'var(--text-inverse)'}">${badge}</text>
+              <a class="map-node-link" href="${mapUrl}" target="_blank" rel="noopener" style="cursor:pointer">
                 <title>在 Google 地圖開啟：${n.label}</title>
-                <rect x="${(-w / 2).toFixed(1)}" y="21" width="${w.toFixed(1)}" height="38" rx="9" fill="${hotel ? 'var(--hotel-color)' : 'var(--nav-active-bg)'}" filter="url(#pillShadow)"/>
-                <text x="0" y="37" text-anchor="middle" font-size="13" font-weight="800" fill="${hotel ? 'var(--bg-page)' : 'var(--nav-active-text)'}">${n.label}</text>
-                <text x="0" y="52" text-anchor="middle" font-size="11" font-weight="600" fill="${hotel ? 'var(--bg-page)' : 'var(--nav-active-text)'}" fill-opacity="0.85">${n.kana}  ↗</text>
+                <g filter="url(#${pfx}cardShadow)">
+                  <rect class="map-card-bg" x="${(-w / 2).toFixed(1)}" y="22" width="${w.toFixed(1)}" height="42" rx="9" fill="var(--bg-card)" stroke="${col}" stroke-width="1.8"/>
+                  <rect x="${(-w / 2).toFixed(1)}" y="22" width="6" height="42" fill="${col}" clip-path="url(#${cid})"/>
+                </g>
+                <text x="3" y="39" text-anchor="middle" font-size="12.8" font-weight="800" fill="var(--text-main)">${n.label}</text>
+                <text x="3" y="55" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-muted)">${n.kana} ↗</text>
               </a>
             </g>`;
       }).join('');
 
+      // 精緻日式八方位羅盤
+      const compassSvg = `
+          <g transform="translate(${compassCx}, ${compassCy})" opacity="0.92">
+            <circle cx="0" cy="0" r="26" fill="var(--svg-bg)" fill-opacity="0.86" stroke="var(--border-card)" stroke-width="1.2"/>
+            <circle cx="0" cy="0" r="21" fill="none" stroke="var(--border-card)" stroke-width="0.9" stroke-dasharray="2.5 2.5"/>
+            <polygon points="0,-22 4.5,-4.5 0,0" fill="var(--accent-primary)"/>
+            <polygon points="0,-22 -4.5,-4.5 0,0" fill="var(--accent-primary)" fill-opacity="0.65"/>
+            <polygon points="0,22 4.5,4.5 0,0" fill="var(--text-muted)" fill-opacity="0.35"/>
+            <polygon points="0,22 -4.5,4.5 0,0" fill="var(--svg-bg)" stroke="var(--text-muted)" stroke-width="0.8"/>
+            <polygon points="20,0 4.5,-3.5 0,0 4.5,3.5" fill="var(--text-muted)" fill-opacity="0.45"/>
+            <polygon points="-20,0 -4.5,-3.5 0,0 -4.5,3.5" fill="var(--text-muted)" fill-opacity="0.45"/>
+            <circle cx="0" cy="0" r="2.8" fill="var(--svg-bg)" stroke="var(--accent-primary)" stroke-width="1.5"/>
+            <text x="0" y="-31" text-anchor="middle" font-size="11" font-weight="900" fill="var(--accent-primary)">北 N</text>
+            <text x="0" y="39" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-muted)">南</text>
+            <text x="-31" y="3.5" text-anchor="end" font-size="10" font-weight="700" fill="var(--text-muted)">西</text>
+            <text x="31" y="3.5" text-anchor="start" font-size="10" font-weight="700" fill="var(--text-muted)">東</text>
+          </g>`;
+
       return `
         <svg viewBox="0 ${minY} ${W} ${H}" style="width:100%; min-width:740px; height:auto; display:block; border-radius:0.85rem; background-color:var(--svg-bg); border:1px solid var(--border-card);" role="img" aria-label="Day ${dayObj.day} 地理方位動線簡圖">
           <defs>
-            <filter id="pillShadow" x="-10%" y="-40%" width="120%" height="190%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000" flood-opacity="0.18"/></filter>
-            <marker id="arrow-rail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/>
-            </marker>
-            <marker id="arrow-walk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-walk)"/>
-            </marker>
+            <filter id="${pfx}pillShadow" x="-15%" y="-40%" width="130%" height="190%"><feDropShadow dx="0" dy="1.8" stdDeviation="2" flood-color="#1a1410" flood-opacity="0.16"/></filter>
+            <filter id="${pfx}cardShadow" x="-12%" y="-25%" width="124%" height="165%"><feDropShadow dx="0" dy="2.5" stdDeviation="3" flood-color="#1a1410" flood-opacity="0.13"/></filter>
+            <linearGradient id="${pfx}seaGrad" x1="0" x2="1" y1="0" y2="0.15">
+              <stop offset="0" stop-color="var(--station-border)" stop-opacity="0.22"/>
+              <stop offset="0.65" stop-color="var(--station-border)" stop-opacity="0.09"/>
+              <stop offset="1" stop-color="var(--station-border)" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="${pfx}hillBack" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="var(--hotel-color)" stop-opacity="0.18"/>
+              <stop offset="1" stop-color="var(--hotel-color)" stop-opacity="0.03"/>
+            </linearGradient>
+            <linearGradient id="${pfx}hillFront" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="var(--svg-walk)" stop-opacity="0.22"/>
+              <stop offset="1" stop-color="var(--svg-walk)" stop-opacity="0.05"/>
+            </linearGradient>
+            <linearGradient id="${pfx}ridgeVert" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="var(--hotel-color)" stop-opacity="0"/>
+              <stop offset="0.5" stop-color="var(--hotel-color)" stop-opacity="0.13"/>
+              <stop offset="1" stop-color="var(--hotel-color)" stop-opacity="0"/>
+            </linearGradient>
+            ${markersSvg}
+            ${clipDefs}
           </defs>
-          ${gridSvg}
           ${sceneSvg}
-          <g transform="translate(835, 62)" opacity="0.85">
-            <line x1="0" y1="-26" x2="0" y2="26" stroke="var(--text-muted)" stroke-width="1.5"/>
-            <line x1="-22" y1="0" x2="22" y2="0" stroke="var(--text-muted)" stroke-width="1.5"/>
-            <polygon points="0,-28 -4,-18 4,-18" fill="var(--accent-primary)"/>
-            <text x="0" y="-32" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-main)">N 北</text>
-            <text x="0" y="40" text-anchor="middle" font-size="11" fill="var(--text-muted)">S 南</text>
-            <text x="-28" y="4" text-anchor="end" font-size="11" fill="var(--text-muted)">W 西</text>
-            <text x="28" y="4" text-anchor="start" font-size="11" fill="var(--text-muted)">E 東</text>
-          </g>
+          ${compassSvg}
           ${pathsSvg}
           ${nodesSvg}
           ${labelsSvg}
@@ -4071,9 +4959,13 @@
         </div>
         <div class="board-meta">
           <span>💡 出發前 1 週請再確認球具店營業日、周遊卡票價與電車班次。</span>
-          <span id="ckTotal" class="board-ck-pill"></span>
+          <div class="controls-row" style="gap:0.4rem;">
+            <span id="ckTotal" class="board-ck-pill"></span>
+            <button type="button" id="boardLedgerPill" class="board-ck-pill board-ck-pill-btn" onclick="switchTab('ledger')" title="點擊開啟旅費記帳"></button>
+          </div>
         </div>`;
       if (typeof ckProgress === 'function') ckProgress();
+      if (typeof updateBoardLedgerPill === 'function') updateBoardLedgerPill();
     }
 
     function printAllDays() {
@@ -4206,12 +5098,14 @@
         <div class="card stack-sm">
           <div class="flex-between">
             <h3 style="font-size:1.05rem; font-weight:800;">🗺️ Day ${d.day} 地理方位動線簡圖（景點與轉乘主線）</h3>
-            <div class="controls-row text-muted" style="font-size:0.78rem;">
-              <span>🏨 住宿</span>
-              <span>🚉 藍框車站</span>
-              <span>❶❷❸ 景點順序（點名牌開 Google 地圖）</span>
-              <span>━ 電車／地鐵　┈ 步行</span>
-            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openMapZoom(${d.day})">🔍 放大檢視地圖</button>
+          </div>
+          <div class="map-legend">
+            <span class="map-legend-item"><span class="map-leg-dot" style="background:var(--hotel-color);"></span>🏨 住宿</span>
+            <span class="map-legend-item"><span class="map-leg-dot" style="background:var(--station-border); border-radius:3px;"></span>🚉 駅名標車站（點開時刻表）</span>
+            <span class="map-legend-item"><span class="map-leg-dot" style="background:var(--accent-primary);"></span>❶❷❸ 景點順序（點名牌開地圖）</span>
+            <span class="map-legend-item"><span class="map-leg-line"></span>電車／地鐵</span>
+            <span class="map-legend-item"><span class="map-leg-walk"></span>步行</span>
           </div>
           <div style="width:100%; overflow-x:auto; padding-bottom:0.25rem;">
             ${buildSvgMap(d)}
@@ -4521,6 +5415,7 @@
       const todayL = ledger.filter(e => e.date === today);
       const stat = (label, list) => `<div class="subtle-box"><div style="font-size:0.75rem; font-weight:700;">${label}</div><div class="stat-num">${fmtJ(sumJ(list))}</div><div class="text-muted" style="font-size:0.78rem;">${fmtT(sumJ(list) * twdPerJpy)}・${list.length} 筆</div></div>`;
       statsEl.innerHTML = stat('總支出', ledger) + stat('今天花費', todayL) + stat('行前已付（機票、住宿等）', pre) + stat('旅途中花費', trip);
+      if (typeof updateBoardLedgerPill === 'function') updateBoardLedgerPill();
 
       document.getElementById('lgViewDay').classList.toggle('on', lgView === 'day');
       document.getElementById('lgViewCat').classList.toggle('on', lgView === 'cat');
@@ -4716,7 +5611,8 @@
       if (t) {
         const tot = DAYS_DATA.reduce((s, d) => s + d.steps.length, 0);
         const done = DAYS_DATA.reduce((s, d) => s + d.steps.filter((x, i) => ckData['d' + d.day + 's' + i]).length, 0);
-        t.textContent = `全程打卡 ${done}／${tot}`;
+        const pct = tot ? Math.round((done / tot) * 100) : 0;
+        t.innerHTML = `<span class="board-prog-wrap"><span>✅ 全程打卡 ${done}／${tot}</span><span class="board-prog-track"><i style="width:${pct}%"></i></span></span>`;
       }
     }
     function ckToggle(id) {
@@ -5220,6 +6116,264 @@
       reader.readAsText(file);
     }
 
+    // ==================== 互動增強：總覽記帳摘要・大地圖縮放・日圓速算・全站搜尋 ====================
+    function updateBoardLedgerPill() {
+      const el = document.getElementById('boardLedgerPill');
+      if (!el || typeof ledger === 'undefined') return;
+      const totJ = sumJ(ledger);
+      el.textContent = `💰 記帳 ${fmtJ(totJ)}（約 ${fmtT(totJ * twdPerJpy)}）`;
+    }
+
+    // 1) 動線簡圖全螢幕放大檢視
+    let mapZoomPct = 100;
+    function applyMapZoom() {
+      const inner = document.getElementById('mapZoomInner');
+      const btn = document.getElementById('mapZoomPctBtn');
+      if (inner) inner.style.width = mapZoomPct + '%';
+      if (btn) btn.textContent = mapZoomPct + '%';
+    }
+    function openMapZoom(dayNum) {
+      const d = DAYS_DATA.find(x => x.day === dayNum);
+      if (!d) return;
+      mapZoomPct = window.innerWidth < 768 ? 135 : 100;
+      document.getElementById('mapZoomTitle').textContent = `🗺️ Day ${d.day} 地理方位動線簡圖｜${d.shortTitle}`;
+      const inner = document.getElementById('mapZoomInner');
+      inner.innerHTML = buildSvgMap(d, 'z');
+      const svg = inner.querySelector('svg');
+      if (svg) svg.style.minWidth = '0';
+      applyMapZoom();
+      document.getElementById('mapZoomModal').classList.add('open');
+      const stage = document.getElementById('mapZoomStage');
+      if (stage) { stage.scrollLeft = 0; stage.scrollTop = 0; }
+    }
+    function stepMapZoom(delta) {
+      mapZoomPct = Math.max(100, Math.min(240, mapZoomPct + delta));
+      applyMapZoom();
+    }
+    function resetMapZoom() {
+      mapZoomPct = 100;
+      applyMapZoom();
+    }
+    function closeMapZoom(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById('mapZoomModal').classList.remove('open');
+    }
+
+    // 2) 日圓速算＋2026/11 退稅試算
+    let calcTaxRate = 0.10;
+    function openCalcModal() {
+      document.getElementById('calcModal').classList.add('open');
+      updateCalcView();
+      setTimeout(() => { const i = document.getElementById('calcJpyInput'); if (i) i.focus(); }, 60);
+    }
+    function closeCalcModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById('calcModal').classList.remove('open');
+    }
+    function setCalcTax(r) {
+      calcTaxRate = r;
+      document.getElementById('calcTax10').classList.toggle('on', r === 0.10);
+      document.getElementById('calcTax8').classList.toggle('on', r === 0.08);
+      updateCalcView();
+    }
+    function calcAdd(delta) {
+      const inp = document.getElementById('calcJpyInput');
+      const cur = parseFloat(inp.value) || 0;
+      inp.value = Math.max(0, Math.round(cur + delta));
+      updateCalcView();
+    }
+    function calcSet(val) {
+      const inp = document.getElementById('calcJpyInput');
+      inp.value = val > 0 ? String(val) : '';
+      updateCalcView();
+    }
+    function updateCalcView() {
+      const rateLbl = document.getElementById('calcRateLabel');
+      if (rateLbl) rateLbl.textContent = `目前匯率：1 ¥ ＝ NT$${twdPerJpy}`;
+      const out = document.getElementById('calcOutput');
+      if (!out) return;
+      const jpy = parseFloat(document.getElementById('calcJpyInput').value) || 0;
+      if (!(jpy > 0)) {
+        out.innerHTML = `<div class="subtle-box text-muted" style="font-size:0.86rem;">輸入商品<strong>含稅標價（日圓）</strong>，即刻換算台幣並試算是否達 <strong>未稅 ¥5,000（含稅 ${calcTaxRate === 0.10 ? '¥5,500' : '¥5,400'}）</strong> 機場退稅門檻。</div>`;
+        return;
+      }
+      const twd = jpy * twdPerJpy;
+      const preTax = Math.round(jpy / (1 + calcTaxRate));
+      const taxAmt = Math.max(0, Math.round(jpy - preTax));
+      const met = preTax >= 5000;
+      const needPre = Math.max(0, 5000 - preTax);
+      const needTaxIn = Math.ceil(needPre * (1 + calcTaxRate));
+      out.innerHTML = `
+        <div class="calc-result-grid">
+          <div class="subtle-box">
+            <div style="font-size:0.76rem; font-weight:700;" class="text-muted">刷卡／現金實付（含稅）</div>
+            <div class="calc-big">${fmtT(twd)}</div>
+            <div class="text-muted" style="font-size:0.78rem;">原價 ${fmtJ(jpy)}（2026/11 新制店內先付含稅價）</div>
+          </div>
+          <div class="subtle-box">
+            <div style="font-size:0.76rem; font-weight:700;" class="text-muted">預估退稅後淨支出（未稅價）</div>
+            <div class="calc-big" style="color:var(--hotel-color);">${fmtT(preTax * twdPerJpy)}</div>
+            <div class="text-muted" style="font-size:0.78rem;">未稅 ${fmtJ(preTax)}・預估退稅約 ${fmtJ(taxAmt)}（${fmtT(taxAmt * twdPerJpy)}）</div>
+          </div>
+        </div>
+        <div class="${met ? 'rsv rsv-no' : 'rsv rsv-warn'}">
+          <b>${met ? '可退稅' : '未達門檻'}</b>
+          <span>${met
+            ? `未稅 ${fmtJ(preTax)} ≥ ¥5,000，符合單店當日退稅門檻！記得結帳主動出示護照並詢問退款登記方式（若由退稅平台代辦可能扣手續費）。`
+            : `未稅金額為 ${fmtJ(preTax)}，同店當日還差未稅約 ${fmtJ(needPre)}（含稅約 ${fmtJ(needTaxIn)}）才達 ¥5,000 退稅門檻。`}</span>
+        </div>`;
+    }
+    function calcToLedger() {
+      const jpy = parseFloat(document.getElementById('calcJpyInput').value) || 0;
+      if (!(jpy > 0)) { showToast('請先輸入日圓金額'); return; }
+      closeCalcModal();
+      switchTab('ledger');
+      document.getElementById('lgAmt').value = jpy;
+      document.getElementById('lgCur').value = 'JPY';
+      const itemEl = document.getElementById('lgItem');
+      if (itemEl) { itemEl.focus(); itemEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      showToast(`已帶入 ${fmtJ(jpy)} 到記帳表單，補上店名即可儲存！`);
+    }
+
+    // 3) 全手冊即時快速搜尋
+    let _searchHits = [];
+    function openSearchModal() {
+      document.getElementById('searchModal').classList.add('open');
+      runGlobalSearch();
+      setTimeout(() => { const i = document.getElementById('globalSearchInput'); if (i) i.focus(); }, 60);
+    }
+    function closeSearchModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById('searchModal').classList.remove('open');
+    }
+    function searchQuick(q) {
+      const inp = document.getElementById('globalSearchInput');
+      inp.value = q;
+      runGlobalSearch();
+      inp.focus();
+    }
+    function searchJump(tab, day) {
+      closeSearchModal();
+      if (day) selectDay(day);
+      switchTab(tab);
+    }
+    function searchSpeak(idx) {
+      const h = _searchHits[idx];
+      if (h && h.jp) speakJapanese(h.jp, 0.95);
+    }
+    function searchModalJp(idx) {
+      const h = _searchHits[idx];
+      if (h && h.jp) {
+        closeSearchModal();
+        openShowModal(h.title, h.jp, h.zh || h.sub || '');
+      }
+    }
+    function runGlobalSearch() {
+      const raw = (document.getElementById('globalSearchInput').value || '').trim();
+      const box = document.getElementById('globalSearchResults');
+      if (!box) return;
+      if (!raw) {
+        box.innerHTML = `<div class="subtle-box text-muted" style="font-size:0.86rem;">輸入任何景點、車站、球具店、美食、日文或票券關鍵字，立即定位（或點擊上方熱門關鍵字）。</div>`;
+        return;
+      }
+      const q = raw.toLowerCase();
+      const stripHtml = s => String(s || '').replace(/<[^>]+>/g, '');
+      const hit = (...parts) => parts.join(' ').toLowerCase().includes(q);
+      const hits = [];
+
+      // 車站（優先列出方便即時查時刻表）
+      const seenSt = new Set();
+      DAYS_DATA.forEach(d => {
+        d.stations.forEach(s => {
+          if (!seenSt.has(s.name) && hit(s.name, s.kana, '車站', '時刻表')) {
+            seenSt.add(s.name);
+            hits.push({ kind: '🚉 車站時刻表', badge: `Day ${d.day}`, title: `${s.name}駅（${s.kana}）`, sub: '點擊直接開啟該站即時時刻表', ttQ: s.name });
+          }
+        });
+      });
+      // 行程步驟
+      DAYS_DATA.forEach(d => {
+        d.steps.forEach(s => {
+          const cleanDesc = stripHtml(s.desc);
+          if (hit(d.title, d.shortTitle, s.time, s.title, cleanDesc)) {
+            hits.push({ kind: '📅 行程', badge: `Day ${d.day}・${s.time}`, title: s.title, sub: cleanDesc.slice(0, 78) + '…', tab: 'itinerary', day: d.day });
+          }
+        });
+      });
+      // 球具店
+      GLOVE_SHOPS.forEach(g => {
+        if (hit(g.name, g.area, g.address, g.hours, g.closed, stripHtml(g.highlights), '球具', '手套')) {
+          hits.push({ kind: '⚾ 球具店', badge: g.dayBadge, title: g.name, sub: `${g.area}｜${g.hours}`, tab: 'gloves', mapQ: g.q });
+        }
+      });
+      // 球具店日文＆實用日文（支援現場一鍵發音與大字卡）
+      JP_PHRASES.forEach(p => {
+        if (hit(p.tag, p.title, p.jp, p.zh, p.tip, '日文')) {
+          hits.push({ kind: '🗣️ 球具店日文', badge: '可發音/大字', title: p.title, sub: p.zh, jp: p.jp, zh: p.zh, tab: 'japanese' });
+        }
+      });
+      JP_KEYWORD_GROUPS.forEach(g => {
+        g.items.forEach(k => {
+          if (hit(g.title, k.jp, k.zh, k.reply || '', k.note || '', '日文')) {
+            hits.push({ kind: '🗾 實用日文', badge: g.title.slice(0, 10), title: k.zh, sub: stripFurigana(k.jp) + (k.reply ? '｜回答：' + k.reply : ''), jp: k.jp, zh: k.zh + (k.reply ? '｜💬 ' + k.reply : ''), tab: 'jputil' });
+          }
+        });
+      });
+      // 美食與加碼
+      DAYS_DATA.forEach(d => {
+        d.foods.forEach(f => {
+          if (hit(f.name, f.tag, f.desc, '美食', '餐廳')) {
+            hits.push({ kind: '🍜 美食', badge: `Day ${d.day}・${f.price}`, title: f.name, sub: `${f.tag}｜${f.desc.slice(0, 60)}`, tab: 'itinerary', day: d.day, mapQ: f.q });
+          }
+        });
+      });
+      EXTRAS.forEach(x => {
+        if (hit(x.name, x.fit, x.desc, x.note, '加碼')) {
+          hits.push({ kind: '✨ 在地加碼', badge: x.fit, title: x.name, sub: x.desc.slice(0, 72), tab: 'extras', mapQ: x.q });
+        }
+      });
+      // 靜態重點分頁索引（退稅、J卡、周遊卡、交通、緊急）
+      const staticTopics = [
+        { kw: '退稅 免稅 機場 海關 2026 VJW 終端機 退款 QR', kind: '💴 機場退稅', badge: '2026/11 新制', title: '關西機場退稅新制完整流程（第 1 航廈 4 樓）', sub: '先付含稅價 → 託運前海關確認 → 之後退稅', tab: 'taxrefund' },
+        { kw: '富邦 J卡 信用卡 刷卡 回饋 ICOCA Apple Pay 登錄 JCB', kind: '💳 J 卡優惠', badge: '3%–10%', title: '富邦 J 卡日本消費與 ICOCA 儲值攻略', sub: '實體消費 3%+3%・Apple Pay 儲值滿 NT$2,000 加碼 7%', tab: 'jcard' },
+        { kw: '周遊卡 大阪周遊卡 票券 南海 Rapi:t Klook 試算 交通費 預算', kind: '🎫 票券分析', badge: '試算器', title: '大阪周遊卡試算器、Klook 訂票與 5 日交通費分析', sub: '含哪條線能刷 J 卡對照表與全程預估費用', tab: 'tickets' },
+        { kw: '車種 特急 準特急 急行 準急 航班 CI152 CI153 運行 延誤 路線顏色', kind: '🚦 交通狀態', badge: '即時連結', title: '日本時間、路線顏色、電車運行情報與車種說明', sub: '含大阪 Metro 站號與各社特急加價說明', tab: 'transit' },
+        { kw: '緊急 報警 110 119 救護車 掛失 護照 遺失 醫院 駐外', kind: '🆘 緊急資訊', badge: 'SOS', title: '日本報警 110、救護 119、信用卡掛失與緊急聯絡', sub: '遇到緊急狀況快速撥打', tab: 'sos' }
+      ];
+      staticTopics.forEach(t => {
+        if (hit(t.kw, t.title, t.sub)) hits.push(t);
+      });
+      // 行前清單
+      CHECKLIST_GROUPS.forEach(g => {
+        g.items.forEach(it => {
+          if (hit(g.category, it.text, '清單', '行前')) {
+            hits.push({ kind: '✅ 行前清單', badge: g.category.slice(0, 12), title: it.text.slice(0, 56) + (it.text.length > 56 ? '…' : ''), sub: g.category, tab: 'checklist' });
+          }
+        });
+      });
+
+      _searchHits = hits.slice(0, 28);
+      if (!_searchHits.length) {
+        box.innerHTML = `<div class="subtle-box text-muted" style="font-size:0.88rem;">找不到「<strong>${esc(raw)}</strong>」相關內容，可以試試更短的關鍵字（如：退稅、但馬、牛肉、刷卡）。</div>`;
+        return;
+      }
+      box.innerHTML = _searchHits.map((h, i) => `
+        <div class="search-item">
+          <div class="search-item-head">
+            <span class="badge badge-accent">${esc(h.kind)}</span>
+            <span class="text-muted" style="font-size:0.74rem; font-weight:700;">${esc(h.badge || '')}</span>
+          </div>
+          <div style="font-weight:800; font-size:0.95rem;">${esc(h.title)}</div>
+          <div class="text-muted" style="font-size:0.8rem; line-height:1.45;">${esc(h.sub || '')}</div>
+          <div class="controls-row" style="margin-top:0.2rem;">
+            ${h.ttQ ? `<a href="${yahooTimetableUrl(h.ttQ)}" data-tt-q="${esc(h.ttQ)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">🕒 開啟時刻表 ↗</a>` : ''}
+            ${h.jp ? `<button type="button" class="btn btn-primary btn-sm" onclick="searchSpeak(${i})">🔊 發音</button><button type="button" class="btn btn-outline btn-sm" onclick="searchModalJp(${i})">🔍 大字展示</button>` : ''}
+            ${h.tab ? `<button type="button" class="btn btn-outline btn-sm" onclick="searchJump('${h.tab}', ${h.day || 0})">前往分頁 →</button>` : ''}
+            ${h.mapQ ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.mapQ)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">📍 地圖 ↗</a>` : ''}
+          </div>
+        </div>`).join('');
+    }
+
     // ==================== INITIALIZE ====================
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
@@ -5266,8 +6420,22 @@
       switchTab(startTab);
       window.scrollTo(0, 0);
 
+      window.addEventListener('scroll', () => {
+        const topBtn = document.getElementById('fabTopBtn');
+        if (topBtn) topBtn.classList.toggle('show', window.scrollY > 360);
+      }, { passive: true });
+
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && document.getElementById('showStaffModal').classList.contains('open')) closeShowModal();
+        if (e.key === 'Escape') {
+          if (document.getElementById('showStaffModal').classList.contains('open')) closeShowModal();
+          if (document.getElementById('mapZoomModal').classList.contains('open')) closeMapZoom();
+          if (document.getElementById('calcModal').classList.contains('open')) closeCalcModal();
+          if (document.getElementById('searchModal').classList.contains('open')) closeSearchModal();
+        }
+        if ((e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName)) {
+          e.preventDefault();
+          openSearchModal();
+        }
       });
     });
   </script>

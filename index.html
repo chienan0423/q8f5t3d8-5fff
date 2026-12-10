@@ -96,44 +96,6 @@
       --board-red: #D9B56A;
     }
 
-    /* 3. 🌙 深色 (Dark Mode) */
-    html.theme-dark {
-      --bg-page: #12161F;
-      --bg-header: rgba(18, 22, 31, 0.97);
-      --bg-card: #1B2230;
-      --bg-subtle: #242E40;
-      --bg-pill: #232C3D;
-      --text-main: #E6EDF3;
-      --text-muted: #9BA8BA;
-      --text-inverse: #0F172A;
-      --border-card: #4A5B78;
-      --card-stitch: none;
-      --accent-primary: #E07A5F;
-      --accent-primary-hover: #F08D72;
-      --accent-soft: rgba(224, 122, 95, 0.18);
-      --accent-soft-text: #F7B29F;
-      --accent-secondary: #60A5FA;
-      --accent-secondary-soft: rgba(96, 165, 250, 0.16);
-      --accent-secondary-text: #93C5FD;
-      --station-bg: #172554;
-      --station-border: #60A5FA;
-      --station-text: #DBEAFE;
-      --station-kana: #93C5FD;
-      --station-hover: #1E3A8A;
-      --hotel-color: #34D399;
-      --hotel-soft: rgba(52, 211, 153, 0.16);
-      --hotel-text: #6EE7B7;
-      --warn-bg: rgba(245, 158, 11, 0.14);
-      --warn-border: #D97706;
-      --warn-text: #FCD34D;
-      --svg-bg: #151B26;
-      --svg-grid: #232C3E;
-      --svg-label-bg: rgba(27, 34, 48, 0.96);
-      --svg-walk: #94A3B8;
-      --nav-active-bg: #E07A5F;
-      --nav-active-text: #12161F;
-    }
-
     /* 4. ⛩️ 和風 (Kyoto Washi × Torii Vermilion × Sumi × Matcha) */
     html.theme-transit {
       --font-display: "Noto Serif TC", "Songti TC", "Source Han Serif TC", "Hiragino Mincho ProN", "Yu Mincho", "PMingLiU", serif;
@@ -553,7 +515,6 @@
       --stitch: #D86B82;
       --grid: rgba(0, 0, 0, 0);
     }
-    html.theme-dark { --stitch: #E5645A; --grid: rgba(255, 255, 255, 0.035); --board-bg: #080D18; --board-bg2: #0F1828; }
     html.theme-indigo { --grid: rgba(184, 147, 90, 0.06); }
     html.theme-transit { --grid: rgba(0, 0, 0, 0); }
 
@@ -961,283 +922,6 @@
     html.theme-matsuri .seg button.on { background: var(--accent-primary); color: #FFFFFF; }
     html.theme-matsuri .site-footer { color: var(--text-muted); font-weight: 600; }
     @media (prefers-reduced-motion: reduce) { html.theme-matsuri .btn { transition: none; } }
-
-
-    /* ==================== 6. 🧭 戰術（海軍藍 × 暖金：名古屋戰術手冊風）==================== */
-    html.theme-tactical {
-      --font-display: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Microsoft JhengHei", sans-serif;
-      --bg-page: #F4F7FA;
-      --bg-header: #13294B;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #F8FAFC;
-      --bg-pill: #FFFFFF;
-      --text-main: #132644;
-      --text-muted: #475569;
-      --text-inverse: #FFFFFF;
-      --border-card: #D6E0EB;
-      --card-stitch: solid;
-      --accent-primary: #162C4E;
-      --accent-primary-hover: #0E1F38;
-      --accent-soft: #FEF6E0;
-      --accent-soft-text: #8A5A00;
-      --accent-secondary: #0C6E9E;
-      --accent-secondary-soft: #E8F4FD;
-      --accent-secondary-text: #0C5493;
-      --station-bg: #EBF5FF;
-      --station-border: #2563EB;
-      --station-text: #0C4A6E;
-      --station-kana: #1D6FA5;
-      --station-hover: #DBEAFE;
-      --hotel-color: #059669;
-      --hotel-soft: #ECFDF5;
-      --hotel-text: #047857;
-      --warn-bg: #FEF6E0;
-      --warn-border: #D4A024;
-      --warn-text: #7C4D00;
-      --svg-bg: #FFFFFF;
-      --svg-grid: #DCE6F2;
-      --svg-label-bg: rgba(255, 255, 255, 0.97);
-      --svg-walk: #64748B;
-      --nav-active-bg: #162C4E;
-      --nav-active-text: #FFFFFF;
-      --stitch: #D4A024;
-      --grid: rgba(0, 0, 0, 0);
-      --board-bg: #112240;
-      --board-bg2: #1B365D;
-      --board-ink: #FFFFFF;
-      --board-sub: #CBD5E1;
-      --board-dim: #94A3B8;
-      --board-led: #FFFFFF;
-      --board-red: #D4A024;
-      --board-line: rgba(203, 213, 225, 0.22);
-      --tac-gold: #D4A024;
-      --tac-gold-soft: #FEF6E0;
-      --tac-gold-border: #E5C163;
-      --tac-navy: #162C4E;
-    }
-    html.theme-tactical body {
-      background-image: none;
-    }
-    /* 深海軍藍戰術頁首 ＋ 暖金底線 */
-    html.theme-tactical .site-header {
-      background: linear-gradient(135deg, #10213D 0%, #1B365D 100%);
-      border-bottom: 3px solid var(--tac-gold);
-      box-shadow: 0 4px 18px rgba(16, 33, 61, 0.18);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-    }
-    html.theme-tactical .site-title {
-      color: #FFFFFF;
-      font-weight: 900;
-      letter-spacing: -0.015em;
-    }
-    html.theme-tactical .subtitle {
-      color: #CBD5E1;
-    }
-    html.theme-tactical .site-header #verBadge {
-      background-color: var(--tac-gold);
-      color: #0F1F38;
-      border: 1px solid #EBC152;
-      font-weight: 800;
-    }
-    html.theme-tactical .site-header .title-row .badge-accent {
-      background-color: rgba(255, 255, 255, 0.14);
-      color: #FEF3C7;
-      border: 1px solid rgba(254, 243, 199, 0.32);
-    }
-    html.theme-tactical .site-header .info-badges-bar .badge {
-      background-color: rgba(255, 255, 255, 0.12);
-      color: #F1F5F9;
-      border: 1px solid rgba(203, 213, 225, 0.28);
-    }
-    html.theme-tactical .site-header .pill-group {
-      background-color: #FFFFFF;
-      border: 1px solid #CBD5E1;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
-    }
-    html.theme-tactical .site-header .scroll-row > span {
-      color: #CBD5E1 !important;
-    }
-    html.theme-tactical .site-header .btn-outline {
-      background-color: #FFFFFF;
-      color: var(--tac-navy);
-      border-color: #CBD5E1;
-    }
-    html.theme-tactical .site-header .btn-outline:hover {
-      background-color: var(--tac-gold-soft);
-      border-color: var(--tac-gold);
-    }
-
-    /* 潔淨白色導覽列 ＋ 深藍暖金底線選中分頁 */
-    html.theme-tactical .nav-sticky {
-      background-color: rgba(255, 255, 255, 0.96);
-      border-bottom: 1px solid #D6E0EB;
-      box-shadow: 0 2px 10px rgba(15, 31, 56, 0.06);
-    }
-    html.theme-tactical .nav-tab {
-      background-color: #FFFFFF;
-      color: #334155;
-      border: 1px solid #D6E0EB;
-      border-radius: 8px;
-      min-height: 38px;
-      padding: 0 0.85rem;
-      font-weight: 700;
-    }
-    html.theme-tactical .nav-tab:hover {
-      background-color: #F1F5F9;
-      border-color: #94A3B8;
-      color: var(--tac-navy);
-    }
-    html.theme-tactical .nav-tab.active {
-      background-color: var(--tac-navy);
-      color: #FFFFFF;
-      border-color: var(--tac-navy);
-      box-shadow: inset 0 -3px 0 var(--tac-gold), 0 2px 8px rgba(22, 44, 78, 0.22);
-    }
-
-    /* 卡片與金邊重點卡 */
-    html.theme-tactical .card {
-      background-color: #FFFFFF;
-      border: 1px solid #D6E0EB;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(15, 31, 56, 0.04);
-    }
-    html.theme-tactical #dayContent > .card:first-of-type,
-    html.theme-tactical #dayContent > .card:nth-of-type(2) {
-      border-top: 3px solid var(--tac-gold);
-    }
-    html.theme-tactical .card-stitch {
-      border-style: solid;
-      border-color: #D6E0EB;
-      border-top: 3px solid var(--tac-gold);
-    }
-    html.theme-tactical .subtle-box {
-      background-color: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-radius: 10px;
-    }
-    html.theme-tactical .warn-box {
-      background-color: var(--tac-gold-soft);
-      border: 1px solid var(--tac-gold-border);
-      border-left: 4px solid var(--tac-gold);
-      color: #7C4D00;
-      border-radius: 10px;
-    }
-
-    /* 戰術風格標籤：暖金・冰藍・翠綠 */
-    html.theme-tactical .badge {
-      border-radius: 6px;
-      font-weight: 700;
-    }
-    html.theme-tactical .badge-accent {
-      background-color: var(--tac-gold-soft);
-      color: #8A5A00;
-      border: 1px solid var(--tac-gold-border);
-    }
-    html.theme-tactical .badge-sec {
-      background-color: #E8F4FD;
-      color: #0C5493;
-      border: 1px solid #93C5FD;
-    }
-    html.theme-tactical .badge-hotel {
-      background-color: #ECFDF5;
-      color: #047857;
-      border: 1px solid #6EE7B7;
-    }
-    html.theme-tactical .badge-warn {
-      background-color: #FEF3C7;
-      color: #92400E;
-      border: 1px solid var(--tac-gold);
-    }
-
-    /* 計分板（戰術總覽面板） */
-    html.theme-tactical .board {
-      background: linear-gradient(135deg, #10213D 0%, #1B365D 100%);
-      border: 1px solid #0E1F38;
-      border-radius: 14px;
-      box-shadow: 0 8px 24px rgba(16, 33, 61, 0.16);
-    }
-    html.theme-tactical .board::before {
-      height: 4px;
-      background: linear-gradient(90deg, #D4A024 0%, #F0B429 50%, #D4A024 100%);
-      opacity: 1;
-    }
-    html.theme-tactical .board-big {
-      text-shadow: none;
-    }
-    html.theme-tactical .board-big small {
-      color: #F0B429;
-    }
-    html.theme-tactical .inn {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(203, 213, 225, 0.22);
-    }
-    html.theme-tactical .inn.active {
-      background: linear-gradient(155deg, rgba(212, 160, 36, 0.24), rgba(255, 255, 255, 0.06));
-      border-color: #F0B429;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24), inset 0 0 0 1px rgba(240, 180, 41, 0.35);
-    }
-    html.theme-tactical .inn-tag {
-      background: #F0B429;
-      color: #0F1F38;
-    }
-    html.theme-tactical .inn-pips i {
-      color: #F0B429;
-    }
-
-    /* 時間軸：細灰軸線 ＋ 金心深藍外框圓點 */
-    html.theme-tactical .timeline::before {
-      background: #CBD5E1;
-      width: 2px;
-    }
-    html.theme-tactical .step::before {
-      border-radius: 50%;
-      transform: none;
-      background: #D9A326;
-      border: 2.5px solid #162C4E;
-      width: 0.78rem;
-      height: 0.78rem;
-      left: -1.25rem;
-      box-shadow: 0 0 0 3px var(--bg-page);
-    }
-
-    /* 表格與按鈕細修 */
-    html.theme-tactical th {
-      background-color: #F1F5F9;
-      color: var(--tac-navy);
-      font-weight: 800;
-    }
-    html.theme-tactical .btn-outline {
-      border-color: #CBD5E1;
-      color: var(--tac-navy);
-    }
-    html.theme-tactical .btn-outline:hover {
-      background-color: #F1F5F9;
-      border-color: var(--tac-navy);
-    }
-    html.theme-tactical .station-quick-bar {
-      background-color: #F8FAFC;
-      border: 1px solid #CBD5E1;
-      border-left: 4px solid var(--tac-navy);
-    }
-    html.theme-tactical .station-quick-pill,
-    html.theme-tactical a.station-box {
-      border-width: 1.5px;
-      border-color: #2B82C9;
-      background-color: #EBF5FF;
-      color: #0C4A6E;
-      box-shadow: none;
-    }
-    html.theme-tactical a.station-box .st-tt {
-      background-color: #0C6E9E;
-    }
-    html.theme-tactical .lg-group > summary {
-      background-color: #F1F5F9;
-    }
-    html.theme-tactical #dayContent > .stack-md > .flex-between > h3,
-    html.theme-tactical #allFoodContainer > .stack-md > div > h3 {
-      border-left-color: var(--tac-gold);
-    }
 
 
     /* ==================== 📜 羊皮紙（取代舊「靛藍」：深海軍藍頁首 × 羊皮紙底 × 古銅金邊）==================== */
@@ -1714,8 +1398,8 @@
     }
     .fab-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22); }
     .fab-btn.fab-primary { background: var(--accent-primary); color: var(--text-inverse); border-color: var(--accent-primary); }
-    .fab-btn.fab-top { width: 46px; padding: 0; font-size: 1rem; opacity: 0; pointer-events: none; transform: translateY(8px); }
-    .fab-btn.fab-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .helper-menu { display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; }
+    .helper-menu[hidden] { display: none; }
 
     .modal-box-wide { max-width: 960px; max-height: 92vh; overflow: hidden; }
     .map-zoom-stage {
@@ -1806,7 +1490,7 @@
           <div class="title-row">
             <h1 class="site-title" data-i18n="siteTitle">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent" data-i18n="editionBadge">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v56・2026/12/10</span>
+            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v57・2026/12/10</span>
           </div>
           <p class="subtitle" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -1821,10 +1505,8 @@
           <div class="pill-group" role="group" aria-label="主題切換">
             <button type="button" data-theme="theme-leather" onclick="setTheme('theme-leather')" class="ctrl-btn theme-btn" data-i18n="theme_leather">🌸 櫻花抹茶</button>
             <button type="button" data-theme="theme-indigo" onclick="setTheme('theme-indigo')" class="ctrl-btn theme-btn" data-i18n="theme_indigo">📜 羊皮紙</button>
-            <button type="button" data-theme="theme-dark" onclick="setTheme('theme-dark')" class="ctrl-btn theme-btn" data-i18n="theme_dark">🌙 深色</button>
             <button type="button" data-theme="theme-transit" onclick="setTheme('theme-transit')" class="ctrl-btn theme-btn" data-i18n="theme_transit">⛩️ 和風</button>
             <button type="button" data-theme="theme-matsuri" onclick="setTheme('theme-matsuri')" class="ctrl-btn theme-btn" data-i18n="theme_matsuri">🎆 祭典</button>
-            <button type="button" data-theme="theme-tactical" onclick="setTheme('theme-tactical')" class="ctrl-btn theme-btn" data-i18n="theme_tactical">🧭 戰術</button>
           </div>
 
           <div class="pill-group" role="group" aria-label="字體大小切換">
@@ -2747,18 +2429,21 @@
     </div>
   </div>
 
-  <!-- Floating Quick Utility Dock -->
-  <div class="fab-dock" aria-label="快捷工具">
-    <button type="button" id="fabTopBtn" class="fab-btn fab-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="回到頂部" aria-label="回到頂部">⬆️</button>
-    <button type="button" id="fabSearchBtn" class="fab-btn" onclick="openSearchModal()" title="全手冊快速搜尋（快捷鍵 /）" aria-label="全手冊快速搜尋" data-i18n="fabSearch">🔍 搜尋</button>
-    <button type="button" id="fabCalcBtn" class="fab-btn fab-primary" onclick="openCalcModal()" title="日圓速算與退稅試算" aria-label="日圓速算與退稅試算" data-i18n="fabCalc">💴 換算</button>
+  <!-- 小幫手：搜尋・換算・回到頁首 -->
+  <div class="fab-dock">
+    <div id="helperMenu" class="helper-menu" hidden>
+      <button type="button" id="fabSearchBtn" class="fab-btn" onclick="toggleHelper(false); openSearchModal()" title="全手冊快速搜尋（快捷鍵 /）" data-i18n="fabSearch">🔍 搜尋</button>
+      <button type="button" id="fabCalcBtn" class="fab-btn" onclick="toggleHelper(false); openCalcModal()" title="日圓速算與退稅試算" data-i18n="fabCalc">💴 換算</button>
+      <button type="button" id="fabTopBtn" class="fab-btn" onclick="toggleHelper(false); scrollToTop()" data-i18n="fabTop">⬆️ 回到頁首</button>
+    </div>
+    <button type="button" id="fabHelperBtn" class="fab-btn fab-primary" onclick="toggleHelper()" aria-expanded="false" aria-controls="helperMenu" data-i18n="fabHelper">🧰 小幫手</button>
   </div>
 
   <!-- Toast -->
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer" data-i18n="siteFooter">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・6 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v56（2026/12/10）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v57（2026/12/10）
   </footer>
 
   <script>
@@ -2934,11 +2619,11 @@
     // ==================== THEME & FONT SWITCHERS ====================
     function setTheme(themeClass) {
       const html = document.documentElement;
-      html.classList.remove('theme-leather', 'theme-indigo', 'theme-dark', 'theme-transit', 'theme-matsuri', 'theme-tactical');
+      html.classList.remove('theme-leather', 'theme-indigo', 'theme-transit', 'theme-matsuri');
       html.classList.add(themeClass);
       try { localStorage.setItem('jp2027_theme', themeClass); } catch (e) {}
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = ({ 'theme-leather': '#FDF6F7', 'theme-indigo': '#13264A', 'theme-dark': '#12161F', 'theme-transit': '#261E1B', 'theme-matsuri': '#FAF5EC', 'theme-tactical': '#13294B' })[themeClass] || '#FDF6F7';
+      if (meta) meta.content = ({ 'theme-leather': '#FDF6F7', 'theme-indigo': '#13264A', 'theme-transit': '#261E1B', 'theme-matsuri': '#FAF5EC' })[themeClass] || '#FDF6F7';
 
       document.querySelectorAll('.theme-btn').forEach(btn => {
         const active = btn.dataset.theme === themeClass;
@@ -2949,7 +2634,9 @@
 
     function initTheme() {
       let saved = 'theme-leather';
-      try { saved = localStorage.getItem('jp2027_theme') || ((window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'theme-dark' : 'theme-leather'); } catch (e) {}
+      try { saved = localStorage.getItem('jp2027_theme') || 'theme-leather'; } catch (e) {}
+      // 之前存過已移除的主題時，改回預設
+      if (!['theme-leather', 'theme-indigo', 'theme-transit', 'theme-matsuri'].includes(saved)) saved = 'theme-leather';
       setTheme(saved);
     }
 
@@ -6558,6 +6245,18 @@
 
     // 2) 日圓速算＋2026/11 退稅試算
     let calcTaxRate = 0.10;
+    function toggleHelper(open) {
+      const menu = document.getElementById('helperMenu');
+      const show = typeof open === 'boolean' ? open : menu.hidden;
+      menu.hidden = !show;
+      document.getElementById('fabHelperBtn').setAttribute('aria-expanded', String(show));
+    }
+    function scrollToTop() {
+      const still = document.documentElement.classList.contains('no-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    }
+    document.addEventListener('click', e => { if (!e.target.closest('.fab-dock')) toggleHelper(false); });
+
     function openCalcModal() {
       document.getElementById('calcModal').classList.add('open');
       updateCalcView();
@@ -6789,10 +6488,10 @@
         pageTitle: '2027 京阪神・京阪奈 5日間ひとり旅ハンドブック｜Alan グラブ工房巡礼版',
         siteTitle: '2027 京阪奈 4泊5日 ひとり旅ハンドブック',
         editionBadge: '⚾ Alan グラブ工房巡礼版',
-        verBadge: 'Version v56・2026/12/10',
+        verBadge: 'Version v57・2026/12/10',
         subtitle: '2027/01/09（土）～ 01/13（水）｜青枠の駅名をタップすると時刻表が開きます（Google／Yahoo! 切替可）',
-        theme_leather: '🌸 桜抹茶', theme_indigo: '📜 羊皮紙', theme_dark: '🌙 ダーク',
-        theme_transit: '⛩️ 和風', theme_matsuri: '🎆 祭典', theme_tactical: '🧭 戦術',
+        theme_leather: '🌸 桜抹茶', theme_indigo: '📜 羊皮紙',
+        theme_transit: '⛩️ 和風', theme_matsuri: '🎆 祭典',
         badgeFlight: '✈️ 中華航空 CI152（09:45→13:20）／CI153（14:30→16:50）',
         badgeHotel: '🏨 東横INN 大阪本町2（堺筋本町駅）',
         badgePay: '💳 富邦Jカード（3%〜6%）+ 日本円現金',
@@ -6801,17 +6500,17 @@
         portalJorudan: '🚃 ジョルダン乗換案内 ↗',
         portalNavitime: '🧭 NAVITIME Japan Travel ↗',
         portalGmaps: '📍 Googleマップ経路 ↗',
-        fabSearch: '🔍 検索', fabCalc: '💴 換算',
-        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜6テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v56（2026/12/10）'
+        fabSearch: '🔍 検索', fabCalc: '💴 換算', fabTop: '⬆️ トップへ', fabHelper: '🧰 お助け',
+        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜4テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v57（2026/12/10）'
       },
       en: {
         pageTitle: '2027 Kansai 5-Day Solo Handbook | Alan\'s Baseball Glove Pilgrimage',
         siteTitle: '2027 Osaka · Kyoto · Nara 5-Day Solo Handbook',
         editionBadge: '⚾ Alan\'s Glove Workshop Edition',
-        verBadge: 'Version v56 · 2026/12/10',
+        verBadge: 'Version v57 · 2026/12/10',
         subtitle: 'Jan 9 (Sat) – Jan 13 (Wed), 2027 | Tap any blue-framed station for live timetables (Google / Yahoo!)',
-        theme_leather: '🌸 Sakura', theme_indigo: '📜 Parchment', theme_dark: '🌙 Dark',
-        theme_transit: '⛩️ Washi', theme_matsuri: '🎆 Matsuri', theme_tactical: '🧭 Tactical',
+        theme_leather: '🌸 Sakura', theme_indigo: '📜 Parchment',
+        theme_transit: '⛩️ Washi', theme_matsuri: '🎆 Matsuri',
         badgeFlight: '✈️ China Airlines CI152 (09:45→13:20) / CI153 (14:30→16:50)',
         badgeHotel: '🏨 Toyoko INN Osaka Hommachi 2 (Sakaisuji-Hommachi)',
         badgePay: '💳 Fubon J Card (3–6%) + JPY Cash',
@@ -6820,8 +6519,8 @@
         portalJorudan: '🚃 Jorudan Transit ↗',
         portalNavitime: '🧭 NAVITIME Japan ↗',
         portalGmaps: '📍 Google Maps ↗',
-        fabSearch: '🔍 Search', fabCalc: '💴 JPY Calc',
-        siteFooter: '2027 Kansai 5-Day Solo Travel Handbook (Offline Single-File Edition) · 6 Themes · 3 Languages · Glove Pilgrimage & Live Timetables ⚾🇯🇵 · v56 (2026/12/10)'
+        fabSearch: '🔍 Search', fabCalc: '💴 JPY Calc', fabTop: '⬆️ Back to top', fabHelper: '🧰 Helper',
+        siteFooter: '2027 Kansai 5-Day Solo Travel Handbook (Offline Single-File Edition) · 4 Themes · 3 Languages · Glove Pilgrimage & Live Timetables ⚾🇯🇵 · v57 (2026/12/10)'
       }
     };
 
@@ -7495,13 +7194,9 @@
       switchTab(startTab);
       window.scrollTo(0, 0);
 
-      window.addEventListener('scroll', () => {
-        const topBtn = document.getElementById('fabTopBtn');
-        if (topBtn) topBtn.classList.toggle('show', window.scrollY > 360);
-      }, { passive: true });
-
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
+          toggleHelper(false);
           if (document.getElementById('showStaffModal').classList.contains('open')) closeShowModal();
           if (document.getElementById('mapZoomModal').classList.contains('open')) closeMapZoom();
           if (document.getElementById('calcModal').classList.contains('open')) closeCalcModal();

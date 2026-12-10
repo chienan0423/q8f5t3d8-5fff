@@ -762,6 +762,32 @@
     .map-deer { animation: deerStep 10s ease-in-out infinite; }
     @keyframes tourRipple { 0% { transform: scale(0.6); opacity: 0.85; } 100% { transform: scale(3); opacity: 0; } }
     .tour-ripple { transform-box: fill-box; transform-origin: center; animation: tourRipple 0.95s ease-out forwards; }
+    /* v7：地圖進場（節點浮現→路線依序畫出→標籤淡入）、天空、雪、導覽亮點、頁面動態 */
+    @keyframes routeDraw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+    .route-draw { stroke-dasharray: 100 100; animation: routeDraw 0.85s cubic-bezier(.45,.05,.3,1) backwards; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .edge-in { animation: fadeIn 0.35s ease backwards; }
+    .edge-late { animation: fadeIn 0.5s ease backwards; }
+    @keyframes nodeRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .node-rise { animation: nodeRise 0.5s cubic-bezier(.2,.8,.3,1.2) backwards; }
+    .label-rise { animation: nodeRise 0.45s ease backwards; }
+    @keyframes twinkle { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.85; } }
+    .map-star { animation: twinkle 2.8s ease-in-out infinite; }
+    @keyframes sunGlow { 0%, 100% { opacity: 0.35; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.18); } }
+    .map-sunglow { transform-box: fill-box; transform-origin: center; animation: sunGlow 4.5s ease-in-out infinite; }
+    @keyframes hotGlow { 0%, 100% { stroke-width: 2.5; } 50% { stroke-width: 5; } }
+    .tour-hot .map-card-bg { stroke: #E65100 !important; animation: hotGlow 0.9s ease-in-out infinite; }
+    @keyframes ctlHint { 0%, 100% { stroke-width: 2; stroke: var(--svg-bg); } 50% { stroke-width: 5; stroke: #FFB300; } }
+    .tour-ctl rect { animation: ctlHint 1.4s ease-in-out 1.2s 3; }
+    @keyframes tabEnter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .tab-enter { animation: tabEnter 0.35s ease backwards; }
+    .rv { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(.2,.8,.3,1); }
+    .rv.rv-in { opacity: 1; transform: none; }
+    .motion-toggle { min-height: 32px; padding: 0 0.65rem; border-radius: 999px; border: 1.5px solid var(--border-card); background: var(--bg-card); color: var(--text-main); font: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    html.no-motion *, html.no-motion *::before, html.no-motion *::after { animation: none !important; transition: none !important; }
+    html.no-motion .rv { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .route-draw, .edge-in, .edge-late, .node-rise, .label-rise, .tab-enter, .map-star, .map-sunglow, .tour-ctl rect { animation: none; } .rv { opacity: 1; transform: none; transition: none; } }
+    @media print { .rv { opacity: 1 !important; transform: none !important; } .route-draw { stroke-dasharray: none !important; } }
     .tour-ctl { cursor: pointer; }
     .tour-ctl:hover rect { filter: brightness(0.96); }
     .tour-ctl:focus-visible rect { stroke-width: 3; }
@@ -2952,7 +2978,10 @@
         panel.classList.add('hidden');
       });
       const target = document.getElementById('tab-' + tabId);
-      if (target) target.classList.remove('hidden');
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.remove('tab-enter'); void target.offsetWidth; target.classList.add('tab-enter');
+      }
 
       document.querySelectorAll('.nav-tab').forEach(btn => {
         if (btn.dataset.tab === tabId) {
@@ -4763,11 +4792,52 @@
     }
 
     // ---- 動態裝飾：雲、帆船、飛機、河流流動、鹿（尊重「減少動態效果」）----
-    const MAP_ANIM_OK = () => !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const MAP_ANIM_OK = () => !document.documentElement.classList.contains('no-motion') && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    // 使用者可以自己關掉動態效果（例如手機比較舊、或想省電）
+    function initMotionPref() { try { if (localStorage.getItem('jp2027_motion') === 'off') document.documentElement.classList.add('no-motion'); } catch (e) {} }
+    initMotionPref();
+    function toggleMotion() {
+      const off = !document.documentElement.classList.toggle('no-motion') ? false : true;
+      try { localStorage.setItem('jp2027_motion', off ? 'off' : 'on'); } catch (e) {}
+      if (typeof renderDayContent === 'function' && typeof currentDay !== 'undefined') renderDayContent(currentDay);
+      showToast(off ? L('已關閉動態效果', 'アニメーションをオフにしました', 'Animations off') : L('已開啟動態效果', 'アニメーションをオンにしました', 'Animations on'));
+    }
+    // 日本時間（小時、分鐘）
+    function jstHM() {
+      try {
+        const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hour12: false });
+        const [h, m] = f.format(new Date()).split(':').map(Number);
+        return { h: h % 24, m };
+      } catch (e) { const d = new Date(); return { h: d.getHours(), m: d.getMinutes() }; }
+    }
     function mapAnimExtras(day, W, minY, maxY) {
       if (!MAP_ANIM_OK()) return '';
       const H = maxY - minY;
       let o = '';
+      // 天空：依「現在的日本時間」顯示太陽位置，或月亮與星星
+      const { h, m } = jstHM();
+      const tnow = h + m / 60;
+      if (tnow >= 6.75 && tnow <= 17.25) {
+        const k = (tnow - 6.75) / 10.5;                       // 日出→日落
+        const sx = 190 + k * (W - 430), sy = minY + 56 - Math.sin(k * Math.PI) * 30;
+        o += `<g opacity="0.75"><path d="M 190 ${minY + 56} Q ${(190 + W - 240) / 2} ${minY - 4} ${W - 240} ${minY + 56}" fill="none" stroke="#F5A623" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="2 6"/>
+          <circle class="map-sunglow" cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="17" fill="#FFC94D" fill-opacity="0.45"/>
+          <circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="9" fill="#FFB300"/>
+          <text x="${sx.toFixed(0)}" y="${(sy + 26).toFixed(0)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-muted)" fill-opacity="0.75">${L('日本時間', '日本時間', 'JST')} ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}</text></g>`;
+      } else {
+        o += `<rect x="0" y="${minY}" width="${W}" height="${H}" fill="#1B2A4A" fill-opacity="0.05"/>`;
+        const stars = [[0.24, 0.05], [0.31, 0.12], [0.39, 0.04], [0.47, 0.1], [0.55, 0.03], [0.62, 0.13], [0.7, 0.06], [0.28, 0.2], [0.51, 0.18], [0.66, 0.21]];
+        stars.forEach(([fx, fy], i) => { o += `<circle class="map-star" cx="${(fx * W).toFixed(0)}" cy="${(minY + 14 + fy * H * 0.6).toFixed(0)}" r="${i % 3 ? 1.4 : 2}" fill="#F2C14E" style="animation-delay:-${(i * 0.37).toFixed(2)}s"/>`; });
+        o += `<g transform="translate(${(W * 0.44).toFixed(0)}, ${minY + 40})" opacity="0.8"><circle r="11" fill="#F7E08A"/><circle cx="5" cy="-3" r="10" fill="var(--svg-bg)"/></g>
+          <text x="${(W * 0.44).toFixed(0)}" y="${minY + 68}" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-muted)" fill-opacity="0.75">${L('日本時間', '日本時間', 'JST')} ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}</text>`;
+      }
+      // 一月的京都、奈良：偶爾飄點小雪
+      if (day === 3 || day === 4) {
+        for (let i = 0; i < 16; i++) {
+          const x = 170 + ((i * 97) % (W - 260)), dur = 9 + (i % 5) * 2.2, sway = (i % 2 ? 14 : -14);
+          o += `<circle r="${i % 3 ? 1.6 : 2.3}" fill="var(--station-border)" fill-opacity="0.28" cx="${x}" cy="${minY - 6}"><animateTransform attributeName="transform" type="translate" values="0 0; ${sway} ${(H * 0.5).toFixed(0)}; 0 ${H + 12}" dur="${dur.toFixed(1)}s" begin="-${(i * 1.3).toFixed(1)}s" repeatCount="indefinite"/></circle>`;
+        }
+      }
       // 飄動的雲（淡）
       [[0.06, 80, 1], [0.34, 105, 0.8], [0.58, 70, 1.15]].forEach(([fy, dur, sc], k) => {
         const y = minY + 46 + H * fy * 0.7;
@@ -4909,31 +4979,39 @@
         const veh = !ANIM ? '' : (rail
           ? `<g><rect x="-10" y="-4.6" width="20" height="9.2" rx="3.8" fill="${r.col}" stroke="#FFFFFF" stroke-width="1.7"/><rect x="-6.5" y="-2.2" width="3.4" height="3.4" rx="0.9" fill="#FFFFFF" fill-opacity="0.92"/><rect x="-1.4" y="-2.2" width="3.4" height="3.4" rx="0.9" fill="#FFFFFF" fill-opacity="0.92"/><rect x="3.7" y="-2.2" width="3.4" height="3.4" rx="0.9" fill="#FFFFFF" fill-opacity="0.92"/><animateMotion dur="${vdur.toFixed(1)}s" begin="${vbegin}s" repeatCount="indefinite" rotate="auto"><mpath href="#${pfx}e${ri}" xlink:href="#${pfx}e${ri}"/></animateMotion></g>`
           : `<text font-size="13" text-anchor="middle" dy="4.6">🚶<animateMotion dur="${vdur.toFixed(1)}s" begin="${vbegin}s" repeatCount="indefinite" rotate="0"><mpath href="#${pfx}e${ri}" xlink:href="#${pfx}e${ri}"/></animateMotion></text>`);
+        const d0 = (0.35 + nodes.length * 0.06 + ri * 0.42).toFixed(2);   // 節點先出現，路線再依序畫出
         return `
+          <g${ANIM ? ` class="edge-in" style="animation-delay:${d0}s"` : ''}>
           <path d="${r.d}" fill="none" stroke="var(--svg-bg)" stroke-width="${rail ? 11 : 8.5}" stroke-linecap="round" opacity="0.92"/>
-          <path id="${pfx}e${ri}" data-edge="${ri}" data-to="${r.b.label.replace(/"/g, '&quot;')}" data-elabel="${String(r.e.label).replace(/"/g, '&quot;')}" d="${r.d}" fill="none" stroke="${r.col}" stroke-width="${rail ? 5.2 : 3.5}" ${rail ? '' : 'stroke-dasharray="2,8" class="route-walk"'} marker-end="url(#${mid})" stroke-linecap="round"/>
-          ${rail ? `<path d="${r.d}" class="route-flow" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="2" stroke-dasharray="2 16" stroke-linecap="round"/>` : ''}
+          <path id="${pfx}e${ri}" data-edge="${ri}" data-to="${r.b.label.replace(/"/g, '&quot;')}" data-elabel="${String(r.e.label).replace(/"/g, '&quot;')}" d="${r.d}" fill="none" stroke="${r.col}" stroke-width="${rail ? 5.2 : 3.5}" ${rail ? (ANIM ? `pathLength="100" class="route-draw" style="animation-delay:${d0}s"` : '') : 'stroke-dasharray="2,8" class="route-walk"'} marker-end="url(#${mid})" stroke-linecap="round"/>
           <circle cx="${r.Q0.x.toFixed(1)}" cy="${r.Q0.y.toFixed(1)}" r="3.2" fill="var(--svg-bg)" stroke="${r.col}" stroke-width="2"/>
-          ${veh}`;
+          </g>
+          <g${ANIM ? ` class="edge-late" style="animation-delay:${(+d0 + 0.8).toFixed(2)}s"` : ''}>
+          ${rail ? `<path d="${r.d}" class="route-flow" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="2" stroke-dasharray="2 16" stroke-linecap="round"/>` : ''}
+          ${veh}
+          </g>`;
       }).join('');
 
-      const labelsSvg = routed.map(r => {
+      const labelsSvg = routed.map((r, ri) => {
         const rail = r.e.mode === 'rail';
         const lw = r.label.w;
         const dotX = (-lw / 2 + 12.5).toFixed(1);
+        const ld = (0.35 + nodes.length * 0.06 + ri * 0.42 + 0.55).toFixed(2);
         return `
-          <g transform="translate(${r.label.cx.toFixed(1)}, ${r.label.cy.toFixed(1)})">
+          <g transform="translate(${r.label.cx.toFixed(1)}, ${r.label.cy.toFixed(1)})"><g${ANIM ? ` class="label-rise" style="animation-delay:${ld}s"` : ''}>
             <rect x="${(-lw / 2).toFixed(1)}" y="-12.5" width="${lw.toFixed(1)}" height="25" rx="12.5" fill="var(--svg-label-bg)" stroke="${r.col}" stroke-width="1.7" filter="url(#${pfx}pillShadow)"/>
             ${rail
               ? `<circle cx="${dotX}" cy="0" r="4.2" fill="${r.col}"/>`
               : `<circle cx="${dotX}" cy="0" r="3.8" fill="none" stroke="${r.col}" stroke-width="2" stroke-dasharray="2 1.6"/>`}
             <text x="6" y="4" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-main)">${r.e.label}</text>
-          </g>`;
+          </g></g>`;
       }).join('');
 
       // 節點卡片的圓角裁切定義（讓車站頂條與景點側條貼合圓角）
       let clipDefs = '';
-      const nodesSvg = nodes.map(n => {
+      const nodesSvg = nodes.map((n, ni) => {
+        const nAttr = `data-nlabel="${String(n.label).replace(/"/g, '&quot;')}"`;
+        const nOpen = ANIM ? `<g class="node-rise" style="animation-delay:${(0.1 + ni * 0.06).toFixed(2)}s">` : '<g>';
         const w = geom[n.id].w;
         const cid = `${pfx}clip_${n.id}`;
         if (n.type === 'station') {
@@ -4941,7 +5019,7 @@
           const stQ = n.label.includes('新王寺') ? '新王寺' : n.label.replace(/[／/➔→（(].*$/, '').replace(/駅$/, '').trim();
           const stUrl = yahooTimetableUrl(stQ);
           return `
-            <g transform="translate(${n.x}, ${n.y})">
+            <g ${nAttr} transform="translate(${n.x}, ${n.y})">${nOpen}
               <a class="map-node-link" href="${stUrl}" data-tt-q="${stQ}" target="_blank" rel="noopener noreferrer" style="cursor:pointer">
                 <title>開啟「${stQ}」車站時刻表</title>
                 <g filter="url(#${pfx}cardShadow)">
@@ -4951,7 +5029,7 @@
                 <text x="0" y="0" text-anchor="middle" font-size="13" font-weight="800" fill="var(--station-text)">🚉 ${n.label}</text>
                 <text x="0" y="15.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--station-kana)">${n.kana} 🕒</text>
               </a>
-            </g>`;
+            </g></g>`;
         }
         const hotel = n.type === 'hotel';
         const col = hotel ? 'var(--hotel-color)' : 'var(--accent-primary)';
@@ -4960,7 +5038,7 @@
         const badge = hotel ? '🏨' : idx;
         clipDefs += `<clipPath id="${cid}"><rect x="${(-w / 2).toFixed(1)}" y="22" width="${w.toFixed(1)}" height="42" rx="9"/></clipPath>`;
         return `
-            <g transform="translate(${n.x}, ${n.y})">
+            <g ${nAttr} transform="translate(${n.x}, ${n.y})">${nOpen}
               <line x1="0" y1="14" x2="0" y2="23" stroke="${col}" stroke-width="2" stroke-opacity="0.7"/>
               ${MAP_ANIM_OK() ? `<circle class="node-pulse${hotel ? ' hotel' : ''}" cx="0" cy="0" r="15" fill="none" stroke="${col}" stroke-width="2.2" style="animation-delay:${hotel ? 0 : (Math.max(idx, 1) * 0.55).toFixed(2)}s"/>` : ''}
               <circle cx="0" cy="0" r="21" fill="${col}" fill-opacity="0.14"/>
@@ -4976,7 +5054,7 @@
                 <text x="3" y="39" text-anchor="middle" font-size="12.8" font-weight="800" fill="var(--text-main)">${n.label}</text>
                 <text x="3" y="55" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-muted)">${n.kana} ↗</text>
               </a>
-            </g>`;
+            </g></g>`;
       }).join('');
 
       // 精緻日式八方位羅盤
@@ -5043,6 +5121,7 @@
       const t = _mapTours[pfx]; if (!t) return;
       t.running = false;
       if (t.raf) cancelAnimationFrame(t.raf);
+      if (t.clearHot) setTimeout(t.clearHot, finished ? 2600 : 0);
       const layer = document.getElementById(pfx + 'tourLayer');
       const txt = document.getElementById(pfx + 'tourTxt');
       if (txt) txt.textContent = L('▶ 路線導覽', '▶ ルートツアー', '▶ Route tour');
@@ -5085,8 +5164,33 @@
       if (txt) txt.textContent = L('■ 停止導覽', '■ 停止', '■ Stop');
       const state = { running: true, raf: 0 };
       _mapTours[pfx] = state;
+      // 手機上地圖可以左右捲動：導覽時自動跟著棒球標記捲動
+      let scroller = svg.parentElement;
+      while (scroller && scroller !== document.body) {
+        const cs = getComputedStyle(scroller);
+        if ((/(auto|scroll)/.test(cs.overflowX) && scroller.scrollWidth > scroller.clientWidth + 4) || (/(auto|scroll)/.test(cs.overflowY) && scroller.scrollHeight > scroller.clientHeight + 4)) break;
+        scroller = scroller.parentElement;
+      }
+      if (scroller === document.body) scroller = null;
+      const follow = () => {
+        if (!scroller) return;
+        const mb = marker.getBoundingClientRect(), sb = scroller.getBoundingClientRect();
+        const dx = (mb.left + mb.width / 2) - (sb.left + sb.width / 2), dy = (mb.top + mb.height / 2) - (sb.top + sb.height / 2);
+        if (Math.abs(dx) > sb.width * 0.18) scroller.scrollLeft += dx * 0.12;
+        if (scroller.scrollHeight > scroller.clientHeight + 4 && Math.abs(dy) > sb.height * 0.2) scroller.scrollTop += dy * 0.12;
+      };
+      let hotEl = null;
+      const setHot = (label) => {
+        if (hotEl) hotEl.classList.remove('tour-hot');
+        hotEl = null;
+        if (!label) return;
+        hotEl = [...svg.querySelectorAll('g[data-nlabel]')].find(g => g.getAttribute('data-nlabel') === label) || null;
+        if (hotEl) hotEl.classList.add('tour-hot');
+      };
+      state.clearHot = () => setHot(null);
       let idx = 0, startTs = 0, dur = 1, pause = 0;
       const startEdge = () => {
+        setHot(null);
         const p = paths[idx], tl = trails[idx];
         dur = Math.max(1100, Math.min(3600, tl.len * 7));
         capTxt.textContent = (idx + 1) + '/' + paths.length + '　' + p.dataset.elabel + ' → ' + p.dataset.to;
@@ -5112,8 +5216,9 @@
         marker.setAttribute('visibility', 'visible');
         marker.setAttribute('transform', 'translate(' + pt.x + ',' + pt.y + ')');
         tl.tr.setAttribute('stroke-dashoffset', tl.len * (1 - e));
+        follow();
         if (k >= 1) {
-          if (!pause) { pause = ts; ripple(p.getPointAtLength(tl.len)); }
+          if (!pause) { pause = ts; ripple(p.getPointAtLength(tl.len)); setHot(p.dataset.to); }
           if (ts - pause > 650) {
             idx++;
             if (idx >= paths.length) { mapTourStop(pfx, true); capTxt.textContent = L('✅ 導覽結束', '✅ ツアー終了', '✅ Tour finished'); marker.setAttribute('visibility', 'hidden'); return; }
@@ -5197,7 +5302,7 @@
         sub = L('旅程進行中，已自動切換到今天', '旅行中・本日の日程を自動表示しています', 'Trip in progress — switched to today');
       } else if (t < TRIP_START) {
         const diff = Math.round((TRIP_START - t) / 86400000);
-        big = String(diff) + `<small>${L('天後出發', '日後に出発', 'Days Left')}</small>`;
+        big = `<span id="boardNum" data-n="${diff}">${diff}</span>` + `<small>${L('天後出發', '日後に出発', 'Days Left')}</small>`;
         sub = L('2027/01/09・CI152 桃園 ➔ 關西 ✈️', '2027/01/09・CI152 桃園 ➔ 関西空港 ✈️', 'Jan 9, 2027 · CI152 TPE ➔ KIX ✈️');
       } else {
         big = L('完賽<small>紀念</small>', '完走<small>記念</small>', 'Trip<small>Done</small>');
@@ -5357,7 +5462,10 @@
         <div class="card stack-sm">
           <div class="flex-between">
             <h3 style="font-size:1.05rem; font-weight:800;">${L(`🗺️ Day ${d.day} 地理方位動線簡圖（景點與轉乘主線）`, `🗺️ Day ${d.day} エリア方位・移動ルート図`, `🗺️ Day ${d.day} Geographic Route Diagram`)}</h3>
-            <button type="button" class="btn btn-outline btn-sm" onclick="openMapZoom(${d.day})">${L('🔍 放大檢視地圖', '🔍 マップを拡大', '🔍 Zoom Map')}</button>
+            <div class="controls-row">
+              <button type="button" class="motion-toggle" onclick="toggleMotion()" title="${L('開關地圖與頁面的動畫', 'アニメーションの切替', 'Toggle animations')}">${document.documentElement.classList.contains('no-motion') ? L('🎬 動態：關', '🎬 動き：オフ', '🎬 Motion: Off') : L('🎬 動態：開', '🎬 動き：オン', '🎬 Motion: On')}</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openMapZoom(${d.day})">${L('🔍 放大檢視地圖', '🔍 マップを拡大', '🔍 Zoom Map')}</button>
+            </div>
           </div>
           <div class="map-legend">
             <span class="map-legend-item"><span class="map-leg-dot" style="background:var(--hotel-color);"></span>${L('🏨 住宿', '🏨 ホテル', '🏨 Hotel')}</span>
@@ -7405,6 +7513,46 @@
         }
       });
     });
+  
+    // ==================== v7 頁面動態：卡片捲動浮現、倒數數字跳動 ====================
+    (function () {
+      const ok = () => MAP_ANIM_OK();
+      function countUp() {
+        const el = document.getElementById('boardNum');
+        if (!el || !ok() || el.dataset.done) return;
+        el.dataset.done = '1';
+        const n = +el.dataset.n || 0, t0 = performance.now(), dur = 900;
+        const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(n * e); if (k < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      }
+      if (!('IntersectionObserver' in window)) { window.addEventListener('load', countUp); return; }
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('rv-in'); io.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+      let pending = 0;
+      function scan() {
+        pending = 0;
+        countUp();
+        if (!ok()) return;
+        document.querySelectorAll('main .card:not([data-rv])').forEach(c => {
+          c.setAttribute('data-rv', '1');
+          const r = c.getBoundingClientRect();
+          const visibleNow = r.height > 0 && r.top < window.innerHeight && r.bottom > 0;
+          if (visibleNow) return;            // 畫面上已經看得到的不做，避免閃爍
+          c.classList.add('rv');
+          io.observe(c);
+        });
+      }
+      const mo = new MutationObserver(() => { if (!pending) pending = setTimeout(scan, 60); });
+      window.addEventListener('DOMContentLoaded', () => {
+        const main = document.querySelector('main') || document.body;
+        mo.observe(main, { childList: true, subtree: true });
+        const board = document.getElementById('tripBanner');
+        if (board) mo.observe(board, { childList: true, subtree: true });
+        setTimeout(scan, 120);
+      });
+      window.addEventListener('beforeprint', () => document.querySelectorAll('.rv').forEach(c => c.classList.add('rv-in')));
+    })();
   </script>
 </body>
 </html>

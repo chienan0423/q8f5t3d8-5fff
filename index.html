@@ -1754,21 +1754,27 @@
       <div class="header-top">
         <div>
           <div class="title-row">
-            <h1 class="site-title">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
-            <span class="badge badge-accent">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge">版本 v54・2026/12/10</span>
+            <h1 class="site-title" data-i18n="siteTitle">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
+            <span class="badge badge-accent" data-i18n="editionBadge">⚾ Alan 棒球工坊朝聖版</span>
+            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v55・2026/12/10</span>
           </div>
-          <p class="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
+          <p class="subtitle" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
 
         <div class="controls-row">
+          <div class="pill-group" role="group" aria-label="語言切換">
+            <button type="button" data-lang="zh" onclick="setLang('zh')" class="ctrl-btn lang-btn">繁中</button>
+            <button type="button" data-lang="ja" onclick="setLang('ja')" class="ctrl-btn lang-btn">日本語</button>
+            <button type="button" data-lang="en" onclick="setLang('en')" class="ctrl-btn lang-btn">EN</button>
+          </div>
+
           <div class="pill-group" role="group" aria-label="主題切換">
-            <button type="button" data-theme="theme-leather" onclick="setTheme('theme-leather')" class="ctrl-btn theme-btn">🌸 櫻花抹茶</button>
-            <button type="button" data-theme="theme-indigo" onclick="setTheme('theme-indigo')" class="ctrl-btn theme-btn">📜 羊皮紙</button>
-            <button type="button" data-theme="theme-dark" onclick="setTheme('theme-dark')" class="ctrl-btn theme-btn">🌙 深色</button>
-            <button type="button" data-theme="theme-transit" onclick="setTheme('theme-transit')" class="ctrl-btn theme-btn">⛩️ 和風</button>
-            <button type="button" data-theme="theme-matsuri" onclick="setTheme('theme-matsuri')" class="ctrl-btn theme-btn">🎆 祭典</button>
-            <button type="button" data-theme="theme-tactical" onclick="setTheme('theme-tactical')" class="ctrl-btn theme-btn">🧭 戰術</button>
+            <button type="button" data-theme="theme-leather" onclick="setTheme('theme-leather')" class="ctrl-btn theme-btn" data-i18n="theme_leather">🌸 櫻花抹茶</button>
+            <button type="button" data-theme="theme-indigo" onclick="setTheme('theme-indigo')" class="ctrl-btn theme-btn" data-i18n="theme_indigo">📜 羊皮紙</button>
+            <button type="button" data-theme="theme-dark" onclick="setTheme('theme-dark')" class="ctrl-btn theme-btn" data-i18n="theme_dark">🌙 深色</button>
+            <button type="button" data-theme="theme-transit" onclick="setTheme('theme-transit')" class="ctrl-btn theme-btn" data-i18n="theme_transit">⛩️ 和風</button>
+            <button type="button" data-theme="theme-matsuri" onclick="setTheme('theme-matsuri')" class="ctrl-btn theme-btn" data-i18n="theme_matsuri">🎆 祭典</button>
+            <button type="button" data-theme="theme-tactical" onclick="setTheme('theme-tactical')" class="ctrl-btn theme-btn" data-i18n="theme_tactical">🧭 戰術</button>
           </div>
 
           <div class="pill-group" role="group" aria-label="字體大小切換">
@@ -1786,24 +1792,24 @@
 
       <!-- Row 2: Key Trip Badges -->
       <div class="info-badges-bar">
-        <span class="badge badge-sec">✈️ 華航 CI152（09:45→13:20）／CI153（14:30→16:50）</span>
-        <span class="badge badge-hotel">🏨 東橫 INN 大阪本町 2（堺筋本町站）</span>
-        <span class="badge badge-accent">💳 富邦 J 卡（3%~6%）+ 日幣現金</span>
+        <span class="badge badge-sec" data-i18n="badgeFlight">✈️ 華航 CI152（09:45→13:20）／CI153（14:30→16:50）</span>
+        <span class="badge badge-hotel" data-i18n="badgeHotel">🏨 東橫 INN 大阪本町 2（堺筋本町站）</span>
+        <span class="badge badge-accent" data-i18n="badgePay">💳 富邦 J 卡（3%~6%）+ 日幣現金</span>
       </div>
 
       <!-- Row 3: General Transit & Timetable Utility Bar -->
       <div class="scroll-row" style="font-size: 0.78rem;">
-        <span style="flex-shrink:0; font-weight:700; color:var(--text-muted);">🕒 交通＆時刻表總入口：</span>
-        <a href="https://transit.yahoo.co.jp/timetable" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+        <span style="flex-shrink:0; font-weight:700; color:var(--text-muted);" data-i18n="transitPortal">🕒 交通＆時刻表總入口：</span>
+        <a href="https://transit.yahoo.co.jp/timetable" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="portalYahoo">
           🚉 Yahoo! 車站時刻表首頁 ↗
         </a>
-        <a href="https://world.jorudan.co.jp/mln/zh-tw/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+        <a href="https://world.jorudan.co.jp/mln/zh-tw/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="portalJorudan">
           🚃 Jorudan 乘換案內（繁中）↗
         </a>
-        <a href="https://japantravel.navitime.com/zh-tw/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+        <a href="https://japantravel.navitime.com/zh-tw/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="portalNavitime">
           🧭 NAVITIME Japan Travel ↗
         </a>
-        <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+        <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="portalGmaps">
           📍 Google Maps 路線 ↗
         </a>
       </div>
@@ -1844,7 +1850,7 @@
       </div>
 
       <!-- Hotel & Nearby Supermarkets Accordion -->
-      <details class="card">
+      <details id="hotelAccordion" class="card">
         <summary class="flex-between" style="cursor:pointer; font-weight:800; min-height:40px; list-style:none;">
           <span>
             🏨 住宿基地：東橫 INN 大阪本町 2（<a class="station-box" href="https://transit.yahoo.co.jp/timetable/search?q=%E5%A0%BA%E7%AD%8B%E6%9C%AC%E7%94%BA" target="_blank" rel="noopener noreferrer">🚉 堺筋本町駅<span class="st-kana">さかいすじほんまち</span><span class="st-tt">🕒 時刻表</span></a>）＆ 周邊超市
@@ -2694,20 +2700,23 @@
   <!-- Floating Quick Utility Dock -->
   <div class="fab-dock" aria-label="快捷工具">
     <button type="button" id="fabTopBtn" class="fab-btn fab-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="回到頂部" aria-label="回到頂部">⬆️</button>
-    <button type="button" class="fab-btn" onclick="openSearchModal()" title="全手冊快速搜尋（快捷鍵 /）" aria-label="全手冊快速搜尋">🔍 搜尋</button>
-    <button type="button" class="fab-btn fab-primary" onclick="openCalcModal()" title="日圓速算與退稅試算" aria-label="日圓速算與退稅試算">💴 換算</button>
+    <button type="button" id="fabSearchBtn" class="fab-btn" onclick="openSearchModal()" title="全手冊快速搜尋（快捷鍵 /）" aria-label="全手冊快速搜尋" data-i18n="fabSearch">🔍 搜尋</button>
+    <button type="button" id="fabCalcBtn" class="fab-btn fab-primary" onclick="openCalcModal()" title="日圓速算與退稅試算" aria-label="日圓速算與退稅試算" data-i18n="fabCalc">💴 換算</button>
   </div>
 
   <!-- Toast -->
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
-  <footer class="site-footer">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・6 款主題・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v54（2026/12/10）
+  <footer class="site-footer" data-i18n="siteFooter">
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・6 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v55（2026/12/10）
   </footer>
 
   <script>
     // ==================== STATE ====================
     let currentDay = 1;
+    let currentLang = 'zh';
+    try { const _sl = localStorage.getItem('jp2027_lang'); if (_sl === 'ja' || _sl === 'en' || _sl === 'zh') currentLang = _sl; } catch (e) {}
+    function L(zh, ja, en) { return currentLang === 'ja' ? ja : (currentLang === 'en' ? en : zh); }
 
     // ==================== CLICKABLE STATION TIMETABLE HELPER ====================
     let ttMode = 'google';
@@ -2868,7 +2877,8 @@
     function st(labelName, kana, searchQuery) {
       const q = searchQuery || labelName.replace(/駅$/, '');
       const url = yahooTimetableUrl(q);
-      return `<a class="station-box" href="${url}" target="_blank" rel="noopener noreferrer" title="開啟「${q}」車站時刻表" data-tt-q="${q}"><span class="st-icon">🚉</span>${labelName}${mnumsFor(q)}<span class="st-kana">${kana}</span><span class="st-tt">🕒 時刻表</span></a>`;
+      const ttTxt = L('🕒 時刻表', '🕒 時刻表', '🕒 Timetable');
+      return `<a class="station-box" href="${url}" target="_blank" rel="noopener noreferrer" title="${L('開啟「' + q + '」車站時刻表', '「' + q + '」駅の時刻表を開く', 'Open timetable for ' + q + ' Stn.')}" data-tt-q="${q}"><span class="st-icon">🚉</span>${labelName}${mnumsFor(q)}<span class="st-kana">${kana}</span><span class="st-tt">${ttTxt}</span></a>`;
     }
 
     // ==================== THEME & FONT SWITCHERS ====================
@@ -3905,10 +3915,16 @@
     const RESERVE_MAP = {};
     RESERVE.forEach(r => { RESERVE_MAP[r.q] = r; });
     const RSV_LABEL = { must: '必須預約', warn: '注意', closed: '當天公休', no: '免預約' };
+    function getRsvLabel(lv) {
+      if (currentLang === 'ja') return ({ must: '要予約', warn: '注意', closed: '当日定休', no: '予約不要' })[lv] || RSV_LABEL[lv];
+      if (currentLang === 'en') return ({ must: 'Reserve', warn: 'Note', closed: 'Closed', no: 'Walk-in' })[lv] || RSV_LABEL[lv];
+      return RSV_LABEL[lv];
+    }
     function rsvHtml(q) {
       const r = RESERVE_MAP[q];
       if (!r) return '';
-      return `<div class="rsv rsv-${r.lv}"><b>${RSV_LABEL[r.lv]}</b><span>${r.t}</span></div>`;
+      const txt = (typeof I18N_RSV !== 'undefined' && I18N_RSV[currentLang] && I18N_RSV[currentLang][q]) || r.t;
+      return `<div class="rsv rsv-${r.lv}"><b>${getRsvLabel(r.lv)}</b><span>${txt}</span></div>`;
     }
     function renderReserveOverview() {
       const el = document.getElementById('reserveOverview');
@@ -3992,19 +4008,19 @@
               <span class="text-accent" style="font-size:0.82rem; font-weight:800;">⭐ ${f.rating}${f.tabelog ? '　食べログ ' + f.tabelog : ''}</span>
             </div>
             <h4 style="font-size:1rem; font-weight:800;">${f.name}</h4>
-            <p class="text-muted" style="font-size:0.8rem; font-weight:700;">預估價位：${f.price}</p>
+            <p class="text-muted" style="font-size:0.8rem; font-weight:700;">${L('預估價位：', '予算目安：', 'Est. Price: ')}${f.price}</p>
             <p class="text-muted" style="font-size:0.86rem;">${f.desc}</p>
             ${rsvHtml(f.q)}
           </div>
           <div class="controls-row">
-            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.q)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">📍 Google Maps 查看</a>
-            <a href="https://www.google.com/search?q=${encodeURIComponent(f.name.replace(/[（(].*?[）)]/g, '').trim() + ' 食べログ')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">🍽️ 食べログ 評論</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.q)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${L('📍 Google Maps 查看', '📍 Googleマップで見る', '📍 Google Maps')}</a>
+            <a href="https://www.google.com/search?q=${encodeURIComponent(f.name.replace(/[（(].*?[）)]/g, '').trim() + ' 食べログ')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${L('🍽️ 食べログ 評論', '🍽️ 食べログを見る', '🍽️ Tabelog Reviews')}</a>
           </div>
         </div>`;
     }
     function closedFoodsHtml(list) {
       if (!list || !list.length) return '';
-      return `<div class="stack-sm">${list.map(c => `<div class="rsv rsv-closed"><b>當天公休</b><span>${c.name}：${c.note}</span></div>`).join('')}</div>`;
+      return `<div class="stack-sm">${list.map(c => `<div class="rsv rsv-closed"><b>${L('當天公休', '当日定休', 'Closed')}</b><span>${c.name}：${c.note}</span></div>`).join('')}</div>`;
     }
 
     // ==================== LOCAL EXTRAS (行程外加碼) ====================
@@ -4054,27 +4070,35 @@
     ];
     const KIND_LABEL = { spot: '📍 景點', food: '🍡 小吃' };
     function extraCardHtml(x, compact) {
+      const lx = typeof getLocalizedExtra === 'function' ? getLocalizedExtra(x) : x;
+      const kindLbl = lx.kind === 'spot' ? L('📍 景點', '📍 スポット', '📍 Spot') : L('🍡 小吃', '🍡 グルメ', '🍡 Snack');
+      const rsvLbl = lx.lv === 'must' ? L('規則', 'ルール', 'Rule') : (typeof getRsvLabel === 'function' ? getRsvLabel(lx.lv) : RSV_LABEL[lx.lv]);
       return `
         <div class="card stack-sm" style="${compact ? 'padding:0.9rem;' : ''}">
           <div class="flex-between">
-            <span class="badge ${x.kind === 'spot' ? 'badge-sec' : 'badge-accent'}">${KIND_LABEL[x.kind]}</span>
-            <span class="text-muted" style="font-size:0.78rem; font-weight:700;">🗓️ ${x.fit}</span>
+            <span class="badge ${lx.kind === 'spot' ? 'badge-sec' : 'badge-accent'}">${kindLbl}</span>
+            <span class="text-muted" style="font-size:0.78rem; font-weight:700;">🗓️ ${lx.fit}</span>
           </div>
-          <h4 style="font-size:1.02rem; font-weight:800;">${x.name}</h4>
-          <p class="text-muted" style="font-size:0.86rem;">${x.desc}</p>
-          <div class="rsv rsv-${x.lv}"><b>${x.lv === 'must' ? '規則' : RSV_LABEL[x.lv]}</b><span>${x.note}</span></div>
+          <h4 style="font-size:1.02rem; font-weight:800;">${lx.name}</h4>
+          <p class="text-muted" style="font-size:0.86rem;">${lx.desc}</p>
+          <div class="rsv rsv-${lx.lv}"><b>${rsvLbl}</b><span>${lx.note}</span></div>
           <div class="controls-row">
-            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.q)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">📍 查看</a>
-            <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(x.q)}&travelmode=transit" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">🧭 導航</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lx.q)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${L('📍 查看', '📍 地図', '📍 View')}</a>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(lx.q)}&travelmode=transit" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${L('🧭 導航', '🧭 ナビ', '🧭 Route')}</a>
           </div>
         </div>`;
     }
     function renderExtrasTab() {
       const el = document.getElementById('extrasContainer');
       if (!el) return;
+      const areaTitles = {
+        osaka: L('① 大阪（Day 1・2・5）', '① 大阪（Day 1・2・5）', '① Osaka (Day 1, 2 & 5)'),
+        kyoto: L('② 京都（Day 3）', '② 京都（Day 3）', '② Kyoto (Day 3)'),
+        nara: L('③ 奈良（Day 4）', '③ 奈良（Day 4）', '③ Nara (Day 4)')
+      };
       el.innerHTML = EXTRA_AREAS.map(a => `
         <div class="stack-md">
-          <h3 style="font-size:1.12rem; font-weight:800; padding-left:0.7rem; border-left:4px solid var(--stitch);">${a.title}</h3>
+          <h3 style="font-size:1.12rem; font-weight:800; padding-left:0.7rem; border-left:4px solid var(--stitch);">${areaTitles[a.id] || a.title}</h3>
           <div class="grid-2">${EXTRAS.filter(x => x.area === a.id).map(x => extraCardHtml(x, false)).join('')}</div>
         </div>`).join('');
     }
@@ -4084,8 +4108,8 @@
       return `
         <div class="stack-md">
           <div class="flex-between">
-            <h3 style="font-size:1.12rem; font-weight:800;">✨ Day ${day} 順路加碼（有空再去）</h3>
-            <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('extras')">看全部加碼 →</button>
+            <h3 style="font-size:1.12rem; font-weight:800;">${L(`✨ Day ${day} 順路加碼（有空再去）`, `✨ Day ${day} 寄り道おすすめ（余裕があれば）`, `✨ Day ${day} Optional Side Stops`)}</h3>
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('extras')">${L('看全部加碼 →', 'すべて見る →', 'View All Extras →')}</button>
           </div>
           <div class="grid-2">${list.map(x => extraCardHtml(x, true)).join('')}</div>
         </div>`;
@@ -4310,7 +4334,9 @@
     function renderGloveShops() {
       const container = document.getElementById('gloveShopsContainer');
       if (!container) return;
-      container.innerHTML = GLOVE_SHOPS.map((g, gi) => `
+      container.innerHTML = GLOVE_SHOPS.map((orig, gi) => {
+        const g = typeof getLocalizedGlove === 'function' ? getLocalizedGlove(orig, gi) : orig;
+        return `
         <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
           <div class="stack-sm">
             <div class="flex-between">
@@ -4319,65 +4345,69 @@
             </div>
             <h3 style="font-size:1.1rem; font-weight:800;">${g.name}</h3>
             <div class="text-muted stack-sm" style="font-size:0.84rem; gap:0.35rem;">
-              <div>📍 <strong>區域／地址：</strong>${g.area}（${g.address}）</div>
-              <div>🚆 <strong>交通車站（點擊查時刻表）：</strong>${g.stationHtml}</div>
-              <div>⏰ <strong>營業時間：</strong>${g.hours}</div>
-              <div>🗓️ <strong>公休提醒：</strong>${g.closed}</div>
+              <div>📍 <strong>${L('區域／地址：', 'エリア／住所：', 'Area / Address: ')}</strong>${g.area}（${g.address}）</div>
+              <div>🚆 <strong>${L('交通車站（點擊查時刻表）：', '最寄り駅（タップで時刻表）：', 'Nearest Station (Tap for Timetable): ')}</strong>${g.stationHtml}</div>
+              <div>⏰ <strong>${L('營業時間：', '営業時間：', 'Hours: ')}</strong>${g.hours}</div>
+              <div>🗓️ <strong>${L('公休提醒：', '定休日メモ：', 'Closed: ')}</strong>${g.closed}</div>
             </div>
             <p class="text-muted" style="font-size:0.88rem; padding-top:0.5rem; border-top:1px dashed var(--border-card);">
               ${g.highlights}
             </p>
             ${rsvHtml(g.q)}
-            <div class="text-muted" style="font-size:0.78rem;">資料於 2026/12 依官網與官方社群查證，出發前 1 週請再確認一次。</div>
+            <div class="text-muted" style="font-size:0.78rem;">${L('資料於 2026/12 依官網與官方社群查證，出發前 1 週請再確認一次。', '2026年12月に公式サイト・SNSで確認済み。出発1週間前に再確認してください。', 'Verified Dec 2026 via official sites/SNS. Please re-check 1 week before departure.')}</div>
             ${ckBarHtml('g' + gi)}
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
             <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(g.q)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1;">
-              📍 Google Maps 查看
+              ${L('📍 Google Maps 查看', '📍 Googleマップで見る', '📍 View on Maps')}
             </a>
-            <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(g.q)}&travelmode=transit" target="_blank" rel="noopener noreferrer" class="btn btn-outline">🧭 從目前位置導航</a>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(g.q)}&travelmode=transit" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${L('🧭 從目前位置導航', '🧭 現在地から経路案内', '🧭 Directions')}</a>
             <button type="button" onclick="switchTab('japanese')" class="btn btn-outline">
-              🗣️ 開啟日文小卡
+              ${L('🗣️ 開啟日文小卡', '🗣️ 会話カードを開く', '🗣️ Phrasebook')}
             </button>
           </div>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
     }
 
     // ==================== RENDER JAPANESE PHRASEBOOK TAB ====================
     function renderJapaneseTab() {
       const phrasesEl = document.getElementById('jpPhrasesContainer');
       if (phrasesEl) {
-        phrasesEl.innerHTML = JP_PHRASES.map(p => `
+        phrasesEl.innerHTML = JP_PHRASES.map(p => {
+          const pTitle = (typeof I18N_JP_PHRASES !== 'undefined' && I18N_JP_PHRASES[currentLang] && I18N_JP_PHRASES[currentLang][p.id]?.title) || p.title;
+          const pMeaning = (typeof I18N_JP_PHRASES !== 'undefined' && I18N_JP_PHRASES[currentLang] && I18N_JP_PHRASES[currentLang][p.id]?.meaning) || p.zh;
+          const pTip = (typeof I18N_JP_PHRASES !== 'undefined' && I18N_JP_PHRASES[currentLang] && I18N_JP_PHRASES[currentLang][p.id]?.tip) || p.tip;
+          return `
           <div class="card stack-md">
             <div class="flex-between">
               <span class="badge badge-accent">${p.tag}</span>
               <div class="controls-row">
                 <button type="button" onclick='speakJapanese(${JSON.stringify(p.jp)}, 1.0, this)' class="btn btn-primary btn-sm">
-                  🔊 正常語速
+                  ${L('🔊 正常語速', '🔊 通常速度', '🔊 Normal')}
                 </button>
                 <button type="button" onclick='speakJapanese(${JSON.stringify(p.jp)}, 0.72, this)' class="btn btn-outline btn-sm">
-                  🐢 慢速練習
+                  ${L('🐢 慢速練習', '🐢 ゆっくり', '🐢 Slow')}
                 </button>
                 <button type="button" onclick='copyText(${JSON.stringify(p.jp)}, this)' class="btn btn-outline btn-sm">
-                  📋 複製日文
+                  ${L('📋 複製日文', '📋 コピー', '📋 Copy')}
                 </button>
-                <button type="button" onclick='openShowModal(${JSON.stringify(p.title)}, ${JSON.stringify(p.jp)}, ${JSON.stringify(p.zh)})' class="btn btn-outline btn-sm">
-                  🔍 大字展示
+                <button type="button" onclick='openShowModal(${JSON.stringify(pTitle)}, ${JSON.stringify(p.jp)}, ${JSON.stringify(pMeaning)})' class="btn btn-outline btn-sm">
+                  ${L('🔍 大字展示', '🔍 拡大表示', '🔍 Fullscreen')}
                 </button>
               </div>
             </div>
-            <h4 style="font-size:1.05rem; font-weight:800;">${p.title}</h4>
+            <h4 style="font-size:1.05rem; font-weight:800;">${pTitle}</h4>
             <div class="subtle-box" style="font-size:1.15rem; font-weight:800; line-height:1.6; user-select:all;">
               ${p.jp}
             </div>
             <div class="stack-sm" style="gap:0.25rem; font-size:0.88rem;">
-              <div class="text-muted" style="font-family:monospace; font-size:0.8rem;">🗣️ 讀音：${p.romaji}</div>
-              <div style="font-weight:700;">🇹🇼 中文意思：${p.zh}</div>
-              <div class="text-muted" style="font-size:0.8rem; padding-top:0.2rem;">💡 ${p.tip}</div>
+              <div class="text-muted" style="font-family:monospace; font-size:0.8rem;">🗣️ ${L('讀音：', 'ローマ字：', 'Romaji: ')}${p.romaji}</div>
+              <div style="font-weight:700;">${L('🇹🇼 中文意思：', '💬 意味・意図：', '🇬🇧 Meaning: ')}${pMeaning}</div>
+              <div class="text-muted" style="font-size:0.8rem; padding-top:0.2rem;">💡 ${pTip}</div>
             </div>
-          </div>
-        `).join('');
+          </div>`;
+        }).join('');
       }
 
       const jumpEl = document.getElementById('jpCatJumpBar');
@@ -4479,10 +4509,10 @@
       if (valEl) valEl.textContent = `¥${total.toLocaleString()}`;
       if (netEl) {
         if (diff >= 0) {
-          netEl.textContent = `淨省 ¥${diff.toLocaleString()}（已回本 🎉）`;
+          netEl.textContent = L(`淨省 ¥${diff.toLocaleString()}（已回本 🎉）`, `¥${diff.toLocaleString()} お得（元が取れます 🎉）`, `Save ¥${diff.toLocaleString()} (Worth it! 🎉)`);
           netEl.style.color = 'var(--hotel-color)';
         } else {
-          netEl.textContent = `差 ¥${Math.abs(diff).toLocaleString()} 回本（建議改刷 IC 卡）`;
+          netEl.textContent = L(`差 ¥${Math.abs(diff).toLocaleString()} 回本（建議改刷 IC 卡）`, `あと ¥${Math.abs(diff).toLocaleString()} で元（ICカード推奨）`, `¥${Math.abs(diff).toLocaleString()} short (Use IC card)`);
           netEl.style.color = 'var(--warn-text)';
         }
       }
@@ -4492,15 +4522,22 @@
     function renderAllFoodTab() {
       const container = document.getElementById('allFoodContainer');
       if (!container) return;
-      container.innerHTML = FOOD_REGIONS.map(reg => {
-        const days = DAYS_DATA.filter(d => reg.days.includes(d.day));
+      const regMeta = [
+        { region: L('① 難波／心齋橋區域（Day 1 & Day 5）', '① 難波・心斎橋エリア（Day 1・5）', '① Namba & Shinsaibashi (Day 1 & 5)'), subtitle: L('道頓堀、心齋橋筋商店街、黑門市場周邊', '道頓堀・心斎橋筋商店街・黒門市場周辺', 'Dotonbori, Shinsaibashi-suji & Kuromon Market') },
+        { region: L('② 梅田／新世界區域（Day 2）', '② 梅田・新世界エリア（Day 2）', '② Umeda & Shinsekai (Day 2)'), subtitle: L('梅田球具街、藍天大廈、天保山，以及通天閣周邊（點串炸請避開牛肉串）', '梅田グラブ巡り・スカイビル・天保山・通天閣周辺（串カツは牛肉に注意）', 'Umeda glove shops, Sky Building, Tempozan & Tsutenkaku (avoid beef skewers)') },
+        { region: L('③ 京都區域（Day 3）', '③ 京都エリア（Day 3）', '③ Kyoto Area (Day 3)'), subtitle: L('伏見稻荷、清水寺、祇園四條周邊', '伏見稲荷・清水寺・祇園四条周辺', 'Fushimi Inari, Kiyomizu-dera & Gion-Shijo') },
+        { region: L('④ 奈良區域（Day 4・週二）', '④ 奈良エリア（Day 4・火曜）', '④ Nara Area (Day 4 · Tue)'), subtitle: L('奈良公園、東大寺、近鐵奈良商店街周邊（志津香、麺闘庵週二公休）', '奈良公園・東大寺・近鉄奈良商店街周辺（志津香・麺闘庵は火曜定休）', 'Nara Park, Todai-ji & Higashimuki St. (Shizuka & Mentouan closed Tue)') }
+      ];
+      container.innerHTML = FOOD_REGIONS.map((reg, ri) => {
+        const days = DAYS_DATA.filter(d => reg.days.includes(d.day)).map(d => typeof getLocalizedDay === 'function' ? getLocalizedDay(d) : d);
         const foods = days.flatMap(d => d.foods);
         const closed = days.flatMap(d => d.foodsClosed || []);
+        const rm = regMeta[ri] || reg;
         return `
         <div class="stack-md">
           <div>
-            <h3 style="font-size:1.12rem; font-weight:800;">${reg.region}</h3>
-            <p class="text-muted" style="font-size:0.84rem;">${reg.subtitle}</p>
+            <h3 style="font-size:1.12rem; font-weight:800;">${rm.region}</h3>
+            <p class="text-muted" style="font-size:0.84rem;">${rm.subtitle}</p>
           </div>
           ${closedFoodsHtml(closed)}
           <div class="grid-3">${foods.map(foodCardHtml).join('')}</div>
@@ -4576,7 +4613,7 @@
           <!-- 鴨川（貫穿京都南北的優雅水帶） -->
           <path d="M 488 ${minY} C 505 ${minY + H * 0.25}, 488 ${minY + H * 0.52}, 472 ${minY + H * 0.72} C 460 ${minY + H * 0.88}, 435 ${maxY - 18}, 410 ${maxY}" fill="none" stroke="var(--station-border)" stroke-opacity="0.18" stroke-width="24" stroke-linecap="round"/>
           <path d="M 488 ${minY} C 505 ${minY + H * 0.25}, 488 ${minY + H * 0.52}, 472 ${minY + H * 0.72} C 460 ${minY + H * 0.88}, 435 ${maxY - 18}, 410 ${maxY}" fill="none" stroke="var(--station-border)" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="8 10" stroke-linecap="round"/>
-          <text x="462" y="${minY + 34}" font-size="11" font-weight="800" letter-spacing="3" fill="var(--station-border)" fill-opacity="0.58">鴨川</text>
+          <text x="462" y="${minY + 34}" font-size="11" font-weight="800" letter-spacing="3" fill="var(--station-border)" fill-opacity="0.58">${L('鴨川', '鴨川', 'Kamogawa')}</text>
           <!-- 東山連峰（遠・中・近三層柔和山巒） -->
           <path d="M ${W - 340} ${maxY} C ${W - 290} ${maxY - 95}, ${W - 210} ${maxY - 115}, ${W - 140} ${maxY - 68} C ${W - 85} ${maxY - 125}, ${W - 30} ${maxY - 95}, ${W} ${maxY - 58} L ${W} ${maxY} Z" fill="url(#${pfx}hillBack)"/>
           <path d="M ${W - 260} ${maxY} C ${W - 210} ${maxY - 65}, ${W - 145} ${maxY - 82}, ${W - 88} ${maxY - 46} C ${W - 45} ${maxY - 78}, ${W - 12} ${maxY - 52}, ${W} ${maxY - 38} L ${W} ${maxY} Z" fill="url(#${pfx}hillFront)"/>
@@ -4595,8 +4632,8 @@
             <line x1="6" y1="4" x2="5" y2="21"/>
             <line x1="16" y1="4" x2="17" y2="21"/>
           </g>
-          <text x="${W - 22}" y="${maxY - 18}" text-anchor="end" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="var(--svg-walk)" fill-opacity="0.72">東山連峰・京都古都</text>
-          <text x="24" y="${minY + 30}" font-size="11" font-weight="700" letter-spacing="2" fill="var(--svg-walk)" fill-opacity="0.5">京都西側 ◀ 西</text>`;
+          <text x="${W - 22}" y="${maxY - 18}" text-anchor="end" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="var(--svg-walk)" fill-opacity="0.72">${L('東山連峰・京都古都', '東山連峰・京都古都', 'Higashiyama · Kyoto')}</text>
+          <text x="24" y="${minY + 30}" font-size="11" font-weight="700" letter-spacing="2" fill="var(--svg-walk)" fill-opacity="0.5">${L('京都西側 ◀ 西', '京都西側 ◀ 西', 'West Kyoto ◀ W')}</text>`;
       } else if (day === 4) {
         // Day 4：大阪平野 ➔ 越過生駒山脈 ➔ 奈良盆地・若草山
         geoSvg = `
@@ -4605,7 +4642,7 @@
           ${makeWaves([[14, midY - 25, 0.85], [10, midY + 55, 0.85]])}
           <!-- 中央偏西：生駒・信貴山脈稜線（分隔大阪與奈良） -->
           <path d="M 358 ${minY} C 382 ${minY + H * 0.25}, 362 ${minY + H * 0.55}, 396 ${minY + H * 0.8} C 408 ${maxY - 30}, 420 ${maxY - 10}, 435 ${maxY} L 348 ${maxY} C 330 ${minY + H * 0.72}, 346 ${minY + H * 0.35}, 322 ${minY} Z" fill="url(#${pfx}ridgeVert)"/>
-          <text x="368" y="${minY + 34}" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="2.5" fill="var(--hotel-color)" fill-opacity="0.52">生駒山脈</text>
+          <text x="368" y="${minY + 34}" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="2.5" fill="var(--hotel-color)" fill-opacity="0.52">${L('生駒山脈', '生駒山地', 'Mt. Ikoma')}</text>
           <!-- 奈良盆地大和川水帶 -->
           <path d="M 412 ${maxY - 76} C 495 ${maxY - 102}, 575 ${maxY - 62}, 675 ${maxY - 96} C 745 ${maxY - 118}, 810 ${maxY - 105}, ${W} ${maxY - 120}" fill="none" stroke="var(--station-border)" stroke-opacity="0.16" stroke-width="14" stroke-linecap="round"/>
           <!-- 東側：若草山・春日山柔和丘陵 -->
@@ -4617,8 +4654,8 @@
             <path d="M 0 23 Q 24 14 48 23 L 45 27 L 3 27 Z"/>
             <rect x="8" y="27" width="32" height="9"/>
           </g>
-          <text x="${W - 22}" y="${maxY - 18}" text-anchor="end" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="var(--svg-walk)" fill-opacity="0.72">奈良盆地・若草山</text>
-          <text x="22" y="${maxY - 18}" font-size="11" font-weight="700" letter-spacing="2" fill="var(--station-border)" fill-opacity="0.58">大阪平野 ◀ 西</text>`;
+          <text x="${W - 22}" y="${maxY - 18}" text-anchor="end" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="var(--svg-walk)" fill-opacity="0.72">${L('奈良盆地・若草山', '奈良盆地・若草山', 'Nara Basin · Mt. Wakakusa')}</text>
+          <text x="22" y="${maxY - 18}" font-size="11" font-weight="700" letter-spacing="2" fill="var(--station-border)" fill-opacity="0.58">${L('大阪平野 ◀ 西', '大阪平野 ◀ 西', 'Osaka Plain ◀ W')}</text>`;
       } else if (day === 2) {
         // Day 2：大阪港灣（天保山摩天輪＆帆船剪影）、淀川、大阪城與生駒山
         geoSvg = `
@@ -4646,8 +4683,8 @@
             <polygon points="18,15 2,25 34,25"/>
             <path d="M 5 25 L 31 25 L 35 37 L 1 37 Z"/>
           </g>
-          <text x="24" y="${minY + 32}" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="var(--station-border)" fill-opacity="0.65">大阪灣・天保山港</text>
-          <text x="${W - 22}" y="${maxY - 18}" text-anchor="end" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="var(--svg-walk)" fill-opacity="0.72">東 ▶ 大阪城・生駒山</text>`;
+          <text x="24" y="${minY + 32}" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="var(--station-border)" fill-opacity="0.65">${L('大阪灣・天保山港', '大阪湾・天保山港', 'Osaka Bay · Tempozan')}</text>
+          <text x="${W - 22}" y="${maxY - 18}" text-anchor="end" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="var(--svg-walk)" fill-opacity="0.72">${L('東 ▶ 大阪城・生駒山', '東 ▶ 大阪城・生駒山', 'E ▶ Osaka Castle · Ikoma')}</text>`;
       } else {
         // Day 1 & Day 5：大阪灣、關西空港人工島＋聯絡橋、大阪市區水系與生駒山脈
         geoSvg = `
@@ -4663,8 +4700,8 @@
           <!-- 東側生駒山脈層巒 -->
           <path d="M ${W - 310} ${maxY} C ${W - 245} ${maxY - 85}, ${W - 165} ${maxY - 105}, ${W - 98} ${maxY - 60} C ${W - 52} ${maxY - 90}, ${W - 16} ${maxY - 62}, ${W} ${maxY - 46} L ${W} ${maxY} Z" fill="url(#${pfx}hillBack)"/>
           <path d="M ${W - 220} ${maxY} C ${W - 160} ${maxY - 52}, ${W - 92} ${maxY - 64}, ${W} ${maxY - 30} L ${W} ${maxY} Z" fill="url(#${pfx}hillFront)"/>
-          <text x="24" y="${minY + 32}" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="var(--station-border)" fill-opacity="0.65">大阪灣 ◀ 西</text>
-          <text x="${W - 22}" y="${maxY - 18}" text-anchor="end" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="var(--svg-walk)" fill-opacity="0.72">東 ▶ 生駒山脈</text>`;
+          <text x="24" y="${minY + 32}" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="var(--station-border)" fill-opacity="0.65">${L('大阪灣 ◀ 西', '大阪湾 ◀ 西', 'Osaka Bay ◀ W')}</text>
+          <text x="${W - 22}" y="${maxY - 18}" text-anchor="end" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="var(--svg-walk)" fill-opacity="0.72">${L('東 ▶ 生駒山脈', '東 ▶ 生駒山地', 'E ▶ Mt. Ikoma')}</text>`;
       }
 
       // 外圍雙層日式地圖畫框與四角飾角
@@ -4857,10 +4894,10 @@
             <polygon points="20,0 4.5,-3.5 0,0 4.5,3.5" fill="var(--text-muted)" fill-opacity="0.45"/>
             <polygon points="-20,0 -4.5,-3.5 0,0 -4.5,3.5" fill="var(--text-muted)" fill-opacity="0.45"/>
             <circle cx="0" cy="0" r="2.8" fill="var(--svg-bg)" stroke="var(--accent-primary)" stroke-width="1.5"/>
-            <text x="0" y="-31" text-anchor="middle" font-size="11" font-weight="900" fill="var(--accent-primary)">北 N</text>
-            <text x="0" y="39" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-muted)">南</text>
-            <text x="-31" y="3.5" text-anchor="end" font-size="10" font-weight="700" fill="var(--text-muted)">西</text>
-            <text x="31" y="3.5" text-anchor="start" font-size="10" font-weight="700" fill="var(--text-muted)">東</text>
+            <text x="0" y="-31" text-anchor="middle" font-size="11" font-weight="900" fill="var(--accent-primary)">${L('北 N', '北 N', 'N')}</text>
+            <text x="0" y="39" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-muted)">${L('南', '南', 'S')}</text>
+            <text x="-31" y="3.5" text-anchor="end" font-size="10" font-weight="700" fill="var(--text-muted)">${L('西', '西', 'W')}</text>
+            <text x="31" y="3.5" text-anchor="start" font-size="10" font-weight="700" fill="var(--text-muted)">${L('東', '東', 'E')}</text>
           </g>`;
 
       return `
@@ -4899,38 +4936,43 @@
     }
     // ==================== RENDER DAY SELECTOR ====================
     const SCOREBOARD = [
-      { place: '難波', gear: 'Spotaka' },
-      { place: '梅田・海', gear: '美津濃' },
-      { place: '京都', gear: '一球備案' },
-      { place: '奈良', gear: 'Asada' },
-      { place: '機場', gear: '補貨' }
+      { place: '難波', gear: 'Spotaka', place_ja: '難波', gear_ja: 'Spotaka', place_en: 'Namba', gear_en: 'Spotaka' },
+      { place: '梅田・海', gear: '美津濃', place_ja: '梅田・湾岸', gear_ja: 'ミズノ', place_en: 'Umeda & Bay', gear_en: 'Mizuno' },
+      { place: '京都', gear: '一球備案', place_ja: '京都', gear_ja: 'BEST 9 / 一球', place_en: 'Kyoto', gear_en: 'BEST 9 / Opt.' },
+      { place: '奈良', gear: 'Asada', place_ja: '奈良・三宅町', gear_ja: 'アサダ工房', place_en: 'Nara · Miyake', gear_en: 'Asada Craft' },
+      { place: '機場', gear: '補貨', place_ja: '関空・帰国', gear_ja: '買出し', place_en: 'KIX Return', gear_en: 'Last Shop' }
     ];
     function renderDaySelector() {
       const container = document.getElementById('daySelector');
       if (!container) return;
       const today = typeof autoDay === 'function' ? autoDay() : 0;
+      const wdEn = { '六': 'Sat', '日': 'Sun', '一': 'Mon', '二': 'Tue', '三': 'Wed' };
+      const wdJa = { '六': '土', '日': '日', '一': '月', '二': '火', '三': '水' };
       const cols = DAYS_DATA.map((d, i) => {
         const m = d.date.match(/(\d+)\/(\d+)\/(\d+)（(.)/);
-        const label = m ? `${+m[2]}/${+m[3]} ${m[4]}` : d.date;
+        const wd = m ? (currentLang === 'en' ? (wdEn[m[4]] || m[4]) : (currentLang === 'ja' ? (wdJa[m[4]] || m[4]) : m[4])) : '';
+        const label = m ? `${+m[2]}/${+m[3]} ${wd}` : d.date;
         const sb = SCOREBOARD[i] || { place: '', gear: '' };
+        const placeTxt = currentLang === 'ja' ? sb.place_ja : (currentLang === 'en' ? sb.place_en : sb.place);
+        const gearTxt = currentLang === 'ja' ? sb.gear_ja : (currentLang === 'en' ? sb.gear_en : sb.gear);
         const active = d.day === currentDay;
         const done = d.steps.map((s, k) => !!(typeof ckData !== 'undefined' && ckData['d' + d.day + 's' + k]));
         const doneCount = done.filter(Boolean).length;
         const pips = done.map(x => x ? '<i>●</i>' : '○').join('');
         const tagHtml = active
-          ? '<span class="inn-tag">當前</span>'
-          : (d.day === today ? '<span class="inn-tag inn-tag-today">今天</span>' : '');
-        return `<button type="button" role="tab" aria-selected="${active}" class="inn${active ? ' active' : ''}${d.day === today ? ' today' : ''}" onclick="selectDay(${d.day})" aria-label="Day ${d.day} ${label}，${sb.place}，${sb.gear}，打卡 ${doneCount} 比 ${done.length}">
+          ? `<span class="inn-tag">${L('當前', '選択中', 'Active')}</span>`
+          : (d.day === today ? `<span class="inn-tag inn-tag-today">${L('今天', '今日', 'Today')}</span>` : '');
+        return `<button type="button" role="tab" aria-selected="${active}" class="inn${active ? ' active' : ''}${d.day === today ? ' today' : ''}" onclick="selectDay(${d.day})" aria-label="Day ${d.day} ${label}">
           <div class="inn-head">
             <span class="inn-day">DAY ${d.day} · ${label}</span>
             ${tagHtml}
           </div>
           <div class="inn-body">
-            <div class="inn-row"><span>📍</span><strong>${sb.place}</strong></div>
-            <div class="inn-row"><span>⚾</span><span>${sb.gear}</span></div>
+            <div class="inn-row"><span>📍</span><strong>${placeTxt}</strong></div>
+            <div class="inn-row"><span>⚾</span><span>${gearTxt}</span></div>
           </div>
           <div class="inn-foot">
-            <span>✅ 打卡 ${doneCount}/${done.length}</span>
+            <span>✅ ${L('打卡', '訪問', 'Done')} ${doneCount}/${done.length}</span>
             <span class="inn-pips">${pips}</span>
           </div>
         </button>`;
@@ -4960,9 +5002,17 @@
       const t = todayLocal();
       const day = autoDay();
       let big, sub;
-      if (day) { big = `Day ${day}<small>進行中</small>`; sub = '旅程進行中，已自動切換到今天'; }
-      else if (t < TRIP_START) { big = String(Math.round((TRIP_START - t) / 86400000)) + '<small>天後出發</small>'; sub = '2027/01/09・CI152 桃園 ➔ 關西 ✈️'; }
-      else { big = '完賽<small>紀念</small>'; sub = '旅程已結束，歡迎回顧'; }
+      if (day) {
+        big = `Day ${day}<small>${L('進行中', '進行中', 'Live')}</small>`;
+        sub = L('旅程進行中，已自動切換到今天', '旅行中・本日の日程を自動表示しています', 'Trip in progress — switched to today');
+      } else if (t < TRIP_START) {
+        const diff = Math.round((TRIP_START - t) / 86400000);
+        big = String(diff) + `<small>${L('天後出發', '日後に出発', 'Days Left')}</small>`;
+        sub = L('2027/01/09・CI152 桃園 ➔ 關西 ✈️', '2027/01/09・CI152 桃園 ➔ 関西空港 ✈️', 'Jan 9, 2027 · CI152 TPE ➔ KIX ✈️');
+      } else {
+        big = L('完賽<small>紀念</small>', '完走<small>記念</small>', 'Trip<small>Done</small>');
+        sub = L('旅程已結束，歡迎回顧', '旅は終了しました・思い出を振り返ろう', 'Trip completed — welcome back!');
+      }
       el.innerHTML = `
         <div class="board-top">
           <div class="board-hero">
@@ -4970,16 +5020,16 @@
             <div class="board-route">${sub}</div>
           </div>
           <div class="controls-row">
-            <button type="button" onclick="switchTab('checklist')" class="btn btn-outline btn-sm">📋 行前清單</button>
-            <button type="button" onclick="exportPhotos()" class="btn btn-outline btn-sm">📦 匯出照片</button>
-            <button type="button" onclick="printAllDays()" class="btn btn-outline btn-sm">🖨️ 列印／存成 PDF</button>
+            <button type="button" onclick="switchTab('checklist')" class="btn btn-outline btn-sm">${L('📋 行前清單', '📋 持ち物リスト', '📋 Checklist')}</button>
+            <button type="button" onclick="exportPhotos()" class="btn btn-outline btn-sm">${L('📦 匯出照片', '📦 写真ZIP出力', '📦 Export Photos')}</button>
+            <button type="button" onclick="printAllDays()" class="btn btn-outline btn-sm">${L('🖨️ 列印／存成 PDF', '🖨️ 印刷／PDF保存', '🖨️ Print / PDF')}</button>
           </div>
         </div>
         <div class="board-meta">
-          <span>💡 出發前 1 週請再確認球具店營業日、周遊卡票價與電車班次。</span>
+          <span>${L('💡 出發前 1 週請再確認球具店營業日、周遊卡票價與電車班次。', '💡 出発1週間前にグラブ店の営業日・周遊パス価格・時刻表を再確認してください。', '💡 Re-confirm glove shop hours, Amazing Pass pricing & train schedules 1 week prior.')}</span>
           <div class="controls-row" style="gap:0.4rem;">
             <span id="ckTotal" class="board-ck-pill"></span>
-            <button type="button" id="boardLedgerPill" class="board-ck-pill board-ck-pill-btn" onclick="switchTab('ledger')" title="點擊開啟旅費記帳"></button>
+            <button type="button" id="boardLedgerPill" class="board-ck-pill board-ck-pill-btn" onclick="switchTab('ledger')" title="${L('點擊開啟旅費記帳', 'タップして家計簿を開く', 'Open Expense Ledger')}"></button>
           </div>
         </div>`;
       if (typeof ckProgress === 'function') ckProgress();
@@ -4999,18 +5049,19 @@
 
     // ==================== RENDER ACTIVE DAY CONTENT ====================
     function renderDayContent(dayNum) {
-      const d = DAYS_DATA.find(item => item.day === dayNum);
-      if (!d) return;
+      const rawD = DAYS_DATA.find(item => item.day === dayNum);
+      if (!rawD) return;
+      const d = typeof getLocalizedDay === 'function' ? getLocalizedDay(rawD) : rawD;
 
       const scheduleBadge = d.scheduleType === 'holiday'
-        ? `<span class="badge badge-warn">🗓️ 土休日時刻表</span>`
-        : `<span class="badge badge-sec">🗓️ 平日時刻表</span>`;
+        ? `<span class="badge badge-warn">${L('🗓️ 土休日時刻表', '🗓️ 土休日ダイヤ', '🗓️ Weekend/Holiday Timetable')}</span>`
+        : `<span class="badge badge-sec">${L('🗓️ 平日時刻表', '🗓️ 平日ダイヤ', '🗓️ Weekday Timetable')}</span>`;
 
       const stationQuickBarHtml = d.stations.map(s => `
-        <a href="${yahooTimetableUrl(s.name)}" target="_blank" rel="noopener noreferrer" class="station-quick-pill" title="開啟「${s.name}」車站時刻表" data-tt-q="${s.name}">
+        <a href="${yahooTimetableUrl(s.name)}" target="_blank" rel="noopener noreferrer" class="station-quick-pill" title="${L('開啟「' + s.name + '」車站時刻表', '「' + s.name + '」駅の時刻表を開く', 'Timetable for ' + s.name)}" data-tt-q="${s.name}">
           <span>🚉 ${s.name}${mnumsFor(s.name)}</span>
           <span style="font-size:0.74rem; font-weight:600; color:var(--station-kana);">(${s.kana})</span>
-          <span style="font-size:0.72rem; padding:0.1rem 0.4rem; border-radius:0.35rem; background-color:var(--station-border); color:#FFFFFF;">🕒 時刻表 ↗</span>
+          <span style="font-size:0.72rem; padding:0.1rem 0.4rem; border-radius:0.35rem; background-color:var(--station-border); color:#FFFFFF;">${L('🕒 時刻表 ↗', '🕒 時刻表 ↗', '🕒 Times ↗')}</span>
         </a>
       `).join('');
 
@@ -5020,7 +5071,7 @@
             <span class="badge" style="background-color:var(--nav-active-bg); color:var(--nav-active-text);">${s.time}</span>
             <div class="controls-row">
               ${s.maps.map(m => `
-                <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(m.q)}&travelmode=transit" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" title="從目前位置用大眾運輸導航">
+                <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(m.q)}&travelmode=transit" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" title="${L('從目前位置用大眾運輸導航', '現在地から公共交通でルート案内', 'Transit directions from current location')}">
                   🧭 ${m.label}
                 </a>
               `).join('')}
@@ -5047,7 +5098,7 @@
             ${rsvHtml(sh.q)}
           </div>
           <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sh.q)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-            📍 Google Maps 導航
+            ${L('📍 Google Maps 導航', '📍 Googleマップで見る', '📍 Google Maps')}
           </a>
         </div>
       `).join('');
@@ -5055,8 +5106,8 @@
       const optionalsSectionHtml = (d.optionals && d.optionals.length > 0) ? `
         <div class="stack-md">
           <div class="flex-between">
-            <h3 style="font-size:1.12rem; font-weight:800;">⚾ Day ${d.day} Optional 備案球具巡禮（體力／時間充裕時加碼）</h3>
-            <span class="badge badge-warn">彈性備案・不影響主線</span>
+            <h3 style="font-size:1.12rem; font-weight:800;">${L(`⚾ Day ${d.day} Optional 備案球具巡禮（體力／時間充裕時加碼）`, `⚾ Day ${d.day} オプション・グラブ店立ち寄り（余裕があれば）`, `⚾ Day ${d.day} Optional Glove Shop Detour`)}</h3>
+            <span class="badge badge-warn">${L('彈性備案・不影響主線', '任意プラン・主行程への影響なし', 'Optional · Flexible')}</span>
           </div>
           ${d.optionals.map(opt => `
             <div class="card stack-sm" style="border-style:dashed; border-width:2px;">
@@ -5066,19 +5117,19 @@
                   <span class="text-muted" style="font-size:0.8rem; font-weight:700;">⏰ ${opt.hours}</span>
                 </div>
                 <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(opt.q)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                  📍 Google Maps 導航
+                  ${L('📍 Google Maps 導航', '📍 Googleマップ', '📍 Google Maps')}
                 </a>
               </div>
               <div>
                 <h4 style="font-size:1.05rem; font-weight:800;">${opt.name}</h4>
                 ${rsvHtml(opt.q)}
-                <p class="text-muted" style="font-size:0.8rem;">📌 地址：${opt.address}</p>
+                <p class="text-muted" style="font-size:0.8rem;">📌 ${L('地址：', '住所：', 'Address: ')}${opt.address}</p>
               </div>
               <div class="text-muted" style="font-size:0.9rem; line-height:1.7;">
-                <strong style="color:var(--text-main);">🚆 京都返程順路走法：</strong>${opt.transit}
+                <strong style="color:var(--text-main);">${L('🚆 京都返程順路走法：', '🚆 京都からの帰り道アクセス：', '🚆 Access on Way Back from Kyoto: ')}</strong>${opt.transit}
               </div>
               <div class="warn-box">
-                💡 <strong>體力與時間評估：</strong>${opt.note}
+                💡 <strong>${L('體力與時間評估：', '体力・時間メモ：', 'Time & Energy Note: ')}</strong>${opt.note}
               </div>
             </div>
           `).join('')}
@@ -5087,8 +5138,8 @@
 
       const trTodayHtml = (typeof jstTripDay === 'function' && jstTripDay() === d.day) ? `
         <div class="card flex-between" style="border-width:2px; border-color:var(--accent-primary);">
-          <div><b>🚦 今天的交通狀態</b><div class="text-muted" style="font-size:0.84rem;">日本時間、下一段怎麼搭、今天路線有沒有延誤</div></div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('transit')">打開今日交通面板 →</button>
+          <div><b>${L('🚦 今天的交通狀態', '🚦 本日の運行状況', '🚦 Today\'s Transit Status')}</b><div class="text-muted" style="font-size:0.84rem;">${L('日本時間、下一段怎麼搭、今天路線有沒有延誤', '日本時間・次の乗換案内・各路線の遅延チェック', 'JST clock, next leg guide & live rail status')}</div></div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('transit')">${L('打開今日交通面板 →', '運行パネルを開く →', 'Open Transit Panel →')}</button>
         </div>` : '';
       document.getElementById('dayContent').innerHTML = trTodayHtml + `
         <!-- Day Header Banner & Station Timetable Quick Bar -->
@@ -5101,12 +5152,12 @@
           <h2 style="font-size:1.35rem; font-weight:800;">${d.title}</h2>
           <p class="text-muted" style="font-size:0.92rem;">${decorateLines(d.summary)}</p>
           <div class="warn-box">
-            🚆 <strong>時刻表與營業提醒：</strong>${decorateLines(d.scheduleNote)}
+            🚆 <strong>${L('時刻表與營業提醒：', 'ダイヤ・営業時間メモ：', 'Timetable & Hours Note: ')}</strong>${decorateLines(d.scheduleNote)}
           </div>
           ${klookDayHtml(d.day)}
           <div class="station-quick-bar">
             <span style="font-size:0.85rem; font-weight:800; color:var(--station-text); width:100%;">
-              🕒 Day ${d.day} 當日車站時刻表速查列（點一下直接開啟該站時刻表）：
+              ${L(`🕒 Day ${d.day} 當日車站時刻表速查列（點一下直接開啟該站時刻表）：`, `🕒 Day ${d.day} 利用駅の時刻表クイックリンク（タップで時刻表へ）：`, `🕒 Day ${d.day} Quick Station Timetables (Tap any station):`)}
             </span>
             ${stationQuickBarHtml}
           </div>
@@ -5115,15 +5166,15 @@
         <!-- Responsive SVG Route Map -->
         <div class="card stack-sm">
           <div class="flex-between">
-            <h3 style="font-size:1.05rem; font-weight:800;">🗺️ Day ${d.day} 地理方位動線簡圖（景點與轉乘主線）</h3>
-            <button type="button" class="btn btn-outline btn-sm" onclick="openMapZoom(${d.day})">🔍 放大檢視地圖</button>
+            <h3 style="font-size:1.05rem; font-weight:800;">${L(`🗺️ Day ${d.day} 地理方位動線簡圖（景點與轉乘主線）`, `🗺️ Day ${d.day} エリア方位・移動ルート図`, `🗺️ Day ${d.day} Geographic Route Diagram`)}</h3>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openMapZoom(${d.day})">${L('🔍 放大檢視地圖', '🔍 マップを拡大', '🔍 Zoom Map')}</button>
           </div>
           <div class="map-legend">
-            <span class="map-legend-item"><span class="map-leg-dot" style="background:var(--hotel-color);"></span>🏨 住宿</span>
-            <span class="map-legend-item"><span class="map-leg-dot" style="background:var(--station-border); border-radius:3px;"></span>🚉 駅名標車站（點開時刻表）</span>
-            <span class="map-legend-item"><span class="map-leg-dot" style="background:var(--accent-primary);"></span>❶❷❸ 景點順序（點名牌開地圖）</span>
-            <span class="map-legend-item"><span class="map-leg-line"></span>電車／地鐵</span>
-            <span class="map-legend-item"><span class="map-leg-walk"></span>步行</span>
+            <span class="map-legend-item"><span class="map-leg-dot" style="background:var(--hotel-color);"></span>${L('🏨 住宿', '🏨 ホテル', '🏨 Hotel')}</span>
+            <span class="map-legend-item"><span class="map-leg-dot" style="background:var(--station-border); border-radius:3px;"></span>${L('🚉 駅名標車站（點開時刻表）', '🚉 駅名標（時刻表を開く）', '🚉 Station (Timetable)')}</span>
+            <span class="map-legend-item"><span class="map-leg-dot" style="background:var(--accent-primary);"></span>${L('❶❷❸ 景點順序（點名牌開地圖）', '❶❷❸ 訪問順（タップで地図）', '❶❷❸ Stops (Google Maps)')}</span>
+            <span class="map-legend-item"><span class="map-leg-line"></span>${L('電車／地鐵', '電車・地下鉄', 'Rail / Metro')}</span>
+            <span class="map-legend-item"><span class="map-leg-walk"></span>${L('步行', '徒歩', 'Walk')}</span>
           </div>
           <div style="width:100%; overflow-x:auto; padding-bottom:0.25rem;">
             ${buildSvgMap(d)}
@@ -5133,7 +5184,7 @@
         <!-- Core Itinerary Timeline -->
         <div class="stack-md">
           <div class="flex-between">
-            <h3 style="font-size:1.12rem; font-weight:800;">📍 Day ${d.day} 主行程動線（藍框車站皆可點擊直達時刻表）</h3>
+            <h3 style="font-size:1.12rem; font-weight:800;">${L(`📍 Day ${d.day} 主行程動線（藍框車站皆可點擊直達時刻表）`, `📍 Day ${d.day} メイン行程タイムライン（青枠の駅は時刻表へ）`, `📍 Day ${d.day} Main Itinerary (Tap blue stations for timetables)`)}</h3>
             <span id="ckProg" class="badge badge-hotel"></span>
           </div>
           <div class="timeline">${stepsHtml}</div>
@@ -5142,8 +5193,8 @@
         <!-- 4★+ No-Beef Food Recommendations -->
         <div class="stack-md">
           <div class="flex-between">
-            <h3 style="font-size:1.12rem; font-weight:800;">🍜 Day ${d.day} 順路 4★+ 美食推薦</h3>
-            <span class="badge badge-accent">嚴選・獨旅友善</span>
+            <h3 style="font-size:1.12rem; font-weight:800;">${L(`🍜 Day ${d.day} 順路 4★+ 美食推薦`, `🍜 Day ${d.day} ルート沿いおすすめグルメ（牛肉なし）`, `🍜 Day ${d.day} Recommended Food (No Beef)`)}</h3>
+            <span class="badge badge-accent">${L('嚴選・獨旅友善', '厳選・おひとり様OK', 'Solo-Friendly · No Beef')}</span>
           </div>
           ${closedFoodsHtml(d.foodsClosed)}
           <div class="grid-3">${foodsHtml}</div>
@@ -5152,8 +5203,8 @@
         <!-- Convenient Shopping Recommendations -->
         <div class="stack-md">
           <div class="flex-between">
-            <h3 style="font-size:1.12rem; font-weight:800;">🛍️ Day ${d.day} 順路購物推薦（有空再逛）</h3>
-            <span class="badge badge-sec">彈性安排・退稅新制先付含稅價</span>
+            <h3 style="font-size:1.12rem; font-weight:800;">${L(`🛍️ Day ${d.day} 順路購物推薦（有空再逛）`, `🛍️ Day ${d.day} 寄り道ショッピング（時間があれば）`, `🛍️ Day ${d.day} Nearby Shopping (Optional)`)}</h3>
+            <span class="badge badge-sec">${L('彈性安排・退稅新制先付含稅價', '任意立ち寄り・新免税は税込決済後リファンド', 'Optional · Pay Tax-Incl. First')}</span>
           </div>
           <div class="grid-3">${shoppingsHtml}</div>
         </div>
@@ -5201,30 +5252,31 @@
       let totalCount = 0;
       let doneCount = 0;
 
-      container.innerHTML = CHECKLIST_GROUPS.map(group => {
+      container.innerHTML = CHECKLIST_GROUPS.map((group, gi) => {
         const itemsHtml = group.items.map(item => {
           totalCount++;
           const checked = !!state[item.id];
           if (checked) doneCount++;
+          const itemTxt = typeof getLocalizedCheckItem === 'function' ? getLocalizedCheckItem(item) : item.text;
           return `
             <label class="${checked ? 'subtle-box' : 'card'}" style="display:flex; align-items:flex-start; gap:0.75rem; padding:0.85rem 1rem; cursor:pointer; min-height:50px; ${checked ? 'opacity:0.65; text-decoration:line-through;' : ''}">
               <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheckItem('${item.id}')"
                 style="margin-top:0.2rem; width:19px; height:19px; flex-shrink:0; accent-color:var(--accent-primary);" />
-              <span style="font-size:0.9rem; line-height:1.45;">${item.text}</span>
+              <span style="font-size:0.9rem; line-height:1.45;">${itemTxt}</span>
             </label>
           `;
         }).join('');
-
+        const catTxt = typeof getLocalizedCheckCat === 'function' ? getLocalizedCheckCat(gi, group.category) : group.category;
         return `
           <div class="stack-sm">
-            <h3 class="text-accent" style="font-size:1rem; font-weight:800;">${group.category}</h3>
+            <h3 class="text-accent" style="font-size:1rem; font-weight:800;">${catTxt}</h3>
             <div class="stack-sm">${itemsHtml}</div>
           </div>
         `;
       }).join('');
 
       const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
-      document.getElementById('checklistProgressText').textContent = `${doneCount} / ${totalCount} 完成 (${pct}%)`;
+      document.getElementById('checklistProgressText').textContent = `${doneCount} / ${totalCount} ${L('完成', '完了', 'Done')} (${pct}%)`;
       document.getElementById('checklistProgressBar').style.width = `${pct}%`;
     }
 
@@ -5609,9 +5661,9 @@
     function ckInner(id) {
       const c = ckData[id], ph = PH.list[id] || [];
       return `<div class="ck-row">
-          <button type="button" class="btn btn-outline btn-sm${c ? ' ck-on' : ''}" onclick="ckToggle('${id}')">${c ? '✅ 已打卡' : '📍 打卡'}</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="ckPick('${id}', true)">📷 拍照</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="ckPick('${id}', false)">🖼️ 從相簿</button>
+          <button type="button" class="btn btn-outline btn-sm${c ? ' ck-on' : ''}" onclick="ckToggle('${id}')">${c ? L('✅ 已打卡', '✅ 訪問済', '✅ Checked In') : L('📍 打卡', '📍 チェックイン', '📍 Check In')}</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="ckPick('${id}', true)">${L('📷 拍照', '📷 撮影', '📷 Camera')}</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="ckPick('${id}', false)">${L('🖼️ 從相簿', '🖼️ アルバム', '🖼️ Photos')}</button>
           ${c ? `<span class="ck-time">${ckStamp(c.ts)}</span>` : ''}
         </div>
         ${ph.length ? `<div class="ck-thumbs">${ph.map(p => `<button type="button" onclick="openPhoto('${id}', '${p.id}')" aria-label="查看照片"><img src="${p.url}" alt="" /></button>`).join('')}</div>` : ''}`;
@@ -5623,14 +5675,14 @@
       if (el) {
         const d = DAYS_DATA.find(x => x.day === currentDay);
         const n = d.steps.filter((s, i) => ckData['d' + d.day + 's' + i]).length;
-        el.textContent = `打卡 ${n}／${d.steps.length}`;
+        el.textContent = `${L('打卡', '訪問', 'Done')} ${n}／${d.steps.length}`;
       }
       const t = document.getElementById('ckTotal');
       if (t) {
         const tot = DAYS_DATA.reduce((s, d) => s + d.steps.length, 0);
         const done = DAYS_DATA.reduce((s, d) => s + d.steps.filter((x, i) => ckData['d' + d.day + 's' + i]).length, 0);
         const pct = tot ? Math.round((done / tot) * 100) : 0;
-        t.innerHTML = `<span class="board-prog-wrap"><span>✅ 全程打卡 ${done}／${tot}</span><span class="board-prog-track"><i style="width:${pct}%"></i></span></span>`;
+        t.innerHTML = `<span class="board-prog-wrap"><span>${L('✅ 全程打卡', '✅ 全行程訪問', '✅ Check-ins')} ${done}／${tot}</span><span class="board-prog-track"><i style="width:${pct}%"></i></span></span>`;
       }
     }
     function ckToggle(id) {
@@ -6103,7 +6155,7 @@
     }
 
     // ==================== BACKUP / RESTORE ====================
-    const BACKUP_KEYS = ['jp2027_trmark', 'jp2027_checkins', 'jp2027_ledger', 'jp2027_ledger_seeded', 'jp2027_rate', 'jp2027_checklist', 'jp2027_pass', 'jp2027_sos', 'jp2027_theme', 'jp2027_font', 'jp2027_tt'];
+    const BACKUP_KEYS = ['jp2027_trmark', 'jp2027_checkins', 'jp2027_ledger', 'jp2027_ledger_seeded', 'jp2027_rate', 'jp2027_checklist', 'jp2027_pass', 'jp2027_sos', 'jp2027_theme', 'jp2027_font', 'jp2027_tt', 'jp2027_lang'];
     function backupAll() {
       const data = { app: 'jp2027-handbook', savedAt: new Date().toISOString(), items: {} };
       try { BACKUP_KEYS.forEach(k => { const v = localStorage.getItem(k); if (v !== null) data.items[k] = v; }); } catch (e) {}
@@ -6139,7 +6191,7 @@
       const el = document.getElementById('boardLedgerPill');
       if (!el || typeof ledger === 'undefined') return;
       const totJ = sumJ(ledger);
-      el.textContent = `💰 記帳 ${fmtJ(totJ)}（約 ${fmtT(totJ * twdPerJpy)}）`;
+      el.textContent = `${L('💰 記帳', '💰 旅費', '💰 Spent')} ${fmtJ(totJ)}（${L('約', '約', '~')} ${fmtT(totJ * twdPerJpy)}）`;
     }
 
     // 1) 動線簡圖全螢幕放大檢視
@@ -6151,10 +6203,11 @@
       if (btn) btn.textContent = mapZoomPct + '%';
     }
     function openMapZoom(dayNum) {
-      const d = DAYS_DATA.find(x => x.day === dayNum);
-      if (!d) return;
+      const rawD = DAYS_DATA.find(x => x.day === dayNum);
+      if (!rawD) return;
+      const d = typeof getLocalizedDay === 'function' ? getLocalizedDay(rawD) : rawD;
       mapZoomPct = window.innerWidth < 768 ? 135 : 100;
-      document.getElementById('mapZoomTitle').textContent = `🗺️ Day ${d.day} 地理方位動線簡圖｜${d.shortTitle}`;
+      document.getElementById('mapZoomTitle').textContent = `🗺️ Day ${d.day} ${L('地理方位動線簡圖', 'エリア方位・ルート図', 'Route Diagram')}｜${d.shortTitle}`;
       const inner = document.getElementById('mapZoomInner');
       inner.innerHTML = buildSvgMap(d, 'z');
       const svg = inner.querySelector('svg');
@@ -6207,12 +6260,16 @@
     }
     function updateCalcView() {
       const rateLbl = document.getElementById('calcRateLabel');
-      if (rateLbl) rateLbl.textContent = `目前匯率：1 ¥ ＝ NT$${twdPerJpy}`;
+      if (rateLbl) rateLbl.textContent = `${L('目前匯率', '適用レート', 'Rate')}：1 ¥ ＝ NT$${twdPerJpy}`;
       const out = document.getElementById('calcOutput');
       if (!out) return;
       const jpy = parseFloat(document.getElementById('calcJpyInput').value) || 0;
       if (!(jpy > 0)) {
-        out.innerHTML = `<div class="subtle-box text-muted" style="font-size:0.86rem;">輸入商品<strong>含稅標價（日圓）</strong>，即刻換算台幣並試算是否達 <strong>未稅 ¥5,000（含稅 ${calcTaxRate === 0.10 ? '¥5,500' : '¥5,400'}）</strong> 機場退稅門檻。</div>`;
+        out.innerHTML = `<div class="subtle-box text-muted" style="font-size:0.86rem;">${L(
+          `輸入商品<strong>含稅標價（日圓）</strong>，即刻換算台幣並試算是否達 <strong>未稅 ¥5,000（含稅 ${calcTaxRate === 0.10 ? '¥5,500' : '¥5,400'}）</strong> 機場退稅門檻。`,
+          `商品の<strong>税込価格（円）</strong>を入力すると、台湾ドル換算と<strong>税抜 ¥5,000（税込 ${calcTaxRate === 0.10 ? '¥5,500' : '¥5,400'}）</strong>免税ラインの判定を即表示します。`,
+          `Enter the <strong>tax-inclusive price (JPY)</strong> to convert to TWD and check the <strong>¥5,000 pre-tax (${calcTaxRate === 0.10 ? '¥5,500' : '¥5,400'} tax-incl.)</strong> refund threshold.`
+        )}</div>`;
         return;
       }
       const twd = jpy * twdPerJpy;
@@ -6224,21 +6281,29 @@
       out.innerHTML = `
         <div class="calc-result-grid">
           <div class="subtle-box">
-            <div style="font-size:0.76rem; font-weight:700;" class="text-muted">刷卡／現金實付（含稅）</div>
+            <div style="font-size:0.76rem; font-weight:700;" class="text-muted">${L('刷卡／現金實付（含稅）', '店頭支払額（税込）', 'Store Checkout (Tax-Incl.)')}</div>
             <div class="calc-big">${fmtT(twd)}</div>
-            <div class="text-muted" style="font-size:0.78rem;">原價 ${fmtJ(jpy)}（2026/11 新制店內先付含稅價）</div>
+            <div class="text-muted" style="font-size:0.78rem;">${L('原價', '税込', 'Total')} ${fmtJ(jpy)}（${L('2026/11 新制店內先付含稅價', '2026/11 新制度は店頭で税込決済', 'Nov 2026 rule: pay tax-incl. in store')}）</div>
           </div>
           <div class="subtle-box">
-            <div style="font-size:0.76rem; font-weight:700;" class="text-muted">預估退稅後淨支出（未稅價）</div>
+            <div style="font-size:0.76rem; font-weight:700;" class="text-muted">${L('預估退稅後淨支出（未稅價）', 'リファンド後実質額（税抜）', 'Est. Net After Refund')}</div>
             <div class="calc-big" style="color:var(--hotel-color);">${fmtT(preTax * twdPerJpy)}</div>
-            <div class="text-muted" style="font-size:0.78rem;">未稅 ${fmtJ(preTax)}・預估退稅約 ${fmtJ(taxAmt)}（${fmtT(taxAmt * twdPerJpy)}）</div>
+            <div class="text-muted" style="font-size:0.78rem;">${L('未稅', '税抜', 'Pre-tax')} ${fmtJ(preTax)}・${L('預估退稅約', '還付目安', 'Est. refund')} ${fmtJ(taxAmt)}（${fmtT(taxAmt * twdPerJpy)}）</div>
           </div>
         </div>
         <div class="${met ? 'rsv rsv-no' : 'rsv rsv-warn'}">
-          <b>${met ? '可退稅' : '未達門檻'}</b>
+          <b>${met ? L('可退稅', '免税OK', 'Eligible') : L('未達門檻', '基準未満', 'Below Min')}</b>
           <span>${met
-            ? `未稅 ${fmtJ(preTax)} ≥ ¥5,000，符合單店當日退稅門檻！記得結帳主動出示護照並詢問退款登記方式（若由退稅平台代辦可能扣手續費）。`
-            : `未稅金額為 ${fmtJ(preTax)}，同店當日還差未稅約 ${fmtJ(needPre)}（含稅約 ${fmtJ(needTaxIn)}）才達 ¥5,000 退稅門檻。`}</span>
+            ? L(
+                `未稅 ${fmtJ(preTax)} ≥ ¥5,000，符合單店當日退稅門檻！記得結帳主動出示護照並詢問退款登記方式（若由退稅平台代辦可能扣手續費）。`,
+                `税抜 ${fmtJ(preTax)} ≥ ¥5,000 で同一店舗・同日の免税基準を達成！レジでパスポートを提示し、返金登録方法を確認してください。`,
+                `Pre-tax ${fmtJ(preTax)} ≥ ¥5,000 qualifies for same-store, same-day tax refund! Present your passport at checkout and ask how refund registration works.`
+              )
+            : L(
+                `未稅金額為 ${fmtJ(preTax)}，同店當日還差未稅約 ${fmtJ(needPre)}（含稅約 ${fmtJ(needTaxIn)}）才達 ¥5,000 退稅門檻。`,
+                `税抜額は ${fmtJ(preTax)} です。免税基準の ¥5,000 まで税抜あと ${fmtJ(needPre)}（税込約 ${fmtJ(needTaxIn)}）必要です。`,
+                `Pre-tax amount is ${fmtJ(preTax)}. Add ~${fmtJ(needPre)} pre-tax (~${fmtJ(needTaxIn)} tax-incl.) at the same store today to qualify.`
+              )}</span>
         </div>`;
     }
     function calcToLedger() {
@@ -6392,10 +6457,676 @@
         </div>`).join('');
     }
 
+    // ==================== TRILINGUAL I18N ENGINE (繁中 / 日本語 / ENGLISH) ====================
+    const I18N_UI = {
+      ja: {
+        pageTitle: '2027 京阪神・京阪奈 5日間ひとり旅ハンドブック｜Alan グラブ工房巡礼版',
+        siteTitle: '2027 京阪奈 4泊5日 ひとり旅ハンドブック',
+        editionBadge: '⚾ Alan グラブ工房巡礼版',
+        verBadge: 'Version v55・2026/12/10',
+        subtitle: '2027/01/09（土）～ 01/13（水）｜青枠の駅名をタップすると時刻表が開きます（Google／Yahoo! 切替可）',
+        theme_leather: '🌸 桜抹茶', theme_indigo: '📜 羊皮紙', theme_dark: '🌙 ダーク',
+        theme_transit: '⛩️ 和風', theme_matsuri: '🎆 祭典', theme_tactical: '🧭 戦術',
+        badgeFlight: '✈️ 中華航空 CI152（09:45→13:20）／CI153（14:30→16:50）',
+        badgeHotel: '🏨 東横INN 大阪本町2（堺筋本町駅）',
+        badgePay: '💳 富邦Jカード（3%〜6%）+ 日本円現金',
+        transitPortal: '🕒 交通・時刻表ポータル：',
+        portalYahoo: '🚉 Yahoo! 時刻表トップ ↗',
+        portalJorudan: '🚃 ジョルダン乗換案内 ↗',
+        portalNavitime: '🧭 NAVITIME Japan Travel ↗',
+        portalGmaps: '📍 Googleマップ経路 ↗',
+        fabSearch: '🔍 検索', fabCalc: '💴 換算',
+        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜6テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v55（2026/12/10）'
+      },
+      en: {
+        pageTitle: '2027 Kansai 5-Day Solo Handbook | Alan\'s Baseball Glove Pilgrimage',
+        siteTitle: '2027 Osaka · Kyoto · Nara 5-Day Solo Handbook',
+        editionBadge: '⚾ Alan\'s Glove Workshop Edition',
+        verBadge: 'Version v55 · 2026/12/10',
+        subtitle: 'Jan 9 (Sat) – Jan 13 (Wed), 2027 | Tap any blue-framed station for live timetables (Google / Yahoo!)',
+        theme_leather: '🌸 Sakura', theme_indigo: '📜 Parchment', theme_dark: '🌙 Dark',
+        theme_transit: '⛩️ Washi', theme_matsuri: '🎆 Matsuri', theme_tactical: '🧭 Tactical',
+        badgeFlight: '✈️ China Airlines CI152 (09:45→13:20) / CI153 (14:30→16:50)',
+        badgeHotel: '🏨 Toyoko INN Osaka Hommachi 2 (Sakaisuji-Hommachi)',
+        badgePay: '💳 Fubon J Card (3–6%) + JPY Cash',
+        transitPortal: '🕒 Transit Portals:',
+        portalYahoo: '🚉 Yahoo! Timetables ↗',
+        portalJorudan: '🚃 Jorudan Transit ↗',
+        portalNavitime: '🧭 NAVITIME Japan ↗',
+        portalGmaps: '📍 Google Maps ↗',
+        fabSearch: '🔍 Search', fabCalc: '💴 JPY Calc',
+        siteFooter: '2027 Kansai 5-Day Solo Travel Handbook (Offline Single-File Edition) · 6 Themes · 3 Languages · Glove Pilgrimage & Live Timetables ⚾🇯🇵 · v55 (2026/12/10)'
+      }
+    };
+
+    const I18N_TABS = {
+      ja: {
+        itinerary: '📅 5日間行程', gloves: '⚾ グラブ巡礼マップ', japanese: '🗣️ グラブ店会話', jputil: '🗾 実用日本語',
+        tickets: '🎫 チケット・交通分析', food: '🍜 グルメ一覧', extras: '✨ 寄り道ガイド', stories: '📖 歴史コラム',
+        local: '🌤️ 天気・ニュース', transit: '🚦 運行状況', taxrefund: '💴 空港免税リファンド', jcard: '💳 Jカード特典',
+        ledger: '💰 旅費家計簿', checklist: '✅ 出発前チェック', sos: '🆘 緊急連絡'
+      },
+      en: {
+        itinerary: '📅 5-Day Plan', gloves: '⚾ Glove Shops', japanese: '🗣️ Glove Japanese', jputil: '🗾 Useful Japanese',
+        tickets: '🎫 Passes & Transit', food: '🍜 Food Guide', extras: '✨ Local Extras', stories: '📖 Spot Stories',
+        local: '🌤️ Weather & News', transit: '🚦 Live Transit', taxrefund: '💴 Tax Refund', jcard: '💳 J-Card Perks',
+        ledger: '💰 Ledger', checklist: '✅ Checklist', sos: '🆘 SOS'
+      }
+    };
+
+    // 完整 5 日行程（日文／英文）覆蓋資料，完全保留中文原始 DAYS_DATA
+    const I18N_DAYS = {
+      ja: {
+        1: {
+          date: '2027/01/09（土）', shortTitle: '関空到着・スポタカ巡礼',
+          title: '関西空港到着・難波スポタカ グラブ巡礼＆心斎橋散策', ticketTag: 'ラピートデジタル券 + ICカード',
+          scheduleNote: '土曜は「土休日ダイヤ」。南海特急ラピートは約30分間隔。スポタカ ベースボールは土曜 11:00–20:00 営業（完全キャッシュレス）。',
+          summary: '桃園発 CI152 で関西空港へ到着。南海電鉄で天下茶屋へ移動し、駅内乗換で堺筋線・堺筋本町へ直行し東横INN大阪本町2に荷物を預けます。午後は恵美須町から「スポタカ ベースボール（なんばエキカン）」を訪問後、難波・道頓堀・心斎橋を北上しながら散策・夕食へ。',
+          steps: [
+            { time: '13:20 到着', title: 'CI152 関西空港到着 ➔ 東横INN 大阪本町2 荷物預け（15:30頃着目安）', desc: `関西空港到着後、${st('関西空港駅', 'かんさいくうこう', '関西空港')}から南海電鉄（特急ラピートまたは空港急行）で${st('天下茶屋駅', 'てんがちゃや', '天下茶屋')}へ。改札連絡で大阪メトロ堺筋線に乗り換え、${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}から徒歩約5分でホテルに荷物を預けます。` },
+            { time: '午後メイン', title: 'スポタカ ベースボール（なんばエキカン新店舗）', desc: `${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}から堺筋線で3駅の${st('恵美須町駅', 'えびすちょう', '恵美須町')}へ行き、南海難波南側高架下「なんばエキカン」まで徒歩約6分。⚾ <strong>重要：</strong>アメリカ村BIGSTEPの野球部門が独立移転した専門店。土曜 <strong>11:00–20:00</strong>、<strong>完全キャッシュレス</strong>（カード・電子決済のみ）。` },
+            { time: '夕方〜夜', title: '心斎橋筋商店街・道頓堀グリコ看板散策', desc: `スポタカから道頓堀まで徒歩約20分で北上し、グリコ看板や${st('心斎橋駅', 'しんさいばし', '心斎橋')}エリアを散策＆夕食（ポケモンセンター大阪DXやPARCO 6F、ビックカメラ難波も順路）。帰りは${st('なんば駅', 'なんば', 'なんば')}から千日前線で${st('日本橋駅', 'にっぽんばし', '日本橋')}乗換→堺筋線で${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}へ戻り、LIFEスーパーで夜食購入。` }
+          ],
+          foods: [
+            { name: '美津の（道頓堀お好み焼き名店）', tag: '山芋豚・海鮮焼', desc: 'ミシュラン・ビブグルマン掲載の老舗。山芋100%の看板メニュー「山芋焼」（豚・貝柱）が絶品。' },
+            { name: '鶏Soba 座銀（心斎橋店）', tag: '鶏白湯ラーメン', desc: 'クリーミーな泡系鶏白湯スープと揚げごぼうが名物。カウンター中心でひとり飯も快適。' },
+            { name: '大起水産 回転寿司（道頓堀）＆ たこ焼道楽わなか', tag: '鮮魚寿司・たこ焼き', desc: '産地直送のサーモン・マグロ・ホタテ寿司と、外カリ中トロの道頓堀名物たこ焼き。' }
+          ],
+          shoppings: [
+            { name: 'ポケモンセンターオーサカDX', tag: '大丸心斎橋本館 9F', desc: '心斎橋駅4番出口直結。ホテルから最も近いポケモン公式ショップ（隣接カフェは要予約）。' },
+            { name: '心斎橋PARCO 6F（POP CULTURE）', tag: 'アニメ・ホビーフロア', desc: '大丸のすぐ隣。ゴジラ・ジブリ・クレヨンしんちゃんなどキャラクター専門店が集結。' },
+            { name: 'ビックカメラ なんば店', tag: 'B2〜8F・8Fアウトレット', desc: '大阪最大級の家電量販店。ガジェット・時計・ドラッグ・玩具が揃い免税リファンド対応。' }
+          ],
+          mapNodes: { kix: { kana: 'CI152 到着 ✈️' }, hotel: { label: '東横INN 大阪本町2', kana: '堺筋本町駅' }, spotaka: { kana: 'なんばエキカン移転先' }, shinsaibashi: { label: '道頓堀・心斎橋', kana: 'グリコ看板散策' }, namba: { kana: 'ホテル帰路の起点' } },
+          mapEdges: ['南海電鉄 30分', '堺筋線 8分', '堺筋線 3駅', '徒歩 約6分', '道頓堀へ徒歩 約20分', '難波へ徒歩', '地下鉄（日本橋乗換）']
+        },
+        2: {
+          date: '2027/01/10（日）', shortTitle: '大阪城・梅田グラブ・海',
+          title: '大阪城・梅田グラブ巡り＆天保山サンセット（周遊パス日）', ticketTag: '大阪周遊パス 1日券',
+          scheduleNote: '日曜は「土休日ダイヤ」。大阪周遊パス1日券（¥3,500）活用日。空中庭園は15:00前入場で無料。⚠️ ミズノ茶屋町は日曜18:00閉店。⚠️ サンタマリア号は冬季運休リスクあり（1/12〜運休予定、出発前要確認）。',
+          summary: '午前は大阪城天守閣、昼は梅田スカイビル空中庭園＆滝見小路ランチ、午後はミズノ茶屋町旗艦店と球児先生を巡り、15:00に天保山へ移動。帆船サンタマリア号と大観覧車で大阪湾の夕日を満喫し、中央線でホテルへ直帰します。',
+          steps: [
+            { time: '09:00 午前', title: '大阪城公園・大阪城天守閣', desc: `${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}から中央線で${st('谷町四丁目駅', 'たにまちよんちょうめ', '谷町四丁目')}へ。周遊パスで天守閣へ入場。11:15頃に北側から徒歩約15分で${st('天満橋駅', 'てんまばし', '天満橋')}へ出て、谷町線で${st('東梅田駅', 'ひがしうめだ', '東梅田')}へ直通（約10分）。` },
+            { time: '11:30 昼', title: '梅田スカイビル 空中庭園展望台＆滝見小路ランチ', desc: `${st('東梅田駅', 'ひがしうめだ', '東梅田')}から地下道経由で徒歩約15分。周遊パス無料は<strong>15:00前入場限定</strong>。昼食は地下の昭和レトロ食堂街「滝見小路」の「喝鈍」カツ丼がおすすめ。` },
+            { time: '13:15 午後', title: '梅田グラブ巡り：ミズノ オオサカ チャヤマチ ＆ 球児先生', desc: `7階建てのミズノ関西旗艦店（日曜は18:00閉店）でMizuno Proを見学後、中古・新古グラブ専門「球児先生」へ。土日はグラブ職人常駐で型付け相談も可。⏰ 海辺移動のため<strong>14:45前</strong>に出発。` },
+            { time: '15:00 海辺へ', title: '大阪港・天保山大観覧車', desc: `${st('梅田駅', 'うめだ', '梅田')}から御堂筋線→${st('本町駅', 'ほんまち', '本町')}で中央線乗換→${st('大阪港駅', 'おおさかこう', '大阪港')}へ（約30分）。1番出口から徒歩約10分で周遊パス無料の「天保山大観覧車」へ。` },
+            { time: '16:00 / 17:00', title: '帆船型観光船サンタマリア号 夕日クルーズ（周遊パス無料）', desc: `海遊館西はとば発着・所要約45分。1月の日没17:10に合わせ<strong>16:00便</strong>がベスト（15分前集合）。⚠️ 冬季運休・天候欠航の可能性があるため出発1週間前に公式確認（TEL 06-6942-5511）。` },
+            { time: '18:00 夜', title: '大阪港から中央線でホテル直帰（任意：十日戎）', desc: `${st('大阪港駅', 'おおさかこう', '大阪港')}から中央線で${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}へ乗換なし直通。🎍 体力があれば1/10本戎の「今宮戎神社」＆通天閣夜景へ（${st('恵美須町駅', 'えびすちょう', '恵美須町')}）。` }
+          ],
+          foods: [
+            { name: '喝鈍（梅田・滝見小路店）', tag: '厚切りカツ丼', desc: '梅田スカイビル地下の名物カツ丼。サクサク厚切り豚カツにとろとろ卵が絶妙。' },
+            { name: '一風堂 / どうとんぼり神座（梅田）', tag: '豚骨・白菜鶏だしラーメン', desc: '梅田周辺で入りやすい人気ラーメン。牛肉メニューを避けて安心して楽しめます。' },
+            { name: '串かつ だるま（新世界総本店）', tag: '元祖串かつ（牛肉回避）', desc: '通天閣そばの名店。牛串は避け、豚・エビ・イカ・レンコン・チーズちくわを単品注文。' }
+          ],
+          shoppings: [
+            { name: 'ポケモンセンターオーサカ（大丸梅田 13F）', tag: 'Nintendo OSAKA 併設', desc: 'JR大阪駅直結の大丸13階。任天堂・ワンピース公式ショップも同じフロアで一気に巡れます。' },
+            { name: 'ヨドバシカメラ マルチメディア梅田', tag: '大型家電・ホビー充実', desc: '夜22:00まで営業！模型・玩具・ゲーム売り場が圧巻。免税リファンド対応。' },
+            { name: '日本橋でんでんタウン（スーパーキッズランド本店）', tag: '模型・フィギュア街', desc: '道頓堀〜通天閣エリアの関西最大級ホビー街。ガンプラ・鉄道模型・中古掘り出し物満載。' }
+          ],
+          mapNodes: { hotel: { label: '東横INN / 堺筋本町' }, castle: { label: '大阪城・天守閣', kana: '谷町四丁目・天満橋駅' }, umeda: { kana: '空中庭園・ミズノ・球児先生' }, bay: { label: '大阪港・天保山', kana: 'サンタマリア号・大観覧車' } },
+          mapEdges: ['中央線 6分', '谷町線 10分', '御堂筋線＋中央線 約30分', '中央線 直通']
+        },
+        3: {
+          date: '2027/01/11（月・成人の日）', shortTitle: '京都古都巡り',
+          title: '京都古都巡礼：伏見稲荷・清水寺・祇園花見小路・錦市場', ticketTag: 'ICカード 都度払い',
+          scheduleNote: '⚠️ 1/11は「成人の日」祝日のため京阪本線は土休日ダイヤ！伏見稲荷駅は特急・快速急行が通過するため準急または普通に乗車してください。',
+          summary: '南から北へ無駄なく巡る京都ルート。北浜から京阪本線で伏見稲荷大社へ早朝参拝し、清水寺・二年坂・三年坂・祇園花見小路・錦市場を散策。夕方余裕があれば京都西側のグラブ店「BEST 9」へ寄り道し、阪急＋堺筋線直通で帰阪します。',
+          steps: [
+            { time: '08:30 午前', title: '伏見稲荷大社（千本鳥居）', desc: `${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}から堺筋線1駅で${st('北浜駅', 'きたはま', '北浜')}へ。京阪本線の「準急」または「普通」で${st('伏見稲荷駅', 'ふしみいなり', '伏見稲荷')}へ行き、混雑前に千本鳥居を参拝。` },
+            { time: '11:30 昼〜午後', title: '清水寺・二年坂・三年坂', desc: `${st('伏見稲荷駅', 'ふしみいなり', '伏見稲荷')}から京阪本線で北上し${st('清水五条駅', 'きよみずごじょう', '清水五条')}へ。五条通経由で徒歩約19分（1.4km）で世界遺産「清水寺」を参拝し、石畳の二年坂・三年坂を下ります。` },
+            { time: '15:30 午後〜夕方', title: '祇園花見小路・錦市場散策 ➔ 京阪で大阪へ', desc: `花見小路から四条大橋を渡って錦市場・抹茶スイーツを満喫。夕方は${st('祇園四条駅', 'ぎおんしじょう', '祇園四条')}から京阪特急・急行で${st('北浜駅', 'きたはま', '北浜')}経由で帰阪（JR利用なら${st('京都駅', 'きょうと', '京都')}から新快速）。` },
+            { time: '16:30 夕方（寄り道）', title: 'BEST 9 グラブショップ（京都市中京区・西大路御池）', desc: `往路：祇園→三条京阪→地下鉄東西線で西大路御池へ（約26分・¥260、20:00閉店目安・祝日営業要確認）。復路：徒歩13分で阪急${st('西院駅（阪急）', 'さいいん', '西院')}→準特急（大阪梅田行）30分で${st('淡路駅', 'あわじ', '淡路')}→千里線普通（天下茶屋行）へ乗換、<strong>そのまま堺筋線直通</strong>で堺筋本町まで約1時間12分・¥580。` }
+          ],
+          foods: [
+            { name: 'ひさご（祇園・親子丼名店）＆ 茶寮都路里', tag: 'ふわとろ親子丼・宇治抹茶', desc: '昭和5年創業の親子丼老舗（清水寺〜祇園の途中、1/11祝日営業・16:00迄）。食後は祇園で抹茶パフェ。' },
+            { name: '麺屋 猪一（京都・出汁ラーメン）', tag: '魚介出汁ラーメン', desc: 'ミシュラン掲載の人気店。澄んだ100%魚介系スープが絶品（※和牛サイドメニューは回避）。' },
+            { name: 'おめん（先斗町・京風つけうどん）', tag: '手打ちつけ麺うどん', desc: '胡麻だれとたっぷり京野菜でいただく京都名物手打ちうどん。' }
+          ],
+          shoppings: [
+            { name: '四条河原町 ＆ 新京極通商店街', tag: '京都土産・抹茶・ドラッグ', desc: '生八ッ橋・阿闍梨餅・茶の菓など定番の京都土産が一度に揃うアーケード街。' }
+          ],
+          optionals: [{
+            name: '野球堂一球（大阪府寝屋川市）', tag: '⚾ 関西の老舗野球専門店', hours: '10:00–20:00（木曜・第3水曜休／1/11営業）',
+            transit: `京都からの帰りに京阪本線の快速急行・準急で${st('香里園駅', 'こうりえん', '香里園')}下車、徒歩20〜25分（約1.7km）またはタクシー。`,
+            note: '往復含め1.5〜2時間必要。1月夕方は冷え込むため、疲れがあれば無理せず翌日の奈良三宅町工房へ体力を温存しましょう。'
+          }],
+          mapNodes: { hotel: { label: '堺筋本町 / 北浜駅', kana: '京阪本線出発' }, inari: { kana: '千本鳥居' }, kiyomizu: { label: '清水寺・二三年坂', kana: '石畳の坂道散策' }, gion: { label: '祇園四条駅・錦市場', kana: '花見小路・大阪帰路' }, best9: { label: 'BEST 9（寄り道）', kana: '西大路御池駅そば' } },
+          mapEdges: ['京阪準急 45分', '京阪本線 北上', '徒歩 19分・1.4km', '二三年坂散策 20分', '三条京阪→東西線 約26分 ¥260', '西院→淡路→堺筋線直通 約72分 ¥580', 'BEST 9なし：京阪特急 50分']
+        },
+        4: {
+          date: '2027/01/12（火）', shortTitle: '奈良工房＆東大寺',
+          title: '奈良・三宅町 グラブ職人工房巡礼＆東大寺・奈良公園', ticketTag: 'ICカード 都度払い',
+          scheduleNote: '火曜は「平日ダイヤ」。往路：堺筋線➔徒歩➔JR大和路線（新今宮→王寺）➔近鉄田原本線（約56分・¥950）。⚠️ 田原本線は本数が少ないため出発前に新王寺・但馬の時刻表を要確認！',
+          summary: '午前は日本の野球グラブ聖地「奈良県三宅町」で職人工房アサダスポーツ（要事前連絡・グラブは現金のみ）と吉川清商店（来店日時要連絡）を訪問。昼に近鉄奈良へ移動し戦利品をロッカーへ預けてから、奈良公園と東大寺大仏殿を巡り、近鉄奈良線で帰阪します。',
+          steps: [
+            { time: '08:30 – 11:00', title: '奈良県三宅町 グラブ職人工房「アサダスポーツ」訪問', desc: `①${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}→堺筋線で${st('動物園前駅', 'どうぶつえんまえ', '動物園前')} ②徒歩約6分でJR${st('新今宮駅', 'しんいまみや', '新今宮')} ③JR大和路線で${st('王寺駅', 'おうじ', '王寺')} ④徒歩2分で${st('新王寺駅', 'しんおうじ', '新王寺')}→近鉄田原本線で${st('但馬駅', 'たじま', '但馬')}（計約56分・¥950）。✅ 店舗確認済：平日見学・購入可、<strong>要事前連絡・グラブは現金決済のみ</strong>。` },
+            { time: '11:00 – 11:45', title: '三宅町グラブ製造元「吉川清商店」立ち寄り（事前連絡要）', desc: `三宅町但馬395-1（9:00–18:00・日祝休）。受注生産メインのため当日在庫は限られますが、店舗より1/11–13の来店承諾済（事前メールで日時連絡）。` },
+            { time: '11:45 – 13:30', title: '近鉄奈良へ移動 ➔ 戦利品をコインロッカーへ（🦌 鹿対策）', desc: `${st('但馬駅', 'たじま', '但馬')}→${st('西田原本駅', 'にしたわらもと', '西田原本')}→徒歩4分→${st('田原本駅', 'たわらもと', '田原本')}→近鉄橿原線・奈良線で${st('近鉄奈良駅', 'きんてつなら', '近鉄奈良')}（約53分・¥530）。🦌 <strong>重要：</strong>購入したグラブや紙袋は必ず駅ロッカーへ預け、鹿の誤食を防ぎましょう。` },
+            { time: '13:30 – 16:00', title: '奈良公園 ＆ 東大寺大仏殿 参拝', desc: `昼食後、鹿と触れ合いながら南大門を抜け世界最大級の木造建築「東大寺大仏殿」（拝観料¥800・冬季は16:00前入場推奨）へ。` },
+            { time: '16:30 帰路', title: '近鉄奈良線 快速急行で難波／堺筋本町へ帰還', desc: `${st('近鉄奈良駅', 'きんてつなら', '近鉄奈良')}で荷物を回収し、近鉄快速急行で約35分直通の${st('日本橋駅', 'にっぽんばし', '日本橋')}へ。堺筋線2駅で${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}へ戻ります。` }
+          ],
+          foods: [
+            { name: 'とんかつ がんこ（奈良店）', tag: 'とんかつ定食', desc: '近鉄奈良駅そば東向商店街・毎日営業。ご飯・味噌汁・キャベツおかわり自由。' },
+            { name: 'びっくりうどん 三好野', tag: 'うどん（肉うどん注意）', desc: '駅徒歩5分の地元名店（火曜営業・水曜休）。きつね・天ぷらうどんがおすすめ（肉うどんは牛肉の場合あり）。' },
+            { name: '中谷堂（高速餅つき）', tag: 'よもぎ餅（現金のみ）', desc: '高速餅つきパフォーマンスで有名な出来立てよもぎ餅。' }
+          ],
+          foodsClosed: [
+            { name: '志津香 公園店（釜めし）', note: '火曜定休' },
+            { name: '麺闘庵（巾着きつねうどん）', note: '火〜木曜定休' }
+          ],
+          shoppings: [
+            { name: '東向商店街・近鉄奈良駅前', tag: '大仏プリン・奈良雑貨', desc: '屋根付き商店街で大仏プリン・中川政七商店のふきん・鹿グッズをまとめて購入。' }
+          ],
+          mapNodes: { hotel: { kana: '堺筋線出発' }, shin: { kana: '動物園前から徒歩乗換' }, asada: { kana: '三宅町 職人グラブ工房' }, yoshi: { kana: '同じ三宅町・要事前連絡' }, todaiji: { label: '奈良・東大寺', kana: '奈良公園・大仏殿' } },
+          mapEdges: ['堺筋線＋徒歩 6分', 'JR大和路線', '近鉄田原本線', '同町内移動（Map確認）', '但馬駅から近鉄 53分', '近鉄快速急行 35分']
+        },
+        5: {
+          date: '2027/01/13（水）', shortTitle: '大阪買出し＆帰国',
+          title: '大阪ラスト買出し＆帰国（CI153 桃園行き）', ticketTag: 'ラピートデジタル券 + ICカード',
+          scheduleNote: '水曜は「平日ダイヤ」。⚠️ CI153は<strong>14:30発</strong>のため遅くとも09:45ホテル発・11:30前関空着が目標。スポタカは水曜定休。🧾 新免税制度：預け入れ前に税関確認が必須のため3時間前到着推奨。',
+          summary: '14:30発のCI153に備え、午前はホテル周辺や黒門市場で約2時間のラスト買出し。09:45チェックアウト後、天下茶屋乗換の南海電鉄で11:30前に関西空港へ到着し、税関リファンド確認→手荷物預け→無事帰国します。',
+          steps: [
+            { time: '07:30 – 09:30', title: '朝食 ➔ ホテル周辺・黒門市場でラスト買出し', desc: `荷物はホテルに預けたまま、周辺のドラッグストア・スーパーや堺筋線2駅の「黒門市場」（多くは9:00開店）で最終買出し。※スポタカと野球堂一球は水曜定休。` },
+            { time: '09:45 – 11:15', title: 'チェックアウト ➔ 堺筋本町 ➔ 天下茶屋乗換で関西空港へ', desc: `${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}から堺筋線で${st('天下茶屋駅', 'てんがちゃや', '天下茶屋')}へ（地上に出ず乗換楽々）、南海電鉄で${st('関西空港駅', 'かんさいくうこう', '関西空港')}へ向かいます。` },
+            { time: '11:15頃 関空着', title: '税関免税確認 ➔ CI153（14:30発）搭乗・帰国', desc: `🧾 <strong>2026/11 新免税手順：</strong>①<strong>11:30前</strong>に第1ターミナル4Fへ ②<strong>荷物を預ける前</strong>に免税確認端末（またはVJW）でパスポート・購入品を税関確認 ③確認完了後に中華航空カウンターで預け入れ＆出国。グラブは型崩れ防止で機内持込推奨、100ml超の保革オイルは預け入れへ。` }
+          ],
+          foods: [
+            { name: '黒門三平 / 魚福（黒門市場）', tag: '焼きホタテ・ウニ・いくら', desc: '黒門市場の人気鮮魚店。焼きたてバターホタテや新鮮な海鮮握りを堪能。' },
+            { name: '難波 海鮮丼・とんかつ定食', tag: 'マグロ海鮮丼', desc: '空港へ向かう前にマグロ・サーモンたっぷりの海鮮丼で締めくくり。' }
+          ],
+          shoppings: [
+            { name: '関西空港 免税店（KIX DUTY FREE）', tag: 'ロイズ生チョコ・白い恋人', desc: '出国審査後エリアでロイズ生チョコ（保冷バッグ推奨）や定番日本土産を購入。' }
+          ],
+          mapNodes: { hotel: { label: '東横INN 大阪本町2' }, kuromon: { label: '難波・心斎橋・黒門市場', kana: '最終買出し（水曜Spotaka休）' }, tengachaya: { kana: '堺筋線→南海電鉄直結' }, kix: { kana: 'CI153 帰国 ✈️' } },
+          mapEdges: ['地下鉄 5–8分', '荷物回収 10分', '堺筋線 8分', '南海電鉄 30分']
+        }
+      },
+      en: {
+        1: {
+          date: 'Jan 9, 2027 (Sat)', shortTitle: 'Arrival · Spotaka Gloves',
+          title: 'Arrive at KIX · Spotaka Baseball Pilgrimage & Shinsaibashi Walk', ticketTag: 'Rapi:t Digital Ticket + IC Card',
+          scheduleNote: 'Saturday uses the Weekend/Holiday timetable (Nankai Rapi:t runs every ~30 min). Spotaka Baseball is open Sat 11:00–20:00 (100% cashless).',
+          summary: 'Land at KIX on China Airlines CI152, ride Nankai to Tengachaya and transfer indoors to the Sakaisuji Line straight to Sakaisuji-Hommachi to drop bags at Toyoko INN Osaka Hommachi 2. Visit the relocated Spotaka Baseball at Namba Ekikan, then walk north through Namba, Dotonbori, and Shinsaibashi for dinner.',
+          steps: [
+            { time: '13:20 Arrival', title: 'CI152 Lands at KIX ➔ Drop Bags at Toyoko INN Osaka Hommachi 2 (~15:30)', desc: `From ${st('関西空港駅', 'Kansai Airport', '関西空港')}, take Nankai Electric Railway (Rapi:t or Airport Express) to ${st('天下茶屋駅', 'Tengachaya', '天下茶屋')}, transfer indoors to the Osaka Metro Sakaisuji Line to ${st('堺筋本町駅', 'Sakaisuji-Hommachi', '堺筋本町')}, and walk ~5 min to Toyoko INN Osaka Hommachi 2.` },
+            { time: 'Afternoon Highlight', title: 'Spotaka Baseball (Namba Ekikan Relocated Store)', desc: `Ride the Sakaisuji Line 3 stops from ${st('堺筋本町駅', 'Sakaisuji-Hommachi', '堺筋本町')} to ${st('恵美須町駅', 'Ebisucho', '恵美須町')}, then walk ~6 min to Namba Ekikan under the Nankai viaduct. ⚾ <strong>Note:</strong> Relocated from BIGSTEP! Open Sat <strong>11:00–20:00</strong>. <strong>Cashless only</strong> (card/e-money).` },
+            { time: 'Evening', title: 'Dotonbori Glico Sign & Shinsaibashi-suji Walk', desc: `Walk north ~20 min directly from Spotaka to Dotonbori Glico Sign and ${st('心斎橋駅', 'Shinsaibashi', '心斎橋')} for dinner & optional shopping (Pokemon Center DX, PARCO 6F, Bic Camera). Return from ${st('なんば駅', 'Namba', 'なんば')} via Sennichimae Line 1 stop to ${st('日本橋駅', 'Nippombashi', '日本橋')} → Sakaisuji Line 2 stops to ${st('堺筋本町駅', 'Sakaisuji-Hommachi', '堺筋本町')}.` }
+          ],
+          foods: [
+            { name: 'Mizuno (Dotonbori Okonomiyaki)', tag: 'Yam Pork & Seafood', desc: 'Michelin Bib Gourmand icon famous for its 100% mountain-yam Yamaimo-yaki with pork and scallops.' },
+            { name: 'Torisoba Zagin (Shinsaibashi)', tag: 'Creamy Chicken Ramen', desc: 'Rich, frothy chicken paitan ramen topped with crispy fried burdock root; solo counter friendly.' },
+            { name: 'Daiki Suisan Sushi & Wanaka Takoyaki', tag: 'Conveyor Sushi · Takoyaki', desc: 'Fresh salmon, tuna & scallop nigiri paired with piping-hot Dotonbori takoyaki.' }
+          ],
+          shoppings: [
+            { name: 'Pokemon Center Osaka DX', tag: 'Daimaru Shinsaibashi 9F', desc: 'Direct access from Shinsaibashi Exit 4, closest to the hotel (adjacent cafe requires booking).' },
+            { name: 'Shinsaibashi PARCO 6F (Pop Culture)', tag: 'Anime & Collectibles', desc: 'Right next to Daimaru; Godzilla, Ghibli, Crayon Shin-chan and character stores.' },
+            { name: 'Bic Camera Namba', tag: 'B2–8F + 8F Outlet', desc: 'Mega electronics, watches, pharmacy & toys store; supports new airport tax-refund.' }
+          ],
+          mapNodes: { kix: { label: 'Kansai Airport Stn', kana: 'CI152 Arrival ✈️' }, tengachaya: { label: 'Tengachaya Stn', kana: 'Nankai ⇄ Metro' }, ebisu: { label: 'Ebisucho Stn', kana: 'Walk to Spotaka' }, hotel: { label: 'Toyoko INN Hommachi 2', kana: 'Sakaisuji-Hommachi' }, spotaka: { label: 'Spotaka Baseball', kana: 'Namba Ekikan' }, shinsaibashi: { label: 'Dotonbori · Shinsaibashi', kana: 'Glico Sign Walk' }, namba: { label: 'Namba Stn', kana: 'Return to Hotel' } },
+          mapEdges: ['Nankai Rail 30m', 'Sakaisuji 8m', 'Sakaisuji 3 stops', 'Walk ~6m', 'Walk ~20m to Dotonbori', 'Walk to Namba', 'Metro (via Nippombashi)']
+        },
+        2: {
+          date: 'Jan 10, 2027 (Sun)', shortTitle: 'Castle · Umeda · Bay',
+          title: 'Osaka Castle · Umeda Glove Shops & Tempozan Sunset (Amazing Pass)', ticketTag: 'Osaka Amazing Pass 1-Day',
+          scheduleNote: 'Sunday uses Weekend/Holiday timetable. Great value with Osaka Amazing Pass 1-Day (¥3,500). Umeda Sky free entry requires arrival before 15:00. ⚠️ Mizuno Chayamachi closes at 18:00 Sun. ⚠️ Santa Maria winter maintenance starts Jan 12—recheck before departure.',
+          summary: 'Visit Osaka Castle in the morning, head to Umeda Sky Building & lunch at Takimi-Koji, explore Mizuno Flagship & Kyujisensei glove shops, then ride to Osaka Port at 15:00 for the Tempozan Ferris Wheel & Santa Maria sunset cruise before taking the Chuo Line straight back.',
+          steps: [
+            { time: '09:00 Morning', title: 'Osaka Castle Park & Main Keep', desc: `Take the Chuo Line from ${st('堺筋本町駅', 'Sakaisuji-Hommachi', '堺筋本町')} to ${st('谷町四丁目駅', 'Tanimachi 4-chome', '谷町四丁目')} (free entry with Amazing Pass). Around 11:15 walk north ~15 min to ${st('天満橋駅', 'Temmabashi', '天満橋')} and take the Tanimachi Line straight to ${st('東梅田駅', 'Higashi-Umeda', '東梅田')} (~10 min).` },
+            { time: '11:30 Noon', title: 'Umeda Sky Building Observatory & Lunch', desc: `Walk ~15 min from ${st('東梅田駅', 'Higashi-Umeda', '東梅田')} via underground passages. Free pass entry is strictly <strong>before 15:00</strong>. Grab pork katsu-don lunch downstairs in retro Takimi-Koji.` },
+            { time: '13:15 Afternoon', title: 'Umeda Glove Tour: Mizuno Chayamachi & Kyujisensei', desc: `Tour Mizuno's 7-story Kansai flagship (closes 18:00 Sun), then browse pre-owned/mint specialty store Kyujisensei (glove craftsman on site weekends). ⏰ Leave by <strong>14:45</strong> for the bay.` },
+            { time: '15:00 Bay Area', title: 'Osaka Port · Tempozan Giant Ferris Wheel', desc: `Ride Midosuji Line from ${st('梅田駅', 'Umeda', '梅田')} 2 stops to ${st('本町駅', 'Hommachi', '本町')}, transfer to Chuo Line to ${st('大阪港駅', 'Osakako', '大阪港')} (~30 min), walk 10 min for the free Ferris Wheel ride.` },
+            { time: '16:00 / 17:00', title: 'Santa Maria Sailing Cruise Sunset (Pass Free)', desc: `Departs hourly from Kaiyukan West Pier (~45 min). Aim for the <strong>16:00 sailing</strong> to catch the ~17:10 January sunset (arrive 15 min early). ⚠️ Check winter schedule before going (06-6942-5511).` },
+            { time: '18:00 Evening', title: 'Direct Chuo Line Return (Optional: Toka Ebisu Festival)', desc: `Direct Chuo Line from ${st('大阪港駅', 'Osakako', '大阪港')} back to ${st('堺筋本町駅', 'Sakaisuji-Hommachi', '堺筋本町')}. 🎍 Optional: Jan 10 is main Toka Ebisu festival night at Imamiya Ebisu Shrine & Tsutenkaku via ${st('恵美須町駅', 'Ebisucho', '恵美須町')}.` }
+          ],
+          foods: [
+            { name: 'Katsudon (Umeda Takimi-Koji)', tag: 'Thick Pork Katsudon', desc: 'Crispy thick-cut pork cutlet simmered in silky egg right under Umeda Sky Building.' },
+            { name: 'Ippudo / Kamukura Ramen (Umeda)', tag: 'Tonkotsu / Chicken Ramen', desc: 'Warm, rich pork or napa-cabbage chicken broth ramen; easy solo dining, no beef.' },
+            { name: 'Kushikatsu Daruma (Shinsekai)', tag: 'Osaka Skewers (Skip Beef)', desc: 'Classic crispy skewers near Tsutenkaku—skip beef skewers and order pork, shrimp, lotus root & cheese.' }
+          ],
+          shoppings: [
+            { name: 'Pokemon Center Osaka (Daimaru Umeda 13F)', tag: 'Same Floor as Nintendo OSAKA', desc: 'Right by JR Osaka Station; combine Pokemon, Nintendo & One Piece official stores.' },
+            { name: 'Yodobashi Camera Umeda', tag: 'Mega Tech & Toy Floor', desc: 'Open late until 22:00 with huge model kit, toy, and electronics floors; tax-refund ready.' },
+            { name: 'Nipponbashi Den-Den Town (Super Kids Land)', tag: 'Models & Hobby District', desc: 'Kansai\'s largest hobby street between Dotonbori and Tsutenkaku for kits & collectibles.' }
+          ],
+          mapNodes: { hotel: { label: 'Hotel / Sakaisuji-Hommachi', kana: 'Base Camp' }, castle: { label: 'Osaka Castle', kana: 'Tanimachi 4 / Temmabashi' }, umeda: { label: 'Umeda / Osaka Stn', kana: 'Sky Bldg · Mizuno · Kyuji' }, bay: { label: 'Osaka Port · Tempozan', kana: 'Santa Maria · Ferris Wheel' } },
+          mapEdges: ['Chuo Line 6m', 'Tanimachi 10m', 'Midosuji + Chuo ~30m', 'Chuo Direct']
+        },
+        3: {
+          date: 'Jan 11, 2027 (Mon · Holiday)', shortTitle: 'Kyoto Heritage Loop',
+          title: 'Kyoto Classic Loop: Fushimi Inari · Kiyomizu-dera · Gion · Nishiki', ticketTag: 'IC Card Pay-as-You-Go',
+          scheduleNote: '⚠️ Jan 11 is Coming-of-Age Day (National Holiday) — Keihan Line runs Weekend/Holiday timetable! Limited Express skips Fushimi-Inari; take Sub-Express or Local.',
+          summary: 'South-to-north zero-backtracking Kyoto route: Keihan Line from Kitahama to Fushimi Inari\'s 1,000 torii gates, north to Kiyomizu-dera, Ninenzaka/Sannenzaka, Gion Hanamikoji & Nishiki Market, with an optional evening detour to Kyoto baseball shop BEST 9.',
+          steps: [
+            { time: '08:30 Morning', title: 'Fushimi Inari Taisha (Senbon Torii)', desc: `Ride Sakaisuji Line 1 stop to ${st('北浜駅', 'Kitahama', '北浜')}, then take a Keihan Sub-Express or Local train to ${st('伏見稲荷駅', 'Fushimi-Inari', '伏見稲荷')} to beat the midday crowds.` },
+            { time: '11:30 Midday', title: 'Kiyomizu-dera · Ninenzaka & Sannenzaka', desc: `Take Keihan north to ${st('清水五条駅', 'Kiyomizu-Gojo', '清水五条')}, walk ~19 min (1.4 km) uphill to UNESCO World Heritage Kiyomizu-dera, then stroll downhill along stone-paved Sannenzaka & Ninenzaka.` },
+            { time: '15:30 Afternoon', title: 'Gion Hanamikoji & Nishiki Market ➔ Return to Osaka', desc: `Stroll Hanamikoji Street, cross Shijo Bridge to Nishiki Market for Uji matcha sweets, then take Keihan Express/Ltd. Exp. from ${st('祇園四条駅', 'Gion-Shijo', '祇園四条')} back to ${st('北浜駅', 'Kitahama', '北浜')} (or JR Special Rapid from ${st('京都駅', 'Kyoto Stn', '京都')}).` },
+            { time: '16:30 Optional Stop', title: 'BEST 9 Baseball Shop (West Kyoto)', desc: `Outbound: Gion → Sanjo-Keihan → Tozai Subway to Nishioji-Oike (~26 min, ¥260; check holiday hours). Return: walk 13 min to Hankyu ${st('西院駅（阪急）', 'Saiin', '西院')} → Semi-Limited Express to ${st('淡路駅', 'Awaji', '淡路')} → transfer to Tengachaya-bound Local (<strong>runs straight onto Sakaisuji Line</strong> to Sakaisuji-Hommachi, ~72 min total, ¥580).` }
+          ],
+          foods: [
+            { name: 'Hisago (Gion Oyakodon) & Saryo Tsujiri', tag: 'Chicken & Egg Bowl · Matcha', desc: 'Historic 1930 oyakodon spot en route from Kiyomizu to Gion (open Jan 11 holiday until 16:00), followed by Uji matcha parfait.' },
+            { name: 'Menya Inoichi (Kyoto Dashi Ramen)', tag: 'Michelin Fish-Broth Ramen', desc: 'Crystal-clear 100% dashi ramen near Shijo-Kawaramachi (skip wagyu side dishes).' },
+            { name: 'Omen (Pontocho Kyoto Udon)', tag: 'Handmade Dipping Udon', desc: 'Chewy handmade udon dipped in sesame broth with seasonal Kyoto vegetables.' }
+          ],
+          shoppings: [
+            { name: 'Shijo-Kawaramachi & Shinkyogoku Arcade', tag: 'Kyoto Sweets & Souvenirs', desc: 'One-stop covered arcade for Yatsuhashi, Ajari-mochi, Malebranche matcha cookies & drugstores.' }
+          ],
+          optionals: [{
+            name: 'Yakyudo Ikkyu (Neyagawa, Osaka)', tag: '⚾ Veteran Kansai Baseball Shop', hours: '10:00–20:00 (Closed Thu & 3rd Wed; open Jan 11)',
+            transit: `Stop at ${st('香里園駅', 'Korien', '香里園')} on Keihan Line returning from Kyoto, then walk 20–25 min (1.7 km) or take a short taxi.`,
+            note: 'Requires ~1.5–2 extra hours in cold winter dusk—skip if tired and save energy for Nara Miyake glove workshops tomorrow!'
+          }],
+          mapNodes: { hotel: { label: 'Hommachi / Kitahama', kana: 'Keihan Departure' }, inari: { label: 'Fushimi Inari', kana: '1,000 Torii Gates' }, kgojo: { label: 'Kiyomizu-Gojo Stn', kana: 'KH38' }, kiyomizu: { label: 'Kiyomizu-dera', kana: 'Ninenzaka Walk' }, gion: { label: 'Gion-Shijo · Nishiki', kana: 'Hanamikoji · Return' }, best9: { label: 'BEST 9 (Extra)', kana: 'Nishioji-Oike' } },
+          mapEdges: ['Keihan Sub-Exp 45m', 'Keihan North', 'Walk 19m · 1.4km', 'Hillside Walk 20m', 'Tozai Line ~26m ¥260', 'Saiin→Awaji→Direct ~72m ¥580', 'Skip BEST 9: Keihan 50m']
+        },
+        4: {
+          date: 'Jan 12, 2027 (Tue)', shortTitle: 'Nara Craft & Todai-ji',
+          title: 'Nara Miyake Artisan Glove Workshops & Todai-ji Great Buddha', ticketTag: 'IC Card Pay-as-You-Go',
+          scheduleNote: 'Tuesday uses Weekday timetable. Outbound via Google Maps: Sakaisuji → walk → JR Yamatoji (Shin-Imamiya to Oji) → Kintetsu Tawaramoto Line (~56 min, ¥950). ⚠️ Check Shin-Oji & Tajima timetables ahead!',
+          summary: 'Morning pilgrimage to Japan\'s baseball glove capital, Miyake Town (Nara), to visit artisan workshop Asada Sports (contact ahead; gloves cash-only) and maker Yoshikawa Sei Shoten (confirm arrival time). Ride to Kintetsu-Nara, store bags in lockers away from deer, explore Nara Park & Todai-ji, and return via Kintetsu Rapid Express.',
+          steps: [
+            { time: '08:30 – 11:00', title: 'Asada Sports Artisan Glove Workshop (Miyake, Nara)', desc: `①${st('堺筋本町駅', 'Sakaisuji-Hommachi', '堺筋本町')}→${st('動物園前駅', 'Dobutsuen-mae', '動物園前')} ②Walk ~6m to JR ${st('新今宮駅', 'Shin-Imamiya', '新今宮')} ③JR Yamatoji Line to ${st('王寺駅', 'Oji', '王寺')} ④Walk 2m to ${st('新王寺駅', 'Shin-Oji', '新王寺')}→Kintetsu Tawaramoto Line to ${st('但馬駅', 'Tajima', '但馬')} (~56m, ¥950). ✅ Confirmed: open Tue, tour & purchase OK; <strong>contact ahead & bring JPY cash for gloves</strong>.` },
+            { time: '11:00 – 11:45', title: 'Yoshikawa Sei Shoten Glove Maker (Confirm Arrival Time)', desc: `Located in Miyake Tajima 395-1 (9:00–18:00, closed Sun/holidays). Primarily made-to-order with limited in-stock gloves; shop confirmed Jan 11–13 visits welcome with advance notice.` },
+            { time: '11:45 – 13:30', title: 'Transfer to Kintetsu-Nara ➔ Lock Up Bags (🦌 Deer Safety)', desc: `From ${st('但馬駅', 'Tajima', '但馬')} → ${st('西田原本駅', 'Nishi-Tawaramoto', '西田原本')} → walk 4m to ${st('田原本駅', 'Tawaramoto', '田原本')} → Kintetsu Kashihara/Nara Line to ${st('近鉄奈良駅', 'Kintetsu-Nara', '近鉄奈良')} (~53m, ¥530). 🦌 <strong>Important:</strong> Put glove bags & paper bags in station lockers immediately so deer won\'t chew them!` },
+            { time: '13:30 – 16:00', title: 'Nara Park & Todai-ji Great Buddha Hall', desc: `Walk through Nara Park past friendly deer and Nandaimon Gate to Todai-ji Daibutsuden (¥800; enter before 16:00 in winter).` },
+            { time: '16:30 Return', title: 'Kintetsu Nara Line Rapid Express Back to Osaka', desc: `Pick up luggage at ${st('近鉄奈良駅', 'Kintetsu-Nara', '近鉄奈良')}, board Kintetsu Rapid Express (~35 min direct) to ${st('日本橋駅', 'Nippombashi', '日本橋')}, then 2 stops on Sakaisuji Line to ${st('堺筋本町駅', 'Sakaisuji-Hommachi', '堺筋本町')}.` }
+          ],
+          foods: [
+            { name: 'Tonkatsu Ganko (Nara)', tag: 'Pork Cutlet Set', desc: 'Steps from Kintetsu-Nara on Higashimuki St. Open daily; free refills on rice, soup & cabbage.' },
+            { name: 'Bikkuri Udon Miyoshino', tag: 'Local Udon (Avoid Beef)', desc: 'Affordable local udon 5 min from station (open Tue). Order kitsune or tempura udon; skip meat udon.' },
+            { name: 'Nakatanidou (Fast Mochi)', tag: 'Fresh Mugwort Mochi', desc: 'Famous high-speed mochi pounding show & warm red-bean mugwort mochi (cash only).' }
+          ],
+          foodsClosed: [
+            { name: 'Shizuka Park Store (Kamameshi)', note: 'Closed Tuesdays' },
+            { name: 'Mentouan (Kinchaku Udon)', note: 'Closed Tue–Thu' }
+          ],
+          shoppings: [
+            { name: 'Higashimuki Covered Shopping Arcade', tag: 'Daibutsu Pudding & Crafts', desc: 'Right outside Kintetsu-Nara for Great Buddha Pudding, Nakagawa Masashichi dishcloths & deer gifts.' }
+          ],
+          mapNodes: { hotel: { label: 'Sakaisuji-Hommachi', kana: 'Sakaisuji Dep.' }, shin: { label: 'Shin-Imamiya (JR)', kana: 'Walk from Metro' }, oji: { label: 'Oji ➔ Shin-Oji', kana: 'JR ⇄ Kintetsu' }, asada: { label: 'Tajima · Asada Sports', kana: 'Miyake Glove Craft' }, yoshi: { label: 'Yoshikawa Shoten', kana: 'Miyake · Notify Ahead' }, todaiji: { label: 'Nara · Todai-ji', kana: 'Nara Park · Buddha' } },
+          mapEdges: ['Sakaisuji + Walk 6m', 'JR Yamatoji', 'Tawaramoto Line', 'Miyake Town Walk', 'Kintetsu to Nara 53m', 'Kintetsu Rapid Exp 35m']
+        },
+        5: {
+          date: 'Jan 13, 2027 (Wed)', shortTitle: 'Last Shop & Flight Home',
+          title: 'Final Osaka Shopping & Return Flight (CI153 to Taipei)', ticketTag: 'Rapi:t Digital Ticket + IC Card',
+          scheduleNote: 'Wednesday uses Weekday timetable. ⚠️ CI153 departs <strong>14:30</strong>—leave hotel by 09:45 to reach KIX before 11:30. Spotaka is closed Wed. 🧾 New Tax Refund: complete customs check BEFORE baggage drop!',
+          summary: 'With ~2 hours in the morning before CI153 (14:30), grab breakfast and finish souvenir shopping near the hotel or Kuromon Market. Check out by 09:45, take Sakaisuji + Nankai via Tengachaya to KIX before 11:30, finish customs tax-refund verification, drop bags, and fly home.',
+          steps: [
+            { time: '07:30 – 09:30', title: 'Breakfast ➔ Quick Final Shopping (Leave Bags at Hotel)', desc: `Browse nearby pharmacies/supermarkets or ride 2 stops to Kuromon Market (most stalls open around 09:00). Note: Spotaka Baseball & Yakyudo Ikkyu are closed on Wednesdays.` },
+            { time: '09:45 – 11:15', title: 'Checkout ➔ Tengachaya Transfer ➔ Kansai Airport', desc: `Take the Sakaisuji Line from ${st('堺筋本町駅', 'Sakaisuji-Hommachi', '堺筋本町')} straight to ${st('天下茶屋駅', 'Tengachaya', '天下茶屋')} (seamless indoor transfer) and board Nankai to ${st('関西空港駅', 'Kansai Airport', '関西空港')}.` },
+            { time: '~11:15 at KIX', title: 'Customs Tax-Refund Verification ➔ CI153 (14:30) Departure', desc: `🧾 <strong>Nov 2026 Tax-Refund Order:</strong> ① Arrive KIX Terminal 1 (4F) before <strong>11:30</strong> ② <strong>BEFORE checking bags</strong>, scan passport at customs tax-refund kiosks or via Visit Japan Web with all refund goods on hand ③ Once green/verified, check in at China Airlines & clear security. Carry gloves onboard to protect shape; check oils >100 ml.` }
+          ],
+          foods: [
+            { name: 'Kuromon Sanpei / Uofuku', tag: 'Grilled Scallop & Seafood', desc: 'Popular Kuromon Market stalls serving sizzling buttered scallops, sea urchin & fresh sushi.' },
+            { name: 'Namba Seafood Don / Tonkatsu', tag: 'Fresh Tuna Seafood Bowl', desc: 'Light, fresh tuna & salmon rice bowl before heading to the airport.' }
+          ],
+          shoppings: [
+            { name: 'KIX Duty Free (Post-Security)', tag: 'Royce Chocolate · Souvenirs', desc: 'Pick up Royce Nama Chocolate (add an ice pack) and classic Japanese airport treats after immigration.' }
+          ],
+          mapNodes: { hotel: { label: 'Toyoko INN Hommachi 2', kana: 'Sakaisuji-Hommachi' }, kuromon: { label: 'Namba · Kuromon Mkt', kana: 'Final Shop (Spotaka Closed)' }, tengachaya: { label: 'Tengachaya Stn', kana: 'Metro ⇄ Nankai' }, kix: { label: 'Kansai Airport Stn', kana: 'CI153 Return ✈️' } },
+          mapEdges: ['Metro 5–8m', 'Pickup Bags 10m', 'Sakaisuji 8m', 'Nankai Rail 30m']
+        }
+      }
+    };
+
+    function getLocalizedDay(d) {
+      if (currentLang === 'zh') return d;
+      const ov = I18N_DAYS[currentLang] && I18N_DAYS[currentLang][d.day];
+      if (!ov) return d;
+      return {
+        ...d,
+        date: ov.date || d.date,
+        shortTitle: ov.shortTitle || d.shortTitle,
+        title: ov.title || d.title,
+        ticketTag: ov.ticketTag || d.ticketTag,
+        scheduleNote: ov.scheduleNote || d.scheduleNote,
+        summary: ov.summary || d.summary,
+        steps: d.steps.map((s, i) => ov.steps && ov.steps[i] ? { ...s, ...ov.steps[i] } : s),
+        foods: d.foods.map((f, i) => ov.foods && ov.foods[i] ? { ...f, ...ov.foods[i] } : f),
+        foodsClosed: d.foodsClosed ? d.foodsClosed.map((c, i) => ov.foodsClosed && ov.foodsClosed[i] ? { ...c, ...ov.foodsClosed[i] } : c) : d.foodsClosed,
+        shoppings: d.shoppings.map((sh, i) => ov.shoppings && ov.shoppings[i] ? { ...sh, ...ov.shoppings[i] } : sh),
+        optionals: d.optionals ? d.optionals.map((op, i) => ov.optionals && ov.optionals[i] ? { ...op, ...ov.optionals[i] } : op) : d.optionals,
+        map: {
+          nodes: d.map.nodes.map(n => (ov.mapNodes && ov.mapNodes[n.id]) ? { ...n, ...ov.mapNodes[n.id] } : n),
+          edges: d.map.edges.map((e, i) => (ov.mapEdges && ov.mapEdges[i]) ? { ...e, label: ov.mapEdges[i] } : e)
+        }
+      };
+    }
+
+    const I18N_GLOVES = {
+      ja: [
+        { dayBadge: 'Day 1（1/9 土）午後', statusBadge: '必訪・移転新店舗', area: '大阪・南海難波（なんばエキカン）', hours: '平日 13:00–20:00｜土日祝 11:00–20:00', closed: '水曜・元旦定休（Day 1土曜に配置済）', highlights: 'アメリカ村BIGSTEPの野球部門が2024年に独立移転。店舗別注グラブやD-Quest・Rawlings・Wilsonが充実。⚠️ <strong>完全キャッシュレス決済</strong>（現金不可）。' },
+        { dayBadge: 'Day 2（1/10 日）昼', statusBadge: '必訪・関西旗艦店', area: '大阪・梅田茶屋町', hours: '11:00–20:00（⚠️ 日曜・祝日は18:00迄）', closed: '不定休（1/10日曜は18:00閉店）', highlights: '7階建てのミズノ関西旗艦店。Mizuno Pro硬式・軟式グラブやクラフトマン紹介、カスタムサンプルが圧巻。' },
+        { dayBadge: 'Day 2（1/10 日）昼', statusBadge: '必訪・通好みの名店', area: '大阪・梅田周辺', hours: '公式SNS/LINEで要確認', closed: '不定休（電話不可・LINE/メール対応）', highlights: '<strong>中古・新古グラブ専門店</strong>。約500〜700個のグラブを展示し、<strong>土日はグラブ職人が常駐</strong>して修理・型付け相談が可能。' },
+        { dayBadge: 'Day 4（1/12 火）午前', statusBadge: '必訪・奈良三宅町工房', area: '奈良県・三宅町（グラブの聖地）', hours: '平日終日営業（12/1確認済）', closed: '土日祝不定休（火曜営業）', highlights: '職人・浅田恒夫氏のオーダーグラブ工房。手形に合わせた厚手で丈夫な革が特徴（硬式オーダー¥33,000〜）。✅ 見学・購入OK、<strong>要事前連絡・グラブは現金のみ</strong>。' },
+        { dayBadge: 'Day 4（1/12 火）午前', statusBadge: '順路・グラブ製造元', area: '奈良県・三宅町（但馬駅エリア）', hours: '9:00–18:00', closed: '日曜・祝日休（1/12火曜営業）', highlights: '✅ 来店承諾メール受領済（1/11–13可・日時事前連絡要）。OEM・受注生産が中心のため当日現品在庫は限られます。' },
+        { dayBadge: 'Day 3（1/11 月）任意', statusBadge: 'オプション・京都帰路', area: '大阪府・寝屋川市（京阪沿線）', hours: '10:00–20:00', closed: '木曜・第3水曜休（1/11営業）', highlights: '2階建ての老舗野球専門店（ミズノMDC協力店）。香里園駅から徒歩20〜25分のため体力余裕時のオプション枠。' },
+        { dayBadge: 'Day 3（1/11 月）京都', statusBadge: '京都グラブ店・寄り道', area: '京都市中京区・西ノ京（西大路御池駅そば）', hours: '20:00閉店目安（祝日要確認）', closed: '定休日未確認（1/11祝日確認要）', highlights: 'Googleマップ4.4★。店員さんが熱心にグラブ型付けを相談に乗ってくれると好評の京都西側ショップ。' }
+      ],
+      en: [
+        { dayBadge: 'Day 1 (Jan 9 Sat) PM', statusBadge: 'Must-Visit · Relocated', area: 'Namba Ekikan, Osaka', hours: 'Weekdays 13:00–20:00 | Sat/Sun/Hol 11:00–20:00', closed: 'Closed Wed & Jan 1 (scheduled on Sat)', highlights: 'Relocated in 2024 from BIGSTEP into a dedicated baseball shop. Known for store-exclusive models (D-Quest, Rawlings, Wilson). ⚠️ <strong>100% cashless</strong> (cards/e-money only).' },
+        { dayBadge: 'Day 2 (Jan 10 Sun) Noon', statusBadge: 'Must-Visit · Flagship', area: 'Chayamachi, Umeda, Osaka', hours: '11:00–20:00 (⚠️ Closes 18:00 Sun/Hol)', closed: 'Irregular (open until 18:00 on Jan 10)', highlights: '7-story Mizuno Kansai Flagship featuring a massive Mizuno Pro hardball/rubber-ball glove floor, craftsman displays & custom samples.' },
+        { dayBadge: 'Day 2 (Jan 10 Sun) Noon', statusBadge: 'Must-Visit · Insider Pick', area: 'Near Umeda Station, Osaka', hours: 'Check official site/LINE ahead', closed: 'Irregular (no phone inquiries; LINE/email only)', highlights: '<strong>Pre-owned & mint specialty shop</strong> stocking 500–700 gloves including rare US models. <strong>Glove craftsman on site Sat/Sun</strong> for shaping & repair advice.' },
+        { dayBadge: 'Day 4 (Jan 12 Tue) AM', statusBadge: 'Must-Visit · Miyake Craft', area: 'Miyake Town, Nara (Glove Capital)', hours: 'Open weekdays (confirmed Dec 1)', closed: 'Irregular weekends/holidays (open Tue)', highlights: 'Artisan Tsuneo Asada\'s custom glove workshop famed for thick, durable leather (hardball custom from ¥33,000). ✅ Confirmed: visits & purchases OK; <strong>contact ahead & cash-only for gloves</strong>.' },
+        { dayBadge: 'Day 4 (Jan 12 Tue) AM', statusBadge: 'Nearby · Manufacturer', area: 'Miyake Town, Nara (near Tajima Stn)', hours: '9:00–18:00', closed: 'Closed Sun & holidays (open Jan 12 Tue)', highlights: '✅ Confirmed via email: visits welcome Jan 11–13 with advance date/time notice. Primarily OEM/made-to-order, so ready-to-buy stock is limited.' },
+        { dayBadge: 'Day 3 (Jan 11 Mon) Opt.', statusBadge: 'Optional · Kyoto Return', area: 'Neyagawa, Osaka (Keihan Line)', hours: '10:00–20:00', closed: 'Closed Thu & 3rd Wed (open Jan 11)', highlights: 'Two-story veteran baseball specialty shop (Mizuno Diamond Club partner) with repair artisan. 20–25 min walk from Korien Stn—optional if energy permits.' },
+        { dayBadge: 'Day 3 (Jan 11 Mon) Kyoto', statusBadge: 'Kyoto Glove Detour', area: 'Nakagyo Ward, West Kyoto (Nishioji-Oike)', hours: 'Closes ~20:00 (verify holiday hours)', closed: 'Verify Jan 11 national holiday opening', highlights: 'Rated 4.4★ on Google Maps; reviewers praise enthusiastic staff who help shape & adjust gloves.' }
+      ]
+    };
+    function getLocalizedGlove(g, idx) {
+      if (currentLang === 'zh') return g;
+      const ov = I18N_GLOVES[currentLang] && I18N_GLOVES[currentLang][idx];
+      return ov ? { ...g, ...ov } : g;
+    }
+
+    const I18N_EXTRAS = {
+      ja: {
+        'Imamiya Ebisu Shrine': { fit: 'Day 2 夜・通天閣から徒歩5分', desc: '3日間で約100万人が参拝する大阪最大の十日戎。参拝後に本殿裏のドラを叩き、福娘から福笹を授かります。1/10が本戎。', note: '9:00–21:00頃・夕方は大混雑。参拝無料、福笹は¥2,000〜。' },
+        'Tsutenkaku': { fit: 'Day 1夕方 または Day 2夜・恵美須町駅', desc: '新世界のシンボル。展望台からの大阪夜景と昭和レトロな串カツ街が魅力。Day 2は周遊パスで展望台無料。', note: '予約不要（週末は30〜45分待ちの場合あり）。串カツは牛肉串に注意。' },
+        'Hozenji Yokocho': { fit: 'Day 1 夕方・道頓堀から徒歩2分', desc: '道頓堀わきの風情ある石畳横丁。苔むした水掛不動尊に水を掛けて願掛けします（24時間参拝可）。', note: '隣の「夫婦善哉」温かいぜんざいも冬に最高。' },
+        'Hanshin Ikayaki Umeda': { fit: 'Day 2 昼・梅田グラブ巡り前後', desc: '1957年創業の阪神百貨店B1スナックパーク名物。モチモチ生地とイカの鉄板焼きが¥200未満。', note: '10:00–22:00（L.O. 21:30）。同じ区画の牛肉系店舗に注意。' },
+        '551 Horai Honten Namba': { fit: 'Day 1夜・Day 5朝・なんば駅すぐ', desc: '大阪ソウルフードの豚まん本店。手包み実演が見られ、豚肉あん100%で安心。', note: '10:00–21:30、火曜定休（Day 1・5は営業）。関空にも店舗あり。' },
+        'Rikuro Ojisan Namba': { fit: 'Day 1・Day 5・なんば駅徒歩1分', desc: '鐘の音とともに焼き上がる名物スフレチーズケーキ。夜食や持ち帰りにも人気。', note: '9:30–21:30頃。2FカフェはTableCheck予約可。' },
+        'Kyoto Ebisu Shrine': { fit: 'Day 3 夕方・祇園四条駅徒歩6分', desc: '日本三大ゑびすの一つ。1/11「のこり福」は24:00まで開門。本殿横の板を軽く叩いて祈願します。', note: '建仁寺のすぐ隣。祭典屋台で大和大路通が賑わいます。' },
+        'Nezameya Fushimi Inari': { fit: 'Day 3 午前・伏見稲荷参拝後', desc: '創業約500年の老舗。稲荷参拝の定番・いなり寿司（7個¥1,050）や近隣の豆大福が人気。', note: '10:00–16:00（売切れ終了・不定休）。' },
+        'Hana yori Kiyoe Nishiki': { fit: 'Day 3 午後・錦市場', desc: '高級オリーブオイルで揚げた京都名物・湯葉クリームコロッケ。', note: '錦市場は食べ歩き禁止。店頭または店内で食べ切ってください。' },
+        'Kofukuji National Treasure Museum': { fit: 'Day 4 午後・近鉄奈良駅徒歩5分', desc: '有名な国宝「阿修羅像」や高さ5.2mの千手観音像を間近で拝観できます。', note: '¥900・9:00–17:00・現金のみ・館内撮影禁止。五重塔は修理覆い中。' },
+        'Kasuga Taisha': { fit: 'Day 4・東大寺から徒歩20分', desc: '約3,000基の石燈籠が並ぶ神秘的な参道。鹿も多数。', note: '冬は日没が早いため15:00前の出発推奨。' },
+        'Kakinoha Sushi Tanaka Nara': { fit: 'Day 4 帰路・近鉄奈良駅周辺', desc: '柿の葉で包んだ鯖・鮭の押し寿司。帰りの電車やホテル夕食に最適。', note: 'ローストビーフ棒寿司（牛肉）を避け鯖・鮭を選びましょう。' }
+      },
+      en: {
+        'Imamiya Ebisu Shrine': { name: 'Imamiya Ebisu Shrine (Toka Ebisu)', fit: 'Day 2 Eve · 5m walk from Tsutenkaku', desc: 'Osaka\'s biggest New Year business-luck festival (~1M visitors). Tap the gong behind the hall & get a bamboo lucky charm; Jan 10 is the main day.', note: '9:00–21:00; very crowded evenings. Free entry; lucky bamboo ~¥2,000+.' },
+        'Tsutenkaku': { name: 'Tsutenkaku Tower & Shinsekai', fit: 'Day 1 Eve or Day 2 Night · Ebisucho', desc: 'Iconic retro tower with Osaka night views and nostalgic kushikatsu alleys. Free observatory with Day 2 Amazing Pass.', note: 'Walk-in (30–45 min queue on weekends). Skip beef skewers.' },
+        'Hozenji Yokocho': { name: 'Hozenji Yokocho & Mossy Fudo', fit: 'Day 1 Eve · 2m walk from Dotonbori', desc: 'Atmospheric stone-paved alleyway steps from Dotonbori. Splash water on the moss-covered Fudo-Myoo statue to make a wish (open 24h).', note: 'Try warm red-bean soup at Meoto Zenzai right next door.' },
+        'Hanshin Ikayaki Umeda': { name: 'Hanshin Famous Ikayaki (Umeda B1)', fit: 'Day 2 Noon · Around Umeda Glove Tour', desc: 'Beloved since 1957: chewy squid-filled griddle pancake under ¥200 at Hanshin Dept. B1 Snack Park.', note: '10:00–22:00 (L.O. 21:30). Watch out for nearby beef stalls.' },
+        '551 Horai Honten Namba': { name: '551 Horai Main Store (Pork Buns)', fit: 'Day 1 Eve / Day 5 AM · Namba', desc: 'Osaka\'s legendary handmade steamed pork buns (100% pork filling) & shrimp shumai.', note: '10:00–21:30, closed Tue (open Day 1 & 5). Also available at KIX.' },
+        'Rikuro Ojisan Namba': { name: 'Rikuro\'s Cheesecake (Namba Main)', fit: 'Day 1 / Day 5 · 1m walk from Namba', desc: 'Freshly baked jiggly Japanese souffle cheesecake rung with a bell straight out of the oven.', note: '9:30–21:30. Upstairs cafe takes TableCheck bookings.' },
+        'Kyoto Ebisu Shrine': { name: 'Kyoto Ebisu Shrine Festival', fit: 'Day 3 Eve · 6m from Gion-Shijo', desc: 'One of Japan\'s 3 great Ebisu shrines; Jan 11 ("Nokori-fuku") stays open until midnight with lively street stalls.', note: 'Right beside historic Kennin-ji Temple.' },
+        'Nezameya Fushimi Inari': { name: 'Nezameya Inari Sushi (Fushimi Inari)', fit: 'Day 3 AM · After Shrine Walk', desc: '500-year-old shop on the approach serving classic sweet tofu-pocket inari sushi (7 pcs ¥1,050).', note: '10:00–16:00 or until sold out; irregular holidays.' },
+        'Hana yori Kiyoe Nishiki': { name: 'Nishiki Market: Yuba Cream Croquette', fit: 'Day 3 PM · Nishiki Market', desc: 'Crispy tofu-skin cream croquette fried in olive oil; highly rated local snack.', note: 'Eating while walking is strictly prohibited in Nishiki—eat right in front of the stall.' },
+        'Kofukuji National Treasure Museum': { name: 'Kofuku-ji National Treasure Museum', fit: 'Day 4 PM · 5m walk from Kintetsu-Nara', desc: 'Home to the iconic 3-faced, 6-armed Ashura statue and a 5.2m Thousand-Armed Kannon.', note: '¥900, 9:00–17:00, cash only, no photos inside. Five-story pagoda under renovation.' },
+        'Kasuga Taisha': { name: 'Kasuga Taisha (3,000 Lanterns)', fit: 'Day 4 · 20m walk SE from Todai-ji', desc: 'Forest approach lined with ~3,000 stone lanterns and roaming deer.', note: 'Start before 15:00 in winter before sunset.' },
+        'Kakinoha Sushi Tanaka Nara': { name: 'Kakinoha-zushi (Persimmon Leaf Sushi)', fit: 'Day 4 Return · Kintetsu-Nara Stn', desc: 'Nara specialty pressed mackerel & salmon sushi wrapped in fragrant persimmon leaves—perfect train dinner.', note: 'Pick mackerel/salmon boxes and skip roast-beef rolls.' }
+      }
+    };
+    function getLocalizedExtra(x) {
+      if (currentLang === 'zh') return x;
+      const ov = I18N_EXTRAS[currentLang] && I18N_EXTRAS[currentLang][x.q];
+      return ov ? { ...x, ...ov } : x;
+    }
+
+    const I18N_CHECKLIST = {
+      ja: {
+        cats: ['🛂 書類・航空券・決済準備', '📱 交通チケット・オフライン環境', '⚾ グラブ巡礼準備', '🧥 冬装備・荷物'],
+        items: {
+          doc_passport: 'パスポート原本（残存6か月以上・空港免税の税関確認にも必須）',
+          doc_flight: '中華航空 CI152（1/9 往路）／CI153（1/13 復路）eチケット・座席確認',
+          doc_hotel: '東横INN 大阪本町2（4連泊）予約確認書・住所メモ',
+          doc_vjw: 'Visit Japan Web（VJW）入国・税関QRコード事前登録＆スクショ保存',
+          fin_card: '富邦Jカード（海外決済・タッチ決済ON、自動引落設定で3%維持）＋予備クレカ',
+          fin_jcard_promo: '出発前に2027 Q1 Jカード交通系ICチャージ特典（要登録）を確認',
+          fin_icoca: 'iPhone WalletにICOCAを追加しJカードで単発NT$2,000以上（約¥9,500+）チャージ',
+          fin_cash: '日本円現金（千円札・小銭含む。アサダスポーツのグラブは現金のみのため予算確保）',
+          fin_ins: '海外旅行保険加入（電子証券オフライン保存・SOSタブに緊急電話入力）',
+          tax_new: '2026/11新免税制度の確認：店頭税込払→QR登録→出国時預け入れ前に税関確認',
+          fin_tickets: '南海ラピートデジタル券・大阪周遊パス1日券（Day 2）購入＆ICOCA残高確認',
+          fin_passcheck: '大阪周遊パス公式サイトで最新料金・無料施設一覧を再確認',
+          tech_esim: '日本5日間eSIM／ローミング開通（駅時刻表・Googleマップ用）',
+          tech_offline: '本HTMLファイルをスマホ／NASにオフライン保存（Safari/Chromeで開く）',
+          tech_backup: '「💰 家計簿」タブで全データJSONバックアップを実行',
+          tech_power: 'モバイルバッテリー（機内持込必須）・充電ケーブル・コンセント確認',
+          res_asada: '「アサダスポーツ」へ1/12（火）来店予定を事前連絡（グラブは現金のみ・SNS特価品確認）',
+          res_yoshikawa: '「吉川清商店」へ1/12（火）来店日時をメール連絡（TEL 0745-56-2427）',
+          glove_hours: '出発1週間前にスポタカ・球児先生の1月営業時間を再確認',
+          glove_notes: 'グラブ選びメモ確認（ソフトボール三塁手用・クロス/小久保ウェブ・関西工房系）',
+          glove_voice: '「🗣️ グラブ店会話」タブのja-JP音声再生と拡大表示を事前テスト',
+          win_clothes: '1月関西の防寒着（ヒートテック・防風アウター・マフラー・歩きやすい靴）',
+          win_bag: '折りたたみエコバッグ・機内持込スーツケース余裕（グラブ保護用／100ml超オイルは預け入れ）'
+        }
+      },
+      en: {
+        cats: ['🛂 Documents, Flights & Money', '📱 Transit Passes & Offline Setup', '⚾ Baseball Glove Pilgrimage Prep', '🧥 Winter Gear & Luggage'],
+        items: {
+          doc_passport: 'Original passport (6+ months valid; required for airport tax-refund customs check)',
+          doc_flight: 'China Airlines CI152 (Jan 9) & CI153 (Jan 13) e-tickets & seat check',
+          doc_hotel: 'Toyoko INN Osaka Hommachi 2 (4 nights) booking confirmation & address',
+          doc_vjw: 'Visit Japan Web (VJW) immigration & customs QR codes saved as screenshots',
+          fin_card: 'Fubon J Card (overseas/tap enabled + auto-pay set for 3% rate) + backup card',
+          fin_jcard_promo: 'Check & register for 2027 Q1 Fubon J Card transit IC top-up promo before departure',
+          fin_icoca: 'Add ICOCA in Apple Wallet & single top-up ≥ NT$2,000 (~¥9,500+) via J Card',
+          fin_cash: 'JPY cash (include ¥1,000 bills & coins; Asada Sports gloves are cash-only)',
+          fin_ins: 'Travel & delay insurance policy saved offline; emergency numbers added in SOS tab',
+          tax_new: 'Review Nov 2026 Tax Refund rule: pay tax-incl. in store → QR register → customs verify before bag drop',
+          fin_tickets: 'Buy Nankai Rapi:t digital tickets & Day 2 Osaka Amazing Pass; verify ICOCA balance',
+          fin_passcheck: 'Verify latest Osaka Amazing Pass price & free-entry list on official site',
+          tech_esim: 'Activate 5-day Japan eSIM / roaming for live timetables & Google Maps',
+          tech_offline: 'Save this offline HTML handbook to phone/NAS & open in Safari or Chrome',
+          tech_backup: 'Export a JSON backup in the Ledger tab before switching phones or clearing cache',
+          tech_power: 'Power bank (carry-on only!), charging cables & Type-A plug check',
+          res_asada: 'Message Asada Sports ahead with Jan 12 (Tue) arrival time (cash-only for gloves; check SNS deals)',
+          res_yoshikawa: 'Email Yoshikawa Sei Shoten with Jan 12 (Tue) arrival time (TEL 0745-56-2427)',
+          glove_hours: 'Recheck Spotaka & Kyujisensei January opening hours 1 week prior',
+          glove_notes: 'Review 3B softball glove notes (cross/Kokubo web, deep pocket, Kansai craft brands)',
+          glove_voice: 'Test ja-JP speech playback & fullscreen cards in the Glove Japanese tab',
+          win_clothes: 'January Kansai winter layers (Heattech, windproof coat, scarf, comfy walking shoes)',
+          win_bag: 'Foldable tote & carry-on space to protect 1–2 gloves (check leather oil >100 ml)'
+        }
+      }
+    };
+    function getLocalizedCheckCat(idx, fallback) { return (I18N_CHECKLIST[currentLang] && I18N_CHECKLIST[currentLang].cats[idx]) || fallback; }
+    function getLocalizedCheckItem(item) { return (I18N_CHECKLIST[currentLang] && I18N_CHECKLIST[currentLang].items[item.id]) || item.text; }
+
+    // 靜態長篇分頁（景點故事、機場退稅、J卡優惠、住宿手風琴、各分頁說明）三語切換（zh 100% 原封不動還原）
+    const _zhTextCache = new Map();
+    const _zhHtmlCache = new Map();
+    function cacheAndSwapHtml(el, key, htmlMap) {
+      if (!el) return;
+      if (!_zhHtmlCache.has(key)) _zhHtmlCache.set(key, el.innerHTML);
+      if (currentLang === 'zh') { el.innerHTML = _zhHtmlCache.get(key); }
+      else if (htmlMap[currentLang]) { el.innerHTML = htmlMap[currentLang]; }
+    }
+
+    const I18N_STATIC_BLOCKS = {
+      hotelAccordion: {
+        ja: `<summary class="flex-between" style="cursor:pointer; font-weight:800; min-height:40px; list-style:none;">
+          <span>🏨 宿泊拠点：東横INN 大阪本町2（${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}）＆ 周辺スーパー</span>
+          <span class="badge badge-hotel">タップで開閉 ▾</span>
+        </summary>
+        <div class="stack-md" style="padding-top:1rem; margin-top:0.75rem; border-top:1px solid var(--border-card);">
+          <div class="flex-between">
+            <p class="text-muted" style="font-size:0.9rem; max-width:680px;">4連泊で荷物移動なし！中華航空 <strong>CI152（1/9往路）</strong>／<strong>CI153（1/13復路）</strong>、堺筋本町駅（堺筋線・中央線）徒歩4〜6分の好立地です。</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Toyoko+INN+Osaka+Hommachi+2" target="_blank" rel="noopener noreferrer" class="btn btn-hotel">📍 ホテル Googleマップ</a>
+          </div>
+          <div class="grid-3">
+            <div class="subtle-box stack-sm"><div style="font-weight:800; font-size:0.9rem;">🛒 ライフ 堺筋本町店（徒歩5分）</div><div class="text-muted" style="font-size:0.8rem;">⏰ 09:30–24:00｜大型生鮮スーパー。1月の苺や惣菜弁当が充実。</div></div>
+            <div class="subtle-box stack-sm"><div style="font-weight:800; font-size:0.9rem;">🛒 業務スーパー 堺筋本町周辺（徒歩7分）</div><div class="text-muted" style="font-size:0.8rem;">⏰ 09:00–21:00｜水・お茶・お菓子のまとめ買いに最適。</div></div>
+            <div class="subtle-box stack-sm"><div style="font-weight:800; font-size:0.9rem;">🛒 KOHYO 南船場店（徒歩9分）</div><div class="text-muted" style="font-size:0.8rem;">⏰ 24時間営業｜イオン系スーパーで遅い時間の夜食調達も安心。</div></div>
+          </div>
+        </div>`,
+        en: `<summary class="flex-between" style="cursor:pointer; font-weight:800; min-height:40px; list-style:none;">
+          <span>🏨 Base Hotel: Toyoko INN Osaka Hommachi 2 (${st('堺筋本町駅', 'Sakaisuji-Hommachi', '堺筋本町')}) & Supermarkets</span>
+          <span class="badge badge-hotel">Expand / Collapse ▾</span>
+        </summary>
+        <div class="stack-md" style="padding-top:1rem; margin-top:0.75rem; border-top:1px solid var(--border-card);">
+          <div class="flex-between">
+            <p class="text-muted" style="font-size:0.9rem; max-width:680px;">4 consecutive nights—no hotel hopping! Paired with China Airlines <strong>CI152 (Jan 9)</strong> & <strong>CI153 (Jan 13)</strong>, 4–6 min walk to Sakaisuji-Hommachi Stn (Sakaisuji & Chuo Lines).</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Toyoko+INN+Osaka+Hommachi+2" target="_blank" rel="noopener noreferrer" class="btn btn-hotel">📍 Hotel on Google Maps</a>
+          </div>
+          <div class="grid-3">
+            <div class="subtle-box stack-sm"><div style="font-weight:800; font-size:0.9rem;">🛒 LIFE Sakaisuji-Hommachi (5 min)</div><div class="text-muted" style="font-size:0.8rem;">⏰ 09:30–24:00 | Full supermarket great for winter strawberries & bentos.</div></div>
+            <div class="subtle-box stack-sm"><div style="font-weight:800; font-size:0.9rem;">🛒 Gyomu Super Nearby (7 min)</div><div class="text-muted" style="font-size:0.8rem;">⏰ 09:00–21:00 | Best budget prices for bottled water, tea & snacks.</div></div>
+            <div class="subtle-box stack-sm"><div style="font-weight:800; font-size:0.9rem;">🛒 KOHYO Minamisenba (9 min)</div><div class="text-muted" style="font-size:0.8rem;">⏰ Open 24h | AEON grocery store ideal for late-night fruit & supper.</div></div>
+          </div>
+        </div>`
+      },
+      stories: {
+        ja: `<div class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);"><h2 style="font-size:1.3rem; font-weight:800;">📖 スポット歴史・豆知識コラム</h2><p class="text-muted" style="font-size:0.86rem;">行程順に各スポットの由来と現地での見どころをコンパクトにまとめました（年代等は参考情報・現地案内板優先）。</p></div>
+        <div class="stack-md">
+          <details class="lg-group" open><summary><div class="lg-title">Day 1・1/9（土）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">難波・道頓堀（2話）</div></summary><div style="padding:0.8rem 0.9rem;" class="stack-md">
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">道頓堀とグリコサイン</h3><p style="font-size:0.9rem;">1612年頃から商人・成安道頓らが開削した人工運河。現在のLEDグリコ看板は2014年登場（初代は1935年）。夜の運河への反射が見どころ。</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">法善寺横丁・水掛不動</h3><p style="font-size:0.9rem;">江戸時代初期創建の石畳小路。参拝客が水を掛けて祈願し続けたことで全身が苔に覆われた不動明王像は、大阪屈指の情緒ある一角です。</p></div>
+          </div></details>
+          <details class="lg-group"><summary><div class="lg-title">Day 2・1/10（日）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">大阪城・梅田・天保山（5話）</div></summary><div style="padding:0.8rem 0.9rem;" class="stack-md">
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">大阪城</h3><p style="font-size:0.9rem;">1583年豊臣秀吉が築城。1615年大坂夏の陣で焼失後、徳川幕府が再建。現在の天守閣は1931年に大阪市民の寄付で復興された鉄筋コンクリート建築。</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">梅田スカイビル・空中庭園</h3><p style="font-size:0.9rem;">建築家・原広司設計、1993年完成の連結超高層ビル（173m）。頂上の360度オープンエア展望台は日没前後の景色が圧巻（防寒必須）。</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">天保山・大観覧車・サンタマリア号</h3><p style="font-size:0.9rem;">1831年（天保2年）の安治川浚渫土砂で築かれた標高4.53mの低山。サンタマリア号はコロンブスの旗艦を模した観光帆船。</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">今宮戎神社・十日戎</h3><p style="font-size:0.9rem;">商売繁盛の神・えべっさんの新年大祭（1/9宵戎・1/10本戎・1/11残り福）。参拝後に社殿裏のドラを叩いて願いを届けます。</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">通天閣・新世界</h3><p style="font-size:0.9rem;">1903年博覧会跡地に発展。現在の2代目タワー（103m）は1956年・内藤多仲設計。ビリケンさんの足裏を撫でると幸運が訪れると言われます。</p></div>
+          </div></details>
+          <details class="lg-group"><summary><div class="lg-title">Day 3・1/11（月・祝）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">京都（5話）</div></summary><div style="padding:0.8rem 0.9rem;" class="stack-md">
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">伏見稲荷大社・千本鳥居</h3><p style="font-size:0.9rem;">711年創建と伝わる全国約3万社の稲荷神社総本宮。鳥居は奉納者の願いが込められ、裏面に奉納年月が刻まれています。</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">清水寺・音羽の滝</h3><p style="font-size:0.9rem;">778年開創、現本堂は1633年徳川家光寄進で再建。釘を使わず木組みで支える高さ約13mの「清水の舞台」は1994年世界遺産登録。</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">二年坂・三年坂（産寧坂）</h3><p style="font-size:0.9rem;">清水寺参道の石畳坂。安産祈願の道が由来とされ、冬の雨雪時は滑りやすいため足元注意。</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">祇園花見小路</h3><p style="font-size:0.9rem;">お茶屋・料亭が並ぶ京都随一の花街。私道への無断立入や舞妓さんへの過度な接近撮影はマナー違反なので距離を保って鑑賞しましょう。</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">錦市場</h3><p style="font-size:0.9rem;">江戸初期の魚市場を起源とする全長約400mの「京の台所」。食べ歩きは禁止、購入した店頭で味わいましょう。</p></div>
+          </div></details>
+          <details class="lg-group"><summary><div class="lg-title">Day 4・1/12（火）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">三宅町・奈良（3話）</div></summary><div style="padding:0.8rem 0.9rem;" class="stack-md">
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">三宅町のグラブ職人文化</h3><p style="font-size:0.9rem;">奈良県三宅町は日本屈指の野球グラブ生産地。工房で「どうして三宅町にはグラブ工房が多いのですか？」と直接職人さんに尋ねるのが最高の旅の思い出に！</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">奈良公園の鹿</h3><p style="font-size:0.9rem;">春日大社の神使として保護される国の天然記念物。紙袋やビニールを誤食しやすいため戦利品は必ずロッカーへ。</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">東大寺・大仏殿</h3><p style="font-size:0.9rem;">752年大仏開眼、現大仏殿は1709年再建の世界最大級木造建築（大仏像高約14.98m）。柱の穴くぐりは大仏の鼻の穴と同じサイズと伝わります。</p></div>
+          </div></details>
+          <details class="lg-group"><summary><div class="lg-title">Day 5・1/13（水）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">難波・黒門市場（1話）</div></summary><div style="padding:0.8rem 0.9rem;" class="stack-md">
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">黒門市場</h3><p style="font-size:0.9rem;">「大阪の台所」。かつて隣接した圓明寺の黒い山門が名の由来とされます。午前中は比較的空いており海鮮グルメが楽しめます。</p></div>
+          </div></details>
+        </div>`,
+        en: `<div class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);"><h2 style="font-size:1.3rem; font-weight:800;">📖 Spot Stories & Local History</h2><p class="text-muted" style="font-size:0.86rem;">Quick historical background and on-site highlights for every stop in itinerary order (dates for reference; verify on site plaques).</p></div>
+        <div class="stack-md">
+          <details class="lg-group" open><summary><div class="lg-title">Day 1 · Jan 9 (Sat)</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">Namba & Dotonbori (2 stories)</div></summary><div style="padding:0.8rem 0.9rem;" class="stack-md">
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">Dotonbori & the Glico Running Man</h3><p style="font-size:0.9rem;">An artificial canal dug from ~1612 by merchant Yasui Doton, evolving into Osaka's neon food and theater hub. The first Glico sign debuted in 1935; today's LED billboard dates from 2014.</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">Hozenji Yokocho & Mossy Fudo-Myoo</h3><p style="font-size:0.9rem;">Two serene stone alleys beside Dotonbori where worshippers ladle water onto Fudo-Myoo—so many prayers over centuries coated the entire statue in thick green moss.</p></div>
+          </div></details>
+          <details class="lg-group"><summary><div class="lg-title">Day 2 · Jan 10 (Sun)</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">Osaka Castle, Umeda & Tempozan (5 stories)</div></summary><div style="padding:0.8rem 0.9rem;" class="stack-md">
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">Osaka Castle</h3><p style="font-size:0.9rem;">Started in 1583 by Toyotomi Hideyoshi as a symbol of unification. Destroyed in 1615 and later by lightning, today's reinforced-concrete keep was rebuilt in 1931 using donations from Osaka citizens.</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">Umeda Sky Building · Kuchu Teien</h3><p style="font-size:0.9rem;">Completed in 1993 by architect Hiroshi Hara: two 173m towers linked by an open-air 360° Floating Garden ring. Bundle up in January—it's windy up top!</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">Mt. Tempozan, Ferris Wheel & Santa Maria</h3><p style="font-size:0.9rem;">Created in 1831 from dredged river silt (now 4.53m tall, once famed as Japan's lowest mountain). The Santa Maria cruise replicates Columbus's 1492 flagship.</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">Imamiya Ebisu · Toka Ebisu Festival</h3><p style="font-size:0.9rem;">Osaka's joyous Jan 9–11 festival for Ebisu, deity of prosperity. Folklore says Ebisu is hard of hearing—tap the copper gong behind the shrine hall so he hears your wish!</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">Tsutenkaku Tower & Shinsekai</h3><p style="font-size:0.9rem;">Developed after the 1903 expo; the current 103m tower (1956) was designed by Tachu Naito. Rub Billiken's feet inside for luck and remember: never double-dip kushikatsu sauce!</p></div>
+          </div></details>
+          <details class="lg-group"><summary><div class="lg-title">Day 3 · Jan 11 (Mon · Holiday)</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">Kyoto (5 stories)</div></summary><div style="padding:0.8rem 0.9rem;" class="stack-md">
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">Fushimi Inari Taisha · 1,000 Torii</h3><p style="font-size:0.9rem;">Founded ~711 AD, head shrine of 30,000+ Inari shrines across Japan. Every vermilion gate is donated by individuals or businesses; look at the back of the pillars for donor dates.</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">Kiyomizu-dera & Otowa Waterfall</h3><p style="font-size:0.9rem;">Founded in 778; the current Main Hall (1633) supports its 13m wooden stage using interlocking joinery without a single nail. UNESCO World Heritage site since 1994.</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">Ninenzaka & Sannenzaka Slopes</h3><p style="font-size:0.9rem;">Historic stone-paved lanes leading to Kiyomizu-dera. Walk carefully downhill—winter dampness can make flagstones slippery.</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">Gion Hanamikoji Street</h3><p style="font-size:0.9rem;">Kyoto's famed geisha district lined with wooden ochaya teahouses. Respect private-alley signs and never chase or block maiko for photos.</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">Nishiki Market</h3><p style="font-size:0.9rem;">A 400m narrow arcade known as "Kyoto's Kitchen" since the Edo period. Enjoy snacks right in front of the shop—walking while eating is not allowed.</p></div>
+          </div></details>
+          <details class="lg-group"><summary><div class="lg-title">Day 4 · Jan 12 (Tue)</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">Miyake & Nara (3 stories)</div></summary><div style="padding:0.8rem 0.9rem;" class="stack-md">
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">Miyake Town's Baseball Glove Artisans</h3><p style="font-size:0.9rem;">Miyake Town in Nara is celebrated as Japan's baseball glove heartland. Ask the craftsmen in person: "どうして三宅町にはグラブの工房が多いのですか？" (Why are there so many glove workshops in Miyake?)</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">Nara Park's Sacred Deer</h3><p style="font-size:0.9rem;">Protected National Natural Monuments revered as divine messengers of Kasuga Taisha. Keep paper and plastic bags locked away so deer don't accidentally eat them.</p></div>
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">Todai-ji · Great Buddha Hall</h3><p style="font-size:0.9rem;">Commissioned by Emperor Shomu (Great Buddha consecrated in 752; current hall rebuilt 1709). One of the world's largest wooden structures, housing a 14.98m bronze Buddha.</p></div>
+          </div></details>
+          <details class="lg-group"><summary><div class="lg-title">Day 5 · Jan 13 (Wed)</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">Namba & Kuromon Market (1 story)</div></summary><div style="padding:0.8rem 0.9rem;" class="stack-md">
+            <div class="card stack-sm"><h3 style="font-size:1.05rem; font-weight:800;">Kuromon Market</h3><p style="font-size:0.9rem;">"Osaka's Kitchen," named after the black temple gate (kuromon) of nearby Enmyo-ji. Best visited in the morning for fresh grilled seafood before crowds peak.</p></div>
+          </div></details>
+        </div>`
+      },
+      taxrefund: {
+        ja: `<div class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);"><h2 style="font-size:1.3rem; font-weight:800;">💴 関西空港 免税リファンド（2026/11 新制度）</h2><p class="text-muted" style="font-size:0.86rem;">観光庁・大阪税関の公式案内を基に整理。要点：<strong>店頭で税込決済 → 出国時、手荷物預け入れ前に税関確認 → 後日返金</strong>。</p><div class="subtle-box" style="font-size:0.86rem;">1/13 流れ：<strong>11:30前</strong> 関空<strong>第1ターミナル4F</strong>着 → 税関確認 → 中華航空チェックイン＆預け入れ → 保安検査 → <strong>14:30</strong> 離陸</div></div>
+        <div class="stack-md">
+          <details class="lg-group" open><summary><div class="lg-title">① 新制度の要点（2026/11/01〜）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">リファンド方式へ移行</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>店頭では<strong>税込価格</strong>を支払い、出国時の税関確認後に税金が還付されます。</li><li>同一店舗・同日で<strong>税抜 ¥5,000以上</strong>が対象（購入日から90日以内に税関確認）。</li></ul></div></details>
+          <details class="lg-group" open><summary><div class="lg-title">② 1/13 関西空港での手順（第1ターミナル 4階）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">CI153 14:30発・11:30前到着推奨</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ol style="padding-left:1.1rem;"><li><strong>荷物を預ける前</strong>に、免税品すべてを持ったまま第1ターミナル<strong>4階 国際線出発フロア</strong>へ。</li><li>専用Wi-Fi経由で<strong>Visit Japan Web</strong>オンライン確認、または税関確認端末（公式図で12台）でパスポートをスキャン。</li><li><strong>緑（Completed）</strong>＝完了、チェックイン＆預け入れへ。<strong>赤</strong>＝税関カウンターで現物確認。</li></ol></div></details>
+          <details class="lg-group" open><summary><div class="lg-title">③ 注意事項（NG例）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">失敗を防ぐチェックポイント</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li><strong>預け入れ後の確認は不可</strong>：先に荷物を預けると現物検査ができず還付無効になります。</li><li><strong>レシート単位判定</strong>：同一レシートの消耗品（食品・オイル等）を日本国内で使用すると全体が無効に。</li><li>購入時に必ず<strong>返金方法（クレカ／現金）とQR登録要否</strong>を店員に確認してください。</li></ul></div></details>
+        </div>`,
+        en: `<div class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);"><h2 style="font-size:1.3rem; font-weight:800;">💴 Kansai Airport Tax Refund (Nov 2026 New System)</h2><p class="text-muted" style="font-size:0.86rem;">Based on JTA & Osaka Customs guidance. Core rule: <strong>Pay tax-inclusive in store → Customs verification BEFORE baggage drop → Refund issued afterward</strong>.</p><div class="subtle-box" style="font-size:0.86rem;">Jan 13 Timeline: Arrive KIX <strong>Terminal 1 (4F) by 11:30</strong> → Customs check → China Airlines bag drop → Security → <strong>14:30</strong> Takeoff</div></div>
+        <div class="stack-md">
+          <details class="lg-group" open><summary><div class="lg-title">① What Changed from Nov 1, 2026</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">Refund-after-departure model</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>Pay the <strong>full tax-inclusive price</strong> in store (leave ~10% extra room on card limit).</li><li>Minimum <strong>¥5,000 pre-tax</strong> per store per day; verify with customs within 90 days of purchase.</li><li>Always ask store staff at checkout: refund method (card/cash), whether QR registration is required, and processing time.</li></ul></div></details>
+          <details class="lg-group" open><summary><div class="lg-title">② Jan 13 Airport Steps (KIX Terminal 1 · 4F)</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">Allow 30–40 min before check-in</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ol style="padding-left:1.1rem;"><li><strong>Do NOT check in bags first!</strong> Bring all tax-refund purchases with you to Terminal 1, 4F International Departures.</li><li>Verify via <strong>Visit Japan Web</strong> (dedicated 4F Wi-Fi) or scan your passport at the self-service customs kiosks.</li><li><strong>Green (Completed)</strong> = cleared! Proceed to China Airlines check-in. <strong>Red</strong> = visit the adjacent customs inspection desk with your items.</li></ol></div></details>
+          <details class="lg-group" open><summary><div class="lg-title">③ Common Pitfalls to Avoid</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">Keep every receipt intact</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li><strong>Receipt-level rule</strong>: if even one item on a receipt is consumed or missing in Japan, the entire receipt is void.</li><li>Carry baseball gloves in your cabin bag to keep their shape; exclude leather oil >100 ml from refund or check it after verification.</li><li>"Completed" confirms customs clearance—refund timing depends on the retailer/platform.</li></ul></div></details>
+        </div>`
+      },
+      jcard: {
+        ja: `<div class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);"><h2 style="font-size:1.3rem; font-weight:800;">💳 富邦 Jカード 日本利用特典まとめ</h2><p class="text-muted" style="font-size:0.86rem;">公式キャンペーンは <strong>2026/12/31</strong> 迄の記載のため、<strong>2027年1月出発前に継続有無を必ず確認</strong>してください。</p><div class="subtle-box" style="font-size:0.86rem;">要点：<strong>日本店頭 基本3%</strong>・<strong>単発NT$1,000以上で+3%（要登録）</strong>・<strong>Apple Pay ICOCA単発NT$2,000以上チャージで+7%（要登録・上限NT$200）</strong></div></div>
+        <div class="stack-md">
+          <details class="lg-group" open><summary><div class="lg-title">① 店頭決済（基本3%＋登録3%）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">グラブ店・飲食・ドラッグストア対象</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>自動口座引落または電子明細の設定が必須（未設定は0.5%に低下）。</li><li>⚠️ <strong>アサダスポーツのグラブは現金のみ</strong>のためカード利用不可。現地決済時は必ず<strong>日本円（JPY）建て</strong>を選択。</li></ul></div></details>
+          <details class="lg-group" open><summary><div class="lg-title">② Apple Pay ICOCAチャージ（最大10%）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">基本3%＋登録7%</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>1回で請求額<strong>NT$2,000以上（レート0.21で約¥9,500+）</strong>チャージすると+7%対象（上限NT$200＝約¥13,600で満額）。</li><li>ICOCA残高上限は¥20,000。</li></ul></div></details>
+        </div>`,
+        en: `<div class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);"><h2 style="font-size:1.3rem; font-weight:800;">💳 Fubon J Card Japan Rewards Guide</h2><p class="text-muted" style="font-size:0.86rem;">Official promo runs through <strong>2026/12/31</strong>—confirm 2027 Q1 renewal on Fubon's site before departure.</p><div class="subtle-box" style="font-size:0.86rem;">Highlights: <strong>3% base in Japan</strong> · <strong>+3% in-store ≥ NT$1,000 (register)</strong> · <strong>+7% Apple Pay ICOCA single top-up ≥ NT$2,000 (cap NT$200)</strong></div></div>
+        <div class="stack-md">
+          <details class="lg-group" open><summary><div class="lg-title">① In-Store Spending (3% Base + 3% Bonus)</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">Glove shops, dining & pharmacies</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>Requires auto-pay or e-statement enabled (otherwise drops to 0.5%).</li><li>Always choose <strong>JPY</strong> at checkout to avoid DCC markups. ⚠️ <strong>Asada Sports gloves are cash-only</strong>.</li></ul></div></details>
+          <details class="lg-group" open><summary><div class="lg-title">② Apple Pay ICOCA Top-Up (Up to 10%)</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">3% base + 7% registered bonus</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>Single top-up must reach <strong>NT$2,000 (~¥9,500+ at 0.21)</strong>; max bonus NT$200 (~¥13,600). ICOCA max balance is ¥20,000.</li></ul></div></details>
+        </div>`
+      }
+    };
+
+    function applyStaticI18n() {
+      // 1) HTML lang & title
+      document.documentElement.lang = currentLang === 'ja' ? 'ja' : (currentLang === 'en' ? 'en' : 'zh-Hant');
+      if (!_zhTextCache.has('__docTitle')) _zhTextCache.set('__docTitle', document.title);
+      document.title = (I18N_UI[currentLang] && I18N_UI[currentLang].pageTitle) || _zhTextCache.get('__docTitle');
+
+      // 2) data-i18n elements
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        if (!_zhTextCache.has(k)) _zhTextCache.set(k, el.textContent);
+        el.textContent = (I18N_UI[currentLang] && I18N_UI[currentLang][k]) || _zhTextCache.get(k);
+      });
+
+      // 3) 15 main nav tabs
+      document.querySelectorAll('#mainNav .nav-tab').forEach(btn => {
+        const tab = btn.dataset.tab;
+        const ck = 'tab_' + tab;
+        if (!_zhTextCache.has(ck)) _zhTextCache.set(ck, btn.textContent);
+        btn.textContent = (I18N_TABS[currentLang] && I18N_TABS[currentLang][tab]) || _zhTextCache.get(ck);
+      });
+
+      // 4) Static blocks (hotel accordion, stories, taxrefund, jcard)
+      cacheAndSwapHtml(document.getElementById('hotelAccordion'), 'hotelAccordion', I18N_STATIC_BLOCKS.hotelAccordion);
+      cacheAndSwapHtml(document.getElementById('tab-stories'), 'stories', I18N_STATIC_BLOCKS.stories);
+      cacheAndSwapHtml(document.getElementById('tab-taxrefund'), 'taxrefund', I18N_STATIC_BLOCKS.taxrefund);
+      cacheAndSwapHtml(document.getElementById('tab-jcard'), 'jcard', I18N_STATIC_BLOCKS.jcard);
+
+      // 5) Modals static titles & placeholders
+      const setTxt = (sel, zh, ja, en) => {
+        const el = document.querySelector(sel);
+        if (!el) return;
+        const ck = 'sel_' + sel;
+        if (!_zhTextCache.has(ck)) _zhTextCache.set(ck, el.textContent);
+        el.textContent = currentLang === 'zh' ? _zhTextCache.get(ck) : L(zh, ja, en);
+      };
+      setTxt('#calcTitle', '', '💴 円換算＆免税シミュレーター（2026/11 新制度）', '💴 JPY Converter & Tax-Refund Calc');
+      setTxt('#searchTitle', '', '🔍 ハンドブック全文検索（行程・駅・グラブ・グルメ・日本語）', '🔍 Quick Handbook Search (All 15 Tabs)');
+      setTxt('#calcTax10', '', '一般品 10%（グラブ・家電）', 'General 10% (Gloves/Goods)');
+      setTxt('#calcTax8', '', '飲食料品 8%', 'Food & Drink 8%');
+      const calcInp = document.getElementById('calcJpyInput');
+      if (calcInp) calcInp.placeholder = L('輸入含稅日圓金額（例：33000）', '税込金額（円）を入力（例：33000）', 'Enter tax-incl. JPY (e.g. 33000)');
+      const sInp = document.getElementById('globalSearchInput');
+      if (sInp) sInp.placeholder = L('輸入關鍵字，例：但馬、退稅、牛肉、Spotaka、刷卡、アサダ…', 'キーワード入力（例：但馬、免税、牛肉、Spotaka、アサダ…）', 'Search anything: Tajima, refund, beef, Spotaka, Asada...');
+
+      // 6) Highlight active language button
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const on = btn.dataset.lang === currentLang;
+        btn.style.backgroundColor = on ? 'var(--nav-active-bg)' : 'transparent';
+        btn.style.color = on ? 'var(--nav-active-text)' : 'var(--text-main)';
+      });
+    }
+
+    function setLang(lang) {
+      if (lang !== 'zh' && lang !== 'ja' && lang !== 'en') return;
+      currentLang = lang;
+      try { localStorage.setItem('jp2027_lang', lang); } catch (e) {}
+      applyStaticI18n();
+      renderTripBanner();
+      renderDaySelector();
+      renderDayContent(currentDay);
+      renderGloveShops();
+      renderJapaneseTab();
+      renderPassCalculator();
+      renderAllFoodTab();
+      renderExtrasTab();
+      renderChecklist();
+      renderReserveOverview();
+      updateCalcView();
+      refreshTTLinks();
+      showToast(lang === 'ja' ? '表示言語：日本語' : (lang === 'en' ? 'Language: English' : '顯示語言：繁體中文'));
+    }
+
+    function initLang() {
+      applyStaticI18n();
+    }
+
     // ==================== INITIALIZE ====================
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
       initFontSize();
+      initLang();
       loadJapaneseVoice();
       let startDay = autoDay();
       if (!startDay) {

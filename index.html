@@ -1398,8 +1398,88 @@
     }
     .fab-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22); }
     .fab-btn.fab-primary { background: var(--accent-primary); color: var(--text-inverse); border-color: var(--accent-primary); }
-    .helper-menu { display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; }
+    .helper-menu {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+      max-width: min(320px, calc(100vw - 2rem));
+    }
     .helper-menu[hidden] { display: none; }
+    .helper-sec-card {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1.5px solid var(--accent-primary);
+      border-radius: 1rem;
+      padding: 0.65rem 0.7rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .helper-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px dashed var(--border-card);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent-primary);
+    }
+    .helper-sec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      max-height: 44vh;
+      overflow-y: auto;
+      padding-right: 0.15rem;
+      -webkit-overflow-scrolling: touch;
+    }
+    .helper-sec-btn {
+      width: 100%;
+      min-height: 36px;
+      padding: 0.35rem 0.65rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--border-card);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
+    }
+    .helper-sec-btn:hover, .helper-sec-btn:active {
+      background: var(--accent-soft);
+      border-color: var(--accent-primary);
+      color: var(--accent-soft-text);
+      transform: translateX(-2px);
+    }
+    .helper-global-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.4rem;
+    }
+    .helper-global-row .fab-btn {
+      height: 40px;
+      padding: 0 0.75rem;
+      font-size: 0.8rem;
+    }
+    @keyframes secTargetFlash {
+      0% { box-shadow: 0 0 0 0 rgba(200, 80, 107, 0.55); }
+      45% { box-shadow: 0 0 0 6px rgba(200, 80, 107, 0.25); }
+      100% { box-shadow: 0 0 0 0 rgba(200, 80, 107, 0); }
+    }
+    .sec-flash {
+      animation: secTargetFlash 1.15s ease-out;
+    }
 
     .modal-box-wide { max-width: 960px; max-height: 92vh; overflow: hidden; }
     .map-zoom-stage {
@@ -1490,7 +1570,7 @@
           <div class="title-row">
             <h1 class="site-title" data-i18n="siteTitle">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent" data-i18n="editionBadge">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v60・2026/12/10</span>
+            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v61・2026/12/10</span>
           </div>
           <p class="subtitle" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -2429,12 +2509,15 @@
     </div>
   </div>
 
-  <!-- 小幫手：搜尋・換算・回到頁首 -->
+  <!-- 小幫手：依目前分頁切換分段快捷・搜尋・換算・回到頁首 -->
   <div class="fab-dock">
     <div id="helperMenu" class="helper-menu" hidden>
-      <button type="button" id="fabSearchBtn" class="fab-btn" onclick="toggleHelper(false); openSearchModal()" title="全手冊快速搜尋（快捷鍵 /）" data-i18n="fabSearch">🔍 搜尋</button>
-      <button type="button" id="fabCalcBtn" class="fab-btn" onclick="toggleHelper(false); openCalcModal()" title="日圓速算與退稅試算" data-i18n="fabCalc">💴 換算</button>
-      <button type="button" id="fabTopBtn" class="fab-btn" onclick="toggleHelper(false); scrollToTop()" data-i18n="fabTop">⬆️ 回到頁首</button>
+      <div id="helperSecBox" class="helper-sec-card"></div>
+      <div class="helper-global-row">
+        <button type="button" id="fabSearchBtn" class="fab-btn" onclick="toggleHelper(false); openSearchModal()" title="全手冊快速搜尋（快捷鍵 /）" data-i18n="fabSearch">🔍 搜尋</button>
+        <button type="button" id="fabCalcBtn" class="fab-btn" onclick="toggleHelper(false); openCalcModal()" title="日圓速算與退稅試算" data-i18n="fabCalc">💴 換算</button>
+        <button type="button" id="fabTopBtn" class="fab-btn" onclick="toggleHelper(false); scrollToTop()" data-i18n="fabTop">⬆️ 回到頁首</button>
+      </div>
     </div>
     <button type="button" id="fabHelperBtn" class="fab-btn fab-primary" onclick="toggleHelper()" aria-expanded="false" aria-controls="helperMenu" data-i18n="fabHelper">🧰 小幫手</button>
   </div>
@@ -2443,7 +2526,7 @@
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer" data-i18n="siteFooter">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v60（2026/12/10）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v61（2026/12/10）
   </footer>
 
   <script>
@@ -2683,6 +2766,7 @@
       if (tabId === 'ledger' && typeof refreshFormDate === 'function') { refreshFormDate(); renderLedger(); }
       if (tabId === 'local' && typeof loadWeather === 'function') loadWeather(false);
       if (tabId === 'transit' && typeof renderTransit === 'function') renderTransit();
+      if (typeof renderHelperSections === 'function') renderHelperSections();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -4967,6 +5051,7 @@
       try { localStorage.setItem('jp2027_day', String(dayNum)); } catch (e) {}
       renderDaySelector();
       renderDayContent(dayNum);
+      if (typeof renderHelperSections === 'function') renderHelperSections();
     }
 
     // ==================== TRIP COUNTDOWN / TODAY ====================
@@ -6334,9 +6419,190 @@
 
     // 2) 日圓速算＋2026/11 退稅試算
     let calcTaxRate = 0.10;
+    let _helperSecsCache = [];
+    function getHelperSectionsForTab(tabId) {
+      const d = currentDay || 1;
+      const map = {
+        itinerary: [
+          { label: L('🏆 5日計分板總覽', '🏆 5日間スコアボード', '🏆 5-Day Scoreboard'), sel: '#tab-itinerary .board' },
+          { label: L('🏨 住宿基地與周邊超市', '🏨 宿泊ホテル・周辺スーパー', '🏨 Base Hotel & Supermarkets'), sel: '#hotelAccordion', openDetails: true },
+          { label: L(`🕒 Day ${d} 車站時刻表速查`, `🕒 Day ${d} 駅時刻表クイック`, `🕒 Day ${d} Station Timetables`), sel: '#dayContent .station-quick-bar' },
+          { label: L(`🗺️ Day ${d} 地理方位動線簡圖`, `🗺️ Day ${d} エリア移動ルート図`, `🗺️ Day ${d} Route Diagram`), sel: '#dayContent svg' },
+          { label: L(`📍 Day ${d} 主行程動線`, `📍 Day ${d} メイン行程`, `📍 Day ${d} Main Itinerary`), sel: '#dayContent .timeline' },
+          { label: L(`🍜 Day ${d} 順路美食推薦`, `🍜 Day ${d} おすすめグルメ`, `🍜 Day ${d} Food Picks`), sel: '#dayContent .grid-3', nth: 0 },
+          { label: L(`🛍️ Day ${d} 順路購物推薦`, `🛍️ Day ${d} 寄り道ショッピング`, `🛍️ Day ${d} Shopping`), sel: '#dayContent .grid-3', nth: 1 },
+          { label: L(`✨ Day ${d} 順路加碼`, `✨ Day ${d} 寄り道スポット`, `✨ Day ${d} Side Extras`), sel: '#dayContent .grid-2', nth: -1 }
+        ],
+        gloves: [
+          { label: L('🧤 三壘手手套挑選筆記', '🧤 三塁手グラブ選びメモ', '🧤 3B Glove Buying Notes'), sel: '#tab-gloves .card-stitch' },
+          { label: L('① Spotaka（Day 1 難波）', '① スポタカ（Day 1 難波）', '① Spotaka (Day 1 Namba)'), sel: '#gloveShopsContainer > .card:nth-child(1)' },
+          { label: L('② 美津濃茶屋町（Day 2 梅田）', '② ミズノ茶屋町（Day 2 梅田）', '② Mizuno Chayamachi (Day 2)'), sel: '#gloveShopsContainer > .card:nth-child(2)' },
+          { label: L('③ 球児先生（Day 2 梅田）', '③ 球児先生（Day 2 梅田）', '③ Kyujisensei (Day 2 Umeda)'), sel: '#gloveShopsContainer > .card:nth-child(3)' },
+          { label: L('④ アサダスポーツ（Day 4 奈良）', '④ アサダスポーツ（Day 4 奈良）', '④ Asada Sports (Day 4 Nara)'), sel: '#gloveShopsContainer > .card:nth-child(4)' },
+          { label: L('⑤ 吉川清商店（Day 4 奈良）', '⑤ 吉川清商店（Day 4 奈良）', '⑤ Yoshikawa Sei (Day 4 Nara)'), sel: '#gloveShopsContainer > .card:nth-child(5)' },
+          { label: L('⑥ 野球堂一球（Day 3 備案）', '⑥ 野球堂一球（Day 3 任意）', '⑥ Yakyudo Ikkyu (Day 3 Opt.)'), sel: '#gloveShopsContainer > .card:nth-child(6)' },
+          { label: L('⑦ BEST 9（Day 3 京都）', '⑦ BEST 9（Day 3 京都）', '⑦ BEST 9 (Day 3 Kyoto)'), sel: '#gloveShopsContainer > .card:nth-child(7)' }
+        ],
+        japanese: [
+          { label: L('🎙️ 日文語音測試區', '🎙️ 音声テスト', '🎙️ Voice Test'), sel: '#tab-japanese .subtle-box' },
+          { label: L('①–② 問在地品牌・工坊系', '①–② ご当地・工房系を尋ねる', '①–② Ask Local/Craft Brands'), sel: '#jpPhrasesContainer > .card:nth-child(1)' },
+          { label: L('③–⑤ 壘球三壘・特注・試戴湯揉', '③–⑤ 三塁用・別注・試着湯もみ', '③–⑤ 3B Spec, Custom & Try-On'), sel: '#jpPhrasesContainer > .card:nth-child(3)' },
+          { label: L('⑥ 退稅與退款 QR 登錄', '⑥ 免税・返金QR登録', '⑥ Tax Refund & QR Setup'), sel: '#jpPhrasesContainer > .card:nth-child(6)' },
+          { label: L('⑦–⑧ 預約／回覆奈良工坊', '⑦–⑧ 奈良工房への予約・返信', '⑦–⑧ Nara Workshop Booking'), sel: '#jpPhrasesContainer > .card:nth-child(8)' },
+          { label: L('⑨–⑬ 參觀・婉拒購買・道謝', '⑨–⑬ 見学・お断り・お礼', '⑨–⑬ Browse, Decline & Thanks'), sel: '#jpPhrasesContainer > .card:nth-child(12)' }
+        ],
+        jputil: [
+          { label: L('👂 店員問：超商・結帳・退稅', '👂 店員の質問：コンビニ・会計', '👂 Staff Qs: Checkout & Tax'), sel: '#jp-grp-0' },
+          { label: L('👂 店員問：餐廳・球具店・飯店', '👂 店員の質問：飲食・グラブ店', '👂 Staff Qs: Dining & Gloves'), sel: '#jp-grp-1' },
+          { label: L('⚾ 球具規格關鍵字', '⚾ グラブ用語キーワード', '⚾ Glove Spec Keywords'), sel: '#jp-grp-2' },
+          { label: L('🚉 車站與交通', '🚉 駅・交通', '🚉 Stations & Transit'), sel: '#jp-grp-3' },
+          { label: L('🍜 餐廳點餐', '🍜 レストラン注文', '🍜 Restaurant Ordering'), sel: '#jp-grp-4' },
+          { label: L('💳 結帳付款', '💳 お会計・支払い', '💳 Payment & Checkout'), sel: '#jp-grp-5' },
+          { label: L('🏨 飯店與緊急狀況', '🏨 ホテル・緊急時', '🏨 Hotel & Emergencies'), sel: '#jp-grp-6' },
+          { label: L('💊 藥妝店', '💊 ドラッグストア', '💊 Drugstore'), sel: '#jp-grp-7' },
+          { label: L('🏪 便利商店', '🏪 コンビニ', '🏪 Convenience Store'), sel: '#jp-grp-8' },
+          { label: L('🧭 問路指路', '🧭 道案内', '🧭 Asking Directions'), sel: '#jp-grp-9' }
+        ],
+        tickets: [
+          { label: L('📲 Klook 訂票入口', '📲 Klook チケット予約', '📲 Klook Booking'), sel: '#klookCard' },
+          { label: L('💳 J 卡 vs ICOCA 刷卡對照', '💳 Jカード vs ICOCA 対応表', '💳 J-Card vs IC Matrix'), sel: '#tab-tickets > .card:nth-child(2)' },
+          { label: L('🗺️ 大阪地鐵路線圖', '🗺️ Osaka Metro 路線図', '🗺️ Osaka Metro Maps'), sel: '#tab-tickets > .card:nth-child(3)' },
+          { label: L('🧮 周遊卡 1 日券回本試算', '🧮 周遊パス元取り試算', '🧮 Amazing Pass Calc'), sel: '#tab-tickets > .card:nth-child(4)' },
+          { label: L('🏛️ 周遊卡免費景點清單', '🏛️ 無料入場スポット一覧', '🏛️ Pass Free Attractions'), sel: '#tab-tickets > .card:nth-child(5)' },
+          { label: L('🎫 購票與交通策略', '🎫 チケット・移動戦略', '🎫 Ticket Strategy'), sel: '#tab-tickets > .grid-3' },
+          { label: L('🧾 全程預估費用總表', '🧾 旅行費用サマリー', '🧾 Trip Cost Summary'), sel: '#tab-tickets > .card:nth-child(7)' },
+          { label: L('💴 5 天交通費明細表', '💴 5日間交通費明細', '💴 5-Day Transit Table'), sel: '#tab-tickets > .card:nth-child(8)' }
+        ],
+        food: [
+          { label: L('🚫🐄 不吃牛肉點餐提示', '🚫🐄 牛肉NG注文カード', '🚫🐄 No-Beef Dining Card'), sel: '#tab-food > .card:first-child' },
+          { label: L('① 難波／心齋橋（Day 1 & 5）', '① 難波・心斎橋（Day 1・5）', '① Namba & Shinsaibashi'), sel: '#allFoodContainer > .stack-md:nth-child(1)' },
+          { label: L('② 梅田／新世界（Day 2）', '② 梅田・新世界（Day 2）', '② Umeda & Shinsekai'), sel: '#allFoodContainer > .stack-md:nth-child(2)' },
+          { label: L('③ 京都區域（Day 3）', '③ 京都エリア（Day 3）', '③ Kyoto Area (Day 3)'), sel: '#allFoodContainer > .stack-md:nth-child(3)' },
+          { label: L('④ 奈良區域（Day 4・週二）', '④ 奈良エリア（Day 4・火）', '④ Nara Area (Day 4)'), sel: '#allFoodContainer > .stack-md:nth-child(4)' }
+        ],
+        extras: [
+          { label: L('🎋 十日戎祭典（1/9–1/11）', '🎋 十日戎（1/9–1/11）', '🎋 Toka Ebisu Festival'), sel: '#tab-extras > .card-stitch' },
+          { label: L('🚫🐄 大阪小吃「牛肉陷阱」', '🚫🐄 大阪グルメ牛肉トラップ', '🚫🐄 Beef Traps to Avoid'), sel: '#tab-extras > .card:nth-child(3)' },
+          { label: L('① 大阪在地加碼（Day 1・2・5）', '① 大阪寄り道（Day 1・2・5）', '① Osaka Extras'), sel: '#extrasContainer > .stack-md:nth-child(1)' },
+          { label: L('② 京都在地加碼（Day 3）', '② 京都寄り道（Day 3）', '② Kyoto Extras'), sel: '#extrasContainer > .stack-md:nth-child(2)' },
+          { label: L('③ 奈良在地加碼（Day 4）', '③ 奈良寄り道（Day 4）', '③ Nara Extras'), sel: '#extrasContainer > .stack-md:nth-child(3)' }
+        ],
+        stories: [
+          { label: L('Day 1・難波・道頓堀', 'Day 1・難波・道頓堀', 'Day 1 · Namba & Dotonbori'), sel: '#tab-stories details.lg-group:nth-of-type(1)', openDetails: true },
+          { label: L('Day 2・大阪城・梅田・天保山', 'Day 2・大阪城・梅田・湾岸', 'Day 2 · Castle, Umeda & Bay'), sel: '#tab-stories details.lg-group:nth-of-type(2)', openDetails: true },
+          { label: L('Day 3・伏見稻荷・清水寺・祇園', 'Day 3・伏見稲荷・清水・祇園', 'Day 3 · Kyoto Landmarks'), sel: '#tab-stories details.lg-group:nth-of-type(3)', openDetails: true },
+          { label: L('Day 4・三宅町職人・奈良東大寺', 'Day 4・三宅町工房・奈良', 'Day 4 · Miyake & Nara'), sel: '#tab-stories details.lg-group:nth-of-type(4)', openDetails: true },
+          { label: L('Day 5・黑門市場', 'Day 5・黒門市場', 'Day 5 · Kuromon Market'), sel: '#tab-stories details.lg-group:nth-of-type(5)', openDetails: true }
+        ],
+        local: [
+          { label: L('🌤️ 大阪・京都・奈良即時天氣', '🌤️ 大阪・京都・奈良 天気予報', '🌤️ Osaka/Kyoto/Nara Weather'), sel: '#tab-local > .card:nth-child(1)' },
+          { label: L('📰 當地新聞與氣象廳警報', '📰 現地ニュース・気象庁警報', '📰 Local News & JMA Alerts'), sel: '#tab-local > .card:nth-child(2)' }
+        ],
+        transit: [
+          { label: L('🔴 今日即時交通面板', '🔴 本日の運行パネル', '🔴 Live Transit Panel'), sel: '#trNow' },
+          { label: L('🚇 大阪 Metro 路線顏色速查', '🚇 Osaka Metro 路線カラー', '🚇 Metro Line Colors'), sel: '#tab-transit > .card:nth-child(2)' },
+          { label: L('✈️ 華航 CI152 / CI153 航班', '✈️ 中華航空 フライト状況', '✈️ Flight Status'), sel: '#tab-transit > .card:nth-child(3)' },
+          { label: L('🚆 各鐵道公司官方運行情報', '🚆 各社公式運行情報', '🚆 Rail Status Links'), sel: '#tab-transit > .card:nth-child(4)' },
+          { label: L('🚃 車種說明（特急・準特急・急行）', '🚃 列車種別ガイド', '🚃 Train Types Guide'), sel: '#tab-transit > .card:nth-child(5)' }
+        ],
+        taxrefund: [
+          { label: L('① 2026/11 退稅新制重點', '① 2026/11 新免税制度の要点', '① Nov 2026 Refund Rules'), sel: '#tab-taxrefund details.lg-group:nth-of-type(1)', openDetails: true },
+          { label: L('② 結帳買東西時注意事項', '② 店頭購入時の注意', '② In-Store Checkout Steps'), sel: '#tab-taxrefund details.lg-group:nth-of-type(2)', openDetails: true },
+          { label: L('③ 1/13 關西機場當天流程', '③ 1/13 関西空港での手順', '③ Jan 13 KIX Airport Flow'), sel: '#tab-taxrefund details.lg-group:nth-of-type(3)', openDetails: true },
+          { label: L('④ Visit Japan Web 線上確認', '④ Visit Japan Web 確認', '④ Visit Japan Web Check'), sel: '#tab-taxrefund details.lg-group', nth: -1, openDetails: true }
+        ],
+        jcard: [
+          { label: L('① 回饋結論與活動期限', '① 特典まとめ・対象期間', '① Summary & Validity'), sel: '#tab-jcard details.lg-group:nth-of-type(1)', openDetails: true },
+          { label: L('② 日本實體消費（最高 6%）', '② 日本店頭決済（最大6%）', '② In-Store Spend (Up to 6%)'), sel: '#tab-jcard details.lg-group:nth-of-type(2)', openDetails: true },
+          { label: L('③ Apple Pay 儲值 ICOCA（10%）', '③ Apple Pay ICOCAチャージ', '③ Apple Pay ICOCA Top-Up'), sel: '#tab-jcard details.lg-group', nth: -1, openDetails: true }
+        ],
+        ledger: [
+          { label: L('📊 支出統計與匯率換算', '📊 支出サマリー・レート', '📊 Spending Stats & Rate'), sel: '#tab-ledger > .card:nth-child(1)' },
+          { label: L('➕ 新增一筆記帳', '➕ 新規入力フォーム', '➕ Add New Expense'), sel: '#ledgerForm' },
+          { label: L('📋 每日／分類明細拆解', '📋 日別・カテゴリ別明細', '📋 Itemized Breakdown'), sel: '#tab-ledger > .card:nth-child(3)' },
+          { label: L('💾 匯出 CSV・照片 ZIP・備份', '💾 CSV・写真ZIP・バックアップ', '💾 Export & Backup'), sel: '#tab-ledger > .card:nth-child(4)' }
+        ],
+        checklist: [
+          { label: L('📋 預約總覽（必約／公休）', '📋 予約一覧（要予約・定休）', '📋 Reservation Overview'), sel: '#tab-checklist > .card:nth-child(1)' },
+          { label: L('✅ 行前檢核總進度', '✅ 準備チェック進捗', '✅ Checklist Progress'), sel: '#tab-checklist > .card:nth-child(2)' },
+          { label: L('🛂 證件・機票・金融準備', '🛂 書類・航空券・決済', '🛂 Docs, Flights & Cards'), sel: '#checklistContainer > .stack-sm:nth-child(1)' },
+          { label: L('📱 票券與離線工具', '📱 チケット・オフライン', '📱 Passes & Offline Tools'), sel: '#checklistContainer > .stack-sm:nth-child(2)' },
+          { label: L('⚾ 球具巡禮準備', '⚾ グラブ巡礼準備', '⚾ Glove Pilgrimage Prep'), sel: '#checklistContainer > .stack-sm:nth-child(3)' },
+          { label: L('🧥 冬日保暖與行李', '🧥 冬装備・荷物', '🧥 Winter Gear & Bags'), sel: '#checklistContainer > .stack-sm:nth-child(4)' }
+        ],
+        sos: [
+          { label: L('🚨 報警 110・救護 119・辦事處', '🚨 警察110・救急119・領事館', '🚨 Police, Ambulance & TECO'), sel: '#tab-sos > .card:nth-child(1)' },
+          { label: L('🏨 回飯店大字卡（給司機看）', '🏨 ホテル住所カード（運転手用）', '🏨 Hotel Card for Taxi'), sel: '#tab-sos > .card:nth-child(2)' },
+          { label: L('📝 我的緊急聯絡與掛失電話', '📝 緊急連絡先・カード紛失', '📝 My Emergency Contacts'), sel: '#tab-sos > .card:nth-child(3)' }
+        ]
+      };
+      return map[tabId] || [];
+    }
+
+    function resolveHelperTarget(item) {
+      if (!item || !item.sel) return null;
+      if (item.nth !== undefined) {
+        const all = [...document.querySelectorAll(item.sel)];
+        if (!all.length) return null;
+        return item.nth < 0 ? all[all.length + item.nth] : all[item.nth];
+      }
+      return document.querySelector(item.sel);
+    }
+
+    function renderHelperSections() {
+      const box = document.getElementById('helperSecBox');
+      if (!box) return;
+      const activeBtn = document.querySelector('#mainNav .nav-tab.active');
+      const tabId = (activeBtn && activeBtn.dataset.tab) || 'itinerary';
+      const tabLabel = activeBtn ? activeBtn.textContent.trim() : '';
+      const rawItems = getHelperSectionsForTab(tabId);
+      const valid = rawItems.filter(it => resolveHelperTarget(it));
+      _helperSecsCache = valid;
+      if (!valid.length) {
+        box.innerHTML = '';
+        box.style.display = 'none';
+        return;
+      }
+      box.style.display = 'flex';
+      const headTitle = L('📑 本頁分段快捷', '📑 ページ内ジャンプ', '📑 Page Sections');
+      box.innerHTML = `
+        <div class="helper-sec-head">
+          <span>${headTitle}</span>
+          <span class="text-muted" style="font-size:0.72rem; font-weight:700;">${esc(tabLabel)}</span>
+        </div>
+        <div class="helper-sec-list">
+          ${valid.map((it, idx) => `<button type="button" class="helper-sec-btn" onclick="jumpToHelperSec(${idx})"><span>${it.label}</span><span style="opacity:0.55; font-size:0.75rem;">↘</span></button>`).join('')}
+        </div>`;
+    }
+
+    function jumpToHelperSec(idx) {
+      const item = _helperSecsCache[idx];
+      toggleHelper(false);
+      if (!item) return;
+      const el = resolveHelperTarget(item);
+      if (!el) return;
+      // 若目標本身或上層是 <details> 折疊面板，自動展開
+      if (item.openDetails || el.tagName === 'DETAILS') {
+        if (el.tagName === 'DETAILS') el.open = true;
+      }
+      let parent = el.parentElement;
+      while (parent) {
+        if (parent.tagName === 'DETAILS') parent.open = true;
+        parent = parent.parentElement;
+      }
+      const navH = (document.querySelector('.nav-sticky') || {}).offsetHeight || 54;
+      const top = el.getBoundingClientRect().top + window.scrollY - navH - 12;
+      const still = document.documentElement.classList.contains('no-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: Math.max(0, top), behavior: still ? 'auto' : 'smooth' });
+      el.classList.remove('sec-flash');
+      void el.offsetWidth;
+      el.classList.add('sec-flash');
+    }
+
     function toggleHelper(open) {
       const menu = document.getElementById('helperMenu');
       const show = typeof open === 'boolean' ? open : menu.hidden;
+      if (show) renderHelperSections();
       menu.hidden = !show;
       document.getElementById('fabHelperBtn').setAttribute('aria-expanded', String(show));
     }
@@ -6577,7 +6843,7 @@
         pageTitle: '2027 京阪神・京阪奈 5日間ひとり旅ハンドブック｜Alan グラブ工房巡礼版',
         siteTitle: '2027 京阪奈 4泊5日 ひとり旅ハンドブック',
         editionBadge: '⚾ Alan グラブ工房巡礼版',
-        verBadge: 'Version v60・2026/12/10',
+        verBadge: 'Version v61・2026/12/10',
         subtitle: '2027/01/09（土）～ 01/13（水）｜青枠の駅名をタップすると時刻表が開きます（Google／Yahoo! 切替可）',
         theme_leather: '🌸 桜抹茶', theme_indigo: '📜 羊皮紙',
         theme_transit: '⛩️ 和風', theme_matsuri: '🎆 祭典',
@@ -6590,13 +6856,13 @@
         portalNavitime: '🧭 NAVITIME Japan Travel ↗',
         portalGmaps: '📍 Googleマップ経路 ↗',
         fabSearch: '🔍 検索', fabCalc: '💴 換算', fabTop: '⬆️ トップへ', fabHelper: '🧰 お助け',
-        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜4テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v60（2026/12/10）'
+        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜4テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v61（2026/12/10）'
       },
       en: {
         pageTitle: '2027 Kansai 5-Day Solo Handbook | Alan\'s Baseball Glove Pilgrimage',
         siteTitle: '2027 Osaka · Kyoto · Nara 5-Day Solo Handbook',
         editionBadge: '⚾ Alan\'s Glove Workshop Edition',
-        verBadge: 'Version v60 · 2026/12/10',
+        verBadge: 'Version v61 · 2026/12/10',
         subtitle: 'Jan 9 (Sat) – Jan 13 (Wed), 2027 | Tap any blue-framed station for live timetables (Google / Yahoo!)',
         theme_leather: '🌸 Sakura', theme_indigo: '📜 Parchment',
         theme_transit: '⛩️ Washi', theme_matsuri: '🎆 Matsuri',
@@ -7229,6 +7495,7 @@
       renderReserveOverview();
       updateCalcView();
       refreshTTLinks();
+      if (typeof renderHelperSections === 'function') renderHelperSections();
       showToast(lang === 'ja' ? '表示言語：日本語' : (lang === 'en' ? 'Language: English' : '顯示語言：繁體中文'));
     }
 

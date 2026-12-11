@@ -1557,6 +1557,54 @@
     @media (min-width: 768px) {
       #mainNav.scroll-row { flex-wrap: wrap; overflow: visible; row-gap: 0.45rem; padding-bottom: 0.3rem; }
     }
+
+    /* ==================== v62 MOBILE READABILITY ==================== */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    a, button, summary, .nav-tab { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .hdr-set-btn { display: none; }
+    @media (max-width: 640px) {
+      body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+      .container { padding-left: max(0.7rem, env(safe-area-inset-left)); padding-right: max(0.7rem, env(safe-area-inset-right)); }
+      /* header: keep only title, trip badges and one settings button above the fold */
+      .header-inner { padding-top: 0.55rem; padding-bottom: 0.5rem; gap: 0.45rem; }
+      .site-title { font-size: 1.22rem !important; line-height: 1.25; }
+      .title-row { gap: 0.35rem; }
+      .hdr-sub, .hdr-ctl, .hdr-portal { display: none !important; }
+      body.hdr-open .hdr-sub { display: block !important; font-size: 0.8rem; }
+      body.hdr-open .hdr-ctl { display: flex !important; }
+      body.hdr-open .hdr-portal { display: flex !important; }
+      .hdr-set-btn { display: inline-flex; align-items: center; gap: 0.35rem; align-self: flex-start; min-height: 36px; padding: 0 0.8rem; margin-top: 0.4rem; border-radius: 999px; border: 1.5px solid var(--border-card); background: var(--bg-card); color: var(--text-main); font-size: 0.82rem; font-weight: 800; }
+      body.hdr-open .hdr-set-btn { background: var(--accent-primary); color: var(--text-inverse); border-color: var(--accent-primary); }
+      .controls-row { gap: 0.45rem; }
+      .ctrl-btn { min-height: 40px; }
+      /* sticky nav: larger tap area, snap, edge hint */
+      .nav-sticky { padding: 0.3rem 0; }
+      #mainNav { scroll-snap-type: x proximity; padding-bottom: 0.15rem; }
+      .nav-tab { min-height: 42px; scroll-snap-align: center; white-space: nowrap; }
+      /* less nested padding so text gets more width */
+      .main-content { padding-top: 0.85rem; }
+      .tab-panel { gap: 0.9rem; }
+      .card { padding: 0.9rem; border-radius: 0.95rem; }
+      .card .card, .card .subtle-box, .card .station-quick-bar { padding: 0.7rem; }
+      .subtle-box { padding: 0.75rem; }
+      .modal-box { padding: 1rem; border-radius: 1.05rem; }
+      /* readability floors and touch targets */
+      a.station-box .st-kana { font-size: max(0.78em, 11.5px); }
+      a.station-box .st-tt { font-size: max(0.74em, 11.5px); padding: 0.1rem 0.4rem; }
+      .inn-pips, .inn-tag { font-size: 0.72rem; }
+      .btn-sm { min-height: 40px; padding-top: 0.35rem; padding-bottom: 0.35rem; font-size: 0.82rem; }
+      .station-quick-pill { min-height: 44px; font-size: 0.86rem; }
+      .step, .card p, .card li { line-height: 1.7; }
+      a.station-box .st-tt { white-space: nowrap; flex-shrink: 0; }
+      .inn-foot { flex-wrap: nowrap; white-space: nowrap; }
+      .inn-pips { letter-spacing: 0; }
+      /* floating helper: shrinks to an icon while scrolling so it never covers text */
+      .fab-dock { right: max(0.75rem, env(safe-area-inset-right)); bottom: calc(0.8rem + env(safe-area-inset-bottom)); }
+      .fab-dock .fab-primary { transition: all 0.2s ease; }
+      .fab-dock .fab-primary.fab-mini { font-size: 0; min-width: 48px; width: 48px; padding: 0; gap: 0; opacity: 0.88; }
+      .fab-dock .fab-primary.fab-mini::before { content: "🧰"; font-size: 1.3rem; }
+    }
+    @media (max-width: 380px) { .site-title { font-size: 1.1rem !important; } }
 </style>
 </head>
 <body>
@@ -1570,12 +1618,13 @@
           <div class="title-row">
             <h1 class="site-title" data-i18n="siteTitle">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent" data-i18n="editionBadge">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v61・2026/12/10</span>
+            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v62・2026/12/11</span>
           </div>
-          <p class="subtitle" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
+          <p class="subtitle hdr-sub" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
 
-        <div class="controls-row">
+        <button type="button" id="hdrSetBtn" class="hdr-set-btn" aria-expanded="false" onclick="toggleHdrSettings()"></button>
+        <div class="controls-row hdr-ctl">
           <div class="pill-group" role="group" aria-label="語言切換">
             <button type="button" data-lang="zh" onclick="setLang('zh')" class="ctrl-btn lang-btn">繁中</button>
             <button type="button" data-lang="ja" onclick="setLang('ja')" class="ctrl-btn lang-btn">日本語</button>
@@ -1610,7 +1659,7 @@
       </div>
 
       <!-- Row 3: General Transit & Timetable Utility Bar -->
-      <div class="scroll-row" style="font-size: 0.78rem;">
+      <div class="scroll-row hdr-portal" style="font-size: 0.78rem;">
         <span style="flex-shrink:0; font-weight:700; color:var(--text-muted);" data-i18n="transitPortal">🕒 交通＆時刻表總入口：</span>
         <a href="https://transit.yahoo.co.jp/timetable" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="portalYahoo">
           🚉 Yahoo! 車站時刻表首頁 ↗
@@ -2526,7 +2575,7 @@
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer" data-i18n="siteFooter">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v61（2026/12/10）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v62（2026/12/11）
   </footer>
 
   <script>
@@ -6843,7 +6892,7 @@
         pageTitle: '2027 京阪神・京阪奈 5日間ひとり旅ハンドブック｜Alan グラブ工房巡礼版',
         siteTitle: '2027 京阪奈 4泊5日 ひとり旅ハンドブック',
         editionBadge: '⚾ Alan グラブ工房巡礼版',
-        verBadge: 'Version v61・2026/12/10',
+        verBadge: 'Version v62・2026/12/11',
         subtitle: '2027/01/09（土）～ 01/13（水）｜青枠の駅名をタップすると時刻表が開きます（Google／Yahoo! 切替可）',
         theme_leather: '🌸 桜抹茶', theme_indigo: '📜 羊皮紙',
         theme_transit: '⛩️ 和風', theme_matsuri: '🎆 祭典',
@@ -6856,13 +6905,13 @@
         portalNavitime: '🧭 NAVITIME Japan Travel ↗',
         portalGmaps: '📍 Googleマップ経路 ↗',
         fabSearch: '🔍 検索', fabCalc: '💴 換算', fabTop: '⬆️ トップへ', fabHelper: '🧰 お助け',
-        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜4テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v61（2026/12/10）'
+        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜4テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v62（2026/12/11）'
       },
       en: {
         pageTitle: '2027 Kansai 5-Day Solo Handbook | Alan\'s Baseball Glove Pilgrimage',
         siteTitle: '2027 Osaka · Kyoto · Nara 5-Day Solo Handbook',
         editionBadge: '⚾ Alan\'s Glove Workshop Edition',
-        verBadge: 'Version v61 · 2026/12/10',
+        verBadge: 'Version v62 · 2026/12/11',
         subtitle: 'Jan 9 (Sat) – Jan 13 (Wed), 2027 | Tap any blue-framed station for live timetables (Google / Yahoo!)',
         theme_leather: '🌸 Sakura', theme_indigo: '📜 Parchment',
         theme_transit: '⛩️ Washi', theme_matsuri: '🎆 Matsuri',
@@ -7477,6 +7526,31 @@
         btn.style.color = on ? 'var(--nav-active-text)' : 'var(--text-main)';
       });
     }
+
+
+    // ==================== v62 MOBILE HELPERS ====================
+    function hdrSetLabel() {
+      const b = document.getElementById('hdrSetBtn'); if (!b) return;
+      const open = document.body.classList.contains('hdr-open');
+      const t = { zh: ['⚙️ 設定與外觀', '✖ 收起設定'], ja: ['⚙️ 設定・表示', '✖ 閉じる'], en: ['⚙️ Settings', '✖ Close'] }[currentLang] || ['⚙️ 設定', '✖ 收起'];
+      b.textContent = open ? t[1] : t[0];
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function toggleHdrSettings() { document.body.classList.toggle('hdr-open'); hdrSetLabel(); }
+    (function () {
+      const _asi = applyStaticI18n;
+      applyStaticI18n = function () { const r = _asi.apply(this, arguments); hdrSetLabel(); return r; };
+      hdrSetLabel();
+      // helper button collapses to an icon while scrolling
+      let tmr = null;
+      window.addEventListener('scroll', () => {
+        const b = document.getElementById('fabHelperBtn'); if (!b) return;
+        const menu = document.getElementById('helperMenu');
+        if (menu && !menu.hidden) return;
+        b.classList.add('fab-mini');
+        clearTimeout(tmr); tmr = setTimeout(() => b.classList.remove('fab-mini'), 1400);
+      }, { passive: true });
+    })();
 
     function setLang(lang) {
       if (lang !== 'zh' && lang !== 'ja' && lang !== 'en') return;

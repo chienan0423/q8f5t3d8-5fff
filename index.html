@@ -1618,7 +1618,7 @@
           <div class="title-row">
             <h1 class="site-title" data-i18n="siteTitle">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent" data-i18n="editionBadge">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v62・2026/12/11</span>
+            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v63・2026/12/14</span>
           </div>
           <p class="subtitle hdr-sub" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -2575,7 +2575,7 @@
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer" data-i18n="siteFooter">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v62（2026/12/11）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v63（2026/12/14）
   </footer>
 
   <script>
@@ -5236,6 +5236,58 @@
       renderDayContent(currentDay); ckProgress();
     }
 
+
+    // ==================== v63 避開人潮小卡 + 步行時間估算 ====================
+    const CROWD_NOTE = '估算方式：直線距離 × 1.3（繞路係數）÷ 時速 4.8 km；座標為概略值，實際以 Google Maps 步行路線為準。';
+    function crowdWalkLink(a, b, label) {
+      const u = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(a) + '&destination=' + encodeURIComponent(b) + '&travelmode=walking';
+      return `<a href="${u}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">🚶 ${label} ↗</a>`;
+    }
+    function crowdCardHtml(day) {
+      const D = {
+        1: {
+          lv: ['🔴', '人潮：高（週六）', '混雑：高（土曜）', 'Crowds: high (Sat)'],
+          tips: [
+            ['週六下午到晚上，心齋橋筋與道頓堀最擠。建議先去 Spotaka，傍晚前後再走商店街；晚餐在 17:00 前入店，或先抽號碼牌。', '土曜の午後〜夜は心斎橋筋・道頓堀が最も混雑。先にスポタカへ行き、商店街は夕方以降に。夕食は17時前に入店するか整理券を。', 'Saturday afternoon/evening is the peak on Shinsaibashi-suji and Dotonbori. Visit Spotaka first, stroll the arcade later, and sit down for dinner before 17:00 or take a ticket.'],
+            ['道頓堀只在固力果招牌前拍照，不必走完全程；想逛街改走平行小巷：堀江、南船場（街道較寬，人少）。', '道頓堀はグリコ看板前で撮影するだけにし、散策は堀江・南船場など並行する裏通りへ（道が広く空いている）。', 'At Dotonbori just photograph the Glico sign; for browsing use the parallel streets of Horie and Minami-Senba (wider, quieter).'],
+            ['1/9–1/11 為今宮戎（十日戎），新今宮、惠美須町、日本橋南側會比平常擠；不想去就避開那一帶，要去就走早一點。（日期為一般資料，出發前再確認）', '1/9〜1/11は今宮戎（十日戎）。新今宮・恵美須町・日本橋南側が混みます。行かない場合はこの一帯を避けて。（日程は一般情報、出発前に要確認）', 'Jan 9–11 is Imamiya Ebisu (Toka Ebisu): Shin-Imamiya, Ebisucho and south Nipponbashi get crowded. Avoid or go early. (General info; confirm before departure.)']
+          ],
+          walk: [['飯店 ⇄ 難波', 38], ['難波 ⇄ 道頓堀', 5], ['道頓堀 ⇄ 心齋橋', 11], ['心齋橋 ⇄ 飯店', 27], ['難波 ⇄ 日本橋電電城', 13]],
+          links: [['堺筋本町駅', 'なんばエキカン', '飯店→難波'], ['なんばエキカン', '心斎橋筋商店街', '難波→心齋橋']],
+          sum: ['全用走的：飯店→難波→道頓堀→心齋橋→飯店約 81 分（純走路，不含逛街）。建議單程搭地鐵（堺筋線／御堂筋線約 10–15 分），其餘在商圈內步行。', '全て徒歩：ホテル→難波→道頓堀→心斎橋→ホテルで約81分（歩行のみ）。片道は地下鉄（10〜15分）がおすすめ。', 'All on foot: hotel → Namba → Dotonbori → Shinsaibashi → hotel ≈ 81 min of pure walking. Taking the subway one way (10–15 min) is wiser.']
+        },
+        2: {
+          lv: ['🟠', '人潮：中高（週日）', '混雑：中〜高（日曜）', 'Crowds: medium-high (Sun)'],
+          tips: [
+            ['梅田球具巡禮（茶屋町、Mizuno）請 10:00 開店就到，11 點後人潮明顯增加；先逛店、再上空中庭園。', '梅田・茶屋町のグラブ巡りは10時の開店直後が狙い目。11時以降は混みます。先に買い物、その後に空中庭園へ。', 'Do the Umeda/Chayamachi glove stops right at 10:00 opening; crowds build after 11. Shops first, Sky Garden after.'],
+            ['梅田地下街像迷宮又人多，盡量走地面（梅田藍天大廈到茶屋町走地面約 10 分）。', '梅田の地下街は迷路で混雑。できるだけ地上を歩く。', 'Umeda\'s underground arcades are a maze and crowded; stay at street level where you can.'],
+            ['大阪城、天保山是郊區景點，週日相對從容，順序可維持原計畫。空中庭園 15:00 前免費，週日可能排隊，請先確認入場規則。', '大阪城・天保山は郊外で比較的ゆったり。順序はそのままで可。空中庭園は15時前無料だが日曜は行列の可能性、要確認。', 'Osaka Castle and Tempozan are less crowded on Sunday; keep the order. Sky Garden is free before 15:00 but may queue on Sunday — check entry rules.']
+          ],
+          walk: [['飯店 ⇄ 大阪城天守閣', 16], ['大阪城 ⇄ 梅田', 53], ['梅田 ⇄ 茶屋町', 7], ['飯店 ⇄ 梅田', 50], ['天保山 ⇄ 飯店', 140]],
+          links: [['堺筋本町駅', '大阪城天守閣', '飯店→大阪城'], ['大阪城天守閣', '梅田駅', '大阪城→梅田']],
+          sum: ['全用走的：飯店→大阪城 16 分、大阪城→梅田 53 分，梅田↔茶屋町來回約 14 分，天保山離市區太遠（單程約 2 小時以上），必須搭車，不建議步行。', '全て徒歩：ホテル→大阪城16分、大阪城→梅田53分、梅田〜茶屋町往復約14分。天保山は遠く（片道2時間超）徒歩は非現実的。', 'All on foot: hotel → Osaka Castle 16 min, Castle → Umeda 53 min, Umeda ↔ Chayamachi ≈ 14 min round trip. Tempozan is 2 h+ one way — not walkable.']
+        },
+        3: {
+          lv: ['🔴', '人潮：高（成人之日連假）', '混雑：高（成人の日の連休）', 'Crowds: high (Coming of Age Day holiday)'],
+          tips: [
+            ['1/11 是成人之日（週一國定假日），京都景點會比平常擠。伏見稻荷最好 8:00 前到；清水寺開門即到（開放時間出發前再確認）。', '1/11は成人の日（祝日）で京都は混雑。伏見稲荷は8時前、清水寺は開門直後が目安（開門時間は要確認）。', 'Jan 11 is Coming of Age Day (public holiday): Kyoto is busier. Reach Fushimi Inari before 8:00 and Kiyomizu-dera at opening (confirm hours).'],
+            ['祇園、錦市場、四條河原町最擠，可縮短停留或移到傍晚；移動盡量搭京阪、JR 電車，連假巴士容易塞車。', '祇園・錦市場・四条河原町は特に混雑。滞在を短くするか夕方に。移動は京阪・JRを中心に、連休のバスは渋滞しがち。', 'Gion, Nishiki and Shijo-Kawaramachi are the busiest: shorten or move to evening. Prefer Keihan/JR trains; holiday buses jam.']
+          ],
+          walk: [['祇園四條 ⇄ 錦市場', 15], ['清水寺 ⇄ 祇園四條', 25]],
+          links: [],
+          sum: ['京都段落以電車為主，景點間步行請以 Google Maps 為準（上列為粗估）。', '京都は電車中心。徒歩時間はGoogleマップで確認（上記は概算）。', 'Kyoto is train-based; check walking times in Google Maps (above are rough).']
+        },
+        4: { lv: ['🟢', '人潮：低～中（平日）', '混雑：低〜中（平日）', 'Crowds: low-medium (weekday)'],
+          tips: [['平日的三宅町、奈良人潮不是問題；東大寺與奈良公園午後遊客較多，可先去東大寺再逛公園。', '平日の三宅町・奈良は混雑の心配なし。東大寺・奈良公園は午後に観光客が増えるので東大寺を先に。', 'Weekday: crowds are not a concern. Todai-ji and Nara Park get busier in the afternoon, so do Todai-ji first.']], walk: [], links: [], sum: null },
+        5: { lv: ['🟢', '人潮：低（平日）', '混雑：低（平日）', 'Crowds: low (weekday)'],
+          tips: [['平日；黑門市場上午較舒適，建議早點去，留足時間回飯店取行李與前往機場。', '平日。黒門市場は午前が快適。早めに行き、荷物受け取りと空港移動の時間を確保。', 'Weekday. Kuromon Market is nicer in the morning; go early and leave time to collect luggage and reach the airport.']], walk: [['飯店 ⇄ 黑門市場', 25]], links: [], sum: null }
+      };
+      const c = D[day]; if (!c) return '';
+      const li = c.tips.map(t => `<li>${L(t[0], t[1], t[2])}</li>`).join('');
+      const w = c.walk.length ? `<div class="subtle-box" style="margin-top:0.6rem;"><b>${L('🚶 全用走的要多久（估算）', '🚶 徒歩だとどのくらい（概算）', '🚶 Walking times (estimate)')}</b><ul style="margin:0.4rem 0 0 1.1rem; line-height:1.8; list-style:disc;">${c.walk.map(x => `<li>${x[0]}：${x[1] >= 120 ? '約 ' + Math.floor(x[1] / 60) + L(' 小時以上', ' 時間超', ' h+') : '約 ' + x[1] + L(' 分', ' 分', ' min')}</li>`).join('')}</ul>${c.sum ? `<p style="margin-top:0.4rem;">${L(c.sum[0], c.sum[1], c.sum[2])}</p>` : ''}<p class="text-muted" style="font-size:0.78rem; margin-top:0.3rem;">${L(CROWD_NOTE, '推定方法：直線距離×1.3（迂回係数）÷時速4.8km。座標は概略値、実際はGoogleマップの徒歩ルートで確認。', 'Method: straight-line distance × 1.3 detour factor ÷ 4.8 km/h; coordinates are approximate — check Google Maps for real routes.')}</p>${c.links.length ? `<div class="controls-row" style="margin-top:0.4rem;">${c.links.map(k => crowdWalkLink(k[0], k[1], k[2])).join('')}</div>` : ''}</div>` : '';
+      return `<details class="card" id="crowdCard${day}"><summary style="cursor:pointer; font-weight:800; display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">🧭 ${L('避開人潮小卡', '混雑回避メモ', 'Beat the Crowds')} <span class="badge badge-warn">${c.lv[0]} ${L(c.lv[1], c.lv[2], c.lv[3])}</span></summary><ul style="margin:0.6rem 0 0 1.1rem; line-height:1.8; list-style:disc;">${li}</ul>${w}</details>`;
+    }
+
     function renderDayContent(dayNum) {
       const rawD = DAYS_DATA.find(item => item.day === dayNum);
       if (!rawD) return;
@@ -5364,6 +5416,8 @@
             ${stationQuickBarHtml}
           </div>
         </div>
+
+        ${crowdCardHtml(d.day)}
 
         <!-- Responsive SVG Route Map -->
         <div class="card stack-sm">
@@ -6892,7 +6946,7 @@
         pageTitle: '2027 京阪神・京阪奈 5日間ひとり旅ハンドブック｜Alan グラブ工房巡礼版',
         siteTitle: '2027 京阪奈 4泊5日 ひとり旅ハンドブック',
         editionBadge: '⚾ Alan グラブ工房巡礼版',
-        verBadge: 'Version v62・2026/12/11',
+        verBadge: 'Version v63・2026/12/14',
         subtitle: '2027/01/09（土）～ 01/13（水）｜青枠の駅名をタップすると時刻表が開きます（Google／Yahoo! 切替可）',
         theme_leather: '🌸 桜抹茶', theme_indigo: '📜 羊皮紙',
         theme_transit: '⛩️ 和風', theme_matsuri: '🎆 祭典',
@@ -6905,13 +6959,13 @@
         portalNavitime: '🧭 NAVITIME Japan Travel ↗',
         portalGmaps: '📍 Googleマップ経路 ↗',
         fabSearch: '🔍 検索', fabCalc: '💴 換算', fabTop: '⬆️ トップへ', fabHelper: '🧰 お助け',
-        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜4テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v62（2026/12/11）'
+        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜4テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v63（2026/12/14）'
       },
       en: {
         pageTitle: '2027 Kansai 5-Day Solo Handbook | Alan\'s Baseball Glove Pilgrimage',
         siteTitle: '2027 Osaka · Kyoto · Nara 5-Day Solo Handbook',
         editionBadge: '⚾ Alan\'s Glove Workshop Edition',
-        verBadge: 'Version v62 · 2026/12/11',
+        verBadge: 'Version v63 · 2026/12/14',
         subtitle: 'Jan 9 (Sat) – Jan 13 (Wed), 2027 | Tap any blue-framed station for live timetables (Google / Yahoo!)',
         theme_leather: '🌸 Sakura', theme_indigo: '📜 Parchment',
         theme_transit: '⛩️ Washi', theme_matsuri: '🎆 Matsuri',

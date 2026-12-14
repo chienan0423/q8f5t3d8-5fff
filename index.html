@@ -1618,7 +1618,7 @@
           <div class="title-row">
             <h1 class="site-title" data-i18n="siteTitle">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent" data-i18n="editionBadge">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v63・2026/12/14</span>
+            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v64・2026/12/14</span>
           </div>
           <p class="subtitle hdr-sub" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -1683,18 +1683,13 @@
       <nav id="mainNav" class="scroll-row" role="tablist" aria-label="手冊分頁">
         <button type="button" role="tab" aria-selected="true" data-tab="itinerary" onclick="switchTab('itinerary')" class="nav-tab active">📅 5日行程</button>
         <button type="button" role="tab" aria-selected="false" data-tab="gloves" onclick="switchTab('gloves')" class="nav-tab">⚾ 球具朝聖地圖</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="japanese" onclick="switchTab('japanese')" class="nav-tab">🗣️ 球具店日文</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="jputil" onclick="switchTab('jputil')" class="nav-tab">🗾 常用實用日文</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="tickets" onclick="switchTab('tickets')" class="nav-tab">🎫 票券與交通分析</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="food" onclick="switchTab('food')" class="nav-tab">🍜 美食總覽</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="extras" onclick="switchTab('extras')" class="nav-tab">✨ 在地加碼</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="japanese" onclick="switchTab('japanese')" class="nav-tab">🗣️ 實用日文</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="tickets" onclick="switchTab('tickets')" class="nav-tab">🎫 交通・刷卡・退稅</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="food" onclick="switchTab('food')" class="nav-tab">🍜 美食與加碼</button>
         <button type="button" role="tab" aria-selected="false" data-tab="stories" onclick="switchTab('stories')" class="nav-tab">📖 景點故事</button>
         <button type="button" role="tab" aria-selected="false" data-tab="local" onclick="switchTab('local')" class="nav-tab">🌤️ 天氣・新聞</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="transit" onclick="switchTab('transit')" class="nav-tab">🚦 交通狀態</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="taxrefund" onclick="switchTab('taxrefund')" class="nav-tab">💴 機場退稅</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="jcard" onclick="switchTab('jcard')" class="nav-tab">💳 J 卡優惠</button>
         <button type="button" role="tab" aria-selected="false" data-tab="ledger" onclick="switchTab('ledger')" class="nav-tab">💰 記帳</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="checklist" onclick="switchTab('checklist')" class="nav-tab">✅ 行前檢核清單</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="checklist" onclick="switchTab('checklist')" class="nav-tab">✅ 行前檢核</button>
         <button type="button" role="tab" aria-selected="false" data-tab="sos" onclick="switchTab('sos')" class="nav-tab">🆘 緊急</button>
       </nav>
     </div>
@@ -1778,11 +1773,37 @@
       </div>
 
       <div id="gloveShopsContainer" class="grid-2"></div>
+
+      <div class="card stack-md" style="border-left:4px solid var(--accent-primary);">
+        <h3 style="font-size:1.05rem; font-weight:800;">🧳 買完手套帶回台灣的實務提醒</h3>
+        <div class="grid-3">
+          <div class="subtle-box stack-sm">
+            <div style="font-weight:800; font-size:0.88rem;">💨 湯揉／蒸氣整形後防潮</div>
+            <div class="text-muted" style="font-size:0.82rem;">若請日本職人做湯揉或蒸氣塑形，皮革可能帶微濕氣，不要密封悶在塑膠袋裡好幾天，回飯店務必拿出來通風陰乾，避免發霉。</div>
+          </div>
+          <div class="subtle-box stack-sm">
+            <div style="font-weight:800; font-size:0.88rem;">✈️ 登機箱保護＆液體／球棒</div>
+            <div class="text-muted" style="font-size:0.82rem;">手套建議放<strong>隨身登機箱</strong>（塞顆紙團或球維持球窩版型）；皮革保養油超過 100ml 必須託運；若另外買了球棒也只能託運不可隨身帶上機。</div>
+          </div>
+          <div class="subtle-box stack-sm">
+            <div style="font-weight:800; font-size:0.88rem;">🛂 台灣入境免稅額度</div>
+            <div class="text-muted" style="font-size:0.82rem;">棒球手套無動植物檢疫問題，但台灣入境自用免稅額度為每人 <strong>NT$20,000</strong>（約 ¥95,000 上下），若買多咖高階硬式手套超過額度請走紅線申報。</div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== TAB 3: GLOVE SHOP JAPANESE PHRASEBOOK ==================== -->
+    <!-- ==================== TAB 3: JAPANESE PHRASEBOOK (MERGED) ==================== -->
     <section id="tab-japanese" class="tab-panel hidden">
-      <div class="card stack-md">
+      <div class="card stack-sm" style="padding:0.85rem 1.1rem;">
+        <div class="controls-row">
+          <span style="font-size:0.82rem; font-weight:800; color:var(--text-muted);">快速跳轉：</span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="scrollToSec('sec-glove-jp')">💬 球具店對話（13 句）</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="scrollToSec('sec-jputil')">🗾 常用指讀卡（超商・點餐・退稅）</button>
+        </div>
+      </div>
+
+      <div id="sec-glove-jp" class="card stack-md">
         <div class="flex-between">
           <span class="badge badge-accent">🗣️ 現場溝通神隊友・支援 ja-JP 日文語音</span>
           <span class="badge badge-sec">點擊「🔊 正常 / 🐢 慢速」聽發音・或按「🔍 大字展示」遞給店員看</span>
@@ -1811,6 +1832,14 @@
         <div id="jpPhrasesContainer" class="stack-md"></div>
       </div>
 
+      <div id="sec-jputil" class="stack-md" style="scroll-margin-top:4.2rem;">
+        <div class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);">
+          <h2 style="font-size:1.3rem; font-weight:800;">🗾 常用實用日文（超商・點餐・結帳・問路）</h2>
+          <p class="text-muted" style="font-size:0.86rem;">指著日文給店員看、點「🔊 發音」直接朗讀，不用開口也能溝通。已加入「👂 店員可能會問的話」與對應回答（可先按發音熟悉店員語速）。</p>
+          <div id="jpCatJumpBar" class="scroll-row" style="padding-top:0.2rem;"></div>
+        </div>
+        <div id="jpKeywordsContainer" class="stack-md"></div>
+      </div>
     </section>
 
     <!-- ==================== TAB: SPOT STORIES ==================== -->
@@ -1819,27 +1848,22 @@
         <h2 style="font-size:1.3rem; font-weight:800;">📖 景點故事</h2>
         <p class="text-muted" style="font-size:0.86rem;">依行程順序，簡單講每個景點的來歷與小知識。標「已用公開資料核對」的（天保山、清水寺、東大寺）是我查過維基百科英文版；標「一般資料整理」的是一般公開資料，<strong>年代與數字請當參考</strong>，現場說明牌為準。</p>
       </div>
-      <div class="stack-md">
-<details class="lg-group" open><summary><div class="lg-title">Day 1・1/9（六）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">難波、道頓堀（2 則）</div></summary><div style="padding:0.8rem 0.9rem;" class="stack-md"><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">道頓堀與固力果跑跑人</h3><span class="text-muted" style="font-size:0.78rem;">どうとんぼり</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">道頓堀是一條人工運河，名字來自開鑿者之一的商人成安道頓，工程約從 1612 年開始。後來沿岸慢慢聚集劇場和餐飲店，變成大阪最熱鬧的娛樂街。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>橋上拍「跑跑人」是經典打卡。固力果的招牌從 1935 年第一代開始，現在看到的是 2014 年換成 LED 的版本。</div><div>👀 <strong>現場可以看：</strong>先在橋上看招牌，再沿運河邊走，晚上燈光倒映在水面最好看。</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">法善寺橫丁・水掛不動（可選）</h3><span class="text-muted" style="font-size:0.78rem;">ほうぜんじよこちょう</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">道頓堀旁的兩條石板小巷，寺院一般認為在江戶時代初期創建。巷內的「水掛不動」是一尊長滿青苔的不動明王像，信眾用水澆在它身上許願，久而久之整尊像被青苔包住。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>青苔越厚，代表越多人來許過願。這裡是大阪少見的、保留老街氣氛的地方。</div><div>👀 <strong>現場可以看：</strong>舀水澆在像身上許願，澆完不用擦，也不要刮青苔。</div></div></div></div></details>
-<details class="lg-group"><summary><div class="lg-title">Day 2・1/10（日）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">大阪城、梅田、天保山（5 則）</div></summary><div style="padding:0.8rem 0.9rem;" class="stack-md"><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">大阪城</h3><span class="text-muted" style="font-size:0.78rem;">おおさかじょう</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">1583 年豐臣秀吉在石山本願寺的舊址開始建城，要做天下統一的象徵。1615 年大坂夏之陣，豐臣家滅亡，城也被燒毀。德川幕府重建後，天守又因落雷燒掉。現在看到的天守閣是 1931 年用市民捐款重建的，外觀是鋼筋混凝土。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>大阪城是「豐臣家的榮耀與落幕」的象徵，後來又成為大阪市民自己出錢重建的城。</div><div>👀 <strong>現場可以看：</strong>看石垣的巨石，有些大到難以想像是怎麼搬上去的。天守閣裡可以看豐臣秀吉的歷史展示。</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">梅田藍天大廈・空中庭園</h3><span class="text-muted" style="font-size:0.78rem;">うめだスカイビル</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">1993 年完成的大樓，是兩棟 173 公尺的高樓在頂端用「空中連廊」連在一起，設計者是建築師原廣司。頂樓的「空中庭園展望台」就在這座連廊上，是 360 度的露天展望台。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>兩棟塔樓中間挖空，像一道巨大的門。這種造型在當時很前衛。</div><div>👀 <strong>現場可以看：</strong>冬天頂層很冷，記得加外套。日落前後上去，可以同時看日景和夜景。</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">天保山・大摩天輪・聖瑪利亞號</h3><span class="text-muted" style="font-size:0.78rem;">てんぽうざん</span><span class="badge badge-hotel">已用公開資料核對</span></div><p style="font-size:0.92rem;line-height:1.75;">天保山是 1831 年（天保 2 年）為了疏浚安治川，把挖出來的土堆起來形成的小山，當時約 20 公尺高。現在標高 4.53 公尺。它曾被稱為日本最低的山，但 2014 年國土地理院承認宮城縣石巻的日和山才是最低（約 3 公尺），所以天保山現在不再是第一。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>天保山港灣區現在有海遊館、大摩天輪和觀光帆船「聖瑪利亞號」。聖瑪利亞號是仿造哥倫布 1492 年航向新大陸的旗艦所造的觀光船。</div><div>👀 <strong>現場可以看：</strong>聖瑪利亞號冬季停航的風險，手冊前面已經提醒。先確認班次再去。</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">今宮戎神社・十日戎（可選）</h3><span class="text-muted" style="font-size:0.78rem;">いまみやえびすじんじゃ</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">戎（えびす）是商業繁榮的神明，大阪人特別愛拜。十日戎是新年第一個大祭，1/9 是宵戎、1/10 是本戎、1/11 是殘福。民間說戎神耳朵比較不好，所以參拜後要去敲神殿後面的銅鑼，讓祂聽見願望。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>「福笹」是掛上小鯛魚、錢袋等吉祥物的竹枝，每年換新的。「福娘」是挑選出來協助授福笹的年輕女子。</div><div>👀 <strong>現場可以看：</strong>1/10 是最熱鬧的一天，人很多。只想感受氣氛的話，傍晚前後去。</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">通天閣・新世界（可選）</h3><span class="text-muted" style="font-size:0.78rem;">つうてんかく</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">新世界一帶是 1903 年博覽會之後開發的區域。第一代通天閣在 1912 年落成，後來因火災受損、戰時被拆除。現在的塔是 1956 年重建，由建築師內藤多仲設計，高 103 公尺。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>塔裡的「比利肯」是一尊從美國傳來的幸福神像，摸它的腳底會帶來好運。</div><div>👀 <strong>現場可以看：</strong>新世界的串炸店很多，吃的時候記得「醬汁不能二次沾」的規矩。</div></div></div></div></details>
-<details class="lg-group"><summary><div class="lg-title">Day 3・1/11（一・成人之日）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">京都（5 則）</div></summary><div style="padding:0.8rem 0.9rem;" class="stack-md"><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">伏見稻荷大社・千本鳥居</h3><span class="text-muted" style="font-size:0.78rem;">ふしみいなりたいしゃ</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">一般說法是 711 年由秦氏一族創建，供奉掌管稻米與五穀的稻荷神，後來擴大成商業繁榮的守護神。這也是全日本三萬多座稻荷神社的總本社（總數以神社本廳統計為準）。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>「千本鳥居」的每一座都是個人或企業許願後捐獻的，柱子背面刻著捐獻者名字和年月。狐狸是稻荷神的使者，常口銜鑰匙或稻穗。</div><div>👀 <strong>現場可以看：</strong>走到奧社附近人會明顯變少。鳥居柱背面可以看捐獻日期。</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">清水寺・音羽之瀧</h3><span class="text-muted" style="font-size:0.78rem;">きよみずでら</span><span class="badge badge-hotel">已用公開資料核對</span></div><p style="font-size:0.92rem;line-height:1.75;">傳說清水寺創建於 778 年。現在的本堂是 1633 年在火災後，由德川家光捐助重建。整座建築沒有用任何一根釘子，靠木頭榫接支撐「清水舞台」。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>日文有句諺語「從清水舞台跳下去」，意思是「下定決心做大事」。江戶時代有 234 件跳下舞台的紀錄，約 85.4% 的人活了下來（高度約 13 公尺）。</div><div>👀 <strong>現場可以看：</strong>舞台下方的音羽瀧有三道水流，常見說法是各自對應不同的願望，三道都喝會太貪心（這是常見說法，非官方）。清水寺在 1994 年登錄為世界遺產。</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">二年坂・三年坂（產寧坂）</h3><span class="text-muted" style="font-size:0.78rem;">にねんざか・さんねんざか</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">通往清水寺的石板坡道。三年坂又叫「產寧坂」，傳說是祈求安產的人走的路。另一個流傳很廣的說法是：在這條坡上跌倒，三年內會有災厄。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>民間的「化解」方法是買一個葫蘆（瓢箪）帶在身上，用它來吸走厄運。</div><div>👀 <strong>現場可以看：</strong>石板路在冬天潮濕容易滑，下坡時走慢一點。</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">祇園花見小路</h3><span class="text-muted" style="font-size:0.78rem;">ぎおんはなみこうじ</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">祇園是京都最有名的花街，花見小路是中心的一條石板街，兩旁是「御茶屋」和料亭。傍晚時有機會看到舞妓與藝妓走去工作。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>這一帶很多是私人土地，近年地方有發出禁止追拍、禁止擅闖私人巷弄的告示。</div><div>👀 <strong>現場可以看：</strong>想拍舞妓請保持距離，不要擋路，也不要拉扯她們。</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">錦市場</h3><span class="text-muted" style="font-size:0.78rem;">にしきいちば</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">一條約 400 公尺的窄巷市集，人稱「京都的廚房」，歷史可追溯到江戶時代初期的魚市。現在賣京漬物、豆腐、玉子燒等京都食材和小吃。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>近年市場請遊客買了小吃在店前吃完，不要邊走邊吃。</div><div>👀 <strong>現場可以看：</strong>注意店頭的告示，吃完的串或紙盒要交還店家或丟指定垃圾桶。</div></div></div></div></details>
-<details class="lg-group"><summary><div class="lg-title">Day 4・1/12（二）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">三宅町、奈良（3 則）</div></summary><div style="padding:0.8rem 0.9rem;" class="stack-md"><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">三宅町手套職人</h3><span class="text-muted" style="font-size:0.78rem;">みやけちょう</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">手冊前面的卡片寫三宅町是日本手套聖地，手套產業有百年歷史。這個說法我沒找到可靠的原始資料，所以這裡不寫具體的故事，免得講錯。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>建議到店後直接問職人：「為什麼三宅町有這麼多做手套的店？」這個問題很適合用日文單句問，也是旅行最好的紀念。</div><div>👀 <strong>現場可以看：</strong>日文：「どうして三宅町にはグラブの工房が多いのですか？」（為什麼三宅町有這麼多手套工房呢？）</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">奈良公園的鹿</h3><span class="text-muted" style="font-size:0.78rem;">ならこうえん</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">奈良的鹿被視為春日大社的神使。流傳的說法是，神明武甕槌命騎著白鹿從鹿島來到奈良，所以鹿就成了神的使者。現在奈良公園裡的鹿被指定為國家天然紀念物，是受保護的野生動物。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>鹿會點頭像鞠躬來討鹿仙貝，是遊客最愛拍的畫面。</div><div>👀 <strong>現場可以看：</strong>買鹿仙貝要拿穩，被圍的時候別舉高手；鹿也會吃紙和塑膠袋，所以手冊提醒先寄放戰利品。</div></div></div><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">東大寺・大佛殿</h3><span class="text-muted" style="font-size:0.78rem;">とうだいじ</span><span class="badge badge-hotel">已用公開資料核對</span></div><p style="font-size:0.92rem;line-height:1.75;">東大寺是聖武天皇發願建造的國家大寺，盧舍那大佛在 752 年舉行開眼供養。現在的大佛殿是 1709 年重建，因為經費不足，正面寬度從 11 間縮成 7 間，比創建時約小三成，但仍是世界最大級的木造建築之一。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>大佛本身目前記載的高度是 14.98 公尺（創建時約 16 公尺）。大佛殿裡的一根柱子底下有個洞，據說大小和大佛的鼻孔一樣，鑽過去可以消災。</div><div>👀 <strong>現場可以看：</strong>東大寺屬於「古都奈良的文化財」世界遺產。大佛殿內光線偏暗，人多時請依動線慢慢走。</div></div></div></div></details>
-<details class="lg-group"><summary><div class="lg-title">Day 5・1/13（三）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">難波、黑門市場（1 則）</div></summary><div style="padding:0.8rem 0.9rem;" class="stack-md"><div class="card stack-sm"><div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;"><h3 style="font-size:1.05rem;font-weight:800;">黑門市場</h3><span class="text-muted" style="font-size:0.78rem;">くろもんいちば</span><span class="badge badge-warn">一般資料整理</span></div><p style="font-size:0.92rem;line-height:1.75;">「大阪的廚房」，名字一般說是來自附近圓明寺的黑色山門（寺院後來在 1912 年燒毀）。現在以生鮮海鮮和現烤小吃聞名，觀光客比本地人多。</p><div class="subtle-box" style="font-size:0.86rem;line-height:1.7;"><div>📌 <strong>小知識：</strong>早上比較不擠，下午有些店會提早收。</div><div>👀 <strong>現場可以看：</strong>手冊已提醒 Day 5 難波一帶要先看店家營業日，Spotaka 週三是否營業請再確認。</div></div></div></div></details>
-      </div>
+      <div id="storiesContainer" class="stack-md"></div>
     </section>
 
-    <!-- ==================== TAB: PRACTICAL JAPANESE ==================== -->
-    <section id="tab-jputil" class="tab-panel hidden">
-      <div class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);">
-        <h2 style="font-size:1.3rem; font-weight:800;">🗾 常用實用日文</h2>
-        <p class="text-muted" style="font-size:0.86rem;">指著日文給店員看、點「🔊 發音」直接朗讀，不用開口也能溝通。已加入「👂 店員可能會問的話」與對應回答（可先按發音熟悉店員語速）。整句對話卡片在「🗣️ 球具店日文」分頁。</p>
-        <div id="jpCatJumpBar" class="scroll-row" style="padding-top:0.2rem;"></div>
-      </div>
-      <div id="jpKeywordsContainer" class="stack-md"></div>
-    </section>
-
-    <!-- ==================== TAB 4: TICKETS & INTERACTIVE PASS CALCULATOR ==================== -->
+    <!-- ==================== TAB 4: TICKETS, TRANSIT, J-CARD & TAX REFUND (MERGED) ==================== -->
     <section id="tab-tickets" class="tab-panel hidden">
+      <div class="card stack-sm" style="padding:0.85rem 1.1rem;">
+        <div class="controls-row">
+          <span style="font-size:0.82rem; font-weight:800; color:var(--text-muted);">快速跳轉：</span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="scrollToSec('sec-transit')">🚦 今日交通・路線色</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="scrollToSec('sec-jcard')">💳 J 卡優惠</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="scrollToSec('sec-taxrefund')">💴 機場退稅</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="scrollToSec('sec-passcalc')">🧮 周遊卡試算</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="scrollToSec('sec-icoca-cash')">📱 ICOCA 現金儲值</button>
+        </div>
+      </div>
+
       <div id="klookCard" class="card stack-md" style="border-width:2px; border-color:#D94A06;"></div>
 
       <!-- J card vs IC matrix -->
@@ -1924,7 +1948,7 @@
         <div class="warn-box">📌 官方站名圖多為日文或英文，我沒有找到繁體中文版。要用 Osaka Metro 官方資訊可看 <a href="https://www.osakametro.co.jp/" target="_blank" rel="noopener noreferrer">官網 ↗</a>。堺筋本町（住宿）在堺筋線與中央線上，路線圖找「堺筋本町」即可。</div>
       </div>
       <!-- Interactive Osaka Amazing Pass Break-Even Calculator -->
-      <div class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);">
+      <div id="sec-passcalc" class="card stack-md" style="border-width:2px; border-color:var(--accent-primary); scroll-margin-top:4.2rem;">
         <div class="flex-between">
           <div>
             <span class="badge badge-accent">🧮 Day 2 互動試算器</span>
@@ -2111,10 +2135,92 @@
           </table>
         </div>
       </div>
+
+      <!-- ICOCA Cash Top-Up & Offline Fallback -->
+      <div id="sec-icoca-cash" class="card stack-md" style="border-left:4px solid var(--station-border); scroll-margin-top:4.2rem;">
+        <h3 style="font-size:1.05rem; font-weight:800;">📱 應急備援：沒網路或刷卡失敗時，怎麼用現金儲值 iPhone ICOCA？</h3>
+        <div class="grid-2">
+          <div class="subtle-box stack-sm" style="font-size:0.84rem; line-height:1.65;">
+            <div style="font-weight:800;">🏪 方法 A：7-11 / Lawson / 全家超商（最簡單）</div>
+            <div>① 打開 Apple 錢包選 ICOCA<br>② 告知店員要儲值並給日幣現金（例如 ¥3,000）<br>③ 將 iPhone 靠上收銀台感應器即可入帳</div>
+          </div>
+          <div class="subtle-box stack-sm" style="font-size:0.84rem; line-height:1.65;">
+            <div style="font-weight:800;">🚉 方法 B：車站感應式儲值機（有托盤的機台）</div>
+            <div>找有「📱 手機放置托盤（ICカード置き場）」的自動售票機或精算機，把手機放上去選「チャージ（儲值）」投現即可。</div>
+          </div>
+        </div>
+        <div class="subtle-box flex-between">
+          <div style="font-weight:800; font-size:0.95rem;">モバイルICOCAに現金（げんきん）でチャージしたいです。<div class="text-muted" style="font-size:0.8rem; font-weight:600;">我想用現金幫手機 ICOCA 儲值。</div></div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="speakJapanese('モバイルイコカに現金でチャージしたいです。', 0.95, this)">🔊 發音</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openShowModal('超商現金儲值 ICOCA', 'モバイルICOCAに現金（げんきん）でチャージしたいです。', '我想用現金幫手機 ICOCA 儲值。（拿出要儲值的日幣現金）')">🔍 大字</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MERGED TRANSIT STATUS -->
+      <div id="sec-transit" class="stack-md" style="scroll-margin-top:4.2rem;">
+        <div id="trNow" class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);"></div>
+
+        <div class="card stack-md">
+          <div>
+            <h2 style="font-size:1.3rem; font-weight:800;">🚇 大阪 Metro 路線顏色速查</h2>
+            <p class="text-muted" style="font-size:0.86rem;">大阪地鐵每條線都有固定的顏色和英文字母，車站、月台、車廂都會標示。行程裡出現的路線名稱和地圖路線，也已經改成對應的顏色。</p>
+          </div>
+          <div id="metroLegend" class="stack-md"></div>
+        </div>
+
+        <div class="card stack-md">
+          <div>
+            <h2 style="font-size:1.3rem; font-weight:800;">✈️ 航班狀態</h2>
+            <p class="text-muted" style="font-size:0.86rem;">手冊沒辦法直接顯示即時航班資訊，點下面的連結會用航班號碼查最新的起降狀況。出發前一天和當天出門前各看一次。</p>
+          </div>
+          <div id="trFlights" class="grid-2"></div>
+        </div>
+
+        <div class="card stack-md">
+          <div>
+            <h2 style="font-size:1.3rem; font-weight:800;">🚆 電車運行狀況</h2>
+            <p class="text-muted" style="font-size:0.86rem;">依每天會搭的路線分組。「官方運行情報」直接打開該鐵道公司的即時運行頁；看完按「✅ 正常」或「⚠️ 延誤」記下來，上方今日面板會顯示你最後一次確認的時間。旅程期間會自動展開今天的路線。</p>
+          </div>
+          <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://transit.yahoo.co.jp/diainfo/area/6">🗾 Yahoo! 關西全部路線運行情報 ↗</a>
+          <div id="trLines" class="stack-md"></div>
+        </div>
+
+        <div class="card stack-md">
+          <div>
+            <h2 style="font-size:1.3rem; font-weight:800;">🚃 車種說明：特急、準特急、急行…差在哪</h2>
+            <p class="text-muted" style="font-size:0.86rem;">日本電車的「種別」決定停哪些站，名字越前面通常停越少、越快。每家公司的叫法和停站不一樣，所以同樣叫「準急」，在阪急和京阪停的站也不同。</p>
+          </div>
+          <div class="subtle-box stack-sm" style="font-size:0.86rem; line-height:1.6;">
+            <div style="font-weight:800;">三個重點</div>
+            <div>① <b>快慢順序（大致）：</b>特急 ＞ 快速急行 ＞ 急行 ＞ 準急 ＞ 區間急行 ＞ 普通（每站都停）。</div>
+            <div>② <b>要不要加錢：</b>大部分一般列車只要車票；近鐵特急、南海 Rapi:t、JR 特急要另外買特急券。表格上標示「要加價／不用加價」。</div>
+            <div>③ <b>怎麼不搭錯：</b>看月台電子看板的「種別」、顏色和「行先」（終點站），再確認這班車有停你要下的站。搭到不停的車，到下一個大站下車，換回另一個方向就好。</div>
+          </div>
+          <div id="trTypes" class="stack-md"></div>
+          <p class="text-muted" style="font-size:0.78rem;">標「已查證」的是官方或相關資料確認過，標「一般認知」的我沒有逐條對照官方，實際停站與開行時段請以車站時刻表為準。</p>
+        </div>
+      </div>
+
+      <!-- MERGED TAX REFUND -->
+      <div id="sec-taxrefund" class="stack-md" style="scroll-margin-top:4.2rem;"></div>
+
+      <!-- MERGED J CARD -->
+      <div id="sec-jcard" class="stack-md" style="scroll-margin-top:4.2rem;"></div>
     </section>
 
-    <!-- ==================== TAB 5: ALL NO-BEEF FOOD OVERVIEW ==================== -->
+    <!-- ==================== TAB 5: ALL NO-BEEF FOOD & EXTRAS (MERGED) ==================== -->
     <section id="tab-food" class="tab-panel hidden">
+      <div class="card stack-sm" style="padding:0.85rem 1.1rem;">
+        <div class="controls-row">
+          <span style="font-size:0.82rem; font-weight:800; color:var(--text-muted);">快速跳轉：</span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="scrollToSec('allFoodContainer')">🍜 區域美食總覽</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="scrollToSec('sec-extras')">✨ 在地加碼＆十日戎</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="scrollToSec('sec-beef-trap')">🚫🐄 牛肉陷阱</button>
+        </div>
+      </div>
+
       <div class="card stack-md">
         <div class="flex-between">
           <span class="badge badge-accent">🚫🐄 點餐忌口提示</span>
@@ -2136,88 +2242,42 @@
         </p>
       </div>
       <div id="allFoodContainer" class="stack-md" style="gap: 1.5rem;"></div>
-    </section>
 
-    <!-- ==================== TAB: LOCAL EXTRAS ==================== -->
-    <!-- ==================== TAB: TRANSIT STATUS ==================== -->
-    <section id="tab-transit" class="tab-panel hidden">
-      <div id="trNow" class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);"></div>
-
-      <div class="card stack-md">
-        <div>
-          <h2 style="font-size:1.3rem; font-weight:800;">🚇 大阪 Metro 路線顏色速查</h2>
-          <p class="text-muted" style="font-size:0.86rem;">大阪地鐵每條線都有固定的顏色和英文字母，車站、月台、車廂都會標示。行程裡出現的路線名稱和地圖路線，也已經改成對應的顏色。</p>
+      <div id="sec-extras" class="stack-md" style="scroll-margin-top:4.2rem;">
+        <div class="card stack-sm">
+          <div><span class="badge badge-accent">✨ 行程外加碼・2026/12 查證</span></div>
+          <h2 style="font-size:1.35rem; font-weight:800;">在地景點＆網路熱門小吃</h2>
+          <p class="text-muted" style="font-size:0.9rem;">沒排進主行程、但就在你每天路線旁邊的地方。每張卡都標了適合哪一天、要繞多遠，有空檔就順路加碼。這些點也會出現在每日行程頁的最下方。</p>
         </div>
-        <div id="metroLegend" class="stack-md"></div>
-      </div>
 
-      <div class="card stack-md">
-        <div>
-          <h2 style="font-size:1.3rem; font-weight:800;">✈️ 航班狀態</h2>
-          <p class="text-muted" style="font-size:0.86rem;">手冊沒辦法直接顯示即時航班資訊，點下面的連結會用航班號碼查最新的起降狀況。出發前一天和當天出門前各看一次。</p>
+        <div class="card card-stitch stack-md">
+          <div class="flex-between">
+            <h3 style="font-size:1.1rem; font-weight:800;">🎋 這趟剛好碰上「十日戎」祭典</h3>
+            <span class="badge badge-warn">1/9–1/11 限定</span>
+          </div>
+          <p class="text-muted" style="font-size:0.9rem;">關西新年最熱鬧的商業之神祭典，大家稱「えべっさん」。神社裡會一直放「商売繁盛で笹持ってこい！」的歌，福娘發放掛滿吉祥物的「福笹」，參道上滿是攤販。9 日是宵戎、10 日是本戎、11 日是「殘福」。大阪今宮戎就在 Day 2 晚上去的通天閣旁；京都ゑびす神社在 Day 3 傍晚的祇園附近。</p>
         </div>
-        <div id="trFlights" class="grid-2"></div>
-      </div>
 
-      <div class="card stack-md">
-        <div>
-          <h2 style="font-size:1.3rem; font-weight:800;">🚆 電車運行狀況</h2>
-          <p class="text-muted" style="font-size:0.86rem;">依每天會搭的路線分組。「官方運行情報」直接打開該鐵道公司的即時運行頁；看完按「✅ 正常」或「⚠️ 延誤」記下來，上方今日面板會顯示你最後一次確認的時間。旅程期間會自動展開今天的路線。</p>
+        <div id="sec-beef-trap" class="card stack-md" style="border-width:2px; border-color:#B42318; scroll-margin-top:4.2rem;">
+          <h3 style="font-size:1.1rem; font-weight:800;">🚫🐄 大阪小吃的「牛肉陷阱」</h3>
+          <div class="grid-2">
+            <div class="rsv rsv-must"><b>牛</b><span><strong>肉吸い（にくすい）</strong>：大阪名物，其實就是不加麵的牛肉烏龍湯。</span></div>
+            <div class="rsv rsv-must"><b>牛</b><span><strong>肉うどん／肉そば</strong>：關西說「肉」通常指牛肉，豬肉會寫「豚」。</span></div>
+            <div class="rsv rsv-must"><b>牛</b><span><strong>すじ／どて焼き／すじねぎ焼き</strong>：燉牛筋，常見於新世界和大阪燒店。</span></div>
+            <div class="rsv rsv-must"><b>牛</b><span><strong>かすうどん</strong>：加了炸牛腸油渣「油かす」。</span></div>
+            <div class="rsv rsv-must"><b>牛</b><span><strong>牛カツ、ホルモン、和牛串、ローストビーフ寿司</strong>：錦市場屋台村、黑門市場都有和牛攤。</span></div>
+            <div class="rsv rsv-warn"><b>注意</b><span><strong>咖哩、高湯、肉まん</strong>：咖哩烏龍或燉煮料理的湯底可能用牛；551 的是豬肉包，可以安心吃。</span></div>
+          </div>
+          <div class="subtle-box flex-between">
+            <div style="font-weight:800; font-size:1.05rem;">これに牛肉（ぎゅうにく）は入（はい）っていますか？<div class="text-muted" style="font-size:0.82rem; font-weight:600;">這個裡面有牛肉嗎？</div></div>
+            <div class="controls-row">
+              <button type="button" class="btn btn-primary btn-sm" onclick="speakJapanese('これに牛肉は入っていますか？', 0.9, this)">🔊 發音</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openShowModal('確認有沒有牛肉', 'これに牛肉（ぎゅうにく）は入（はい）っていますか？', '這個裡面有牛肉嗎？（我不吃牛肉）')">🔍 大字</button>
+            </div>
+          </div>
         </div>
-        <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://transit.yahoo.co.jp/diainfo/area/6">🗾 Yahoo! 關西全部路線運行情報 ↗</a>
-        <div id="trLines" class="stack-md"></div>
-      </div>
 
-      <div class="card stack-md">
-        <div>
-          <h2 style="font-size:1.3rem; font-weight:800;">🚃 車種說明：特急、準特急、急行…差在哪</h2>
-          <p class="text-muted" style="font-size:0.86rem;">日本電車的「種別」決定停哪些站，名字越前面通常停越少、越快。每家公司的叫法和停站不一樣，所以同樣叫「準急」，在阪急和京阪停的站也不同。</p>
-        </div>
-        <div class="subtle-box stack-sm" style="font-size:0.86rem; line-height:1.6;">
-          <div style="font-weight:800;">三個重點</div>
-          <div>① <b>快慢順序（大致）：</b>特急 ＞ 快速急行 ＞ 急行 ＞ 準急 ＞ 區間急行 ＞ 普通（每站都停）。</div>
-          <div>② <b>要不要加錢：</b>大部分一般列車只要車票；近鐵特急、南海 Rapi:t、JR 特急要另外買特急券。表格上標示「要加價／不用加價」。</div>
-          <div>③ <b>怎麼不搭錯：</b>看月台電子看板的「種別」、顏色和「行先」（終點站），再確認這班車有停你要下的站。搭到不停的車，到下一個大站下車，換回另一個方向就好。</div>
-        </div>
-        <div id="trTypes" class="stack-md"></div>
-        <p class="text-muted" style="font-size:0.78rem;">標「已查證」的是官方或相關資料確認過，標「一般認知」的我沒有逐條對照官方，實際停站與開行時段請以車站時刻表為準。</p>
-      </div>
-    </section>
-
-    <!-- ==================== TAB: TAX REFUND ==================== -->
-    <section id="tab-taxrefund" class="tab-panel hidden">
-      <div class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);">
-        <h2 style="font-size:1.3rem; font-weight:800;">💴 關西機場退稅（2026/11 新制）</h2>
-        <p class="text-muted" style="font-size:0.86rem;">依日本觀光廳與海關官方說明整理（查詢日 2026/12/08）。重點：<strong>先付含稅價，出境前先給海關確認，託運之前完成</strong>。</p>
-        <div class="subtle-box" style="font-size:0.86rem;">1/13 時間軸：<strong>11:30</strong> 到關西機場<strong>第 1 航廈</strong> → 退稅確認 → 華航託運 → 安檢 → <strong>14:30</strong> 起飛</div>
-      </div>
-      <div class="stack-md">
-<details class="lg-group" open><summary><div class="lg-title">① 新制一句話看懂</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">2026/11/01 起買的東西都適用這套</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>以前：店裡<strong>免稅價</strong>買，護照釘收據。</li><li>現在：店裡先付<strong>含稅價</strong>，出境時給海關確認，<strong>之後才退稅</strong>。</li><li>海關確認要在<strong>購買日起 90 天內</strong>完成；你 1/9–1/13 買的，1/13 在機場辦就來得及。</li><li>同一家店、同一天，<strong>未稅 ¥5,000 以上</strong>才可退（可在店內櫃台合併多筆）。</li></ul></div></details>
-<details class="lg-group"><summary><div class="lg-title">② 買東西時（店裡）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">決定退稅順利與否的第一步</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ol style="padding-left:1.1rem;"><li>結帳前先說：<strong>「Tax refund, please.」</strong>，並出示護照。</li><li>先付<strong>含稅價</strong>（刷 J card 或現金都可，刷卡額度多留約 10%）。</li><li>收據、退稅憑證<strong>全部留好，不要丟</strong>。</li><li><strong>當場問店員：退款方式與多久會入帳</strong>（各店不同，見第⑥項）。</li><li>消耗品（食物、保養油、化妝品）<strong>在日本用掉就不能退</strong>；手套試戴可以，但別戴出去用。</li><li><strong>問店員要不要掃 QR Code 登錄退款方式</strong>：有些店用 JP Refund、Global Blue 等退稅平台，結帳時要掃 QR Code 選現金或信用卡，沒登錄的話機場可能查不到紀錄（多份網路資料提到，未經官方證實）。可用「購物日文」分頁第 ⑥ 補充那句直接問。</li></ol></div></details>
-<details class="lg-group" open><summary><div class="lg-title">③ 1/13 機場當天流程</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">CI153 14:30 起飛，建議 11:30 前到</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ol style="padding-left:1.1rem;"><li>到<strong>國際線出境大廳</strong>（航空公司託運櫃台前）。</li><li><strong>先不要託運</strong>，把有退稅的商品全部帶在身上。</li><li>到<strong>退稅確認終端機</strong>，掃護照、核對購買紀錄；若已用 Visit Japan Web 登錄，可走線上確認（見第④項）。</li><li>螢幕<strong>綠色＝完成</strong>；<strong>紅色＝要去海關櫃台</strong>，出示商品接受檢查。</li><li>完成後才去華航櫃台託運、過安檢。</li><li><strong>須在登機前完成</strong>，建議預留 30–40 分鐘，排隊與被抽查都要算進去。</li></ol></div></details>
-<details class="lg-group"><summary><div class="lg-title">④ Visit Japan Web 線上確認</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">關西機場在支援名單內（須事先設定）</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>需有 VJW 帳號。<strong>入境日本後，要先在 VJW 完成退稅所需的資料登錄</strong>（官方頁面寫法），護照資料最晚離境當天前完成；建議在日本期間就先弄好。</li><li>在國際出境大廳的指定區域連<strong>專用 Wi-Fi</strong>（第 1 航廈 <strong>4 樓</strong>及第 2 航廈 1 樓），打開 VJW，依畫面掃描或登錄護照資料，結果會顯示在自己手機上。</li><li>畫面僅英文。結果有：Completed／Not Completed（要去海關驗貨）／Not approved or expired／No Purchase Records。</li><li>辦完也要記得截圖留存。</li></ul></div></details>
-<details class="lg-group" open><summary><div class="lg-title">⑤ 注意事項（容易踩雷）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">一次講完</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li><strong>以收據為單位</strong>：同一張收據只要少帶一件或用掉一件，整張都不能退。</li><li><strong>不能託運在先</strong>：已託運的退稅品無法驗貨，整張作廢。</li><li>已使用、已丟、遺失的商品，請主動向海關人員說明。</li><li>沒確認就出境，之後可能被追繳稅款與罰款。</li><li>「Completed」只代表海關確認，<strong>不代表錢已入帳</strong>。</li><li>液體、膏狀（皮革保養油）超過 100 ml 須託運，所以保養油<strong>建議不要列入退稅</strong>，或先確認後另外處理。</li><li>手套要帶上機保護版型，可放登機箱。</li></ul></div></details>
-<details class="lg-group"><summary><div class="lg-title">⑥ 退款方式與時間（未查證）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">⚠️ 官方頁面沒有統一規定，請當場問店家</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>方式因店而異：信用卡、銀行轉帳、App、現金等，<strong>買的時候店家會告知</strong>。</li><li>入帳天數沒有全國統一說法，<strong>我沒有查到可靠數字，請不要預設幾天</strong>。</li><li>退稅代辦公司的手續費由誰付，法律上沒有一致規定；若由旅客負擔，實拿會低於稅額。</li><li>建議在記帳分頁備註「待退稅」，之後對帳。</li></ul></div></details>
-<details class="lg-group"><summary><div class="lg-title">⑦ 還沒查到的資訊</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">請出發前自己再確認</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>第 1 航廈 4 樓終端機位置：<strong>已由大阪海關官方 PDF 證實</strong>（見「⑧」）；3 樓現金退稅櫃檯仍未證實。</li><li>退稅確認的<strong>服務時間</strong>：目前沒有官方數字。</li><li>CI153 從<strong>第 1 航廈</strong>出發（你已確認）；南海電鐵、JR 都在第 1 航廈站下車。</li><li>建議 1/12 晚上先看一次關西機場官網與海關公告。</li></ul></div></details>
-<details class="lg-group"><summary><div class="lg-title">⑧ 第 1 航廈位置</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">4 樓已由大阪海關與關西機場官網證實；3 樓部分未證實，現場以指示牌為準</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li><strong>海關確認（託運前）・官方已證實</strong>：第 1 航廈 <strong>4 樓</strong>，大阪海關官方圖上標示有 <strong>12 台退稅終端機</strong>、海關人員、海關檢查區與專用 Wi-Fi 區。</li><li>官方<strong>建議用 Visit Japan Web</strong>（手機辦，不用排終端機），因為終端機可能很擠。若用自助機：掃護照、依螢幕指示操作。</li><li>關西機場官網頁面（platinumaps 地圖）可查自助機位置：4 樓可見多處「海關退稅手續自助機」圖示。</li><li><strong>官網提醒</strong>：要退稅的食品、飲料、化妝品<strong>請勿在日本境內食用、飲用或使用</strong>；可能被海關檢查，<strong>請提早抵達並預留充裕時間</strong>。</li><li>螢幕<strong>綠色</strong>＝海關確認完成，可以辦登機和託運；<strong>紅色</strong>＝須接受海關檢查。官方頁面沒有列服務時間。</li><li>官網第 3 步「領取退稅款」寫的是<strong>信用卡等方式或現金</strong>，實際怎麼退仍看店家。</li><li>官網另有一項：第 1 航廈國際線出境區的精品店（17 個品牌）選好商品可<strong>直接登機</strong>，不必辦退稅手續；是否有你要買的品項不確定，只是知道即可。</li><li><strong>現金退稅櫃檯／退款機（出境審查後）・未證實</strong>：AI 搜尋說在 3 樓，人工櫃檯約 07:00–24:00，我沒找到官方出處。</li><li><strong>自助機位置・多份網路資料一致、未經官方證實</strong>：4 樓出境大廳，報到櫃檯 <strong>B 島前方與 E 島前方</strong>（左右兩邊，各 12 台，共 24 台）；海關檢查區在機台旁。官方 PDF 只寫 12 台，現場以指示牌為準。</li><li><strong>3 樓 Cash Japan・未證實</strong>：位於出境審查後管制區，KIX CURRENCY EXCHANGE 旁；自助機與人工櫃檯時間說法不一，人工櫃檯多數寫 07:00–24:00。</li><li>專用 Wi-Fi 名稱與密碼，請看關西機場官網「查看專用 Wi-Fi 位置及連線方式」，手冊不放網路上流傳的密碼。</li><li>第二點的作用要看你買東西時店家選的退款方式，<strong>不一定用得到</strong>，請買的時候問清楚。</li><li>到機場後先找 4 樓指定區域，找不到就問航空公司或海關人員。</li></ul></div></details>
-      </div>
-    </section>
-
-    <!-- ==================== TAB: J CARD ==================== -->
-    <section id="tab-jcard" class="tab-panel hidden">
-      <div class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);">
-        <h2 style="font-size:1.3rem; font-weight:800;">💳 富邦 J 卡優惠</h2>
-        <p class="text-muted" style="font-size:0.86rem;">依富邦官網頁面整理（查詢日 2026/12/09）。官方活動期間到 <strong>2026/12/31</strong>，你 1 月出發，<strong>2027 年是否延續要再確認</strong>。</p>
-        <div class="subtle-box" style="font-size:0.86rem;">三個重點：<strong>日本消費最高 3%</strong>・<strong>實體滿 NT$1,000 可加碼 3%（要登錄）</strong>・<strong>Apple Pay 單筆儲值滿 NT$2,000 可加碼 7%（要登錄，上限 NT$200）</strong></div>
-      </div>
-      <div class="stack-md">
-<details class="lg-group" open><summary><div class="lg-title">① 先看結論</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">官方頁面寫到 2026/12/31，你 1 月出發要再確認</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>日本實體消費基本回饋<strong>最高 3%、無上限</strong>；國內與其他海外 1%。</li><li>加碼有兩種，<strong>都要登錄、都有名額</strong>：日韓泰單筆滿 NT$1,000 加碼 3%、Apple Pay 儲值 ICOCA 加碼 7%。</li><li>前提：設定<strong>帳單自動扣繳或電子帳單</strong>，否則基本回饋會掉到 0.5%。</li><li>官方公告的活動期間是 <strong>2026/4/1–12/31</strong>。2027 年是否延續，官方頁面沒寫，我也沒查到公告，<strong>請出發前上官網確認</strong>。</li></ul></div></details>
-<details class="lg-group" open><summary><div class="lg-title">② 日本實體消費（基本 3%＋加碼 3%）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">球具店、餐廳、藥妝都算一般消費</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li><strong>基本 3%</strong>：日韓泰一般消費，無上限（期間內）。</li><li><strong>加碼 3%</strong>：在日韓泰<strong>面對面單筆滿 NT$1,000</strong>，需先登錄；<strong>儲值不算</strong>。</li><li>加碼<strong>每戶每季上限 NT$1,000</strong>：累積約 NT$33,300 的合格消費就封頂（1,000 ÷ 3%）。</li><li>登錄有名額：每月 2 萬人、每季 6 萬人，額滿就沒有。</li><li>⚠️ <strong>アサダスポーツ 的手套只收現金</strong>（店家 12/1 回覆），這筆刷不了 J 卡；吉川清商店的付款方式不明，到店前請先問。</li><li>回饋<strong>每季入帳</strong>。官方舉例：4–6 月消費，8 月底前後入帳。照這個推算，1–3 月的消費約在 5 月底前後，<strong>這是我的推算，未證實</strong>。</li></ul></div></details>
-<details class="lg-group" open><summary><div class="lg-title">③ Apple Pay 儲值 ICOCA（最高 10%）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">基本 3%＋加碼 7%</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>要把 J 卡<strong>綁在 Apple 錢包</strong>，用 iPhone 8 以上。</li><li><strong>單筆儲值帳單滿 NT$2,000</strong>，加碼 7% 才成立；加碼<strong>每戶上限 NT$200</strong>。</li><li>登錄名額：每月 1 萬人、每季 3 萬人。</li><li>以手冊記帳分頁的匯率 0.21 估算：NT$2,000 約 <strong>¥9,500</strong>；加碼拿滿 NT$200 要儲值約 NT$2,860（約 <strong>¥13,600</strong>）。匯率會變，請以當天帳單為準。</li><li>⚠️ 手冊先前寫「儲值 ¥5,000–6,000」，這樣<strong>不到 NT$2,000</strong>，拿不到加碼。我已在票券分頁和檢查清單改掉。</li><li>ICOCA 餘額上限為 ¥20,000，單次儲值別超過。</li></ul></div></details>
-<details class="lg-group"><summary><div class="lg-title">④ 不回饋或會被扣回的項目</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">官方列出的排除項目，跟你這趟比較有關的</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li><strong>儲值不算一般消費</strong>：不會拿到「實體加碼 3%」。</li><li>官方排除清單有「便利商店（含行動支付）」。我<strong>無法確認是否包含日本的便利商店</strong>，請不要預設日本超商有回饋。</li><li>分期、現金預借、稅費、保險費等也不回饋。</li><li><strong>退款會扣回已得回饋</strong>。官方沒寫退稅款退回信用卡時是否也會扣，<strong>請把退稅退到這張卡以前先留意帳單</strong>。</li><li>回饋金額<strong>無條件捨去到整數元</strong>；J Cash／LINE POINTS 依申辦時的選擇，LINE POINTS 最後一次累積後 180 天到期。</li></ul></div></details>
-<details class="lg-group"><summary><div class="lg-title">⑤ 手續費（未查證）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">官方頁面沒寫費率</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>官方只說「其他海外一般消費」是指系統會收國外交易手續費的交易，<strong>沒寫費率</strong>，另有手續費公告。</li><li>我沒有查到可靠的數字，所以<strong>手冊不列</strong>。要精算請看富邦手續費公告。</li><li>刷卡時如果店家問「台幣還是日幣」，<strong>選日幣</strong>，避免被店家換匯加價（DCC）。這是一般常識，不是官方頁面寫的。</li></ul></div></details>
-<details class="lg-group" open><summary><div class="lg-title">⑥ 出發前 6 件事</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">照順序勾</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ol style="padding-left:1.1rem;"><li>上<strong>富邦官網</strong>確認 2027 年 1 月起日韓泰回饋與交通卡加碼是否延續。</li><li>設定<strong>帳單自動扣繳或電子帳單</strong>（並取消紙本），要在結帳日前生效。</li><li><strong>登錄</strong>：實體加碼與 Apple Pay 加碼是分開登錄；每月日期不同、額滿為止，請看當期公告。</li><li>iPhone 錢包新增 ICOCA，<strong>單筆</strong>儲值到帳單滿 NT$2,000。</li><li>確認 J 卡<strong>海外刷卡與感應功能</strong>已開通。</li><li>記下掛失電話（SOS 分頁有欄位）。</li></ol></div></details>
-<details class="lg-group"><summary><div class="lg-title">⑦ JCB 其他權益（參考）</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">來源是新聞稿，多數是高階卡或沒有日期</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><ul style="padding-left:1.1rem;"><li>JCB 2027 年權益新聞（2026/12/03）提到「MyJapan+ by JCB」App：有專屬優惠、藥妝與電器優惠券、eSIM 優惠與位置提醒。<strong>沒寫關西的合作店家，也沒寫哪些卡可以用，期限與條件不明</strong>。</li><li>機場貴賓室、接送、行李寄送等是<strong>極緻卡</strong>權益，您的 J 卡不一定適用。</li><li>要用的話，出發前先在 App 裡確認。</li></ul></div></details>
+        <div id="extrasContainer" class="stack-md" style="gap:1.5rem;"></div>
       </div>
     </section>
 
@@ -2233,6 +2293,20 @@
         </div>
         <div id="wxCards" class="grid-3"></div>
         <p class="text-muted" style="font-size:0.78rem;">資料來源：Open-Meteo（預報最多約 16 天，旅程日期要出發前約兩週才會出現）。實際警報請以日本氣象廳為準。</p>
+      </div>
+
+      <div class="card stack-md" style="border-left:4px solid var(--accent-primary);">
+        <h2 style="font-size:1.2rem; font-weight:800;">🧥 1 月中旬關西冬季穿著與日落時間</h2>
+        <div class="grid-2">
+          <div class="subtle-box stack-sm" style="font-size:0.85rem; line-height:1.65;">
+            <div style="font-weight:800;">🌡️ 溫差與洋蔥式穿法</div>
+            <div>1 月中旬大阪約 2–9°C，京都／奈良早晚常降到 0–3°C，Day 2 天保山海邊與 Day 3 伏見稻荷風大；但<strong>日本電車與百貨公司暖氣極強</strong>。建議：發熱衣＋針織/衛衣＋防風羽絨外套，搭配好穿脫的圍巾、毛帽與手套（進室內立刻脫）。</div>
+          </div>
+          <div class="subtle-box stack-sm" style="font-size:0.85rem; line-height:1.65;">
+            <div style="font-weight:800;">🌅 1 月日落時間：約 17:05–17:10</div>
+            <div>傍晚 16:45 開始天色轉暗，Day 2 聖瑪利亞號 16:00 班次剛好趕上夕陽；Day 3 清水寺二三年坂、Day 4 東大寺參拜建議都在 <strong>16:00 前</strong>完成戶外移動，石板路夜晚較暗且容易結露濕滑。</div>
+          </div>
+        </div>
       </div>
 
       <div class="card stack-md">
@@ -2263,43 +2337,6 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <section id="tab-extras" class="tab-panel hidden">
-      <div class="card stack-sm">
-        <div><span class="badge badge-accent">✨ 行程外加碼・2026/12 查證</span></div>
-        <h2 style="font-size:1.35rem; font-weight:800;">在地景點＆網路熱門小吃</h2>
-        <p class="text-muted" style="font-size:0.9rem;">沒排進主行程、但就在你每天路線旁邊的地方。每張卡都標了適合哪一天、要繞多遠，有空檔就順路加碼。這些點也會出現在每日行程頁的最下方。</p>
-      </div>
-
-      <div class="card card-stitch stack-md">
-        <div class="flex-between">
-          <h3 style="font-size:1.1rem; font-weight:800;">🎋 這趟剛好碰上「十日戎」祭典</h3>
-          <span class="badge badge-warn">1/9–1/11 限定</span>
-        </div>
-        <p class="text-muted" style="font-size:0.9rem;">關西新年最熱鬧的商業之神祭典，大家稱「えべっさん」。神社裡會一直放「商売繁盛で笹持ってこい！」的歌，福娘發放掛滿吉祥物的「福笹」，參道上滿是攤販。9 日是宵戎、10 日是本戎、11 日是「殘福」。大阪今宮戎就在 Day 2 晚上去的通天閣旁；京都ゑびす神社在 Day 3 傍晚的祇園附近。</p>
-      </div>
-
-      <div class="card stack-md" style="border-width:2px; border-color:#B42318;">
-        <h3 style="font-size:1.1rem; font-weight:800;">🚫🐄 大阪小吃的「牛肉陷阱」</h3>
-        <div class="grid-2">
-          <div class="rsv rsv-must"><b>牛</b><span><strong>肉吸い（にくすい）</strong>：大阪名物，其實就是不加麵的牛肉烏龍湯。</span></div>
-          <div class="rsv rsv-must"><b>牛</b><span><strong>肉うどん／肉そば</strong>：關西說「肉」通常指牛肉，豬肉會寫「豚」。</span></div>
-          <div class="rsv rsv-must"><b>牛</b><span><strong>すじ／どて焼き／すじねぎ焼き</strong>：燉牛筋，常見於新世界和大阪燒店。</span></div>
-          <div class="rsv rsv-must"><b>牛</b><span><strong>かすうどん</strong>：加了炸牛腸油渣「油かす」。</span></div>
-          <div class="rsv rsv-must"><b>牛</b><span><strong>牛カツ、ホルモン、和牛串、ローストビーフ寿司</strong>：錦市場屋台村、黑門市場都有和牛攤。</span></div>
-          <div class="rsv rsv-warn"><b>注意</b><span><strong>咖哩、高湯、肉まん</strong>：咖哩烏龍或燉煮料理的湯底可能用牛；551 的是豬肉包，可以安心吃。</span></div>
-        </div>
-        <div class="subtle-box flex-between">
-          <div style="font-weight:800; font-size:1.05rem;">これに牛肉（ぎゅうにく）は入（はい）っていますか？<div class="text-muted" style="font-size:0.82rem; font-weight:600;">這個裡面有牛肉嗎？</div></div>
-          <div class="controls-row">
-            <button type="button" class="btn btn-primary btn-sm" onclick="speakJapanese('これに牛肉は入っていますか？', 0.9, this)">🔊 發音</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="openShowModal('確認有沒有牛肉', 'これに牛肉（ぎゅうにく）は入（はい）っていますか？', '這個裡面有牛肉嗎？（我不吃牛肉）')">🔍 大字</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="extrasContainer" class="stack-md" style="gap:1.5rem;"></div>
     </section>
 
     <!-- ==================== TAB: LEDGER ==================== -->
@@ -2356,6 +2393,7 @@
       </div>
 
       <div class="card stack-md">
+        <div id="backupReminderBar"></div>
         <div class="flex-between">
           <div><h3 style="font-size:1.05rem; font-weight:800;">匯出與備份</h3>
           <p class="text-muted" style="font-size:0.78rem;">打卡紀錄會包含在備份裡；打卡照片存在這支手機的瀏覽器，不在備份檔內；請按「匯出打卡照片」打包成 zip（依拍攝日期分資料夾），回家後放進 NAS。</p></div>
@@ -2575,7 +2613,7 @@
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer" data-i18n="siteFooter">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v63（2026/12/14）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v64（2026/12/14）
   </footer>
 
   <script>
@@ -2792,31 +2830,53 @@
     }
 
     // ==================== TAB NAVIGATION ====================
+    const TAB_ALIASES = {
+      jputil: { tab: 'japanese', anchor: 'sec-jputil' },
+      transit: { tab: 'tickets', anchor: 'sec-transit' },
+      taxrefund: { tab: 'tickets', anchor: 'sec-taxrefund' },
+      jcard: { tab: 'tickets', anchor: 'sec-jcard' },
+      extras: { tab: 'food', anchor: 'sec-extras' }
+    };
+    function scrollToSec(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const navH = (document.querySelector('.nav-sticky') || {}).offsetHeight || 54;
+      const top = el.getBoundingClientRect().top + window.scrollY - navH - 10;
+      const still = document.documentElement.classList.contains('no-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: Math.max(0, top), behavior: still ? 'auto' : 'smooth' });
+      el.classList.remove('sec-flash'); void el.offsetWidth; el.classList.add('sec-flash');
+    }
     function switchTab(tabId) {
+      const alias = TAB_ALIASES[tabId];
+      const realTab = alias ? alias.tab : tabId;
       document.querySelectorAll('.tab-panel').forEach(panel => {
         panel.classList.add('hidden');
       });
-      const target = document.getElementById('tab-' + tabId);
+      const target = document.getElementById('tab-' + realTab);
       if (target) {
         target.classList.remove('hidden');
         target.classList.remove('tab-enter'); void target.offsetWidth; target.classList.add('tab-enter');
       }
 
       document.querySelectorAll('.nav-tab').forEach(btn => {
-        if (btn.dataset.tab === tabId) {
+        if (btn.dataset.tab === realTab) {
           btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
         } else {
           btn.classList.remove('active'); btn.setAttribute('aria-selected', 'false');
         }
       });
-      try { localStorage.setItem('jp2027_tab', tabId); } catch (e) {}
+      try { localStorage.setItem('jp2027_tab', realTab); } catch (e) {}
       const navEl = document.getElementById('mainNav'), act = navEl && navEl.querySelector('.nav-tab.active');
       if (navEl && act && navEl.scrollWidth > navEl.clientWidth) navEl.scrollTo({ left: act.offsetLeft - (navEl.clientWidth - act.offsetWidth) / 2, behavior: 'smooth' });
-      if (tabId === 'ledger' && typeof refreshFormDate === 'function') { refreshFormDate(); renderLedger(); }
-      if (tabId === 'local' && typeof loadWeather === 'function') loadWeather(false);
-      if (tabId === 'transit' && typeof renderTransit === 'function') renderTransit();
+      if (realTab === 'ledger' && typeof refreshFormDate === 'function') { refreshFormDate(); renderLedger(); }
+      if (realTab === 'local' && typeof loadWeather === 'function') loadWeather(false);
+      if (realTab === 'tickets' && typeof renderTransit === 'function') renderTransit();
       if (typeof renderHelperSections === 'function') renderHelperSections();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (alias && alias.anchor) {
+        setTimeout(() => scrollToSec(alias.anchor), 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     // ==================== GLOVE PILGRIMAGE SHOPS DATA ====================
@@ -3105,6 +3165,7 @@
         { jp: '切符売（きっぷう）り場（ば）はどこですか？', zh: '請問售票處在哪裡？', note: '買實體票或補票時用' },
         { jp: '精算機（せいさんき）', zh: '補票機', note: '出站時餘額不足，去這台補差額' },
         { jp: 'ICカードにチャージしたいです。', zh: '我想幫 IC 卡儲值。', note: '給站員看，或自己在售票機操作' },
+        { jp: 'モバイルICOCAに現金（げんきん）でチャージしたいです。', zh: '我想用現金幫手機 ICOCA 儲值。', note: '超商（7-11／Lawson／全家）補儲值應急用' },
         { jp: '出口（でぐち）／改札（かいさつ）', zh: '出口／閘門', note: '指路牌常見字' },
         { jp: 'コインロッカーはどこですか？', zh: '請問投幣式寄物櫃在哪裡？', note: '放行李、手套戰利品時用' }
       ] },
@@ -3126,7 +3187,9 @@
         { jp: '現金（げんきん）で払（はら）います。', zh: '我用現金付。', note: '現金店家一定收' },
         { jp: 'いくらですか？', zh: '多少錢？', note: '沒標價時問' },
         { jp: 'レシートをください。', zh: '請給我收據。', note: '退稅與記帳都要用，請留好' },
-        { jp: '袋（ふくろ）はいりません。', zh: '不用袋子。', note: '日本多數店家塑膠袋要加購' }
+        { jp: '袋（ふくろ）はいりません。', zh: '不用袋子。', note: '日本多數店家塑膠袋要加購' },
+        { jp: '保冷剤（ほれいざい）をつけてもらえますか？', zh: '可以幫我附保冷劑嗎？', note: '買生乳捲、起司蛋糕或 Royce 生巧克力時用' },
+        { jp: '賞味期限（しょうみきげん）はいつまでですか？', zh: '請問賞味期限到什麼時候？', note: '確認伴手禮能否帶回台灣' }
       ] },
       { title: '🏨 飯店與緊急狀況', sub: '遇到事情時指給對方看', items: [
         { jp: 'チェックインをお願（ねが）いします。', zh: '請幫我辦理入住。', note: '遞出護照和訂房資料' },
@@ -3339,7 +3402,7 @@
           {
             time: '13:15 下午',
             title: '梅田球具巡禮：ミズノ オオサカ チャヤマチ ＆ 球児先生',
-            desc: `先逛美津濃大阪茶屋町旗艦店（Mizuno Pro 手套專區，<strong>週日只到 18:00</strong>），再到「球児先生」挖寶。這是二手／新古球具店，週六日有手套職人駐店，可以請職人幫你挑三壘手套、看型付。⏰ 請抓 <strong>14:45 前</strong>離開，才趕得上下一段海邊行程。`,
+            desc: `先逛美津濃大阪茶屋町旗艦店（Mizuno Pro 手套專區，<strong>週日只到 18:00</strong>），再到「球児先生」挖寶。這是二手／新古球具店，週六日有手套職人駐店，可以請職人幫你挑三壘手套、看型付。⏰ <strong>時間取捨點：</strong>若 13:30 過後才離開藍天大廈，建議把時間留給球児先生與美津濃，天保山改「只搭大摩天輪＋碼頭看夕陽」，直接放棄聖瑪利亞號就不會趕場。`,
             maps: [
               { label: 'ミズノ オオサカ チャヤマチ', q: 'MIZUNO OSAKA CHAYAMACHI' },
               { label: '球児先生', q: 'Kyujisensei Osaka' }
@@ -3475,7 +3538,7 @@
           {
             time: '15:30 下午～傍晚',
             title: '祇園花見小路・錦市場周邊散步 ➔ 搭京阪返大阪',
-            desc: `順路漫步「祇園花見小路」並過四條大橋走訪「錦市場」周邊品嚐宇治抹茶甜點，傍晚於 ${st('祇園四条駅', 'ぎおんしじょう', '祇園四条')} 搭乘京阪本線特急／急行返回 ${st('北浜駅', 'きたはま', '北浜')} 轉地鐵回 ${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}（若改走 JR 線回大阪則由 ${st('京都駅', 'きょうと', '京都')} 搭新快速）。`,
+            desc: `順路漫步「祇園花見小路」並過四條大橋走訪「錦市場」周邊品嚐宇治抹茶甜點（錦市場多數攤位 17:00–18:00 打烊）。⚠️ <strong>午餐止損提醒：</strong>ひさご親子丼 L.O. 15:30，若 14:00 還沒離開清水寺一帶，建議下山後直接改去四條吃「麵屋 豬一」或「おめん」。⚠️ <strong>若要去 BEST 9：</strong>從祇園去錦市場再折返三条京阪會來回繞路，建議直接由祇園／四條河原町搭地鐵東西線往西。若不加碼則於 ${st('祇園四条駅', 'ぎおんしじょう', '祇園四条')} 搭乘京阪本線特急／急行返回 ${st('北浜駅', 'きたはま', '北浜')} 轉地鐵回 ${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}（或由 ${st('京都駅', 'きょうと', '京都')} 搭 JR 新快速）。`,
             maps: [
               { label: '祇園花見小路', q: 'Hanamikoji Street' },
               { label: '錦市場', q: 'Nishiki Market Kyoto' }
@@ -3591,13 +3654,13 @@
           {
             time: '11:00 – 11:45',
             title: '順路拜訪三宅町手套製造商「吉川清商店」（店家已同意來訪，須告知時間）',
-            desc: `地址：奈良縣磯城郡三宅町但馬 395-1，營業 9:00–18:00，週日與國定假日公休，Day 4 週二有營業。官網主打手套製造與 OEM，也有訂製手套的受注紀錄，<strong>店家已回信</strong>：1/11–1/13 任一天都可以來店，<strong>請事前聯絡來店日期與時間</strong>；他們以接單生產為主，<strong>庫存有限，當天可能沒有現貨</strong>。請回信告知 1/12（二）約 11:00 到（日文範本在「🗣️ 球具店日文」分頁「回覆吉川清商店」）。與 アサダスポーツ 之間的步行距離請用 Google Maps 實測；若時間延誤，這段可縮短或改時間。`,
+            desc: `地址：奈良縣磯城郡三宅町但馬 395-1，營業 9:00–18:00，週日與國定假日公休，Day 4 週二有營業。官網主打手套製造與 OEM，也有訂製手套的受注紀錄，<strong>店家已回信</strong>：1/11–1/13 任一天都可以來店，<strong>請事前聯絡來店日期與時間</strong>；他們以接單生產為主，<strong>庫存有限，當天可能沒有現貨</strong>。請回信告知 1/12（二）約 11:00 到（日文範本在「🗣️ 實用日文」分頁「回覆吉川清商店」）。兩間工坊之間距離約 1.1 公里（步行約 15 分，冬天鄉間風大請穿防風外套），若時間延誤，這段可縮短或改時間。`,
             maps: [{ label: '吉川清商店', q: '吉川清商店 奈良県磯城郡三宅町但馬395-1' }]
           },
           {
             time: '11:45 – 13:30',
             title: '轉往近鐵奈良 ➔ 站內寄物櫃寄放戰利品（🦌 防鹿誤食提醒）',
-            desc: `採 Google Maps 建議路線（實查：約 53 分、¥530）：從 ${st('但馬駅', 'たじま', '但馬')} 搭近鐵田原本線至終點 ${st('西田原本駅', 'にしたわらもと', '西田原本')}，步行約 4 分鐘到 ${st('田原本駅', 'たわらもと', '田原本')}，轉乘近鐵橿原線，再接近鐵京都線／奈良線方向抵達 ${st('近鉄奈良駅', 'きんてつなら', '近鉄奈良')}（中途轉乘站請點 Google Maps「詳細資料」確認）。<br>💡 <strong>提早收工備案（Google Maps 實查）：</strong>從 ${st('但馬駅', 'たじま', '但馬')} 直接回 ${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}，約 1 小時 5 分、¥950（近鐵田原本線 ➔ JR 關西本線／大和路線 ➔ 步行約 4 分 ➔ 堺筋線）；另一方案經近鐵生駒線、京阪奈線約 1 小時 26 分，較慢。<br>🦌 <strong>重要防鹿提醒：</strong>若有購買手套，請<strong>務必先將紙袋與戰利品寄放於近鐵奈良站內大型寄物櫃</strong>，切勿將紙袋、地圖或食物露在外面，避免被奈良鹿好奇啃咬誤食！`,
+            desc: `採 Google Maps 建議路線（實查：約 53 分、¥530）：從 ${st('但馬駅', 'たじま', '但馬')} 搭近鐵田原本線至終點 ${st('西田原本駅', 'にしたわらもと', '西田原本')}，步行約 4 分鐘到 ${st('田原本駅', 'たわらもと', '田原本')}，轉乘近鐵橿原線，再接近鐵京都線／奈良線方向抵達 ${st('近鉄奈良駅', 'きんてつなら', '近鉄奈良')}（中途轉乘站請點 Google Maps「詳細資料」確認）。<br>💡 <strong>提早收工備案（Google Maps 實查）：</strong>從 ${st('但馬駅', 'たじま', '但馬')} 直接回 ${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}，約 1 小時 5 分、¥950（近鐵田原本線 ➔ JR 關西本線／大和路線 ➔ 步行約 4 分 ➔ 堺筋線）；另一方案經近鐵生駒線、京阪奈線約 1 小時 26 分，較慢。<br>🦌 <strong>重要防鹿提醒：</strong>若有購買手套，請<strong>務必先將紙袋與戰利品寄放於近鐵奈良站內大型寄物櫃</strong>，切勿將紙袋、地圖或食物露在外面，避免被奈良鹿好奇啃咬誤食！若站內大型寄物櫃客滿，可改往站外「東向商店街入口」或「奈良市觀光中心」周邊尋找人工寄放處／寄物櫃。`,
             maps: [{ label: '近鉄奈良駅', q: 'Kintetsu-Nara Station' }]
           },
           {
@@ -3685,7 +3748,7 @@
           {
             time: '07:30 – 09:30',
             title: '早餐 ➔ 就近最後補貨（行李先留在飯店）',
-            desc: `因為 CI153 14:30 起飛，今天上午只有約 2 小時：早餐順便逛飯店附近的藥妝、超市，或搭堺筋線 2 站到日本橋逛「黑門市場」（很多店 9:00 才開，請先確認開門時間）。要買的手套請在前幾天完成：週三 Spotaka Baseball 與野球堂一球公休。`,
+            desc: `因為 CI153 14:30 起飛，今天上午只有約 2 小時：早餐順便逛飯店附近的藥妝、LIFE 超市即可最從容；若要去「黑門市場」（多數攤位 9:00 才開），僅約 30 分鐘<strong>極限快閃</strong>時間，建議 8:45 先到市場門口等開門，09:20 前準時回飯店領行李。要買的手套請在前幾天完成：週三 Spotaka Baseball 與野球堂一球公休。`,
             maps: [
               { label: '黑門市場', q: 'Kuromon Ichiba Market' },
               { label: '心齋橋藥妝商圈', q: 'Shinsaibashi-suji Shopping Street' }
@@ -3723,6 +3786,14 @@
             price: '¥1,400–¥2,200',
             desc: '回機場前再吃一碗鋪滿新鮮鮪魚、鮭魚與甜蝦的海鮮丼，清爽無負擔。',
             q: 'Kuromon Market Seafood Bowl'
+          },
+          {
+            name: '關西機場 T1 午餐：ぼてぢゅう／神座拉麵／たこ昌',
+            rating: '4.0★',
+            tag: '第 1 航廈・安檢前後無牛選擇',
+            price: '¥1,100–¥1,800',
+            desc: '11:15 到機場辦完退稅確認與託運後，可在 T1 餐飲區吃大阪燒、神座白菜雞湯拉麵或章魚燒（點餐仍請避開牛肉品項）。',
+            q: 'Kansai International Airport Terminal 1 Restaurants'
           }
         ],
         shoppings: [
@@ -5150,6 +5221,7 @@
         </div>`;
       if (typeof ckProgress === 'function') ckProgress();
       if (typeof updateBoardLedgerPill === 'function') updateBoardLedgerPill();
+      if (typeof renderBackupReminder === 'function') renderBackupReminder();
     }
 
     function printAllDays() {
@@ -5774,6 +5846,7 @@
       const stat = (label, list) => `<div class="subtle-box"><div style="font-size:0.75rem; font-weight:700;">${label}</div><div class="stat-num">${fmtJ(sumJ(list))}</div><div class="text-muted" style="font-size:0.78rem;">${fmtT(sumJ(list) * twdPerJpy)}・${list.length} 筆</div></div>`;
       statsEl.innerHTML = stat('總支出', ledger) + stat('今天花費', todayL) + stat('行前已付（機票、住宿等）', pre) + stat('旅途中花費', trip);
       if (typeof updateBoardLedgerPill === 'function') updateBoardLedgerPill();
+      if (typeof renderBackupReminder === 'function') renderBackupReminder();
 
       document.getElementById('lgViewDay').classList.toggle('on', lgView === 'day');
       document.getElementById('lgViewCat').classList.toggle('on', lgView === 'cat');
@@ -6354,7 +6427,7 @@
     }
     // 每 30 秒更新日本時間與「現在／下一段」（只有交通分頁開著時才重畫）
     setInterval(() => {
-      const panel = document.getElementById('tab-transit');
+      const panel = document.getElementById('tab-tickets');
       if (panel && !panel.classList.contains('hidden')) renderTrNow();
     }, 30000);
 
@@ -6446,6 +6519,19 @@
 
     // ==================== BACKUP / RESTORE ====================
     const BACKUP_KEYS = ['jp2027_myspots', 'jp2027_trmark', 'jp2027_checkins', 'jp2027_ledger', 'jp2027_ledger_seeded', 'jp2027_rate', 'jp2027_checklist', 'jp2027_pass', 'jp2027_sos', 'jp2027_theme', 'jp2027_font', 'jp2027_tt', 'jp2027_lang'];
+    const BACKUP_TS_KEY = 'jp2027_last_backup';
+    function renderBackupReminder() {
+      const el = document.getElementById('backupReminderBar');
+      if (!el) return;
+      let ts = 0;
+      try { ts = parseInt(localStorage.getItem(BACKUP_TS_KEY) || '0', 10) || 0; } catch (e) {}
+      const stale = !ts || (Date.now() - ts > 24 * 3600 * 1000);
+      if (stale) {
+        el.innerHTML = `<div class="warn-box" style="margin-bottom:0.5rem;">⚠️ <strong>防資料遺失提醒：</strong>${ts ? '距離上次備份已超過 24 小時' : '尚未匯出過 JSON 備份'}。iOS Safari 長期未開啟或清快取可能遺失記帳，建議每天睡前按一次「備份全部資料」。</div>`;
+      } else {
+        el.innerHTML = `<div class="rsv rsv-no" style="margin-bottom:0.5rem;"><b>已備份</b><span>上次備份：${ckStamp(ts)}（記帳、打卡與設定已安全保存）</span></div>`;
+      }
+    }
     function backupAll() {
       const data = { app: 'jp2027-handbook', savedAt: new Date().toISOString(), items: {} };
       try { BACKUP_KEYS.forEach(k => { const v = localStorage.getItem(k); if (v !== null) data.items[k] = v; }); } catch (e) {}
@@ -6455,6 +6541,8 @@
         a.href = url; a.download = '2027京阪奈手冊備份_' + ymd(new Date()) + '.json';
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
+        try { localStorage.setItem(BACKUP_TS_KEY, String(Date.now())); } catch (e) {}
+        renderBackupReminder();
         showToast('已下載備份檔');
       } catch (err) { showToast('此瀏覽器無法下載，請改用 Safari 或 Chrome 開啟'); }
     }
@@ -6547,48 +6635,30 @@
           { label: L('⑦ BEST 9（Day 3 京都）', '⑦ BEST 9（Day 3 京都）', '⑦ BEST 9 (Day 3 Kyoto)'), sel: '#gloveShopsContainer > .card:nth-child(7)' }
         ],
         japanese: [
-          { label: L('🎙️ 日文語音測試區', '🎙️ 音声テスト', '🎙️ Voice Test'), sel: '#tab-japanese .subtle-box' },
-          { label: L('①–② 問在地品牌・工坊系', '①–② ご当地・工房系を尋ねる', '①–② Ask Local/Craft Brands'), sel: '#jpPhrasesContainer > .card:nth-child(1)' },
-          { label: L('③–⑤ 壘球三壘・特注・試戴湯揉', '③–⑤ 三塁用・別注・試着湯もみ', '③–⑤ 3B Spec, Custom & Try-On'), sel: '#jpPhrasesContainer > .card:nth-child(3)' },
-          { label: L('⑥ 退稅與退款 QR 登錄', '⑥ 免税・返金QR登録', '⑥ Tax Refund & QR Setup'), sel: '#jpPhrasesContainer > .card:nth-child(6)' },
-          { label: L('⑦–⑧ 預約／回覆奈良工坊', '⑦–⑧ 奈良工房への予約・返信', '⑦–⑧ Nara Workshop Booking'), sel: '#jpPhrasesContainer > .card:nth-child(8)' },
-          { label: L('⑨–⑬ 參觀・婉拒購買・道謝', '⑨–⑬ 見学・お断り・お礼', '⑨–⑬ Browse, Decline & Thanks'), sel: '#jpPhrasesContainer > .card:nth-child(12)' }
-        ],
-        jputil: [
-          { label: L('👂 店員問：超商・結帳・退稅', '👂 店員の質問：コンビニ・会計', '👂 Staff Qs: Checkout & Tax'), sel: '#jp-grp-0' },
-          { label: L('👂 店員問：餐廳・球具店・飯店', '👂 店員の質問：飲食・グラブ店', '👂 Staff Qs: Dining & Gloves'), sel: '#jp-grp-1' },
-          { label: L('⚾ 球具規格關鍵字', '⚾ グラブ用語キーワード', '⚾ Glove Spec Keywords'), sel: '#jp-grp-2' },
-          { label: L('🚉 車站與交通', '🚉 駅・交通', '🚉 Stations & Transit'), sel: '#jp-grp-3' },
-          { label: L('🍜 餐廳點餐', '🍜 レストラン注文', '🍜 Restaurant Ordering'), sel: '#jp-grp-4' },
-          { label: L('💳 結帳付款', '💳 お会計・支払い', '💳 Payment & Checkout'), sel: '#jp-grp-5' },
-          { label: L('🏨 飯店與緊急狀況', '🏨 ホテル・緊急時', '🏨 Hotel & Emergencies'), sel: '#jp-grp-6' },
-          { label: L('💊 藥妝店', '💊 ドラッグストア', '💊 Drugstore'), sel: '#jp-grp-7' },
-          { label: L('🏪 便利商店', '🏪 コンビニ', '🏪 Convenience Store'), sel: '#jp-grp-8' },
-          { label: L('🧭 問路指路', '🧭 道案内', '🧭 Asking Directions'), sel: '#jp-grp-9' }
+          { label: L('🎙️ 日文語音測試區', '🎙️ 音声テスト', '🎙️ Voice Test'), sel: '#sec-glove-jp .subtle-box' },
+          { label: L('①–⑤ 球具店問品牌・試戴・湯揉', '①–⑤ グラブ店会話', '①–⑤ Glove Shop Talk'), sel: '#jpPhrasesContainer > .card:nth-child(1)' },
+          { label: L('⑥–⑧ 退稅・預約奈良工坊', '⑥–⑧ 免税・奈良工房予約', '⑥–⑧ Tax & Nara Booking'), sel: '#jpPhrasesContainer > .card:nth-child(6)' },
+          { label: L('⑨–⑬ 參觀・婉拒購買・道謝', '⑨–⑬ 見学・お断り・お礼', '⑨–⑬ Browse & Thanks'), sel: '#jpPhrasesContainer > .card:nth-child(12)' },
+          { label: L('👂 店員常問（超商・結帳・球具）', '👂 店員の質問', '👂 Staff Questions'), sel: '#jp-grp-0' },
+          { label: L('🚉 車站・餐廳・結帳・問路', '🚉 駅・飲食・会計・道案内', '🚉 Transit, Dining & Checkout'), sel: '#jp-grp-3' }
         ],
         tickets: [
           { label: L('📲 Klook 訂票入口', '📲 Klook チケット予約', '📲 Klook Booking'), sel: '#klookCard' },
-          { label: L('💳 J 卡 vs ICOCA 刷卡對照', '💳 Jカード vs ICOCA 対応表', '💳 J-Card vs IC Matrix'), sel: '#tab-tickets > .card:nth-child(2)' },
-          { label: L('🗺️ 大阪地鐵路線圖', '🗺️ Osaka Metro 路線図', '🗺️ Osaka Metro Maps'), sel: '#tab-tickets > .card:nth-child(3)' },
-          { label: L('🧮 周遊卡 1 日券回本試算', '🧮 周遊パス元取り試算', '🧮 Amazing Pass Calc'), sel: '#tab-tickets > .card:nth-child(4)' },
-          { label: L('🏛️ 周遊卡免費景點清單', '🏛️ 無料入場スポット一覧', '🏛️ Pass Free Attractions'), sel: '#tab-tickets > .card:nth-child(5)' },
-          { label: L('🎫 購票與交通策略', '🎫 チケット・移動戦略', '🎫 Ticket Strategy'), sel: '#tab-tickets > .grid-3' },
-          { label: L('🧾 全程預估費用總表', '🧾 旅行費用サマリー', '🧾 Trip Cost Summary'), sel: '#tab-tickets > .card:nth-child(7)' },
-          { label: L('💴 5 天交通費明細表', '💴 5日間交通費明細', '💴 5-Day Transit Table'), sel: '#tab-tickets > .card:nth-child(8)' }
+          { label: L('💳 J 卡 vs ICOCA 刷卡對照', '💳 Jカード vs ICOCA 対応表', '💳 J-Card vs IC Matrix'), sel: '#tab-tickets > .card:nth-child(3)' },
+          { label: L('🧮 周遊卡 1 日券回本試算', '🧮 周遊パス元取り試算', '🧮 Amazing Pass Calc'), sel: '#sec-passcalc' },
+          { label: L('📱 ICOCA 超商現金儲值備援', '📱 ICOCA 現金チャージ', '📱 ICOCA Cash Top-Up'), sel: '#sec-icoca-cash' },
+          { label: L('🚦 今日交通面板與路線色', '🚦 本日の運行パネル', '🚦 Live Transit & Metro Colors'), sel: '#trNow' },
+          { label: L('💴 關西機場退稅（2026/11 新制）', '💴 関西空港 免税リファンド', '💴 KIX Tax Refund'), sel: '#sec-taxrefund' },
+          { label: L('💳 富邦 J 卡優惠攻略', '💳 富邦 Jカード特典', '💳 Fubon J-Card Perks'), sel: '#sec-jcard' }
         ],
         food: [
-          { label: L('🚫🐄 不吃牛肉點餐提示', '🚫🐄 牛肉NG注文カード', '🚫🐄 No-Beef Dining Card'), sel: '#tab-food > .card:first-child' },
+          { label: L('🚫🐄 不吃牛肉點餐提示', '🚫🐄 牛肉NG注文カード', '🚫🐄 No-Beef Dining Card'), sel: '#tab-food > .card:nth-child(2)' },
           { label: L('① 難波／心齋橋（Day 1 & 5）', '① 難波・心斎橋（Day 1・5）', '① Namba & Shinsaibashi'), sel: '#allFoodContainer > .stack-md:nth-child(1)' },
           { label: L('② 梅田／新世界（Day 2）', '② 梅田・新世界（Day 2）', '② Umeda & Shinsekai'), sel: '#allFoodContainer > .stack-md:nth-child(2)' },
           { label: L('③ 京都區域（Day 3）', '③ 京都エリア（Day 3）', '③ Kyoto Area (Day 3)'), sel: '#allFoodContainer > .stack-md:nth-child(3)' },
-          { label: L('④ 奈良區域（Day 4・週二）', '④ 奈良エリア（Day 4・火）', '④ Nara Area (Day 4)'), sel: '#allFoodContainer > .stack-md:nth-child(4)' }
-        ],
-        extras: [
-          { label: L('🎋 十日戎祭典（1/9–1/11）', '🎋 十日戎（1/9–1/11）', '🎋 Toka Ebisu Festival'), sel: '#tab-extras > .card-stitch' },
-          { label: L('🚫🐄 大阪小吃「牛肉陷阱」', '🚫🐄 大阪グルメ牛肉トラップ', '🚫🐄 Beef Traps to Avoid'), sel: '#tab-extras > .card:nth-child(3)' },
-          { label: L('① 大阪在地加碼（Day 1・2・5）', '① 大阪寄り道（Day 1・2・5）', '① Osaka Extras'), sel: '#extrasContainer > .stack-md:nth-child(1)' },
-          { label: L('② 京都在地加碼（Day 3）', '② 京都寄り道（Day 3）', '② Kyoto Extras'), sel: '#extrasContainer > .stack-md:nth-child(2)' },
-          { label: L('③ 奈良在地加碼（Day 4）', '③ 奈良寄り道（Day 4）', '③ Nara Extras'), sel: '#extrasContainer > .stack-md:nth-child(3)' }
+          { label: L('④ 奈良區域（Day 4・週二）', '④ 奈良エリア（Day 4・火）', '④ Nara Area (Day 4)'), sel: '#allFoodContainer > .stack-md:nth-child(4)' },
+          { label: L('✨ 在地加碼＆十日戎', '✨ 寄り道・十日戎', '✨ Local Extras & Festival'), sel: '#sec-extras' },
+          { label: L('🚫🐄 大阪小吃「牛肉陷阱」', '🚫🐄 牛肉トラップ一覧', '🚫🐄 Beef Traps to Avoid'), sel: '#sec-beef-trap' }
         ],
         stories: [
           { label: L('Day 1・難波・道頓堀', 'Day 1・難波・道頓堀', 'Day 1 · Namba & Dotonbori'), sel: '#tab-stories details.lg-group:nth-of-type(1)', openDetails: true },
@@ -6946,7 +7016,7 @@
         pageTitle: '2027 京阪神・京阪奈 5日間ひとり旅ハンドブック｜Alan グラブ工房巡礼版',
         siteTitle: '2027 京阪奈 4泊5日 ひとり旅ハンドブック',
         editionBadge: '⚾ Alan グラブ工房巡礼版',
-        verBadge: 'Version v63・2026/12/14',
+        verBadge: 'Version v64・2026/12/14',
         subtitle: '2027/01/09（土）～ 01/13（水）｜青枠の駅名をタップすると時刻表が開きます（Google／Yahoo! 切替可）',
         theme_leather: '🌸 桜抹茶', theme_indigo: '📜 羊皮紙',
         theme_transit: '⛩️ 和風', theme_matsuri: '🎆 祭典',
@@ -6959,13 +7029,13 @@
         portalNavitime: '🧭 NAVITIME Japan Travel ↗',
         portalGmaps: '📍 Googleマップ経路 ↗',
         fabSearch: '🔍 検索', fabCalc: '💴 換算', fabTop: '⬆️ トップへ', fabHelper: '🧰 お助け',
-        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜4テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v63（2026/12/14）'
+        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜4テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v64（2026/12/14）'
       },
       en: {
         pageTitle: '2027 Kansai 5-Day Solo Handbook | Alan\'s Baseball Glove Pilgrimage',
         siteTitle: '2027 Osaka · Kyoto · Nara 5-Day Solo Handbook',
         editionBadge: '⚾ Alan\'s Glove Workshop Edition',
-        verBadge: 'Version v63 · 2026/12/14',
+        verBadge: 'Version v64 · 2026/12/14',
         subtitle: 'Jan 9 (Sat) – Jan 13 (Wed), 2027 | Tap any blue-framed station for live timetables (Google / Yahoo!)',
         theme_leather: '🌸 Sakura', theme_indigo: '📜 Parchment',
         theme_transit: '⛩️ Washi', theme_matsuri: '🎆 Matsuri',
@@ -6984,16 +7054,14 @@
 
     const I18N_TABS = {
       ja: {
-        itinerary: '📅 5日間行程', gloves: '⚾ グラブ巡礼マップ', japanese: '🗣️ グラブ店会話', jputil: '🗾 実用日本語',
-        tickets: '🎫 チケット・交通分析', food: '🍜 グルメ一覧', extras: '✨ 寄り道ガイド', stories: '📖 歴史コラム',
-        local: '🌤️ 天気・ニュース', transit: '🚦 運行状況', taxrefund: '💴 空港免税リファンド', jcard: '💳 Jカード特典',
-        ledger: '💰 旅費家計簿', checklist: '✅ 出発前チェック', sos: '🆘 緊急連絡'
+        itinerary: '📅 5日間行程', gloves: '⚾ グラブ巡礼マップ', japanese: '🗣️ 実用日本語',
+        tickets: '🎫 交通・カード・免税', food: '🍜 グルメ・寄り道', stories: '📖 歴史コラム',
+        local: '🌤️ 天気・ニュース', ledger: '💰 旅費家計簿', checklist: '✅ 出発前チェック', sos: '🆘 緊急連絡'
       },
       en: {
-        itinerary: '📅 5-Day Plan', gloves: '⚾ Glove Shops', japanese: '🗣️ Glove Japanese', jputil: '🗾 Useful Japanese',
-        tickets: '🎫 Passes & Transit', food: '🍜 Food Guide', extras: '✨ Local Extras', stories: '📖 Spot Stories',
-        local: '🌤️ Weather & News', transit: '🚦 Live Transit', taxrefund: '💴 Tax Refund', jcard: '💳 J-Card Perks',
-        ledger: '💰 Ledger', checklist: '✅ Checklist', sos: '🆘 SOS'
+        itinerary: '📅 5-Day Plan', gloves: '⚾ Glove Shops', japanese: '🗣️ Japanese',
+        tickets: '🎫 Transit, Card & Tax', food: '🍜 Food & Extras', stories: '📖 Spot Stories',
+        local: '🌤️ Weather & News', ledger: '💰 Ledger', checklist: '✅ Checklist', sos: '🆘 SOS'
       }
     };
 
@@ -7529,6 +7597,268 @@
       }
     };
 
+    // ==================== DATA-DRIVEN STORIES / TAX REFUND / J-CARD ====================
+    const STORIES_DATA = [
+      {
+        day: 'Day 1・1/9（六）', sub: '難波、道頓堀（2 則）', open: true,
+        items: [
+          { title: '道頓堀與固力果跑跑人', kana: 'どうとんぼり', verified: false,
+            body: '道頓堀是一條人工運河，名字來自開鑿者之一的商人成安道頓，工程約從 1612 年開始。後來沿岸慢慢聚集劇場和餐飲店，變成大阪最熱鬧的娛樂街。',
+            tip: '橋上拍「跑跑人」是經典打卡。固力果的招牌從 1935 年第一代開始，現在看到的是 2014 年換成 LED 的版本。',
+            see: '先在橋上看招牌，再沿運河邊走，晚上燈光倒映在水面最好看。' },
+          { title: '法善寺橫丁・水掛不動（可選）', kana: 'ほうぜんじよこちょう', verified: false,
+            body: '道頓堀旁的兩條石板小巷，寺院一般認為在江戶時代初期創建。巷內的「水掛不動」是一尊長滿青苔的不動明王像，信眾用水澆在它身上許願，久而久之整尊像被青苔包住。',
+            tip: '青苔越厚，代表越多人來許過願。這裡是大阪少見的、保留老街氣氛的地方。',
+            see: '舀水澆在像身上許願，澆完不用擦，也不要刮青苔。' }
+        ]
+      },
+      {
+        day: 'Day 2・1/10（日）', sub: '大阪城、梅田、天保山（5 則）', open: false,
+        items: [
+          { title: '大阪城', kana: 'おおさかじょう', verified: false,
+            body: '1583 年豐臣秀吉在石山本願寺的舊址開始建城，要做天下統一的象徵。1615 年大坂夏之陣，豐臣家滅亡，城也被燒毀。德川幕府重建後，天守又因落雷燒掉。現在看到的天守閣是 1931 年用市民捐款重建的，外觀是鋼筋混凝土。',
+            tip: '大阪城是「豐臣家的榮耀與落幕」的象徵，後來又成為大阪市民自己出錢重建的城。',
+            see: '看石垣的巨石，有些大到難以想像是怎麼搬上去的。天守閣裡可以看豐臣秀吉的歷史展示。' },
+          { title: '梅田藍天大廈・空中庭園', kana: 'うめだスカイビル', verified: false,
+            body: '1993 年完成的大樓，是兩棟 173 公尺的高樓在頂端用「空中連廊」連在一起，設計者是建築師原廣司。頂樓的「空中庭園展望台」就在這座連廊上，是 360 度的露天展望台。',
+            tip: '兩棟塔樓中間挖空，像一道巨大的門。這種造型在當時很前衛。',
+            see: '冬天頂層很冷，記得加外套。日落前後上去，可以同時看日景和夜景。' },
+          { title: '天保山・大摩天輪・聖瑪利亞號', kana: 'てんぽうざん', verified: true,
+            body: '天保山是 1831 年（天保 2 年）為了疏浚安治川，把挖出來的土堆起來形成的小山，當時約 20 公尺高。現在標高 4.53 公尺。它曾被稱為日本最低的山，但 2014 年國土地理院承認宮城縣石巻的日和山才是最低（約 3 公尺），所以天保山現在不再是第一。',
+            tip: '天保山港灣區現在有海遊館、大摩天輪和觀光帆船「聖瑪利亞號」。聖瑪利亞號是仿造哥倫布 1492 年航向新大陸的旗艦所造的觀光船。',
+            see: '聖瑪利亞號冬季停航的風險，手冊前面已經提醒。先確認班次再去。' },
+          { title: '今宮戎神社・十日戎（可選）', kana: 'いまみやえびすじんじゃ', verified: false,
+            body: '戎（えびす）是商業繁榮的神明，大阪人特別愛拜。十日戎是新年第一個大祭，1/9 是宵戎、1/10 是本戎、1/11 是殘福。民間說戎神耳朵比較不好，所以參拜後要去敲神殿後面的銅鑼，讓祂聽見願望。',
+            tip: '「福笹」是掛上小鯛魚、錢袋等吉祥物的竹枝，每年換新的。「福娘」是挑選出來協助授福笹的年輕女子。',
+            see: '1/10 是最熱鬧的一天，人很多。只想感受氣氛的話，傍晚前後去。' },
+          { title: '通天閣・新世界（可選）', kana: 'つうてんかく', verified: false,
+            body: '新世界一帶是 1903 年博覽會之後開發的區域。第一代通天閣在 1912 年落成，後來因火災受損、戰時被拆除。現在的塔是 1956 年重建，由建築師內藤多仲設計，高 103 公尺。',
+            tip: '塔裡的「比利肯」是一尊從美國傳來的幸福神像，摸它的腳底會帶來好運。',
+            see: '新世界的串炸店很多，吃的時候記得「醬汁不能二次沾」的規矩。' }
+        ]
+      },
+      {
+        day: 'Day 3・1/11（一・成人之日）', sub: '京都（5 則）', open: false,
+        items: [
+          { title: '伏見稻荷大社・千本鳥居', kana: 'ふしみいなりたいしゃ', verified: false,
+            body: '一般說法是 711 年由秦氏一族創建，供奉掌管稻米與五穀的稻荷神，後來擴大成商業繁榮的守護神。這也是全日本三萬多座稻荷神社的總本社（總數以神社本廳統計為準）。',
+            tip: '「千本鳥居」的每一座都是個人或企業許願後捐獻的，柱子背面刻著捐獻者名字和年月。狐狸是稻荷神的使者，常口銜鑰匙或稻穗。',
+            see: '走到奧社附近人會明顯變少。鳥居柱背面可以看捐獻日期。' },
+          { title: '清水寺・音羽之瀧', kana: 'きよみずでら', verified: true,
+            body: '傳說清水寺創建於 778 年。現在的本堂是 1633 年在火災後，由德川家光捐助重建。整座建築沒有用任何一根釘子，靠木頭榫接支撐「清水舞台」。',
+            tip: '日文有句諺語「從清水舞台跳下去」，意思是「下定決心做大事」。江戶時代有 234 件跳下舞台的紀錄，約 85.4% 的人活了下來（高度約 13 公尺）。',
+            see: '舞台下方的音羽瀧有三道水流，常見說法是各自對應不同的願望，三道都喝會太貪心（這是常見說法，非官方）。清水寺在 1994 年登錄為世界遺產。' },
+          { title: '二年坂・三年坂（產寧坂）', kana: 'にねんざか・さんねんざか', verified: false,
+            body: '通往清水寺的石板坡道。三年坂又叫「產寧坂」，傳說是祈求安產的人走的路。另一個流傳很廣的說法是：在這條坡上跌倒，三年內會有災厄。',
+            tip: '民間的「化解」方法是買一個葫蘆（瓢箪）帶在身上，用它來吸走厄運。',
+            see: '石板路在冬天潮濕容易滑，下坡時走慢一點。' },
+          { title: '祇園花見小路', kana: 'ぎおんはなみこうじ', verified: false,
+            body: '祇園是京都最有名的花街，花見小路是中心的一條石板街，兩旁是「御茶屋」和料亭。傍晚時有機會看到舞妓與藝妓走去工作。',
+            tip: '這一帶很多是私人土地，近年地方有發出禁止追拍、禁止擅闖私人巷弄的告示。',
+            see: '想拍舞妓請保持距離，不要擋路，也不要拉扯她們。' },
+          { title: '錦市場', kana: 'にしきいちば', verified: false,
+            body: '一條約 400 公尺的窄巷市集，人稱「京都的廚房」，歷史可追溯到江戶時代初期的魚市。現在賣京漬物、豆腐、玉子燒等京都食材和小吃。',
+            tip: '近年市場請遊客買了小吃在店前吃完，不要邊走邊吃。',
+            see: '注意店頭的告示，吃完的串或紙盒要交還店家或丟指定垃圾桶。' }
+        ]
+      },
+      {
+        day: 'Day 4・1/12（二）', sub: '三宅町、奈良（3 則）', open: false,
+        items: [
+          { title: '三宅町手套職人', kana: 'みやけちょう', verified: false,
+            body: '手冊前面的卡片寫三宅町是日本手套聖地，手套產業有百年歷史。這個說法我沒找到可靠的原始資料，所以這裡不寫具體的故事，免得講錯。',
+            tip: '建議到店後直接問職人：「為什麼三宅町有這麼多做手套的店？」這個問題很適合用日文單句問，也是旅行最好的紀念。',
+            see: '日文：「どうして三宅町にはグラブの工房が多いのですか？」（為什麼三宅町有這麼多手套工房呢？）' },
+          { title: '奈良公園的鹿', kana: 'ならこうえん', verified: false,
+            body: '奈良的鹿被視為春日大社的神使。流傳的說法是，神明武甕槌命騎著白鹿從鹿島來到奈良，所以鹿就成了神的使者。現在奈良公園裡的鹿被指定為國家天然紀念物，是受保護的野生動物。',
+            tip: '鹿會點頭像鞠躬來討鹿仙貝，是遊客最愛拍的畫面。',
+            see: '買鹿仙貝要拿穩，被圍的時候別舉高手；鹿也會吃紙和塑膠袋，所以手冊提醒先寄放戰利品。' },
+          { title: '東大寺・大佛殿', kana: 'とうだいじ', verified: true,
+            body: '東大寺是聖武天皇發願建造的國家大寺，盧舍那大佛在 752 年舉行開眼供養。現在的大佛殿是 1709 年重建，因為經費不足，正面寬度從 11 間縮成 7 間，比創建時約小三成，但仍是世界最大級的木造建築之一。',
+            tip: '大佛本身目前記載的高度是 14.98 公尺（創建時約 16 公尺）。大佛殿裡的一根柱子底下有個洞，據說大小和大佛的鼻孔一樣，鑽過去可以消災。',
+            see: '東大寺屬於「古都奈良的文化財」世界遺產。大佛殿內光線偏暗，人多時請依動線慢慢走。' }
+        ]
+      },
+      {
+        day: 'Day 5・1/13（三）', sub: '難波、黑門市場（1 則）', open: false,
+        items: [
+          { title: '黑門市場', kana: 'くろもんいちば', verified: false,
+            body: '「大阪的廚房」，名字一般說是來自附近圓明寺的黑色山門（寺院後來在 1912 年燒毀）。現在以生鮮海鮮和現烤小吃聞名，觀光客比本地人多。',
+            tip: '早上比較不擠，下午有些店會提早收。',
+            see: '手冊已提醒 Day 5 難波一帶要先看店家營業日，Spotaka 週三是否營業請再確認。' }
+        ]
+      }
+    ];
+    function renderStoriesTab() {
+      if (currentLang !== 'zh') return;
+      const el = document.getElementById('storiesContainer');
+      if (!el) return;
+      el.innerHTML = STORIES_DATA.map(g => `
+        <details class="lg-group"${g.open ? ' open' : ''}>
+          <summary><div class="lg-title">${g.day}</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">${g.sub}</div></summary>
+          <div style="padding:0.8rem 0.9rem;" class="stack-md">
+            ${g.items.map(it => `
+              <div class="card stack-sm">
+                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;">
+                  <h3 style="font-size:1.05rem;font-weight:800;">${it.title}</h3>
+                  <span class="text-muted" style="font-size:0.78rem;">${it.kana}</span>
+                  <span class="badge ${it.verified ? 'badge-hotel' : 'badge-warn'}">${it.verified ? '已用公開資料核對' : '一般資料整理'}</span>
+                </div>
+                <p style="font-size:0.92rem;line-height:1.75;">${it.body}</p>
+                <div class="subtle-box" style="font-size:0.86rem;line-height:1.7;">
+                  <div>📌 <strong>小知識：</strong>${it.tip}</div>
+                  <div>👀 <strong>現場可以看：</strong>${it.see}</div>
+                </div>
+              </div>`).join('')}
+          </div>
+        </details>`).join('');
+    }
+
+    const TAX_REFUND_DATA = [
+      { title: '① 新制一句話看懂', sub: '2026/11/01 起買的東西都適用這套', open: true, tag: 'ul', items: [
+        '以前：店裡<strong>免稅價</strong>買，護照釘收據。',
+        '現在：店裡先付<strong>含稅價</strong>，出境時給海關確認，<strong>之後才退稅</strong>。',
+        '海關確認要在<strong>購買日起 90 天內</strong>完成；你 1/9–1/13 買的，1/13 在機場辦就來得及。',
+        '同一家店、同一天，<strong>未稅 ¥5,000 以上</strong>才可退（可在店內櫃台合併多筆）。'
+      ] },
+      { title: '② 買東西時（店裡）', sub: '決定退稅順利與否的第一步', open: false, tag: 'ol', items: [
+        '結帳前先說：<strong>「Tax refund, please.」</strong>，並出示護照。',
+        '先付<strong>含稅價</strong>（刷 J card 或現金都可，刷卡額度多留約 10%）。',
+        '收據、退稅憑證<strong>全部留好，不要丟</strong>。',
+        '<strong>當場問店員：退款方式與多久會入帳</strong>（各店不同，見第⑥項）。',
+        '消耗品（食物、保養油、化妝品）<strong>在日本用掉就不能退</strong>；手套試戴可以，但別戴出去用。',
+        '<strong>問店員要不要掃 QR Code 登錄退款方式</strong>：有些店用 JP Refund、Global Blue 等退稅平台，結帳時要掃 QR Code 選現金或信用卡，沒登錄的話機場可能查不到紀錄（多份網路資料提到，未經官方證實）。可用「🗣️ 實用日文」分頁第 ⑥ 補充那句直接問。'
+      ] },
+      { title: '③ 1/13 機場當天流程', sub: 'CI153 14:30 起飛，建議 11:30 前到', open: true, tag: 'ol', items: [
+        '到<strong>國際線出境大廳</strong>（航空公司託運櫃台前）。',
+        '<strong>先不要託運</strong>，把有退稅的商品全部帶在身上。',
+        '到<strong>退稅確認終端機</strong>，掃護照、核對購買紀錄；若已用 Visit Japan Web 登錄，可走線上確認（見第④項）。',
+        '螢幕<strong>綠色＝完成</strong>；<strong>紅色＝要去海關櫃台</strong>，出示商品接受檢查。',
+        '完成後才去華航櫃台託運、過安檢。',
+        '<strong>須在登機前完成</strong>，建議預留 30–40 分鐘，排隊與被抽查都要算進去。'
+      ] },
+      { title: '④ Visit Japan Web 線上確認', sub: '關西機場在支援名單內（須事先設定）', open: false, tag: 'ul', items: [
+        '需有 VJW 帳號。<strong>入境日本後，要先在 VJW 完成退稅所需的資料登錄</strong>（官方頁面寫法），護照資料最晚離境當天前完成；建議在日本期間就先弄好。',
+        '在國際出境大廳的指定區域連<strong>專用 Wi-Fi</strong>（第 1 航廈 <strong>4 樓</strong>及第 2 航廈 1 樓），打開 VJW，依畫面掃描或登錄護照資料，結果會顯示在自己手機上。',
+        '畫面僅英文。結果有：Completed／Not Completed（要去海關驗貨）／Not approved or expired／No Purchase Records。',
+        '辦完也要記得截圖留存。'
+      ] },
+      { title: '⑤ 注意事項（容易踩雷）', sub: '一次講完', open: true, tag: 'ul', items: [
+        '<strong>以收據為單位</strong>：同一張收據只要少帶一件或用掉一件，整張都不能退。',
+        '<strong>不能託運在先</strong>：已託運的退稅品無法驗貨，整張作廢。',
+        '已使用、已丟、遺失的商品，請主動向海關人員說明。',
+        '沒確認就出境，之後可能被追繳稅款與罰款。',
+        '「Completed」只代表海關確認，<strong>不代表錢已入帳</strong>。',
+        '液體、膏狀（皮革保養油）超過 100 ml 須託運，所以保養油<strong>建議不要列入退稅</strong>，或先確認後另外處理。',
+        '手套要帶上機保護版型，可放登機箱。'
+      ] },
+      { title: '⑥ 退款方式與時間（未查證）', sub: '⚠️ 官方頁面沒有統一規定，請當場問店家', open: false, tag: 'ul', items: [
+        '方式因店而異：信用卡、銀行轉帳、App、現金等，<strong>買的時候店家會告知</strong>。',
+        '入帳天數沒有全國統一說法，<strong>我沒有查到可靠數字，請不要預設幾天</strong>。',
+        '退稅代辦公司的手續費由誰付，法律上沒有一致規定；若由旅客負擔，實拿會低於稅額。',
+        '建議在記帳分頁備註「待退稅」，之後對帳。'
+      ] },
+      { title: '⑦ 還沒查到的資訊', sub: '請出發前自己再確認', open: false, tag: 'ul', items: [
+        '第 1 航廈 4 樓終端機位置：<strong>已由大阪海關官方 PDF 證實</strong>（見「⑧」）；3 樓現金退稅櫃檯仍未證實。',
+        '退稅確認的<strong>服務時間</strong>：目前沒有官方數字。',
+        'CI153 從<strong>第 1 航廈</strong>出發（你已確認）；南海電鐵、JR 都在第 1 航廈站下車。',
+        '建議 1/12 晚上先看一次關西機場官網與海關公告。'
+      ] },
+      { title: '⑧ 第 1 航廈位置', sub: '4 樓已由大阪海關與關西機場官網證實；3 樓部分未證實，現場以指示牌為準', open: false, tag: 'ul', items: [
+        '<strong>海關確認（託運前）・官方已證實</strong>：第 1 航廈 <strong>4 樓</strong>，大阪海關官方圖上標示有 <strong>12 台退稅終端機</strong>、海關人員、海關檢查區與專用 Wi-Fi 區。',
+        '官方<strong>建議用 Visit Japan Web</strong>（手機辦，不用排終端機），因為終端機可能很擠。若用自助機：掃護照、依螢幕指示操作。',
+        '關西機場官網頁面（platinumaps 地圖）可查自助機位置：4 樓可見多處「海關退稅手續自助機」圖示。',
+        '<strong>官網提醒</strong>：要退稅的食品、飲料、化妝品<strong>請勿在日本境內食用、飲用或使用</strong>；可能被海關檢查，<strong>請提早抵達並預留充裕時間</strong>。',
+        '螢幕<strong>綠色</strong>＝海關確認完成，可以辦登機和託運；<strong>紅色</strong>＝須接受海關檢查。官方頁面沒有列服務時間。',
+        '官網第 3 步「領取退稅款」寫的是<strong>信用卡等方式或現金</strong>，實際怎麼退仍看店家。',
+        '官網另有一項：第 1 航廈國際線出境區的精品店（17 個品牌）選好商品可<strong>直接登機</strong>，不必辦退稅手續；是否有你要買的品項不確定，只是知道即可。',
+        '<strong>現金退稅櫃檯／退款機（出境審查後）・未證實</strong>：AI 搜尋說在 3 樓，人工櫃檯約 07:00–24:00，我沒找到官方出處。',
+        '<strong>自助機位置・多份網路資料一致、未經官方證實</strong>：4 樓出境大廳，報到櫃檯 <strong>B 島前方與 E 島前方</strong>（左右兩邊，各 12 台，共 24 台）；海關檢查區在機台旁。官方 PDF 只寫 12 台，現場以指示牌為準。',
+        '<strong>3 樓 Cash Japan・未證實</strong>：位於出境審查後管制區，KIX CURRENCY EXCHANGE 旁；自助機與人工櫃檯時間說法不一，人工櫃檯多數寫 07:00–24:00。',
+        '專用 Wi-Fi 名稱與密碼，請看關西機場官網「查看專用 Wi-Fi 位置及連線方式」，手冊不放網路上流傳的密碼。',
+        '第二點的作用要看你買東西時店家選的退款方式，<strong>不一定用得到</strong>，請買的時候問清楚。',
+        '到機場後先找 4 樓指定區域，找不到就問航空公司或海關人員。'
+      ] }
+    ];
+    function renderTaxRefundSection() {
+      if (currentLang !== 'zh') return;
+      const el = document.getElementById('sec-taxrefund');
+      if (!el) return;
+      el.innerHTML = `
+        <div class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);">
+          <h2 style="font-size:1.3rem; font-weight:800;">💴 關西機場退稅（2026/11 新制）</h2>
+          <p class="text-muted" style="font-size:0.86rem;">依日本觀光廳與海關官方說明整理（查詢日 2026/12/08）。重點：<strong>先付含稅價，出境前先給海關確認，託運之前完成</strong>。</p>
+          <div class="subtle-box" style="font-size:0.86rem;">1/13 時間軸：<strong>11:30</strong> 到關西機場<strong>第 1 航廈</strong> → 退稅確認 → 華航託運 → 安檢 → <strong>14:30</strong> 起飛</div>
+        </div>
+        <div class="stack-md">
+          ${TAX_REFUND_DATA.map(g => `<details class="lg-group"${g.open ? ' open' : ''}><summary><div class="lg-title">${g.title}</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">${g.sub}</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><${g.tag} style="padding-left:1.1rem;">${g.items.map(i => `<li>${i}</li>`).join('')}</${g.tag}></div></details>`).join('')}
+        </div>`;
+    }
+
+    const JCARD_DATA = [
+      { title: '① 先看結論', sub: '官方頁面寫到 2026/12/31，你 1 月出發要再確認', open: true, tag: 'ul', items: [
+        '日本實體消費基本回饋<strong>最高 3%、無上限</strong>；國內與其他海外 1%。',
+        '加碼有兩種，<strong>都要登錄、都有名額</strong>：日韓泰單筆滿 NT$1,000 加碼 3%、Apple Pay 儲值 ICOCA 加碼 7%。',
+        '前提：設定<strong>帳單自動扣繳或電子帳單</strong>，否則基本回饋會掉到 0.5%。',
+        '官方公告的活動期間是 <strong>2026/4/1–12/31</strong>。2027 年是否延續，官方頁面沒寫，我也沒查到公告，<strong>請出發前上官網確認</strong>。'
+      ] },
+      { title: '② 日本實體消費（基本 3%＋加碼 3%）', sub: '球具店、餐廳、藥妝都算一般消費', open: true, tag: 'ul', items: [
+        '<strong>基本 3%</strong>：日韓泰一般消費，無上限（期間內）。',
+        '<strong>加碼 3%</strong>：在日韓泰<strong>面對面單筆滿 NT$1,000</strong>，需先登錄；<strong>儲值不算</strong>。',
+        '加碼<strong>每戶每季上限 NT$1,000</strong>：累積約 NT$33,300 的合格消費就封頂（1,000 ÷ 3%）。',
+        '登錄有名額：每月 2 萬人、每季 6 萬人，額滿就沒有。',
+        '⚠️ <strong>アサダスポーツ 的手套只收現金</strong>（店家 12/1 回覆），這筆刷不了 J 卡；吉川清商店的付款方式不明，到店前請先問。',
+        '回饋<strong>每季入帳</strong>。官方舉例：4–6 月消費，8 月底前後入帳。照這個推算，1–3 月的消費約在 5 月底前後，<strong>這是我的推算，未證實</strong>。'
+      ] },
+      { title: '③ Apple Pay 儲值 ICOCA（最高 10%）', sub: '基本 3%＋加碼 7%', open: true, tag: 'ul', items: [
+        '要把 J 卡<strong>綁在 Apple 錢包</strong>，用 iPhone 8 以上。',
+        '<strong>單筆儲值帳單滿 NT$2,000</strong>，加碼 7% 才成立；加碼<strong>每戶上限 NT$200</strong>。',
+        '登錄名額：每月 1 萬人、每季 3 萬人。',
+        '以手冊記帳分頁的匯率 0.21 估算：NT$2,000 約 <strong>¥9,500</strong>；加碼拿滿 NT$200 要儲值約 NT$2,860（約 <strong>¥13,600</strong>）。匯率會變，請以當天帳單為準。',
+        '⚠️ 手冊先前寫「儲值 ¥5,000–6,000」，這樣<strong>不到 NT$2,000</strong>，拿不到加碼。我已在票券分頁和檢查清單改掉。',
+        'ICOCA 餘額上限為 ¥20,000，單次儲值別超過。'
+      ] },
+      { title: '④ 不回饋或會被扣回的項目', sub: '官方列出的排除項目，跟你這趟比較有關的', open: false, tag: 'ul', items: [
+        '<strong>儲值不算一般消費</strong>：不會拿到「實體加碼 3%」。',
+        '官方排除清單有「便利商店（含行動支付）」。我<strong>無法確認是否包含日本的便利商店</strong>，請不要預設日本超商有回饋。',
+        '分期、現金預借、稅費、保險費等也不回饋。',
+        '<strong>退款會扣回已得回饋</strong>。官方沒寫退稅款退回信用卡時是否也會扣，<strong>請把退稅退到這張卡以前先留意帳單</strong>。',
+        '回饋金額<strong>無條件捨去到整數元</strong>；J Cash／LINE POINTS 依申辦時的選擇，LINE POINTS 最後一次累積後 180 天到期。'
+      ] },
+      { title: '⑤ 手續費（未查證）', sub: '官方頁面沒寫費率', open: false, tag: 'ul', items: [
+        '官方只說「其他海外一般消費」是指系統會收國外交易手續費的交易，<strong>沒寫費率</strong>，另有手續費公告。',
+        '我沒有查到可靠的數字，所以<strong>手冊不列</strong>。要精算請看富邦手續費公告。',
+        '刷卡時如果店家問「台幣還是日幣」，<strong>選日幣</strong>，避免被店家換匯加價（DCC）。這是一般常識，不是官方頁面寫的。'
+      ] },
+      { title: '⑥ 出發前 6 件事', sub: '照順序勾', open: true, tag: 'ol', items: [
+        '上<strong>富邦官網</strong>確認 2027 年 1 月起日韓泰回饋與交通卡加碼是否延續。',
+        '設定<strong>帳單自動扣繳或電子帳單</strong>（並取消紙本），要在結帳日前生效。',
+        '<strong>登錄</strong>：實體加碼與 Apple Pay 加碼是分開登錄；每月日期不同、額滿為止，請看當期公告。',
+        'iPhone 錢包新增 ICOCA，<strong>單筆</strong>儲值到帳單滿 NT$2,000。',
+        '確認 J 卡<strong>海外刷卡與感應功能</strong>已開通。',
+        '記下掛失電話（SOS 分頁有欄位）。'
+      ] },
+      { title: '⑦ JCB 其他權益（參考）', sub: '來源是新聞稿，多數是高階卡或沒有日期', open: false, tag: 'ul', items: [
+        'JCB 2027 年權益新聞（2026/12/03）提到「MyJapan+ by JCB」App：有專屬優惠、藥妝與電器優惠券、eSIM 優惠與位置提醒。<strong>沒寫關西的合作店家，也沒寫哪些卡可以用，期限與條件不明</strong>。',
+        '機場貴賓室、接送、行李寄送等是<strong>極緻卡</strong>權益，您的 J 卡不一定適用。',
+        '要用的話，出發前先在 App 裡確認。'
+      ] }
+    ];
+    function renderJCardSection() {
+      if (currentLang !== 'zh') return;
+      const el = document.getElementById('sec-jcard');
+      if (!el) return;
+      el.innerHTML = `
+        <div class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);">
+          <h2 style="font-size:1.3rem; font-weight:800;">💳 富邦 J 卡優惠</h2>
+          <p class="text-muted" style="font-size:0.86rem;">依富邦官網頁面整理（查詢日 2026/12/09）。官方活動期間到 <strong>2026/12/31</strong>，你 1 月出發，<strong>2027 年是否延續要再確認</strong>。</p>
+          <div class="subtle-box" style="font-size:0.86rem;">三個重點：<strong>日本消費最高 3%</strong>・<strong>實體滿 NT$1,000 可加碼 3%（要登錄）</strong>・<strong>Apple Pay 單筆儲值滿 NT$2,000 可加碼 7%（要登錄，上限 NT$200）</strong></div>
+        </div>
+        <div class="stack-md">
+          ${JCARD_DATA.map(g => `<details class="lg-group"${g.open ? ' open' : ''}><summary><div class="lg-title">${g.title}</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">${g.sub}</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><${g.tag} style="padding-left:1.1rem;">${g.items.map(i => `<li>${i}</li>`).join('')}</${g.tag}></div></details>`).join('')}
+        </div>`;
+    }
+
     function applyStaticI18n() {
       // 1) HTML lang & title
       document.documentElement.lang = currentLang === 'ja' ? 'ja' : (currentLang === 'en' ? 'en' : 'zh-Hant');
@@ -7553,8 +7883,13 @@
       // 4) Static blocks (hotel accordion, stories, taxrefund, jcard)
       cacheAndSwapHtml(document.getElementById('hotelAccordion'), 'hotelAccordion', I18N_STATIC_BLOCKS.hotelAccordion);
       cacheAndSwapHtml(document.getElementById('tab-stories'), 'stories', I18N_STATIC_BLOCKS.stories);
-      cacheAndSwapHtml(document.getElementById('tab-taxrefund'), 'taxrefund', I18N_STATIC_BLOCKS.taxrefund);
-      cacheAndSwapHtml(document.getElementById('tab-jcard'), 'jcard', I18N_STATIC_BLOCKS.jcard);
+      cacheAndSwapHtml(document.getElementById('sec-taxrefund'), 'taxrefund', I18N_STATIC_BLOCKS.taxrefund);
+      cacheAndSwapHtml(document.getElementById('sec-jcard'), 'jcard', I18N_STATIC_BLOCKS.jcard);
+      if (currentLang === 'zh') {
+        if (typeof renderStoriesTab === 'function') renderStoriesTab();
+        if (typeof renderTaxRefundSection === 'function') renderTaxRefundSection();
+        if (typeof renderJCardSection === 'function') renderJCardSection();
+      }
 
       // 5) Modals static titles & placeholders
       const setTxt = (sel, zh, ja, en) => {
@@ -7621,6 +7956,9 @@
       renderExtrasTab();
       renderChecklist();
       renderReserveOverview();
+      renderStoriesTab();
+      renderTaxRefundSection();
+      renderJCardSection();
       updateCalcView();
       refreshTTLinks();
       if (typeof renderHelperSections === 'function') renderHelperSections();
@@ -7654,6 +7992,9 @@
       renderExtrasTab();
       renderChecklist();
       renderReserveOverview();
+      renderStoriesTab();
+      renderTaxRefundSection();
+      renderJCardSection();
       loadSos();
       renderKlookCard();
       loadLedger();

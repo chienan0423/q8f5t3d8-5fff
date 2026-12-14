@@ -802,6 +802,95 @@
     @media print { .ck-bar, #photoViewer { display: none !important; } }
 
     /* ==================== 5. 🎆 祭典（柔和宵宮暖燈・耐看夜市祭典風）==================== */
+
+    /* ==================== v65 ❄️ 雪景 THEME ==================== */
+    html.theme-snow {
+      --font-display: ui-rounded, "Hiragino Maru Gothic ProN", "PingFang TC", "Noto Sans TC", sans-serif;
+      --bg-page: #E9F0F7; --bg-header: #F6FAFD; --bg-card: #FFFFFF; --bg-subtle: #EEF4FA; --bg-pill: #E1ECF6;
+      --text-main: #1B2A3E; --text-muted: #53657B; --text-inverse: #FFFFFF;
+      --border-card: #C9D7E6; --card-stitch: solid;
+      --accent-primary: #2D6AA6; --accent-primary-hover: #235789; --accent-soft: #E0EDF9; --accent-soft-text: #1B4A77;
+      --accent-secondary: #B03A48; --accent-secondary-soft: #FBE8EA; --accent-secondary-text: #86222F;
+      --station-bg: #E6F0FA; --station-border: #3577B4; --station-text: #1B456E; --station-kana: #3577B4; --station-hover: #D3E5F5;
+      --hotel-color: #2C7D84; --hotel-soft: #E0F1F2; --hotel-text: #1D5A60;
+      --warn-bg: #FFF4DE; --warn-border: #D69A3A; --warn-text: #77510F;
+      --svg-bg: #F4F8FC; --svg-grid: #D3E0EC; --svg-label-bg: rgba(255, 255, 255, 0.97); --svg-walk: #6A7B92;
+      --nav-active-bg: #2D6AA6; --nav-active-text: #FFFFFF; --stitch: #8DB2D6; --grid: rgba(0, 0, 0, 0);
+      --board-bg: #172A45; --board-bg2: #27436A; --board-ink: #F4F9FF; --board-sub: #D3E2F2; --board-dim: #9CB3CC; --board-led: #F4F9FF; --board-red: #FFD27A; --board-line: rgba(190, 215, 240, 0.28);
+      --snow-ice: #BBD6EE;
+    }
+    html.theme-snow body {
+      background-color: var(--bg-page);
+      background-image: linear-gradient(180deg, #DCE8F4 0%, #E9F0F7 260px, #E9F0F7 100%);
+      background-repeat: no-repeat;
+    }
+    /* 頂端冰柱 */
+    html.theme-snow body::before {
+      content: ""; display: block; height: 16px; border-top: 3px solid #2D6AA6;
+      background:
+        conic-gradient(from 150deg at 12px 0, #FFFFFF 0 60deg, transparent 60deg),
+        conic-gradient(from 150deg at 40px 0, var(--snow-ice) 0 60deg, transparent 60deg),
+        conic-gradient(from 150deg at 68px 0, #FFFFFF 0 60deg, transparent 60deg),
+        conic-gradient(from 150deg at 96px 0, #CFE2F3 0 60deg, transparent 60deg);
+      background-size: 112px 16px; background-repeat: repeat-x;
+    }
+    html.theme-snow .site-header { background: linear-gradient(160deg, #FFFFFF 0%, #E3EEF8 100%); border-bottom: 1.5px solid #C3D4E6; box-shadow: 0 2px 14px rgba(40, 80, 130, 0.08); }
+    html.theme-snow .site-title { color: #173B63; font-weight: 900; text-shadow: 0 1px 0 #FFFFFF, 0 0 12px rgba(255, 255, 255, 0.9); }
+    html.theme-snow h2 { color: #173B63; }
+    html.theme-snow .card { border: 1px solid #C9D7E6; border-radius: 14px; box-shadow: 0 4px 14px rgba(40, 80, 130, 0.08), inset 0 2px 0 #FFFFFF; }
+    html.theme-snow .tab-panel > .card:first-of-type { border-top: 3px solid var(--snow-ice); }
+    html.theme-snow .card-stitch { border-style: dashed; border-color: #9DBBDA; }
+    html.theme-snow .subtle-box { background-color: #EEF4FA; border: 1px solid #D3E0EC; border-radius: 10px; }
+    html.theme-snow .warn-box { border-radius: 10px; border: 1px solid #E1BD78; border-left: 4px solid #D69A3A; }
+    html.theme-snow .btn { border-radius: 999px; font-weight: 800; box-shadow: 0 2px 6px rgba(40, 80, 130, 0.1); }
+    html.theme-snow .btn-primary { background-color: var(--accent-primary); border-color: var(--accent-primary); color: #FFFFFF; }
+    html.theme-snow .btn-primary:hover { background-color: var(--accent-primary-hover); border-color: var(--accent-primary-hover); }
+    html.theme-snow .btn-outline { background-color: #FFFFFF; color: #173B63; border-color: #B7CBE0; }
+    html.theme-snow .btn-outline:hover { background-color: #EAF3FB; border-color: #2D6AA6; }
+    html.theme-snow .badge { border-radius: 999px; font-weight: 800; }
+    html.theme-snow .nav-sticky { background-color: rgba(246, 250, 253, 0.96); border-bottom: 1.5px solid #C3D4E6; box-shadow: 0 2px 10px rgba(40, 80, 130, 0.08); }
+    html.theme-snow .nav-tab { background: #FFFFFF; color: #1B2A3E; border: 1.5px solid #C9D7E6; border-radius: 999px; font-weight: 800; }
+    html.theme-snow .nav-tab:hover { background: #EAF3FB; border-color: #2D6AA6; }
+    html.theme-snow .nav-tab.active { background: var(--nav-active-bg); color: #FFFFFF; border-color: var(--nav-active-bg); box-shadow: 0 3px 10px rgba(45, 106, 166, 0.3); }
+    html.theme-snow .step::before { border-radius: 50%; transform: none; background: #FFFFFF; border: 2.5px solid var(--accent-primary); width: 0.8rem; height: 0.8rem; left: -1.26rem; box-shadow: 0 0 0 3px rgba(141, 178, 214, 0.35); }
+    html.theme-snow .timeline::before { width: 2px; background: #B5CCE3; }
+    html.theme-snow .board {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.9) 0 1px, transparent 2px),
+        radial-gradient(circle at 34% 72%, rgba(255, 255, 255, 0.7) 0 1px, transparent 2px),
+        radial-gradient(circle at 58% 26%, rgba(255, 255, 255, 0.8) 0 1.2px, transparent 2.2px),
+        radial-gradient(circle at 81% 64%, rgba(255, 255, 255, 0.75) 0 1px, transparent 2px),
+        radial-gradient(circle at 90% 12%, rgba(255, 255, 255, 0.85) 0 1.2px, transparent 2.2px),
+        radial-gradient(circle at 86% 14%, rgba(255, 210, 122, 0.14), transparent 44%),
+        linear-gradient(160deg, #27436A 0%, #14243C 100%);
+      border: 1.5px solid #3A5A86; border-radius: 16px; box-shadow: 0 10px 26px rgba(20, 36, 60, 0.28);
+    }
+    html.theme-snow .board::before { background: repeating-linear-gradient(90deg, #FFFFFF 0 10px, #9CC4EA 10px 20px); opacity: 0.9; }
+    html.theme-snow .board-big { text-shadow: 0 0 14px rgba(190, 220, 255, 0.45); }
+    html.theme-snow .inn { background: rgba(244, 249, 255, 0.07); border: 1.5px solid rgba(190, 215, 240, 0.28); border-radius: 12px; }
+    html.theme-snow .inn:hover { background: rgba(244, 249, 255, 0.13); border-color: rgba(190, 215, 240, 0.55); }
+    html.theme-snow .inn.active { background: linear-gradient(155deg, rgba(160, 205, 245, 0.26), rgba(255, 210, 122, 0.12)); border-color: #BBD6EE; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25), 0 0 14px rgba(160, 205, 245, 0.3); }
+    html.theme-snow .inn-tag { background: #FFD27A; color: #1B2A3E; }
+    html.theme-snow .inn-pips i { color: #FFD27A; }
+    html.theme-snow .board .btn-outline { background: rgba(244, 249, 255, 0.1); color: var(--board-ink); border-color: rgba(190, 215, 240, 0.45); box-shadow: none; }
+    html.theme-snow .board .btn-outline:hover { background: rgba(244, 249, 255, 0.2); border-color: #BBD6EE; }
+    html.theme-snow .field input, html.theme-snow .field select { border: 1.5px solid #B7CBE0; border-radius: 10px; }
+    html.theme-snow .lg-group, html.theme-snow .seg { border: 1.5px solid #C3D4E6; border-radius: 12px; }
+    html.theme-snow .seg button.on { background: var(--accent-primary); color: #FFFFFF; }
+    html.theme-snow .site-footer { color: var(--text-muted); font-weight: 600; }
+    /* 飄雪層（只在雪景主題出現；遵守動態開關與系統「減少動態」） */
+    .snow-layer { position: fixed; inset: 0; z-index: 35; pointer-events: none; overflow: hidden; }
+    .snowflake { position: absolute; top: -12px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 3px 0.5px rgba(70, 115, 170, 0.55); opacity: 0; will-change: transform; animation: snowFall linear infinite; }
+    @keyframes snowFall {
+      0% { transform: translate3d(0, -4vh, 0); opacity: 0; }
+      8% { opacity: var(--op, 0.85); }
+      50% { transform: translate3d(calc(var(--dx, 20px) * 0.4), 52vh, 0); }
+      92% { opacity: var(--op, 0.85); }
+      100% { transform: translate3d(var(--dx, 20px), 106vh, 0); opacity: 0; }
+    }
+    html.no-motion .snow-layer { display: none; }
+    @media (prefers-reduced-motion: reduce) { .snow-layer { display: none; } }
+
     html.theme-matsuri {
       --font-display: ui-rounded, "Hiragino Maru Gothic ProN", "Yuanti TC", "PingFang TC", "Noto Sans TC", sans-serif;
       --bg-page: #FAF5EC;
@@ -1618,7 +1707,7 @@
           <div class="title-row">
             <h1 class="site-title" data-i18n="siteTitle">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent" data-i18n="editionBadge">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v64・2026/12/14</span>
+            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v65・2026/12/14</span>
           </div>
           <p class="subtitle hdr-sub" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -1636,6 +1725,7 @@
             <button type="button" data-theme="theme-indigo" onclick="setTheme('theme-indigo')" class="ctrl-btn theme-btn" data-i18n="theme_indigo">📜 羊皮紙</button>
             <button type="button" data-theme="theme-transit" onclick="setTheme('theme-transit')" class="ctrl-btn theme-btn" data-i18n="theme_transit">⛩️ 和風</button>
             <button type="button" data-theme="theme-matsuri" onclick="setTheme('theme-matsuri')" class="ctrl-btn theme-btn" data-i18n="theme_matsuri">🎆 祭典</button>
+            <button type="button" data-theme="theme-snow" onclick="setTheme('theme-snow')" class="ctrl-btn theme-btn" data-i18n="theme_snow">❄️ 雪景</button>
           </div>
 
           <div class="pill-group" role="group" aria-label="字體大小切換">
@@ -2613,7 +2703,7 @@
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer" data-i18n="siteFooter">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v64（2026/12/14）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v65（2026/12/14）
   </footer>
 
   <script>
@@ -2787,14 +2877,37 @@
     }
 
     // ==================== THEME & FONT SWITCHERS ====================
+
+    // ==================== v65 飄雪（雪景主題） ====================
+    function updateSnow() {
+      try {
+        const on = document.documentElement.classList.contains('theme-snow');
+        let layer = document.getElementById('snowLayer');
+        if (!on) { if (layer) layer.remove(); return; }
+        if (layer) return;
+        layer = document.createElement('div');
+        layer.id = 'snowLayer'; layer.className = 'snow-layer'; layer.setAttribute('aria-hidden', 'true');
+        const n = window.innerWidth < 640 ? 26 : 44;
+        let h = '';
+        for (let i = 0; i < n; i++) {
+          const size = 3 + Math.random() * 5;
+          const dur = 10 + Math.random() * 12;
+          h += `<i class="snowflake" style="left:${(Math.random() * 100).toFixed(1)}%;width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;--dx:${(Math.random() * 90 - 45).toFixed(0)}px;--op:${(0.55 + Math.random() * 0.4).toFixed(2)};animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random() * dur).toFixed(1)}s"></i>`;
+        }
+        layer.innerHTML = h;
+        document.body.appendChild(layer);
+      } catch (e) {}
+    }
+
     function setTheme(themeClass) {
       const html = document.documentElement;
-      html.classList.remove('theme-leather', 'theme-indigo', 'theme-transit', 'theme-matsuri');
+      html.classList.remove('theme-leather', 'theme-indigo', 'theme-transit', 'theme-matsuri', 'theme-snow');
       html.classList.add(themeClass);
       try { localStorage.setItem('jp2027_theme', themeClass); } catch (e) {}
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = ({ 'theme-leather': '#FDF6F7', 'theme-indigo': '#13264A', 'theme-transit': '#261E1B', 'theme-matsuri': '#FAF5EC' })[themeClass] || '#FDF6F7';
+      if (meta) meta.content = ({ 'theme-leather': '#FDF6F7', 'theme-indigo': '#13264A', 'theme-transit': '#261E1B', 'theme-matsuri': '#FAF5EC', 'theme-snow': '#E9F0F7' })[themeClass] || '#FDF6F7';
 
+      if (typeof updateSnow === 'function') updateSnow();
       document.querySelectorAll('.theme-btn').forEach(btn => {
         const active = btn.dataset.theme === themeClass;
         btn.style.backgroundColor = active ? 'var(--nav-active-bg)' : 'transparent';
@@ -2806,7 +2919,7 @@
       let saved = 'theme-leather';
       try { saved = localStorage.getItem('jp2027_theme') || 'theme-leather'; } catch (e) {}
       // 之前存過已移除的主題時，改回預設
-      if (!['theme-leather', 'theme-indigo', 'theme-transit', 'theme-matsuri'].includes(saved)) saved = 'theme-leather';
+      if (!['theme-leather', 'theme-indigo', 'theme-transit', 'theme-matsuri', 'theme-snow'].includes(saved)) saved = 'theme-leather';
       setTheme(saved);
     }
 
@@ -7016,10 +7129,10 @@
         pageTitle: '2027 京阪神・京阪奈 5日間ひとり旅ハンドブック｜Alan グラブ工房巡礼版',
         siteTitle: '2027 京阪奈 4泊5日 ひとり旅ハンドブック',
         editionBadge: '⚾ Alan グラブ工房巡礼版',
-        verBadge: 'Version v64・2026/12/14',
+        verBadge: 'Version v65・2026/12/14',
         subtitle: '2027/01/09（土）～ 01/13（水）｜青枠の駅名をタップすると時刻表が開きます（Google／Yahoo! 切替可）',
         theme_leather: '🌸 桜抹茶', theme_indigo: '📜 羊皮紙',
-        theme_transit: '⛩️ 和風', theme_matsuri: '🎆 祭典',
+        theme_transit: '⛩️ 和風', theme_matsuri: '🎆 祭典', theme_snow: '❄️ 雪景',
         badgeFlight: '✈️ 中華航空 CI152（09:45→13:20）／CI153（14:30→16:50）',
         badgeHotel: '🏨 東横INN 大阪本町2（堺筋本町駅）',
         badgePay: '💳 富邦Jカード（3%〜6%）+ 日本円現金',
@@ -7029,16 +7142,16 @@
         portalNavitime: '🧭 NAVITIME Japan Travel ↗',
         portalGmaps: '📍 Googleマップ経路 ↗',
         fabSearch: '🔍 検索', fabCalc: '💴 換算', fabTop: '⬆️ トップへ', fabHelper: '🧰 お助け',
-        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜4テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v64（2026/12/14）'
+        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜4テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v65（2026/12/14）'
       },
       en: {
         pageTitle: '2027 Kansai 5-Day Solo Handbook | Alan\'s Baseball Glove Pilgrimage',
         siteTitle: '2027 Osaka · Kyoto · Nara 5-Day Solo Handbook',
         editionBadge: '⚾ Alan\'s Glove Workshop Edition',
-        verBadge: 'Version v64 · 2026/12/14',
+        verBadge: 'Version v65 · 2026/12/14',
         subtitle: 'Jan 9 (Sat) – Jan 13 (Wed), 2027 | Tap any blue-framed station for live timetables (Google / Yahoo!)',
         theme_leather: '🌸 Sakura', theme_indigo: '📜 Parchment',
-        theme_transit: '⛩️ Washi', theme_matsuri: '🎆 Matsuri',
+        theme_transit: '⛩️ Washi', theme_matsuri: '🎆 Matsuri', theme_snow: '❄️ Snow',
         badgeFlight: '✈️ China Airlines CI152 (09:45→13:20) / CI153 (14:30→16:50)',
         badgeHotel: '🏨 Toyoko INN Osaka Hommachi 2 (Sakaisuji-Hommachi)',
         badgePay: '💳 Fubon J Card (3–6%) + JPY Cash',

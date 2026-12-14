@@ -745,7 +745,7 @@
     .rv { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(.2,.8,.3,1); }
     .rv.rv-in { opacity: 1; transform: none; }
     .motion-toggle { min-height: 32px; padding: 0 0.65rem; border-radius: 999px; border: 1.5px solid var(--border-card); background: var(--bg-card); color: var(--text-main); font: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
-    html.no-motion *, html.no-motion *::before, html.no-motion *::after { animation: none !important; transition: none !important; }
+    html.no-motion *:not(.snowflake):not(.petal):not(.leaf):not(.mote), html.no-motion *::before, html.no-motion *::after { animation: none !important; transition: none !important; }
     html.no-motion .rv { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) { .route-draw, .edge-in, .edge-late, .node-rise, .label-rise, .tab-enter, .map-star, .map-sunglow, .tour-ctl rect { animation: none; } .rv { opacity: 1; transform: none; transition: none; } }
     @media print { .rv { opacity: 1 !important; transform: none !important; } .route-draw { stroke-dasharray: none !important; } }
@@ -912,7 +912,7 @@
       100% { transform: translate3d(var(--dx, 20px), -104vh, 0) scale(0.7); opacity: 0; }
     }
     .fw-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-    html.no-motion .snow-layer { display: none; }
+    html.no-fx .snow-layer { display: none; }
     @media (prefers-reduced-motion: reduce) { .snow-layer { display: none; } }
 
     html.theme-matsuri {
@@ -1731,7 +1731,7 @@
           <div class="title-row">
             <h1 class="site-title" data-i18n="siteTitle">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent" data-i18n="editionBadge">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v67・2026/12/14</span>
+            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v68・2026/12/14</span>
           </div>
           <p class="subtitle hdr-sub" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -1751,6 +1751,7 @@
             <button type="button" data-theme="theme-matsuri" onclick="setTheme('theme-matsuri')" class="ctrl-btn theme-btn" data-i18n="theme_matsuri">🎆 祭典</button>
             <button type="button" data-theme="theme-snow" onclick="setTheme('theme-snow')" class="ctrl-btn theme-btn" data-i18n="theme_snow">❄️ 雪景</button>
           </div>
+          <div class="pill-group" role="group" aria-label="主題特效"><button type="button" id="fxBtn" class="ctrl-btn" onclick="toggleFx()" aria-pressed="true"></button></div>
 
           <div class="pill-group" role="group" aria-label="字體大小切換">
             <button type="button" data-font="font-standard" onclick="setFontSize('font-standard')" class="ctrl-btn font-btn">A</button>
@@ -2727,7 +2728,7 @@
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer" data-i18n="siteFooter">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v67（2026/12/14）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v68（2026/12/14）
   </footer>
 
   <script>
@@ -2929,7 +2930,7 @@
         if (st.stop) return;
         st.raf = requestAnimationFrame(frame);
         const dt = Math.min((t - st.last) / 1000, 0.05); st.last = t;
-        const off = document.documentElement.classList.contains('no-motion') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const off = document.documentElement.classList.contains('no-fx') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
         ctx.clearRect(0, 0, st.W, st.H);
         if (off) { st.rockets.length = 0; st.sparks.length = 0; return; }
         st.next -= dt * 1000;
@@ -7225,7 +7226,7 @@
         pageTitle: '2027 京阪神・京阪奈 5日間ひとり旅ハンドブック｜Alan グラブ工房巡礼版',
         siteTitle: '2027 京阪奈 4泊5日 ひとり旅ハンドブック',
         editionBadge: '⚾ Alan グラブ工房巡礼版',
-        verBadge: 'Version v67・2026/12/14',
+        verBadge: 'Version v68・2026/12/14',
         subtitle: '2027/01/09（土）～ 01/13（水）｜青枠の駅名をタップすると時刻表が開きます（Google／Yahoo! 切替可）',
         theme_leather: '🌸 桜抹茶', theme_indigo: '📜 羊皮紙',
         theme_transit: '⛩️ 和風', theme_matsuri: '🎆 祭典', theme_snow: '❄️ 雪景',
@@ -7238,13 +7239,13 @@
         portalNavitime: '🧭 NAVITIME Japan Travel ↗',
         portalGmaps: '📍 Googleマップ経路 ↗',
         fabSearch: '🔍 検索', fabCalc: '💴 換算', fabTop: '⬆️ トップへ', fabHelper: '🧰 お助け',
-        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜4テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v67（2026/12/14）'
+        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜4テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v68（2026/12/14）'
       },
       en: {
         pageTitle: '2027 Kansai 5-Day Solo Handbook | Alan\'s Baseball Glove Pilgrimage',
         siteTitle: '2027 Osaka · Kyoto · Nara 5-Day Solo Handbook',
         editionBadge: '⚾ Alan\'s Glove Workshop Edition',
-        verBadge: 'Version v67 · 2026/12/14',
+        verBadge: 'Version v68 · 2026/12/14',
         subtitle: 'Jan 9 (Sat) – Jan 13 (Wed), 2027 | Tap any blue-framed station for live timetables (Google / Yahoo!)',
         theme_leather: '🌸 Sakura', theme_indigo: '📜 Parchment',
         theme_transit: '⛩️ Washi', theme_matsuri: '🎆 Matsuri', theme_snow: '❄️ Snow',
@@ -8127,6 +8128,26 @@
 
 
     // ==================== v62 MOBILE HELPERS ====================
+
+    // ==================== v68 主題特效開關（楓葉／飄雪／花火…）；地圖動畫開關另外保留 ====================
+    function fxLabel() {
+      const b = document.getElementById('fxBtn'); if (!b) return;
+      const off = document.documentElement.classList.contains('no-fx');
+      const t = { zh: ['✨ 主題特效：開', '✨ 主題特效：關'], ja: ['✨ テーマ演出：オン', '✨ テーマ演出：オフ'], en: ['✨ Theme FX: On', '✨ Theme FX: Off'] }[currentLang] || ['✨ 主題特效：開', '✨ 主題特效：關'];
+      b.textContent = off ? t[1] : t[0];
+      b.setAttribute('aria-pressed', off ? 'false' : 'true');
+      b.style.opacity = off ? '0.7' : '1';
+    }
+    function initFxPref() { try { if (localStorage.getItem('jp2027_fx') === 'off') document.documentElement.classList.add('no-fx'); } catch (e) {} }
+    function toggleFx() {
+      const off = document.documentElement.classList.toggle('no-fx');
+      try { localStorage.setItem('jp2027_fx', off ? 'off' : 'on'); } catch (e) {}
+      fxLabel();
+      showToast(off ? L('已關閉主題特效', 'テーマ演出をオフにしました', 'Theme effects off') : L('已開啟主題特效', 'テーマ演出をオンにしました', 'Theme effects on'));
+    }
+    initFxPref();
+    (function () { const _a = applyStaticI18n; applyStaticI18n = function () { const r = _a.apply(this, arguments); fxLabel(); return r; }; fxLabel(); })();
+
     function hdrSetLabel() {
       const b = document.getElementById('hdrSetBtn'); if (!b) return;
       const open = document.body.classList.contains('hdr-open');

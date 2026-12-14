@@ -888,6 +888,30 @@
       92% { opacity: var(--op, 0.85); }
       100% { transform: translate3d(var(--dx, 20px), 106vh, 0); opacity: 0; }
     }
+
+    /* 櫻花瓣（只在「🌸 櫻抹茶」主題飄落） */
+    .petal { position: absolute; top: -16px; background: linear-gradient(135deg, #FFE3EC 0%, #F6A9C1 100%); border-radius: 150% 0 150% 0; box-shadow: 0 0 2px rgba(214, 100, 140, 0.35); opacity: 0; will-change: transform; animation: petalFall linear infinite; }
+    @keyframes petalFall {
+      0% { transform: translate3d(0, -4vh, 0) rotate(0deg) rotateX(0deg); opacity: 0; }
+      8% { opacity: var(--op, 0.85); }
+      25% { transform: translate3d(calc(var(--dx, 60px) * 0.3), 26vh, 0) rotate(110deg) rotateX(60deg); }
+      50% { transform: translate3d(calc(var(--dx, 60px) * -0.2), 52vh, 0) rotate(230deg) rotateX(-40deg); }
+      75% { transform: translate3d(calc(var(--dx, 60px) * 0.7), 78vh, 0) rotate(330deg) rotateX(50deg); }
+      92% { opacity: var(--op, 0.85); }
+      100% { transform: translate3d(var(--dx, 60px), 106vh, 0) rotate(420deg) rotateX(0deg); opacity: 0; }
+    }
+
+    /* 楓葉（和風）／金塵（羊皮紙）／花火（祭典，canvas） */
+    .leaf { position: absolute; top: -26px; line-height: 1; opacity: 0; will-change: transform; animation: petalFall linear infinite; filter: drop-shadow(0 1px 1px rgba(80, 30, 10, 0.25)); }
+    .mote { position: absolute; bottom: -10px; border-radius: 50%; background: radial-gradient(circle, #FFE9A8 0%, rgba(217, 181, 106, 0.85) 45%, rgba(217, 181, 106, 0) 72%); opacity: 0; will-change: transform; animation: moteRise linear infinite; }
+    @keyframes moteRise {
+      0% { transform: translate3d(0, 4vh, 0) scale(0.6); opacity: 0; }
+      15% { opacity: var(--op, 0.8); }
+      50% { transform: translate3d(calc(var(--dx, 20px) * 0.6), -48vh, 0) scale(1); }
+      85% { opacity: var(--op, 0.8); }
+      100% { transform: translate3d(var(--dx, 20px), -104vh, 0) scale(0.7); opacity: 0; }
+    }
+    .fw-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
     html.no-motion .snow-layer { display: none; }
     @media (prefers-reduced-motion: reduce) { .snow-layer { display: none; } }
 
@@ -1707,7 +1731,7 @@
           <div class="title-row">
             <h1 class="site-title" data-i18n="siteTitle">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent" data-i18n="editionBadge">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v65・2026/12/14</span>
+            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v67・2026/12/14</span>
           </div>
           <p class="subtitle hdr-sub" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -2703,7 +2727,7 @@
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer" data-i18n="siteFooter">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v65（2026/12/14）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v67（2026/12/14）
   </footer>
 
   <script>
@@ -2879,19 +2903,91 @@
     // ==================== THEME & FONT SWITCHERS ====================
 
     // ==================== v65 飄雪（雪景主題） ====================
+
+    // ==================== v67 花火（祭典主題，canvas） ====================
+    let _fw = null;
+    function stopFireworks() { if (_fw) { _fw.stop = true; cancelAnimationFrame(_fw.raf); window.removeEventListener('resize', _fw.onResize); _fw = null; } }
+    function startFireworks(layer) {
+      const cv = document.createElement('canvas'); cv.className = 'fw-canvas'; layer.appendChild(cv);
+      const ctx = cv.getContext('2d'); if (!ctx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const st = { stop: false, raf: 0, rockets: [], sparks: [], next: 600, last: performance.now(), W: 0, H: 0 };
+      st.onResize = () => { st.W = window.innerWidth; st.H = window.innerHeight; cv.width = st.W * dpr; cv.height = st.H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+      st.onResize(); window.addEventListener('resize', st.onResize);
+      _fw = st;
+      const COLORS = ['#E0587A', '#E2A02F', '#2FA79A', '#D4402C', '#7A5BD0', '#2D8CD6'];
+      const mobile = st.W < 640;
+      function burst(x, y) {
+        const col = COLORS[(Math.random() * COLORS.length) | 0], col2 = COLORS[(Math.random() * COLORS.length) | 0];
+        const n = mobile ? 26 : 38, sp = (mobile ? 85 : 120) * (0.8 + Math.random() * 0.5);
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2 + Math.random() * 0.1, v = sp * (0.85 + Math.random() * 0.3);
+          st.sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0, max: 1.5 + Math.random() * 0.5, c: i % 3 ? col : col2 });
+        }
+      }
+      function frame(t) {
+        if (st.stop) return;
+        st.raf = requestAnimationFrame(frame);
+        const dt = Math.min((t - st.last) / 1000, 0.05); st.last = t;
+        const off = document.documentElement.classList.contains('no-motion') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        ctx.clearRect(0, 0, st.W, st.H);
+        if (off) { st.rockets.length = 0; st.sparks.length = 0; return; }
+        st.next -= dt * 1000;
+        if (st.next <= 0 && st.rockets.length < 2) {
+          st.next = 1700 + Math.random() * 2200;
+          const x = st.W * (0.12 + Math.random() * 0.76), ty = st.H * (0.12 + Math.random() * 0.4);
+          st.rockets.push({ x, y: st.H, ty, vy: -(st.H - ty) / 0.75 });
+        }
+        for (let i = st.rockets.length - 1; i >= 0; i--) {
+          const r = st.rockets[i]; const py = r.y; r.y += r.vy * dt;
+          ctx.strokeStyle = 'rgba(226,160,47,0.85)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(r.x, py + 14); ctx.lineTo(r.x, r.y); ctx.stroke();
+          if (r.y <= r.ty) { burst(r.x, r.y); st.rockets.splice(i, 1); }
+        }
+        for (let i = st.sparks.length - 1; i >= 0; i--) {
+          const p = st.sparks[i]; p.life += dt;
+          if (p.life >= p.max) { st.sparks.splice(i, 1); continue; }
+          const px = p.x, py = p.y;
+          p.vx *= 0.985; p.vy = p.vy * 0.985 + 55 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+          const k = 1 - p.life / p.max;
+          ctx.globalAlpha = Math.min(1, k * 1.4) * 0.9; ctx.strokeStyle = p.c; ctx.lineWidth = 2.2 * (0.5 + k);
+          ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(p.x - p.vx * 0.09, p.y - p.vy * 0.09); ctx.lineTo(p.x, p.y); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+      st.raf = requestAnimationFrame(frame);
+    }
+
     function updateSnow() {
       try {
-        const on = document.documentElement.classList.contains('theme-snow');
+        const cl = document.documentElement.classList;
+        const kind = cl.contains('theme-snow') ? 'snow' : cl.contains('theme-leather') ? 'petal' : cl.contains('theme-transit') ? 'maple' : cl.contains('theme-indigo') ? 'dust' : cl.contains('theme-matsuri') ? 'firework' : '';
         let layer = document.getElementById('snowLayer');
-        if (!on) { if (layer) layer.remove(); return; }
-        if (layer) return;
+        if (!kind) { stopFireworks(); if (layer) layer.remove(); return; }
+        if (layer && layer.dataset.kind === kind) return;
+        stopFireworks(); if (layer) layer.remove();
         layer = document.createElement('div');
-        layer.id = 'snowLayer'; layer.className = 'snow-layer'; layer.setAttribute('aria-hidden', 'true');
-        const n = window.innerWidth < 640 ? 26 : 44;
+        layer.id = 'snowLayer'; layer.className = 'snow-layer'; layer.dataset.kind = kind; layer.setAttribute('aria-hidden', 'true');
+        if (kind === 'firework') { document.body.appendChild(layer); startFireworks(layer); return; }
+        const n = kind === 'petal' || kind === 'maple' ? (window.innerWidth < 640 ? 16 : 28) : kind === 'dust' ? (window.innerWidth < 640 ? 18 : 30) : (window.innerWidth < 640 ? 26 : 44);
         let h = '';
         for (let i = 0; i < n; i++) {
           const size = 3 + Math.random() * 5;
           const dur = 10 + Math.random() * 12;
+          if (kind === 'maple') {
+            const fs = 14 + Math.random() * 11, d3 = 10 + Math.random() * 9;
+            h += `<i class="leaf" style="left:${(Math.random() * 100).toFixed(1)}%;font-size:${fs.toFixed(0)}px;--dx:${(Math.random() * 180 - 70).toFixed(0)}px;--op:${(0.7 + Math.random() * 0.3).toFixed(2)};animation-duration:${d3.toFixed(1)}s;animation-delay:-${(Math.random() * d3).toFixed(1)}s">${Math.random() < 0.7 ? '🍁' : '🍂'}</i>`;
+            continue;
+          }
+          if (kind === 'dust') {
+            const ms = 3 + Math.random() * 5, d4 = 14 + Math.random() * 14;
+            h += `<i class="mote" style="left:${(Math.random() * 100).toFixed(1)}%;width:${ms.toFixed(1)}px;height:${ms.toFixed(1)}px;--dx:${(Math.random() * 60 - 30).toFixed(0)}px;--op:${(0.45 + Math.random() * 0.45).toFixed(2)};animation-duration:${d4.toFixed(1)}s;animation-delay:-${(Math.random() * d4).toFixed(1)}s"></i>`;
+            continue;
+          }
+          if (kind === 'petal') {
+            const w = 7 + Math.random() * 7, d2 = 9 + Math.random() * 9;
+            h += `<i class="petal" style="left:${(Math.random() * 100).toFixed(1)}%;width:${w.toFixed(1)}px;height:${(w * 0.8).toFixed(1)}px;--dx:${(Math.random() * 160 - 60).toFixed(0)}px;--op:${(0.6 + Math.random() * 0.35).toFixed(2)};animation-duration:${d2.toFixed(1)}s;animation-delay:-${(Math.random() * d2).toFixed(1)}s"></i>`;
+            continue;
+          }
           h += `<i class="snowflake" style="left:${(Math.random() * 100).toFixed(1)}%;width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;--dx:${(Math.random() * 90 - 45).toFixed(0)}px;--op:${(0.55 + Math.random() * 0.4).toFixed(2)};animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random() * dur).toFixed(1)}s"></i>`;
         }
         layer.innerHTML = h;
@@ -7129,7 +7225,7 @@
         pageTitle: '2027 京阪神・京阪奈 5日間ひとり旅ハンドブック｜Alan グラブ工房巡礼版',
         siteTitle: '2027 京阪奈 4泊5日 ひとり旅ハンドブック',
         editionBadge: '⚾ Alan グラブ工房巡礼版',
-        verBadge: 'Version v65・2026/12/14',
+        verBadge: 'Version v67・2026/12/14',
         subtitle: '2027/01/09（土）～ 01/13（水）｜青枠の駅名をタップすると時刻表が開きます（Google／Yahoo! 切替可）',
         theme_leather: '🌸 桜抹茶', theme_indigo: '📜 羊皮紙',
         theme_transit: '⛩️ 和風', theme_matsuri: '🎆 祭典', theme_snow: '❄️ 雪景',
@@ -7142,13 +7238,13 @@
         portalNavitime: '🧭 NAVITIME Japan Travel ↗',
         portalGmaps: '📍 Googleマップ経路 ↗',
         fabSearch: '🔍 検索', fabCalc: '💴 換算', fabTop: '⬆️ トップへ', fabHelper: '🧰 お助け',
-        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜4テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v65（2026/12/14）'
+        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜4テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v67（2026/12/14）'
       },
       en: {
         pageTitle: '2027 Kansai 5-Day Solo Handbook | Alan\'s Baseball Glove Pilgrimage',
         siteTitle: '2027 Osaka · Kyoto · Nara 5-Day Solo Handbook',
         editionBadge: '⚾ Alan\'s Glove Workshop Edition',
-        verBadge: 'Version v65 · 2026/12/14',
+        verBadge: 'Version v67 · 2026/12/14',
         subtitle: 'Jan 9 (Sat) – Jan 13 (Wed), 2027 | Tap any blue-framed station for live timetables (Google / Yahoo!)',
         theme_leather: '🌸 Sakura', theme_indigo: '📜 Parchment',
         theme_transit: '⛩️ Washi', theme_matsuri: '🎆 Matsuri', theme_snow: '❄️ Snow',

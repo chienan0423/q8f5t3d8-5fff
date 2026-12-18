@@ -1731,7 +1731,7 @@
           <div class="title-row">
             <h1 class="site-title" data-i18n="siteTitle">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent" data-i18n="editionBadge">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v69・2026/12/18</span>
+            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v70・2026/12/18</span>
           </div>
           <p class="subtitle hdr-sub" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -1752,6 +1752,7 @@
             <button type="button" data-theme="theme-snow" onclick="setTheme('theme-snow')" class="ctrl-btn theme-btn" data-i18n="theme_snow">❄️ 雪景</button>
           </div>
           <div class="pill-group" role="group" aria-label="主題特效"><button type="button" id="fxBtn" class="ctrl-btn" onclick="toggleFx()" aria-pressed="true"></button></div>
+          <div class="pill-group" role="group" aria-label="提醒"><button type="button" id="remBtn" class="ctrl-btn" onclick="openReminders(true)"></button></div>
 
           <div class="pill-group" role="group" aria-label="字體大小切換">
             <button type="button" data-font="font-standard" onclick="setFontSize('font-standard')" class="ctrl-btn font-btn">A</button>
@@ -2728,7 +2729,7 @@
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer" data-i18n="siteFooter">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v69（2026/12/18）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v70（2026/12/18）
   </footer>
 
   <script>
@@ -5632,6 +5633,23 @@
       return `<details class="card" id="crowdCard${day}"><summary style="cursor:pointer; font-weight:800; display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">🧭 ${L('避開人潮小卡', '混雑回避メモ', 'Beat the Crowds')} <span class="badge badge-warn">${c.lv[0]} ${L(c.lv[1], c.lv[2], c.lv[3])}</span></summary><ul style="margin:0.6rem 0 0 1.1rem; line-height:1.8; list-style:disc;">${li}</ul>${w}</details>`;
     }
 
+
+    function rapitCardHtml(day) {
+      if (day !== 5) return '';
+      const li = (a, b, c) => `<li>${L(a, b, c)}</li>`;
+      return `<details class="card" id="rapitCard"><summary style="cursor:pointer; font-weight:800;">🚆 ${L('回程 Rapi:t（天下茶屋→關西機場）訂票與時間', '帰りのラピート（天下茶屋→関空）予約と時間', 'Return Rapi:t (Tengachaya → KIX): booking & timing')}</summary>
+        <ul style="margin:0.6rem 0 0 1.1rem; line-height:1.8; list-style:disc;">
+          ${li('Klook 下單前確認：商品是否適用天下茶屋上車、是只選日期還是要指定車次、使用日期選 1/13。', 'Klook予約前に確認：天下茶屋から乗れるか、日付のみか便指定か、利用日は1/13。', 'Before booking on Klook: valid from Tengachaya, date-only or fixed train, use date 1/13.')}
+          ${li('先看南海官網時刻表，挑一班抵達機場約 11:30 前的車，再多記一班備案。', '南海公式の時刻表で11:30頃までに空港着の列車を選び、予備を1本控える。', 'Check the Nankai timetable: pick a train reaching KIX before ~11:30 and note one backup.')}
+          ${li('座位須在發車前 5 分鐘選好；進站用手機 QR 碼感應；IC 卡不能付特急費。', '座席指定は発車5分前まで。改札はスマホのQR。ICカードでは特急料金は払えません。', 'Reserve your seat up to 5 min before departure; tap the QR at the gate; IC cards cannot pay the express fee.')}
+          ${li('估算：09:45 從飯店出發，堺筋線到天下茶屋約 15–20 分，再轉乘；目標 10:30–11:00 上車。（粗估，以時刻表為準）', '目安：9:45ホテル発、堺筋線で天下茶屋まで約15〜20分、乗換。10:30〜11:00発を目標。（概算）', 'Estimate: leave 09:45, ~15–20 min to Tengachaya, then transfer; aim for a 10:30–11:00 departure (rough).')}
+          ${li('備案：訂不到或趕不上就用空港急行＋ICOCA，到機場前不會耽誤。', '予備：取れない・間に合わない場合は空港急行＋ICOCA。', 'Backup: if you miss it, take the Airport Express with ICOCA.')}
+          ${li('機場後續：T1 4 樓退稅海關確認 → 托運；CI153 14:30 起飛。', '空港では：T1 4階で免税の税関確認→荷物預け。CI153は14:30発。', 'At KIX: T1 4F customs confirmation → check-in; CI153 departs 14:30.')}
+        </ul>
+        <div class="controls-row" style="margin-top:0.6rem;"><a class="btn btn-outline btn-sm" href="https://www.nankai.co.jp/traffic/express/rapit" target="_blank" rel="noopener noreferrer">🚆 ${L('南海 Rapi:t 官網', '南海ラピート公式', 'Nankai Rapi:t official')} ↗</a></div>
+      </details>`;
+    }
+
     function renderDayContent(dayNum) {
       const rawD = DAYS_DATA.find(item => item.day === dayNum);
       if (!rawD) return;
@@ -5762,6 +5780,7 @@
         </div>
 
         ${crowdCardHtml(d.day)}
+        ${rapitCardHtml(d.day)}
 
         <!-- Responsive SVG Route Map -->
         <div class="card stack-sm">
@@ -7288,7 +7307,7 @@
         pageTitle: '2027 京阪神・京阪奈 5日間ひとり旅ハンドブック｜Alan グラブ工房巡礼版',
         siteTitle: '2027 京阪奈 4泊5日 ひとり旅ハンドブック',
         editionBadge: '⚾ Alan グラブ工房巡礼版',
-        verBadge: 'Version v69・2026/12/18',
+        verBadge: 'Version v70・2026/12/18',
         subtitle: '2027/01/09（土）～ 01/13（水）｜青枠の駅名をタップすると時刻表が開きます（Google／Yahoo! 切替可）',
         theme_leather: '🌸 桜抹茶', theme_indigo: '📜 羊皮紙',
         theme_transit: '⛩️ 和風', theme_matsuri: '🎆 祭典', theme_snow: '❄️ 雪景',
@@ -7301,13 +7320,13 @@
         portalNavitime: '🧭 NAVITIME Japan Travel ↗',
         portalGmaps: '📍 Googleマップ経路 ↗',
         fabSearch: '🔍 検索', fabCalc: '💴 換算', fabTop: '⬆️ トップへ', fabHelper: '🧰 お助け',
-        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜4テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v69（2026/12/18）'
+        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜4テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v70（2026/12/18）'
       },
       en: {
         pageTitle: '2027 Kansai 5-Day Solo Handbook | Alan\'s Baseball Glove Pilgrimage',
         siteTitle: '2027 Osaka · Kyoto · Nara 5-Day Solo Handbook',
         editionBadge: '⚾ Alan\'s Glove Workshop Edition',
-        verBadge: 'Version v69 · 2026/12/18',
+        verBadge: 'Version v70 · 2026/12/18',
         subtitle: 'Jan 9 (Sat) – Jan 13 (Wed), 2027 | Tap any blue-framed station for live timetables (Google / Yahoo!)',
         theme_leather: '🌸 Sakura', theme_indigo: '📜 Parchment',
         theme_transit: '⛩️ Washi', theme_matsuri: '🎆 Matsuri', theme_snow: '❄️ Snow',
@@ -8210,6 +8229,108 @@
     initFxPref();
     (function () { const _a = applyStaticI18n; applyStaticI18n = function () { const r = _a.apply(this, arguments); fxLabel(); return r; }; fxLabel(); })();
 
+
+    // ==================== v70 提醒（每日跳出＋匯出行事曆鬧鐘） ====================
+    const REM_TRIP = ['2027-01-09', '2027-01-10', '2027-01-11', '2027-01-12', '2027-01-13'];
+    const REM_DATA = {
+      pre: [
+        ['登錄 Visit Japan Web（退稅與入境用），截圖 QR 碼存在相簿。', 'Visit Japan Web に登録し、QRコードをスクショして保存。', 'Register on Visit Japan Web and screenshot the QR code.'],
+        ['在 Klook 買好 Day 5 的 Rapi:t（天下茶屋→關西機場）和 Day 2 周遊卡；Day 1 機場→市區的票可先買、也可當天現場買。', 'KlookでDay 5のラピート（天下茶屋→関空）とDay 2周遊パスを予約。Day 1は事前でも当日窓口でも可。', 'Book the Day 5 Rapi:t (Tengachaya → KIX) and Day 2 Amazing Pass on Klook; Day 1 airport ticket can wait.'],
+        ['聯絡阿薩達與吉川清：事先告知到訪日期與時間；阿薩達手套只收現金。', 'アサダスポーツと吉川清商店へ訪問日時を事前連絡。アサダのグラブは現金のみ。', 'Notify Asada Sports and Yoshikawa Kiyoshi of your visit; Asada gloves are cash only.'],
+        ['登錄富邦 J 卡日本回饋活動、準備日幣現金、確認手機網路（eSIM／漫遊）。', '富邦Jカードの特典登録、日本円の現金、eSIM／ローミングの準備。', 'Register the Fubon J card promo, get yen cash, and sort out mobile data (eSIM/roaming).']
+      ],
+      1: [
+        ['落地後排隊出關時可用 Klook 訂 Rapi:t，訂不到就去南海機場站的售票機買。', '入国待ちの列でKlook予約。取れなければ南海の券売機で購入。', 'Book Rapi:t on Klook while queuing at immigration; if it fails, use the Nankai ticket machine.'],
+        ['週六人潮高：先去 Spotaka，傍晚前後才逛心齋橋筋；晚餐 17:00 前入店。', '土曜は混雑。先にスポタカ、心斎橋筋は夕方以降。夕食は17時前に。', 'Saturday is crowded: Spotaka first, Shinsaibashi-suji later; dinner before 17:00.']
+      ],
+      2: [
+        ['梅田球具請 10:00 開店就到；大阪周遊卡首次使用時才開始計時。', '梅田のグラブ店は10時の開店直後に。周遊パスは初回使用から有効。', 'Hit Umeda glove shops at 10:00 opening; the Pass starts at first use.']
+      ],
+      3: [
+        ['1/11 是成人之日連假：伏見稻荷 8:00 前到，清水寺開門即到；移動以電車為主。', '1/11は成人の日の連休。伏見稲荷は8時前、清水寺は開門直後。移動は電車中心。', 'Coming of Age Day holiday: Fushimi Inari before 8:00, Kiyomizu at opening; use trains.']
+      ],
+      4: [
+        ['阿薩達預計 9:30（只收現金）、吉川清預計 11:00（需事前告知，時間為暫定）。', 'アサダ 9:30頃（現金のみ）、吉川清 11:00頃（要事前連絡・暫定）。', 'Asada ~9:30 (cash only), Yoshikawa ~11:00 (notify first; tentative).'],
+        ['確認隔天回程：行李整理、手套戰利品怎麼帶（託運或手提）。', '翌日の帰国に備え、荷物とグラブの持ち帰り方を確認。', 'Prep for tomorrow: pack luggage and decide how to carry the gloves.']
+      ],
+      5: [
+        ['09:45 退房出發，搭堺筋線到天下茶屋轉南海 Rapi:t，目標 11:30 前到機場。', '9:45チェックアウト→堺筋線で天下茶屋→南海ラピート。11:30前に空港へ。', 'Check out 09:45, Sakaisuji Line to Tengachaya, Nankai Rapi:t; reach KIX by 11:30.'],
+        ['關西機場第 1 航廈 4 樓辦退稅海關確認，再托運；CI153 14:30 起飛。', '関空第1ターミナル4階で免税の税関確認→荷物預け。CI153は14:30発。', 'KIX T1 4F customs confirmation for tax refund, then check in; CI153 departs 14:30.']
+      ]
+    };
+    function remKey() {
+      const d = new Date(); const p = n => String(n).padStart(2, '0');
+      const today = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+      const i = REM_TRIP.indexOf(today);
+      if (i >= 0) return { key: i + 1, today, label: L(`旅行第 ${i + 1} 天`, `旅行${i + 1}日目`, `Trip day ${i + 1}`) };
+      if (today < REM_TRIP[0]) {
+        const days = Math.ceil((new Date(REM_TRIP[0] + 'T00:00:00') - new Date(today + 'T00:00:00')) / 86400000);
+        return { key: 'pre', today, label: L(`出發前 ${days} 天`, `出発まで${days}日`, `${days} days to go`) };
+      }
+      return { key: null, today, label: '' };
+    }
+    function remAutoOn() { try { return localStorage.getItem('jp2027_rem') !== 'off'; } catch (e) { return true; } }
+    function remRender(info) {
+      const items = (info.key && REM_DATA[info.key]) || [];
+      document.getElementById('remTitle').textContent = '🔔 ' + L('今日提醒', '今日のリマインド', "Today's reminders") + (info.label ? '｜' + info.label : '');
+      document.getElementById('remBody').innerHTML = items.length
+        ? '<ul style="margin-left:1.1rem; list-style:disc;">' + items.map(t => '<li style="margin-bottom:0.4rem;">' + L(t[0], t[1], t[2]) + '</li>').join('') + '</ul>'
+        : '<p>' + L('今天沒有特別的提醒。', '今日はリマインドはありません。', 'No reminders for today.') + '</p>';
+      document.getElementById('remOk').textContent = L('知道了', '了解', 'Got it');
+      document.getElementById('remIcs').textContent = L('📅 匯出行事曆鬧鐘', '📅 カレンダーに書き出す', '📅 Export calendar alarms');
+      document.getElementById('remAuto').textContent = remAutoOn() ? L('🔕 不再自動跳出', '🔕 自動表示をオフ', '🔕 Stop auto pop-up') : L('🔔 開啟自動跳出', '🔔 自動表示をオン', '🔔 Turn on auto pop-up');
+      document.getElementById('remNote').textContent = L('手冊關閉時無法跳出通知；想在手機鎖屏收到提醒，請匯出行事曆鬧鐘，加入手機行事曆。', 'ページを閉じている間は通知できません。スマホに通知したい場合はカレンダーに書き出してください。', 'This page cannot notify you while closed. Export the calendar alarms to get phone notifications.');
+    }
+    function openReminders(force) {
+      try {
+        const info = remKey();
+        if (!force) {
+          if (!remAutoOn() || !info.key) return;
+          if (localStorage.getItem('jp2027_rem_seen') === info.today) return;
+          localStorage.setItem('jp2027_rem_seen', info.today);
+        }
+        remRender(info);
+        document.getElementById('remModal').classList.add('open');
+      } catch (e) {}
+    }
+    function closeReminders(e) { if (e && e.target !== e.currentTarget) return; document.getElementById('remModal').classList.remove('open'); }
+    function toggleRemAuto() {
+      try { localStorage.setItem('jp2027_rem', remAutoOn() ? 'off' : 'on'); } catch (e) {}
+      remRender(remKey());
+    }
+    function remBtnLabel() { const b = document.getElementById('remBtn'); if (b) b.textContent = L('🔔 今日提醒', '🔔 リマインド', '🔔 Reminders'); }
+    // 行事曆鬧鐘（.ics）：時間以 UTC 表示，手機會依所在時區換算
+    const REM_ICS = [
+      ['2027-01-08T12:00:00Z', '出發前一晚：護照、VJW QR、eSIM、日幣現金、Klook 票', '台灣時間 20:00'],
+      ['2027-01-08T21:30:00Z', '出發：CI152 09:45 起飛（TPE→KIX），確認護照與 VJW QR', '台灣時間 05:30'],
+      ['2027-01-09T04:20:00Z', '落地：排隊出關時可用 Klook 訂 Rapi:t，訂不到就用南海售票機', '日本時間 13:20'],
+      ['2027-01-09T23:30:00Z', 'Day 2：梅田球具 10:00 開店就到；周遊卡首次使用才計時', '日本時間 08:30（1/10）'],
+      ['2027-01-10T22:00:00Z', 'Day 3：成人之日連假，伏見稻荷 8:00 前到', '日本時間 07:00（1/11）'],
+      ['2027-01-11T23:30:00Z', 'Day 4：阿薩達 9:30（只收現金）、吉川清 11:00（暫定）', '日本時間 08:30（1/12）'],
+      ['2027-01-12T23:45:00Z', 'Day 5：09:45 退房出發；Rapi:t 目標 11:30 前到機場；退稅海關在 T1 4F', '日本時間 08:45（1/13）']
+    ];
+    function exportRemindersIcs() {
+      try {
+        const fmt = d => d.replace(/[-:]/g, '');
+        const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//jp2027 handbook//ZH', 'CALSCALE:GREGORIAN'];
+        REM_ICS.forEach((e, i) => {
+          const end = new Date(new Date(e[0]).getTime() + 30 * 60000).toISOString().replace(/\.\d{3}Z$/, 'Z');
+          lines.push('BEGIN:VEVENT', 'UID:jp2027-' + i + '@handbook', 'DTSTAMP:20261218T000000Z', 'DTSTART:' + fmt(e[0]), 'DTEND:' + fmt(end), 'SUMMARY:' + e[1], 'DESCRIPTION:' + e[2],
+            'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + e[1], 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT');
+        });
+        lines.push('END:VCALENDAR');
+        const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'japan-trip-reminders.ics';
+        document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+        showToast(L('已產生行事曆檔，請用手機行事曆開啟', 'カレンダーファイルを作成しました', 'Calendar file created — open it in your calendar app'));
+      } catch (e) {}
+    }
+    (function () {
+      const _a = applyStaticI18n; applyStaticI18n = function () { const r = _a.apply(this, arguments); remBtnLabel(); return r; };
+      remBtnLabel();
+      setTimeout(() => openReminders(false), 1200);
+    })();
+
     function hdrSetLabel() {
       const b = document.getElementById('hdrSetBtn'); if (!b) return;
       const open = document.body.classList.contains('hdr-open');
@@ -8366,5 +8487,18 @@
       window.addEventListener('beforeprint', () => document.querySelectorAll('.rv').forEach(c => c.classList.add('rv-in')));
     })();
   </script>
+
+  <div id="remModal" class="modal-backdrop" onclick="closeReminders(event)" role="dialog" aria-modal="true" aria-labelledby="remTitle">
+    <div class="modal-box" style="max-width:560px; text-align:left;">
+      <h3 id="remTitle" style="font-size:1.15rem; font-weight:900; margin-bottom:0.5rem;"></h3>
+      <div id="remBody" style="font-size:0.95rem; line-height:1.75;"></div>
+      <div class="controls-row" style="margin-top:0.9rem; gap:0.5rem;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeReminders()" id="remOk"></button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="exportRemindersIcs()" id="remIcs"></button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleRemAuto()" id="remAuto"></button>
+      </div>
+      <p class="text-muted" id="remNote" style="font-size:0.75rem; margin-top:0.6rem;"></p>
+    </div>
+  </div>
 </body>
 </html>

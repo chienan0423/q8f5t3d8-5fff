@@ -2,9 +2,14 @@
 <html lang="zh-Hant" class="theme-leather font-standard">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#FDF6F7" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%2776%27 font-size=%2780%27%3E%E2%9A%BE%3C/text%3E%3C/svg%3E" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="2027 京阪奈" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%232F6647%27/%3E%3Ctext x=%2750%27 y=%2772%27 text-anchor=%27middle%27 font-size=%2764%27%3E%E2%9A%BE%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 180 180%27%3E%3Crect width=%27180%27 height=%27180%27 rx=%2740%27 fill=%27%232F6647%27/%3E%3Ccircle cx=%2790%27 cy=%2790%27 r=%2770%27 fill=%27%23FDF6F7%27/%3E%3Ctext x=%2790%27 y=%27118%27 text-anchor=%27middle%27 font-size=%2796%27%3E%E2%9A%BE%3C/text%3E%3C/svg%3E" />
   <title>2027 京阪奈 5 天 4 夜獨旅手冊｜Alan 棒球工坊朝聖版</title>
   <style>
     /* ==================== 6 THEMES CSS VARIABLES ==================== */
@@ -1731,7 +1736,7 @@
           <div class="title-row">
             <h1 class="site-title" data-i18n="siteTitle">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent" data-i18n="editionBadge">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v70・2026/12/18</span>
+            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v71・2026/12/18</span>
           </div>
           <p class="subtitle hdr-sub" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -2466,7 +2471,10 @@
           <label class="rate-line">匯率 1 ¥ ＝ NT$ <input type="number" class="rate-input" inputmode="decimal" step="0.001" min="0.05" max="1" onchange="setRate(this.value)" aria-label="日圓兌台幣匯率" /></label>
         </div>
         <div id="ledgerStats" class="stat-grid"></div>
+        <div id="ledgerPaySplit" class="stack-sm"></div>
       </div>
+
+      <div id="taxRefundTracker" class="card stack-md"></div>
 
             <form id="ledgerForm" class="card stack-md" onsubmit="addEntry(event)" autocomplete="off">
         <div class="flex-between">
@@ -2485,6 +2493,18 @@
           <div class="field"><label for="lgPay">付款方式</label>
             <select id="lgPay"><option>現金</option><option>富邦 J 卡</option><option>ICOCA／Suica</option><option>行動支付</option><option>信用卡</option></select></div>
           <div class="field"><label for="lgMemo">備註（選填）</label><input id="lgMemo" type="text" maxlength="60" placeholder="例如：2 人分、含稅" /></div>
+          <div class="field field-wide">
+            <div class="subtle-box flex-between" style="padding:0.55rem 0.75rem;">
+              <label style="display:inline-flex; align-items:center; gap:0.45rem; margin:0; cursor:pointer; font-size:0.86rem; font-weight:800; color:var(--text-main);">
+                <input id="lgTaxRef" type="checkbox" style="width:18px; height:18px; min-height:0; accent-color:var(--accent-primary);" />
+                <span>🧾 需辦機場退稅（2026/11 新制・單店未稅滿 ¥5,000）</span>
+              </label>
+              <select id="lgTaxRate" style="width:auto; min-height:34px; font-size:0.8rem; padding:0 0.5rem;" aria-label="退稅稅率">
+                <option value="0.10">一般品 10%</option>
+                <option value="0.08">食品 8%</option>
+              </select>
+            </div>
+          </div>
         </div>
         <datalist id="lgItemList"><option value="便利商店"><option value="咖啡"><option value="IC 卡儲值"><option value="周遊卡"><option value="藥妝"><option value="伴手禮"><option value="手套"><option value="門票"></datalist>
         <div class="controls-row">
@@ -2729,7 +2749,7 @@
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer" data-i18n="siteFooter">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・4 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v70（2026/12/18）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・5 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v71（2026/12/18）
   </footer>
 
   <script>
@@ -6089,6 +6109,91 @@
       return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${lgIcon(k)}${esc(k)} ${fmtJ(v)}`).join('・');
     };
 
+    const CASH_BUDGET_KEY = 'jp2027_cash_budget';
+    function getCashBudget() {
+      try { const v = parseFloat(localStorage.getItem(CASH_BUDGET_KEY)); return v > 0 ? v : 0; } catch (e) { return 0; }
+    }
+    function setCashBudget(v) {
+      const n = parseFloat(v);
+      try {
+        if (n > 0) localStorage.setItem(CASH_BUDGET_KEY, String(Math.round(n)));
+        else localStorage.removeItem(CASH_BUDGET_KEY);
+      } catch (e) {}
+      renderLedger();
+    }
+    function estTaxRefundJpy(e) {
+      if (!e || !e.taxRef) return 0;
+      const r = e.taxRate === 0.08 ? 0.08 : 0.10;
+      const j = toJpy(e);
+      return Math.max(0, Math.round(j - j / (1 + r)));
+    }
+    function toggleTaxFlag(id, field) {
+      const e = ledger.find(x => x.id === id);
+      if (!e) return;
+      e[field] = !e[field];
+      saveLedger();
+      renderLedger();
+    }
+    function renderTaxRefundTracker() {
+      const el = document.getElementById('taxRefundTracker');
+      if (!el) return;
+      const items = ledger.filter(e => e.taxRef);
+      if (!items.length) {
+        el.innerHTML = `
+          <div class="flex-between">
+            <div>
+              <h3 style="font-size:1.05rem; font-weight:800;">${L('🧾 2026/11 退稅戰利品追蹤', '🧾 2026/11 空港免税リファンド管理', '🧾 Nov 2026 Tax-Refund Tracker')}</h3>
+              <p class="text-muted" style="font-size:0.82rem;">${L('記帳時勾選「需辦機場退稅」（或由右下角 💴 換算一鍵帶入），這裡會自動彙整退稅收據、預估退款額，方便在關西機場 4F 逐筆核對綠燈與回台對帳。', '記帳時に「免税対象」をチェック（または 💴 換算から登録）すると、関空4F税関確認と返金入金の進捗を一括管理できます。', 'Check "Tax Refund" on any expense (or send from the 💴 Calculator) to track KIX 4F customs clearance & refund payouts.')}</p>
+            </div>
+            <span class="badge badge-sec">${L('目前 0 筆', '0 件', '0 receipts')}</span>
+          </div>`;
+        return;
+      }
+      const totPaidJ = sumJ(items);
+      const totRefJ = items.reduce((s, e) => s + estTaxRefundJpy(e), 0);
+      const customDone = items.filter(e => e.trCustom).length;
+      const paidDone = items.filter(e => e.trPaid).length;
+      el.innerHTML = `
+        <div class="flex-between">
+          <div>
+            <h3 style="font-size:1.05rem; font-weight:800;">${L('🧾 2026/11 退稅戰利品追蹤', '🧾 2026/11 空港免税リファンド管理', '🧾 Nov 2026 Tax-Refund Tracker')}</h3>
+            <p class="text-muted" style="font-size:0.8rem;">${L('託運前於關西機場第 1 航廈 4F 核對完勾「海關✅」，回台收到信用卡／帳戶退款再勾「已入帳💸」。', '手荷物預け前に関空第1ターミナル4Fで確認したら「税関✅」、帰国後に入金確認で「入金済💸」。', 'Tick "Customs ✅" at KIX T1 4F before bag drop, and "Refunded 💸" once credited back home.')}</p>
+          </div>
+          <div class="controls-row" style="gap:0.35rem;">
+            <span class="badge badge-accent">${L(`海關 ${customDone}/${items.length}`, `税関 ${customDone}/${items.length}`, `Customs ${customDone}/${items.length}`)}</span>
+            <span class="badge badge-hotel">${L(`入帳 ${paidDone}/${items.length}`, `入金 ${paidDone}/${items.length}`, `Paid ${paidDone}/${items.length}`)}</span>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="subtle-box">
+            <div style="font-size:0.75rem; font-weight:700;">${L('退稅商品總額（含稅）', '対象購入総額（税込）', 'Tax-Refund Purchases')}</div>
+            <div class="stat-num">${fmtJ(totPaidJ)}</div>
+            <div class="text-muted" style="font-size:0.78rem;">${fmtT(totPaidJ * twdPerJpy)}・${items.length} ${L('張收據', '件', 'receipts')}</div>
+          </div>
+          <div class="subtle-box">
+            <div style="font-size:0.75rem; font-weight:700;">${L('預估退稅總額', '還付予定総額', 'Est. Total Refund')}</div>
+            <div class="stat-num" style="color:var(--hotel-color);">${fmtJ(totRefJ)}</div>
+            <div class="text-muted" style="font-size:0.78rem;">${L('約 ', '約 ', '~')}${fmtT(totRefJ * twdPerJpy)}（${L('未扣平台手續費', '手数料控除前', 'before agency fee')}）</div>
+          </div>
+        </div>
+        <div class="stack-sm">
+          ${items.map(e => {
+            const refJ = estTaxRefundJpy(e);
+            const rateTxt = e.taxRate === 0.08 ? '8%' : '10%';
+            return `<div class="subtle-box flex-between" style="gap:0.5rem;">
+              <div>
+                <div style="font-weight:800; font-size:0.9rem;">${lgIcon(e.cat)} ${esc(e.note || e.cat)} <span class="badge badge-sec">${rateTxt}</span></div>
+                <div class="text-muted" style="font-size:0.76rem;">${e.date ? e.date.slice(5).replace('-', '/') : L('行前', '出発前', 'Pre-trip')}・${esc(e.pay)}・${L('含稅', '税込', 'Paid')} ${fmtJ(toJpy(e))} → ${L('預估退', '還付約', 'Est. refund')} <strong>${fmtJ(refJ)}</strong></div>
+              </div>
+              <div class="controls-row" style="gap:0.35rem;">
+                <button type="button" class="btn btn-sm ${e.trCustom ? 'btn-hotel' : 'btn-outline'}" onclick="toggleTaxFlag('${e.id}','trCustom')">${e.trCustom ? L('✅ 海關已綠燈', '✅ 税関確認済', '✅ Customs OK') : L('⬜ 機場海關', '⬜ 税関確認', '⬜ Customs')}</button>
+                <button type="button" class="btn btn-sm ${e.trPaid ? 'btn-primary' : 'btn-outline'}" onclick="toggleTaxFlag('${e.id}','trPaid')">${e.trPaid ? L('💸 已入帳', '💸 入金済', '💸 Refunded') : L('⬜ 待入帳', '⬜ 入金待ち', '⬜ Pending')}</button>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>`;
+    }
+
     function entryRowHtml(e, showDate) {
       if (lgEditId === e.id) return entryEditHtml(e);
       const main = e.cur === 'JPY' ? fmtJ(e.amt) : fmtT(e.amt);
@@ -6096,8 +6201,11 @@
       const armed = delArmed === e.id;
       const when = [showDate ? (e.date ? e.date.slice(5).replace('-', '/') : '行前') : '', e.time || ''].filter(Boolean).join(' ');
       const meta = [when, e.pay, e.memo].filter(Boolean).map(esc).join('・');
+      const taxBadge = e.taxRef
+        ? ` <span class="badge ${e.trPaid ? 'badge-hotel' : (e.trCustom ? 'badge-accent' : 'badge-warn')}" style="font-size:0.68rem;">🧾 ${e.trPaid ? L('已退稅入帳', '還付入金済', 'Refunded') : (e.trCustom ? L('海關已確認', '税関済', 'Customs OK') : L('待退稅約 ', '還付約 ', 'Refund ~') + fmtJ(estTaxRefundJpy(e)))}</span>`
+        : '';
       return `<div class="lg-row">
-        <div><div style="font-weight:700; font-size:0.92rem;">${lgIcon(e.cat)} ${esc(e.note || e.cat)}</div>
+        <div><div style="font-weight:700; font-size:0.92rem;">${lgIcon(e.cat)} ${esc(e.note || e.cat)}${taxBadge}</div>
           <div class="text-muted" style="font-size:0.76rem;">${esc(e.cat)}${meta ? '・' + meta : ''}</div></div>
         <div class="ledger-amt">${main}<div class="text-muted" style="font-size:0.74rem; font-weight:600;">${sub}</div></div>
         <div class="lg-actions">
@@ -6119,6 +6227,18 @@
           <div class="field"><label for="edTime">時間</label><input id="edTime" type="time" value="${esc(e.time || '')}" /></div>
           <div class="field"><label for="edPay">付款方式</label><select id="edPay">${pays.map(p => `<option${p === e.pay ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select></div>
           <div class="field"><label for="edMemo">備註</label><input id="edMemo" type="text" maxlength="60" value="${esc(e.memo || '')}" /></div>
+          <div class="field field-wide">
+            <div class="subtle-box flex-between" style="padding:0.45rem 0.65rem;">
+              <label style="display:inline-flex; align-items:center; gap:0.4rem; margin:0; cursor:pointer; font-size:0.84rem; font-weight:800; color:var(--text-main);">
+                <input id="edTaxRef" type="checkbox" ${e.taxRef ? 'checked' : ''} style="width:17px; height:17px; min-height:0; accent-color:var(--accent-primary);" />
+                <span>🧾 需辦機場退稅</span>
+              </label>
+              <select id="edTaxRate" style="width:auto; min-height:32px; font-size:0.78rem; padding:0 0.45rem;">
+                <option value="0.10"${e.taxRate !== 0.08 ? ' selected' : ''}>一般品 10%</option>
+                <option value="0.08"${e.taxRate === 0.08 ? ' selected' : ''}>食品 8%</option>
+              </select>
+            </div>
+          </div>
         </div>
         <div class="controls-row">
           <button type="button" class="btn btn-primary btn-sm" onclick="saveEdit('${e.id}')">儲存</button>
@@ -6136,6 +6256,49 @@
       const todayL = ledger.filter(e => e.date === today);
       const stat = (label, list) => `<div class="subtle-box"><div style="font-size:0.75rem; font-weight:700;">${label}</div><div class="stat-num">${fmtJ(sumJ(list))}</div><div class="text-muted" style="font-size:0.78rem;">${fmtT(sumJ(list) * twdPerJpy)}・${list.length} 筆</div></div>`;
       statsEl.innerHTML = stat('總支出', ledger) + stat('今天花費', todayL) + stat('行前已付（機票、住宿等）', pre) + stat('旅途中花費', trip);
+
+      // 付款方式分流統計（現金 vs 刷卡 vs IC卡）＋ 日幣現金餘額估算
+      const splitEl = document.getElementById('ledgerPaySplit');
+      if (splitEl) {
+        const cashList = ledger.filter(e => e.pay === '現金');
+        const cardList = ledger.filter(e => e.pay === '富邦 J 卡' || e.pay === '信用卡');
+        const icList = ledger.filter(e => e.pay === 'ICOCA／Suica' || e.pay === '行動支付');
+        const cashSpentJ = sumJ(cashList);
+        const cashBudget = getCashBudget();
+        const cashRem = cashBudget > 0 ? Math.round(cashBudget - cashSpentJ) : null;
+        const lowCashWarn = cashRem !== null && cashRem < 33000
+          ? `<div class="rsv rsv-warn"><b>${L('現金提醒', '現金注意', 'Cash Alert')}</b><span>${L(`剩餘日幣現金約 ${fmtJ(cashRem)}，低於三宅町アサダスポーツ訂製參考價 ¥33,000（該工坊手套只收現金），請留意現金分配。`, `残り日本円現金は約 ${fmtJ(cashRem)}（アサダスポーツ現金限定参考¥33,000未満）。配分にご注意ください。`, `Remaining JPY cash (~${fmtJ(cashRem)}) is below Asada Sports' ¥33,000 cash-only glove reference.`)}</span></div>`
+          : '';
+        splitEl.innerHTML = `
+          <div class="subtle-box stack-sm">
+            <div class="flex-between">
+              <span style="font-size:0.84rem; font-weight:800;">${L('💳 付款方式分流統計＆日幣現金餘額', '💳 決済方法別の内訳＆日本円現金残高', '💳 Payment Breakdown & JPY Cash Tracker')}</span>
+              <label class="rate-line" style="font-size:0.78rem;">${L('攜帶日幣現金 ¥', '持参現金 ¥', 'Cash Brought ¥')}
+                <input type="number" inputmode="numeric" min="0" step="1000" value="${cashBudget || ''}" placeholder="例：80000" onchange="setCashBudget(this.value)" style="width:6.8rem; min-height:34px; font-size:0.82rem;" aria-label="攜帶日幣現金總額" />
+              </label>
+            </div>
+            <div class="stat-grid">
+              <div style="padding:0.45rem 0.6rem; border-radius:6px; background:var(--bg-card); border:1px solid var(--border-card);">
+                <div style="font-size:0.73rem; font-weight:700;" class="text-muted">💵 ${L('現金已花', '現金支出', 'Cash Spent')}</div>
+                <div style="font-size:1.05rem; font-weight:800; font-variant-numeric:tabular-nums;">${fmtJ(cashSpentJ)}</div>
+                <div class="text-muted" style="font-size:0.74rem;">${cashRem !== null ? `${L('剩餘', '残高', 'Left')} <strong style="color:${cashRem < 10000 ? '#B42318' : 'var(--hotel-color)'};">${fmtJ(cashRem)}</strong>` : `${fmtT(cashSpentJ * twdPerJpy)}・${cashList.length} ${L('筆', '件', 'items')}`}</div>
+              </div>
+              <div style="padding:0.45rem 0.6rem; border-radius:6px; background:var(--bg-card); border:1px solid var(--border-card);">
+                <div style="font-size:0.73rem; font-weight:700;" class="text-muted">💳 ${L('J 卡／信用卡', 'Jカード・クレカ', 'J Card / Credit')}</div>
+                <div style="font-size:1.05rem; font-weight:800; font-variant-numeric:tabular-nums;">${fmtJ(sumJ(cardList))}</div>
+                <div class="text-muted" style="font-size:0.74rem;">${fmtT(sumJ(cardList) * twdPerJpy)}・${cardList.length} ${L('筆', '件', 'items')}</div>
+              </div>
+              <div style="padding:0.45rem 0.6rem; border-radius:6px; background:var(--bg-card); border:1px solid var(--border-card);">
+                <div style="font-size:0.73rem; font-weight:700;" class="text-muted">🚃 ${L('ICOCA／行動支付', 'ICOCA・電子決済', 'ICOCA / E-Pay')}</div>
+                <div style="font-size:1.05rem; font-weight:800; font-variant-numeric:tabular-nums;">${fmtJ(sumJ(icList))}</div>
+                <div class="text-muted" style="font-size:0.74rem;">${fmtT(sumJ(icList) * twdPerJpy)}・${icList.length} ${L('筆', '件', 'items')}</div>
+              </div>
+            </div>
+            ${lowCashWarn}
+          </div>`;
+      }
+      renderTaxRefundTracker();
+
       if (typeof updateBoardLedgerPill === 'function') updateBoardLedgerPill();
       if (typeof renderBackupReminder === 'function') renderBackupReminder();
 
@@ -6191,13 +6354,18 @@
         cat: document.getElementById('lgCat').value,
         pay: document.getElementById('lgPay').value,
         note: document.getElementById('lgItem').value.trim(),
-        memo: document.getElementById('lgMemo').value.trim()
+        memo: document.getElementById('lgMemo').value.trim(),
+        taxRef: !!(document.getElementById('lgTaxRef') && document.getElementById('lgTaxRef').checked),
+        taxRate: parseFloat((document.getElementById('lgTaxRate') || {}).value) === 0.08 ? 0.08 : 0.10,
+        trCustom: false,
+        trPaid: false
       };
       ledger.push(e); saveLedger(); renderLedger();
       document.getElementById('lgAmt').value = '';
       document.getElementById('lgItem').value = '';
       document.getElementById('lgMemo').value = '';
       document.getElementById('lgTime').value = '';
+      if (document.getElementById('lgTaxRef')) document.getElementById('lgTaxRef').checked = false;
       document.getElementById('lgAmt').focus();
       showToast('已記一筆 ' + (e.cur === 'JPY' ? fmtJ(e.amt) : fmtT(e.amt)));
     }
@@ -6216,6 +6384,8 @@
       e.time = document.getElementById('edTime').value;
       e.pay = document.getElementById('edPay').value;
       e.memo = document.getElementById('edMemo').value.trim();
+      e.taxRef = !!(document.getElementById('edTaxRef') && document.getElementById('edTaxRef').checked);
+      e.taxRate = parseFloat((document.getElementById('edTaxRate') || {}).value) === 0.08 ? 0.08 : 0.10;
       lgEditId = null; saveLedger(); renderLedger(); showToast('已儲存修改');
     }
     function delEntry(id) {
@@ -6236,9 +6406,9 @@
     function exportLedger() {
       if (!ledger.length) { showToast('沒有資料可匯出'); return; }
       const q = s => '"' + String(s).replace(/"/g, '""') + '"';
-      const rows = [['日期', '時間', '類別', '項目／店名', '付款方式', '幣別', '金額', '折合日圓', '折合台幣', '備註']];
+      const rows = [['日期', '時間', '類別', '項目／店名', '付款方式', '幣別', '金額', '折合日圓', '折合台幣', '備註', '需退稅', '預估退稅日圓', '海關已確認', '已入帳']];
       [...ledger].sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.time || '').localeCompare(b.time || '') || a.ts - b.ts).forEach(e => {
-        rows.push([e.date || '行前', e.time || '', e.cat, e.note || '', e.pay, e.cur, e.amt, Math.round(toJpy(e)), Math.round(toTwd(e)), e.memo || '']);
+        rows.push([e.date || '行前', e.time || '', e.cat, e.note || '', e.pay, e.cur, e.amt, Math.round(toJpy(e)), Math.round(toTwd(e)), e.memo || '', e.taxRef ? '是' : '', e.taxRef ? estTaxRefundJpy(e) : '', e.trCustom ? '是' : '', e.trPaid ? '是' : '']);
       });
       const csv = '﻿' + rows.map(r => r.map(q).join(',')).join('\r\n');
       try {
@@ -6809,7 +6979,7 @@
     }
 
     // ==================== BACKUP / RESTORE ====================
-    const BACKUP_KEYS = ['jp2027_myspots', 'jp2027_trmark', 'jp2027_checkins', 'jp2027_ledger', 'jp2027_ledger_seeded', 'jp2027_rate', 'jp2027_checklist', 'jp2027_pass', 'jp2027_sos', 'jp2027_theme', 'jp2027_font', 'jp2027_tt', 'jp2027_lang'];
+    const BACKUP_KEYS = ['jp2027_myspots', 'jp2027_cash_budget', 'jp2027_trmark', 'jp2027_checkins', 'jp2027_ledger', 'jp2027_ledger_seeded', 'jp2027_rate', 'jp2027_checklist', 'jp2027_pass', 'jp2027_sos', 'jp2027_theme', 'jp2027_font', 'jp2027_tt', 'jp2027_lang', 'jp2027_fx', 'jp2027_motion', 'jp2027_rem'];
     const BACKUP_TS_KEY = 'jp2027_last_backup';
     function renderBackupReminder() {
       const el = document.getElementById('backupReminderBar');
@@ -7153,13 +7323,18 @@
     function calcToLedger() {
       const jpy = parseFloat(document.getElementById('calcJpyInput').value) || 0;
       if (!(jpy > 0)) { showToast('請先輸入日圓金額'); return; }
+      const preTax = Math.round(jpy / (1 + calcTaxRate));
       closeCalcModal();
       switchTab('ledger');
       document.getElementById('lgAmt').value = jpy;
       document.getElementById('lgCur').value = 'JPY';
+      const trCb = document.getElementById('lgTaxRef');
+      const trSel = document.getElementById('lgTaxRate');
+      if (trCb) trCb.checked = preTax >= 5000;
+      if (trSel) trSel.value = calcTaxRate === 0.08 ? '0.08' : '0.10';
       const itemEl = document.getElementById('lgItem');
       if (itemEl) { itemEl.focus(); itemEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-      showToast(`已帶入 ${fmtJ(jpy)} 到記帳表單，補上店名即可儲存！`);
+      showToast(`已帶入 ${fmtJ(jpy)} 到記帳表單${preTax >= 5000 ? '（已自動勾選待退稅）' : ''}，補上店名即可儲存！`);
     }
 
     // 3) 全手冊即時快速搜尋
@@ -7227,6 +7402,25 @@
           }
         });
       });
+      // 旅途中臨時新增景點
+      if (typeof loadMySpots === 'function') {
+        loadMySpots().forEach(ms => {
+          if (hit(ms.name, ms.note || '', '臨時', '自訂', '景點')) {
+            const gps = Number.isFinite(ms.lat) && Number.isFinite(ms.lng) ? `${ms.lat},${ms.lng}` : '';
+            hits.push({ kind: '📍 臨時景點', badge: `Day ${ms.day}${ms.time ? '・' + ms.time : ''}`, title: ms.name, sub: ms.note || (gps ? `GPS: ${ms.lat.toFixed(4)}, ${ms.lng.toFixed(4)}` : '自訂行程點'), tab: 'itinerary', day: ms.day, mapQ: gps || ms.name });
+          }
+        });
+      }
+      // 景點故事
+      if (typeof STORIES_DATA !== 'undefined') {
+        STORIES_DATA.forEach(grp => {
+          grp.items.forEach(stItem => {
+            if (hit(grp.day, grp.sub, stItem.title, stItem.kana || '', stItem.body, stItem.tip || '', '故事', '歷史')) {
+              hits.push({ kind: '📖 景點故事', badge: grp.day, title: stItem.title, sub: stItem.body.slice(0, 72) + '…', tab: 'stories' });
+            }
+          });
+        });
+      }
       // 球具店
       GLOVE_SHOPS.forEach(g => {
         if (hit(g.name, g.area, g.address, g.hours, g.closed, stripHtml(g.highlights), '球具', '手套')) {
@@ -7307,7 +7501,7 @@
         pageTitle: '2027 京阪神・京阪奈 5日間ひとり旅ハンドブック｜Alan グラブ工房巡礼版',
         siteTitle: '2027 京阪奈 4泊5日 ひとり旅ハンドブック',
         editionBadge: '⚾ Alan グラブ工房巡礼版',
-        verBadge: 'Version v70・2026/12/18',
+        verBadge: 'Version v71・2026/12/18',
         subtitle: '2027/01/09（土）～ 01/13（水）｜青枠の駅名をタップすると時刻表が開きます（Google／Yahoo! 切替可）',
         theme_leather: '🌸 桜抹茶', theme_indigo: '📜 羊皮紙',
         theme_transit: '⛩️ 和風', theme_matsuri: '🎆 祭典', theme_snow: '❄️ 雪景',
@@ -7320,13 +7514,13 @@
         portalNavitime: '🧭 NAVITIME Japan Travel ↗',
         portalGmaps: '📍 Googleマップ経路 ↗',
         fabSearch: '🔍 検索', fabCalc: '💴 換算', fabTop: '⬆️ トップへ', fabHelper: '🧰 お助け',
-        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜4テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v70（2026/12/18）'
+        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜5テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v71（2026/12/18）'
       },
       en: {
         pageTitle: '2027 Kansai 5-Day Solo Handbook | Alan\'s Baseball Glove Pilgrimage',
         siteTitle: '2027 Osaka · Kyoto · Nara 5-Day Solo Handbook',
         editionBadge: '⚾ Alan\'s Glove Workshop Edition',
-        verBadge: 'Version v70 · 2026/12/18',
+        verBadge: 'Version v71 · 2026/12/18',
         subtitle: 'Jan 9 (Sat) – Jan 13 (Wed), 2027 | Tap any blue-framed station for live timetables (Google / Yahoo!)',
         theme_leather: '🌸 Sakura', theme_indigo: '📜 Parchment',
         theme_transit: '⛩️ Washi', theme_matsuri: '🎆 Matsuri', theme_snow: '❄️ Snow',
@@ -8439,6 +8633,7 @@
           if (document.getElementById('mapZoomModal').classList.contains('open')) closeMapZoom();
           if (document.getElementById('calcModal').classList.contains('open')) closeCalcModal();
           if (document.getElementById('searchModal').classList.contains('open')) closeSearchModal();
+          if (document.getElementById('remModal') && document.getElementById('remModal').classList.contains('open')) closeReminders();
         }
         if ((e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName)) {
           e.preventDefault();

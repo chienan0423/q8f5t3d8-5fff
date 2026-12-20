@@ -1722,6 +1722,105 @@
       .fab-dock .fab-primary.fab-mini { font-size: 0; min-width: 48px; width: 48px; padding: 0; gap: 0; opacity: 0.88; }
       .fab-dock .fab-primary.fab-mini::before { content: "🧰"; font-size: 1.3rem; }
     }
+    /* ==================== v72 日本語語音角色・音高控制 ==================== */
+    .voice-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .voice-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    .voice-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--border-card);
+    }
+    @media (min-width: 720px) {
+      .voice-controls {
+        grid-template-columns: minmax(220px, 1.15fr) minmax(240px, 1fr);
+        align-items: start;
+      }
+    }
+    .voice-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+    .voice-field label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .voice-select {
+      width: 100%;
+      min-height: 40px;
+      padding: 0 0.6rem;
+      border-radius: 0.65rem;
+      border: 1.5px solid var(--border-card);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .voice-pitch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    .voice-chip {
+      min-height: 34px;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-card);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .voice-chip.on {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--text-inverse);
+    }
+    .voice-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .voice-slider-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent-primary);
+      min-height: 28px;
+    }
+    .voice-pitch-val {
+      min-width: 4.5rem;
+      text-align: right;
+      font-size: 0.82rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-primary);
+    }
+    .voice-note {
+      font-size: 0.76rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
     @media (max-width: 380px) { .site-title { font-size: 1.1rem !important; } }
 </style>
 </head>
@@ -1736,7 +1835,7 @@
           <div class="title-row">
             <h1 class="site-title" data-i18n="siteTitle">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent" data-i18n="editionBadge">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v71・2026/12/18</span>
+            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v72・2026/12/21</span>
           </div>
           <p class="subtitle hdr-sub" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -1934,17 +2033,48 @@
           日本球界常將職人小眾品牌稱為「<strong>工房系（こうぼうけい）</strong>」或「<strong>マイナーブランド</strong>」，說出這兩個關鍵字或直接播放語音給店員聽，店員馬上就知道你是懂手套的玩家！
         </p>
 
-        <div class="subtle-box flex-between">
-          <div class="stack-sm" style="gap:0.2rem;">
-            <div style="font-weight:800; font-size:0.9rem;">
-              🎙️ 日文語音引擎（Web Speech API <code>ja-JP</code>）：
-              <span id="jpVoiceStatus" class="badge badge-hotel">準備就緒</span>
+        <div class="subtle-box voice-panel">
+          <div class="voice-top-row">
+            <div class="stack-sm" style="gap:0.2rem; flex:1; min-width:220px;">
+              <div style="font-weight:800; font-size:0.9rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem;">
+                <span id="jpVoiceLabel">🎙️ 日文語音引擎（Web Speech API <code>ja-JP</code>）：</span>
+                <span id="jpVoiceStatus" class="badge badge-hotel">準備就緒</span>
+              </div>
+              <div id="jpVoiceEngineHint" class="text-muted" style="font-size:0.78rem;">全手冊發音按鈕共用下方設定；預設優先選取裝置男聲，找不到時可降音高模擬或手動挑選本機日文語音。</div>
             </div>
-            <div class="text-muted" style="font-size:0.78rem;">支援手機 Chrome／Samsung 瀏覽器／iOS Safari 直接發音，自動過濾括號假名確保朗讀連貫自然。</div>
+            <button type="button" id="jpVoiceTestBtn" onclick="speakJapanese('すみません、大阪のローカルブランドのグラブを探しています。おすすめはありますか？', 1.0, this)" class="btn btn-primary">
+              🔊 測試日文發音
+            </button>
           </div>
-          <button type="button" onclick="speakJapanese('すみません、大阪のローカルブランドのグラブを探しています。おすすめはありますか？', 1.0, this)" class="btn btn-primary">
-            🔊 測試日文發音
-          </button>
+          <div id="jpVoiceControls" class="voice-controls">
+            <div class="voice-field">
+              <label for="jpVoiceSelect">
+                <span id="jpVoiceSelectLabel">👤 語音角色（預設優先男聲）</span>
+                <button type="button" id="jpVoiceReloadBtn" class="btn btn-outline btn-sm" style="min-height:28px; padding:0.1rem 0.5rem; font-size:0.72rem;" onclick="reloadJapaneseVoices()">↻ 重新偵測</button>
+              </label>
+              <select id="jpVoiceSelect" class="voice-select" onchange="setJpVoicePref(this.value)">
+                <option value="auto-male">👨 自動優先男聲（無男聲時降音高）</option>
+                <option value="auto-female">👩 自動優先女聲</option>
+              </select>
+              <div id="jpVoiceDeviceTip" class="voice-note"></div>
+            </div>
+            <div class="voice-field">
+              <label for="jpPitchSlider">
+                <span id="jpPitchLabel">🎚️ 音高調整（pitch）</span>
+                <span id="jpPitchVal" class="voice-pitch-val">自動</span>
+              </label>
+              <div class="voice-pitch-row">
+                <button type="button" class="voice-chip" data-pitch="auto" onclick="setJpPitchPref('auto')">自動</button>
+                <button type="button" class="voice-chip" data-pitch="1.00" onclick="setJpPitchPref('1.00')">原音 1.0</button>
+                <button type="button" class="voice-chip" data-pitch="0.86" onclick="setJpPitchPref('0.86')">微低 0.86</button>
+                <button type="button" class="voice-chip" data-pitch="0.78" onclick="setJpPitchPref('0.78')">低沉 0.78</button>
+                <button type="button" class="voice-chip" data-pitch="0.68" onclick="setJpPitchPref('0.68')">更低 0.68</button>
+              </div>
+              <div class="voice-slider-wrap">
+                <input id="jpPitchSlider" type="range" min="0.50" max="1.20" step="0.02" value="0.80" oninput="onJpPitchSlide(this.value)" />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -2749,7 +2879,7 @@
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer" data-i18n="siteFooter">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・5 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v71（2026/12/18）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・5 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v72（2026/12/21）
   </footer>
 
   <script>
@@ -4421,50 +4551,297 @@
     ];
 
     // ==================== CLIPBOARD, TTS VOICE & LARGE MODAL ====================
+    const JP_VOICE_MODE_KEY = 'jp2027_voice_mode';
+    const JP_VOICE_PITCH_KEY = 'jp2027_voice_pitch';
+    // 常見日文系統男／女聲名稱辨識（部分瀏覽器／Android 語音只顯示代碼，未標示性別則保留給使用者手動試聽）
+    const JP_MALE_RE = /Otoya|Hattori|Ichiro|Keita|Takumi|Kenji|Daichi|Naoki|Male|男性|男声|男聲/i;
+    const JP_FEMALE_RE = /Kyoko|O-?Ren|Nanami|Haruka|Ayumi|Sayaka|Mizuki|Shiori|Mayu|Aoi|Female|女性|女声|女聲/i;
+    const JP_HQ_RE = /Natural|Online|Enhanced|Premium|Neural/i;
+
+    let jpVoicesCache = [];
     let selectedJpVoice = null;
+    let jpVoiceMode = 'auto-male';
+    let jpVoicePitchPref = 'auto';
+    let jpVoiceMatchedGender = 'unknown'; // 'male' | 'female' | 'unknown'
+    let jpVoiceIsFallbackLowered = false;
     let activeSpeakBtn = null;
     let activeSpeakOrigHtml = '';
+
+    try {
+      const _vm = localStorage.getItem(JP_VOICE_MODE_KEY);
+      if (_vm) jpVoiceMode = _vm;
+      const _vp = localStorage.getItem(JP_VOICE_PITCH_KEY);
+      if (_vp) jpVoicePitchPref = _vp;
+    } catch (e) {}
 
     function stripFurigana(text) {
       return String(text).replace(/（[^）]+）/g, '');
     }
 
+    function getJpVoiceKey(v) {
+      return 'v:' + (v.voiceURI || v.name);
+    }
+
+    function getVoiceGenderTag(v) {
+      if (!v || !v.name) return 'unknown';
+      if (JP_MALE_RE.test(v.name)) return 'male';
+      if (JP_FEMALE_RE.test(v.name)) return 'female';
+      return 'unknown';
+    }
+
+    function pickBestVoice(list) {
+      if (!list || !list.length) return null;
+      return list.find(v => JP_HQ_RE.test(v.name)) || list[0];
+    }
+
+    function getEffectiveJpPitch() {
+      if (jpVoicePitchPref !== 'auto') {
+        const num = parseFloat(jpVoicePitchPref);
+        if (Number.isFinite(num)) return Math.max(0.5, Math.min(1.5, num));
+      }
+      if (jpVoiceMode === 'auto-male' && jpVoiceMatchedGender !== 'male') {
+        return 0.80;
+      }
+      return 1.0;
+    }
+
+    function syncJpVoiceControlsUI() {
+      const lbl = document.getElementById('jpVoiceLabel');
+      const hint = document.getElementById('jpVoiceEngineHint');
+      const selLbl = document.getElementById('jpVoiceSelectLabel');
+      const reloadBtn = document.getElementById('jpVoiceReloadBtn');
+      const testBtn = document.getElementById('jpVoiceTestBtn');
+      const pitchLbl = document.getElementById('jpPitchLabel');
+      const pitchVal = document.getElementById('jpPitchVal');
+      const slider = document.getElementById('jpPitchSlider');
+      const sel = document.getElementById('jpVoiceSelect');
+      const tip = document.getElementById('jpVoiceDeviceTip');
+
+      if (lbl) lbl.innerHTML = L('🎙️ 日文語音引擎（Web Speech API <code>ja-JP</code>）：', '🎙️ 日本語音声エンジン（Web Speech API <code>ja-JP</code>）：', '🎙️ Japanese Voice Engine (Web Speech API <code>ja-JP</code>):');
+      if (hint) hint.textContent = L(
+        '全手冊發音按鈕共用下方設定；預設優先選取裝置男聲，找不到時自動降音高或手動挑選本機日文語音。',
+        'ページ内すべての再生ボタンに適用されます。男性音声を優先し、無い場合は低めピッチや手動選択が可能です。',
+        'Applies to every play button in the handbook. Prioritizes male Japanese voices, with pitch lowering or manual selection as fallback.'
+      );
+      if (selLbl) selLbl.textContent = L('👤 語音角色（預設優先男聲）', '👤 音声の選択（男性優先）', '👤 Voice Selection (Male First)');
+      if (reloadBtn) reloadBtn.textContent = L('↻ 重新偵測', '↻ 再読み込み', '↻ Reload');
+      if (testBtn && activeSpeakBtn !== testBtn) testBtn.textContent = L('🔊 測試日文發音', '🔊 音声テスト', '🔊 Test Voice');
+      if (pitchLbl) pitchLbl.textContent = L('🎚️ 音高調整（pitch）', '🎚️ 声の高さ（pitch）', '🎚️ Voice Pitch');
+
+      const autoLabel = L('自動', '自動', 'Auto');
+      const chipLabels = {
+        'auto': autoLabel,
+        '1.00': L('原音 1.0', '標準 1.0', 'Normal 1.0'),
+        '0.86': L('微低 0.86', 'やや低め 0.86', 'Low 0.86'),
+        '0.78': L('低沉 0.78', '低め 0.78', 'Deep 0.78'),
+        '0.68': L('更低 0.68', 'さらに低め 0.68', 'Deeper 0.68')
+      };
+      document.querySelectorAll('.voice-chip').forEach(btn => {
+        const pv = btn.dataset.pitch;
+        if (chipLabels[pv]) btn.textContent = chipLabels[pv];
+        btn.classList.toggle('on', jpVoicePitchPref === pv);
+      });
+
+      const effPitch = getEffectiveJpPitch();
+      if (pitchVal) {
+        pitchVal.textContent = jpVoicePitchPref === 'auto'
+          ? `${autoLabel} (${effPitch.toFixed(2)})`
+          : effPitch.toFixed(2);
+      }
+      if (slider) {
+        slider.value = String(Math.max(0.5, Math.min(1.2, effPitch)).toFixed(2));
+      }
+
+      if (sel) {
+        const maleHint = L('［男聲］', '［男性］', ' [Male]');
+        const femaleHint = L('［女聲］', '［女性］', ' [Female]');
+        const localTag = L('・離線', '・端末内', ' · Local');
+        const cloudTag = L('・雲端', '・オンライン', ' · Cloud');
+        const opts = [
+          `<option value="auto-male">${L('👨 自動優先男聲（無男聲時降音高）', '👨 自動：男性優先（無い場合は低め）', '👨 Auto: Male first (lower pitch fallback)')}</option>`,
+          `<option value="auto-female">${L('👩 自動優先女聲', '👩 自動：女性優先', '👩 Auto: Female first')}</option>`
+        ];
+        jpVoicesCache.forEach(v => {
+          const g = getVoiceGenderTag(v);
+          const gTag = g === 'male' ? maleHint : (g === 'female' ? femaleHint : '');
+          const svcTag = v.localService === true ? localTag : (v.localService === false ? cloudTag : '');
+          const val = getJpVoiceKey(v);
+          opts.push(`<option value="${esc(val)}">${esc(v.name)}${gTag}${svcTag}</option>`);
+        });
+        sel.innerHTML = opts.join('');
+        const hasVal = [...sel.options].some(o => o.value === jpVoiceMode);
+        if (hasVal) {
+          sel.value = jpVoiceMode;
+        } else if (jpVoiceMode.startsWith('v:') && jpVoicesCache.length > 0) {
+          const savedName = jpVoiceMode.slice(2);
+          const byName = jpVoicesCache.find(v => v.name === savedName);
+          sel.value = byName ? getJpVoiceKey(byName) : 'auto-male';
+        } else {
+          sel.value = 'auto-male';
+        }
+      }
+
+      if (tip) {
+        if (!('speechSynthesis' in window)) {
+          tip.textContent = L('此瀏覽器或內嵌視窗未開放語音合成，請改用 Chrome 或 Safari 開啟。', 'このブラウザは音声合成に対応していません。Chrome／Safari で開いてください。', 'Speech synthesis is unavailable in this viewer. Open in Chrome or Safari.');
+        } else if (jpVoicesCache.length === 0) {
+          tip.textContent = L('尚未讀到裝置的日文語音清單。可按「↻ 重新偵測」，或到系統設定下載日文（日本語）語音包。', '日本語音声が見つかりません。「↻ 再読み込み」を押すか、端末設定から日本語音声を追加してください。', 'No Japanese voices found yet. Tap Reload or download Japanese TTS voice data in device settings.');
+        } else if (jpVoiceMode === 'auto-male' && jpVoiceMatchedGender !== 'male') {
+          tip.textContent = L(
+            `已偵測到 ${jpVoicesCache.length} 組日文語音，但系統未標示明確男聲名稱（如 Otoya / Ichiro / Keita）。已先套用降音高（${effPitch.toFixed(2)}）；可逐一選下拉選單按「測試日文發音」試聽，或調整音高滑桿。`,
+            `${jpVoicesCache.length} 件の日本語音声を検出しましたが、男性名の音声（Otoya／Ichiro／Keita 等）が見つかりません。現在ピッチを ${effPitch.toFixed(2)} に下げています。プルダウンで他の音声を試すか、スライダーで調整してください。`,
+            `Found ${jpVoicesCache.length} Japanese voice(s), none explicitly named male (e.g. Otoya/Ichiro/Keita). Pitch lowered to ${effPitch.toFixed(2)}. Audition voices from the menu or fine-tune the pitch slider.`
+          );
+        } else {
+          tip.textContent = L(
+            `已偵測到 ${jpVoicesCache.length} 組日文語音；若想換其他音色，直接從下拉選單切換後按「測試日文發音」。`,
+            `${jpVoicesCache.length} 件の日本語音声を検出。プルダウンから切り替えて「音声テスト」で確認できます。`,
+            `Found ${jpVoicesCache.length} Japanese voice(s). Pick any option above and tap Test Voice to preview.`
+          );
+        }
+      }
+    }
+
+    function setJpVoicePref(mode) {
+      jpVoiceMode = mode || 'auto-male';
+      try { localStorage.setItem(JP_VOICE_MODE_KEY, jpVoiceMode); } catch (e) {}
+      loadJapaneseVoice();
+      showToast(
+        jpVoiceMode === 'auto-male'
+          ? L('已切換為：優先男聲（點「測試日文發音」試聽）', '男性優先に切替（「音声テスト」で確認）', 'Switched to Male-first mode')
+          : (jpVoiceMode === 'auto-female'
+            ? L('已切換為：優先女聲', '女性優先に切替', 'Switched to Female-first mode')
+            : L('已切換指定語音（點「測試日文發音」試聽）', '指定音声に切替（「音声テスト」で確認）', 'Voice updated — tap Test Voice'))
+      );
+    }
+
+    function setJpPitchPref(val) {
+      jpVoicePitchPref = val;
+      try { localStorage.setItem(JP_VOICE_PITCH_KEY, jpVoicePitchPref); } catch (e) {}
+      syncJpVoiceControlsUI();
+      updateVoiceStatusBadge('speechSynthesis' in window, 'speechSynthesis' in window && jpVoicesCache.length > 0 && !selectedJpVoice);
+    }
+
+    function onJpPitchSlide(raw) {
+      const num = Math.max(0.5, Math.min(1.2, parseFloat(raw) || 0.8));
+      setJpPitchPref(num.toFixed(2));
+    }
+
+    function reloadJapaneseVoices() {
+      loadJapaneseVoice();
+      showToast(L(`已重新偵測到 ${jpVoicesCache.length} 組日文語音`, `日本語音声 ${jpVoicesCache.length} 件を再検出しました`, `Detected ${jpVoicesCache.length} Japanese voice(s)`));
+    }
+
     function loadJapaneseVoice() {
       if (!('speechSynthesis' in window)) {
+        jpVoicesCache = [];
+        selectedJpVoice = null;
+        jpVoiceMatchedGender = 'unknown';
+        jpVoiceIsFallbackLowered = false;
+        syncJpVoiceControlsUI();
         updateVoiceStatusBadge(false);
         return;
       }
-      const voices = window.speechSynthesis.getVoices();
-      if (voices && voices.length > 0) {
-        selectedJpVoice =
-          voices.find(v => v.lang === 'ja-JP' && /Google|Kyoko|Otoya|Nanami|Haruka|Ayumi/i.test(v.name)) ||
-          voices.find(v => v.lang === 'ja-JP' || v.lang === 'ja_JP') ||
-          voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ja')) ||
-          null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (voices.length > 0) {
+        const seen = new Set();
+        jpVoicesCache = voices.filter(v => {
+          if (!v || !v.lang) return false;
+          const isJa = v.lang.toLowerCase().startsWith('ja') || v.lang === 'ja_JP';
+          if (!isJa) return false;
+          const k = (v.voiceURI || '') + '|' + (v.name || '');
+          if (seen.has(k)) return false;
+          seen.add(k);
+          return true;
+        });
+
+        selectedJpVoice = null;
+        jpVoiceMatchedGender = 'unknown';
+        jpVoiceIsFallbackLowered = false;
+
+        if (jpVoiceMode.startsWith('v:')) {
+          const target = jpVoiceMode.slice(2);
+          selectedJpVoice = jpVoicesCache.find(v => (v.voiceURI || v.name) === target || v.name === target) || null;
+          if (selectedJpVoice) {
+            jpVoiceMatchedGender = getVoiceGenderTag(selectedJpVoice);
+          }
+        }
+
+        if (!selectedJpVoice) {
+          if (jpVoiceMode === 'auto-female') {
+            const females = jpVoicesCache.filter(v => JP_FEMALE_RE.test(v.name));
+            selectedJpVoice = pickBestVoice(females) || pickBestVoice(jpVoicesCache) || null;
+            jpVoiceMatchedGender = selectedJpVoice ? getVoiceGenderTag(selectedJpVoice) : 'unknown';
+          } else {
+            // 預設優先男聲
+            const males = jpVoicesCache.filter(v => JP_MALE_RE.test(v.name));
+            if (males.length > 0) {
+              selectedJpVoice = pickBestVoice(males);
+              jpVoiceMatchedGender = 'male';
+            } else {
+              // 系統未標示明確男聲：優先選非已知女聲的項目，否則選第一組日文語音並於自動模式降低音高
+              const neutral = jpVoicesCache.filter(v => !JP_FEMALE_RE.test(v.name));
+              selectedJpVoice = pickBestVoice(neutral) || pickBestVoice(jpVoicesCache) || null;
+              jpVoiceMatchedGender = selectedJpVoice ? getVoiceGenderTag(selectedJpVoice) : 'unknown';
+              jpVoiceIsFallbackLowered = !!selectedJpVoice;
+            }
+          }
+        }
+
+        syncJpVoiceControlsUI();
         updateVoiceStatusBadge(true, !selectedJpVoice);
       } else {
-        updateVoiceStatusBadge(true);
+        jpVoicesCache = [];
+        selectedJpVoice = null;
+        jpVoiceMatchedGender = 'unknown';
+        jpVoiceIsFallbackLowered = false;
+        syncJpVoiceControlsUI();
+        updateVoiceStatusBadge(true, false);
       }
     }
 
     function updateVoiceStatusBadge(available, noJaVoice) {
       const badge = document.getElementById('jpVoiceStatus');
       if (!badge) return;
-      if (available && noJaVoice) {
-        badge.textContent = '⚠️ 找不到日文語音，請到手機「設定 › 語言／文字轉語音」下載日文語音';
+      if (!available) {
+        badge.textContent = L('⚠️ 此內嵌視窗不支援語音，請用 Chrome／Safari 開啟', '⚠️ この環境は音声非対応です。Chrome／Safari で開いてください', '⚠️ Unsupported viewer — open in Chrome/Safari');
         badge.className = 'badge badge-warn';
-      } else if (available) {
-        badge.textContent = selectedJpVoice ? `✅ 已載入（${selectedJpVoice.name.slice(0, 22)}）` : '✅ 已啟用 ja-JP 語音';
+        return;
+      }
+      if (noJaVoice) {
+        badge.textContent = L('⚠️ 找不到日文語音，請到手機「設定 › 語言／文字轉語音」下載日文語音', '⚠️ 日本語音声が見つかりません（端末設定で追加してください）', '⚠️ No Japanese voice found (download in device TTS settings)');
+        badge.className = 'badge badge-warn';
+        return;
+      }
+      if (!selectedJpVoice) {
+        badge.textContent = L('✅ 已啟用 ja-JP 語音（等待清單載入）', '✅ ja-JP 音声有効（一覧読込待ち）', '✅ ja-JP ready (loading voices)');
+        badge.className = 'badge badge-hotel';
+        return;
+      }
+      const effPitch = getEffectiveJpPitch();
+      const shortName = selectedJpVoice.name.slice(0, 22);
+      if (jpVoiceMode === 'auto-male' && jpVoiceMatchedGender === 'male') {
+        badge.textContent = L(`✅ 男聲：${shortName}（音高 ${effPitch.toFixed(2)}）`, `✅ 男性音声：${shortName}（高さ ${effPitch.toFixed(2)}）`, `✅ Male: ${shortName} (pitch ${effPitch.toFixed(2)})`);
+        badge.className = 'badge badge-hotel';
+      } else if (jpVoiceMode === 'auto-male' && jpVoiceIsFallbackLowered) {
+        badge.textContent = L(`✅ ${shortName}（調低模擬男聲・音高 ${effPitch.toFixed(2)}）`, `✅ ${shortName}（低め男性風・高さ ${effPitch.toFixed(2)}）`, `✅ ${shortName} (lowered pitch ${effPitch.toFixed(2)})`);
+        badge.className = 'badge badge-sec';
+      } else if (jpVoiceMode === 'auto-female') {
+        badge.textContent = L(`✅ 女聲：${shortName}（音高 ${effPitch.toFixed(2)}）`, `✅ 女性音声：${shortName}（高さ ${effPitch.toFixed(2)}）`, `✅ Female: ${shortName} (pitch ${effPitch.toFixed(2)})`);
         badge.className = 'badge badge-hotel';
       } else {
-        badge.textContent = '⚠️ 此內嵌視窗不支援語音，請用 Chrome／Safari 開啟';
-        badge.className = 'badge badge-warn';
+        badge.textContent = L(`✅ 自訂：${shortName}（音高 ${effPitch.toFixed(2)}）`, `✅ 指定：${shortName}（高さ ${effPitch.toFixed(2)}）`, `✅ Custom: ${shortName} (pitch ${effPitch.toFixed(2)})`);
+        badge.className = 'badge badge-hotel';
       }
     }
 
     if ('speechSynthesis' in window) {
       loadJapaneseVoice();
-      window.speechSynthesis.onvoiceschanged = loadJapaneseVoice;
+      if (typeof window.speechSynthesis.addEventListener === 'function') {
+        window.speechSynthesis.addEventListener('voiceschanged', loadJapaneseVoice);
+      } else {
+        window.speechSynthesis.onvoiceschanged = loadJapaneseVoice;
+      }
     }
 
     function resetActiveSpeakBtn() {
@@ -4477,10 +4854,10 @@
 
     function speakJapanese(text, rate = 1.0, btnEl = null) {
       if (!('speechSynthesis' in window)) {
-        showToast('此瀏覽器不支援語音播放，建議改用手機 Chrome 或 Safari 開啟');
+        showToast(L('此瀏覽器不支援語音播放，建議改用手機 Chrome 或 Safari 開啟', 'このブラウザは音声再生非対応です。Chrome／Safari で開いてください', 'Voice playback unavailable — open in Chrome/Safari'));
         return;
       }
-      if (!selectedJpVoice) {
+      if (!selectedJpVoice || jpVoicesCache.length === 0) {
         loadJapaneseVoice();
       }
       try {
@@ -4491,7 +4868,8 @@
         const utter = new SpeechSynthesisUtterance(cleanText);
         utter.lang = 'ja-JP';
         utter.rate = rate;
-        utter.pitch = 1.0;
+        utter.pitch = getEffectiveJpPitch();
+        utter.volume = 1.0;
         if (selectedJpVoice) {
           utter.voice = selectedJpVoice;
         }
@@ -4499,7 +4877,7 @@
         if (btnEl) {
           activeSpeakBtn = btnEl;
           activeSpeakOrigHtml = btnEl.innerHTML;
-          btnEl.innerHTML = '🔊 播放中...';
+          btnEl.innerHTML = L('🔊 播放中...', '🔊 再生中...', '🔊 Playing...');
         }
 
         utter.onend = () => resetActiveSpeakBtn();
@@ -4508,7 +4886,7 @@
         window.speechSynthesis.speak(utter);
       } catch (err) {
         resetActiveSpeakBtn();
-        showToast('語音播放失敗，請確認裝置音量或改用外部瀏覽器開啟');
+        showToast(L('語音播放失敗，請確認裝置音量或改用外部瀏覽器開啟', '再生に失敗しました。音量設定をご確認ください', 'Playback failed — check volume or browser'));
       }
     }
 
@@ -6979,7 +7357,7 @@
     }
 
     // ==================== BACKUP / RESTORE ====================
-    const BACKUP_KEYS = ['jp2027_myspots', 'jp2027_cash_budget', 'jp2027_trmark', 'jp2027_checkins', 'jp2027_ledger', 'jp2027_ledger_seeded', 'jp2027_rate', 'jp2027_checklist', 'jp2027_pass', 'jp2027_sos', 'jp2027_theme', 'jp2027_font', 'jp2027_tt', 'jp2027_lang', 'jp2027_fx', 'jp2027_motion', 'jp2027_rem'];
+    const BACKUP_KEYS = ['jp2027_myspots', 'jp2027_cash_budget', 'jp2027_trmark', 'jp2027_checkins', 'jp2027_ledger', 'jp2027_ledger_seeded', 'jp2027_rate', 'jp2027_checklist', 'jp2027_pass', 'jp2027_sos', 'jp2027_theme', 'jp2027_font', 'jp2027_tt', 'jp2027_lang', 'jp2027_fx', 'jp2027_motion', 'jp2027_rem', 'jp2027_voice_mode', 'jp2027_voice_pitch'];
     const BACKUP_TS_KEY = 'jp2027_last_backup';
     function renderBackupReminder() {
       const el = document.getElementById('backupReminderBar');
@@ -7501,7 +7879,7 @@
         pageTitle: '2027 京阪神・京阪奈 5日間ひとり旅ハンドブック｜Alan グラブ工房巡礼版',
         siteTitle: '2027 京阪奈 4泊5日 ひとり旅ハンドブック',
         editionBadge: '⚾ Alan グラブ工房巡礼版',
-        verBadge: 'Version v71・2026/12/18',
+        verBadge: 'Version v72・2026/12/21',
         subtitle: '2027/01/09（土）～ 01/13（水）｜青枠の駅名をタップすると時刻表が開きます（Google／Yahoo! 切替可）',
         theme_leather: '🌸 桜抹茶', theme_indigo: '📜 羊皮紙',
         theme_transit: '⛩️ 和風', theme_matsuri: '🎆 祭典', theme_snow: '❄️ 雪景',
@@ -7514,13 +7892,13 @@
         portalNavitime: '🧭 NAVITIME Japan Travel ↗',
         portalGmaps: '📍 Googleマップ経路 ↗',
         fabSearch: '🔍 検索', fabCalc: '💴 換算', fabTop: '⬆️ トップへ', fabHelper: '🧰 お助け',
-        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜5テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v71（2026/12/18）'
+        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜5テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v72（2026/12/21）'
       },
       en: {
         pageTitle: '2027 Kansai 5-Day Solo Handbook | Alan\'s Baseball Glove Pilgrimage',
         siteTitle: '2027 Osaka · Kyoto · Nara 5-Day Solo Handbook',
         editionBadge: '⚾ Alan\'s Glove Workshop Edition',
-        verBadge: 'Version v71 · 2026/12/18',
+        verBadge: 'Version v72 · 2026/12/21',
         subtitle: 'Jan 9 (Sat) – Jan 13 (Wed), 2027 | Tap any blue-framed station for live timetables (Google / Yahoo!)',
         theme_leather: '🌸 Sakura', theme_indigo: '📜 Parchment',
         theme_transit: '⛩️ Washi', theme_matsuri: '🎆 Matsuri', theme_snow: '❄️ Snow',
@@ -7533,7 +7911,7 @@
         portalNavitime: '🧭 NAVITIME Japan ↗',
         portalGmaps: '📍 Google Maps ↗',
         fabSearch: '🔍 Search', fabCalc: '💴 JPY Calc', fabTop: '⬆️ Back to top', fabHelper: '🧰 Helper',
-        siteFooter: '2027 Kansai 5-Day Solo Travel Handbook (Offline Single-File Edition) · 4 Themes · 3 Languages · Glove Pilgrimage & Live Timetables ⚾🇯🇵 · v60 (2026/12/10)'
+        siteFooter: '2027 Kansai 5-Day Solo Travel Handbook (Offline Single-File Edition) · 5 Themes · 3 Languages · Glove Pilgrimage & Live Timetables ⚾🇯🇵 · v72 (2026/12/21)'
       }
     };
 
@@ -8569,6 +8947,7 @@
       updateCalcView();
       refreshTTLinks();
       if (typeof renderHelperSections === 'function') renderHelperSections();
+      if (typeof loadJapaneseVoice === 'function') loadJapaneseVoice();
       showToast(lang === 'ja' ? '表示言語：日本語' : (lang === 'en' ? 'Language: English' : '顯示語言：繁體中文'));
     }
 
@@ -8582,6 +8961,8 @@
       initFontSize();
       initLang();
       loadJapaneseVoice();
+      setTimeout(loadJapaneseVoice, 450);
+      setTimeout(loadJapaneseVoice, 1500);
       let startDay = autoDay();
       if (!startDay) {
         try { const sd = parseInt(localStorage.getItem('jp2027_day'), 10); if (sd >= 1 && sd <= DAYS_DATA.length) startDay = sd; } catch (e) {}

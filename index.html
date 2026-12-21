@@ -1835,7 +1835,7 @@
           <div class="title-row">
             <h1 class="site-title" data-i18n="siteTitle">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent" data-i18n="editionBadge">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v73・2026/12/21</span>
+            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v75・2026/12/21</span>
           </div>
           <p class="subtitle hdr-sub" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -2879,7 +2879,7 @@
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer" data-i18n="siteFooter">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・5 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v73（2026/12/21）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・5 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v75（2026/12/21）
   </footer>
 
   <script>
@@ -3669,15 +3669,15 @@
         ticketTag: 'Rapi:t 數位票 + IC卡',
         scheduleType: 'holiday',
         scheduleNote: '週六適用「土休日時刻表」，南海電鐵特急 Rapi:t 約每 30 分鐘一班。スポタカ ベースボール 週六 11:00–20:00 營業。',
-        summary: '桃園機場搭中華航空 CI152 抵達關西機場，乘南海電鐵至天下茶屋，站內轉地鐵堺筋線直達堺筋本町，到東橫 INN 大阪本町 2 寄放行李；下午搭堺筋線 3 站到恵美須町，步行前往獨立搬遷至なんばエキカン的「スポタカ ベースボール」朝聖，逛完不用再搭車，一路往北走經難波、道頓堀到心齋橋，享用晚餐。',
+        summary: '桃園機場搭中華航空 CI152 抵達關西機場，乘南海電鐵至天下茶屋，站內轉地鐵堺筋線直達堺筋本町，到東橫 INN 大阪本町 2 寄放行李；下午搭堺筋線 3 站到恵美須町，步行前往獨立搬遷至なんばエキカン的「スポタカ ベースボール」朝聖，逛完往北走回難波，先到 Bic Camera 難波店（可辦退稅），再到道頓堀固力果跑跑人，最後逛心齋橋筋，搭地鐵回飯店；晚餐在飯店附近吃（見晚餐小卡）。',
         stations: [
           { name: '関西空港', kana: '南海電鐵' },
           { name: '天下茶屋', kana: '堺筋線轉乘' },
           { name: '堺筋本町', kana: '飯店基地' },
           { name: '恵美須町', kana: '堺筋線・往Spotaka' },
-          { name: 'なんば', kana: '回飯店從這搭' },
-          { name: '日本橋', kana: '千日前線轉堺筋線' },
-          { name: '心斎橋', kana: '商店街/PARCO' }
+          { name: 'なんば', kana: 'Bic Camera 一帶' },
+          { name: '心斎橋', kana: '商店街/PARCO・回程搭御堂筋線' },
+          { name: '本町', kana: '御堂筋線轉中央線' }
         ],
         map: {
           nodes: [
@@ -3686,17 +3686,17 @@
             { id: 'ebisu', x: 445, y: 225, type: 'station', label: '恵美須町駅', kana: 'えびすちょう' },
             { id: 'hotel', x: 395, y: 92, type: 'hotel', label: '東橫 INN 大阪本町 2', kana: '堺筋本町駅' },
             { id: 'spotaka', x: 675, y: 320, type: 'spot', label: 'スポタカ ベースボール', kana: 'なんばエキカン新址' },
-            { id: 'shinsaibashi', x: 735, y: 138, type: 'spot', label: '道頓堀・心斎橋', kana: '跑跑人散步' },
-            { id: 'namba', x: 575, y: 60, type: 'station', label: 'なんば駅', kana: '回飯店從這搭' }
+            { id: 'bic', x: 640, y: 215, type: 'spot', label: 'Bic Camera 難波店', kana: '電器・藥妝・退稅' },
+            { id: 'shinsaibashi', x: 735, y: 138, type: 'spot', label: '道頓堀・心斎橋', kana: '跑跑人散步' }
           ],
           edges: [
             { from: 'kix', to: 'tengachaya', label: '南海電鐵 30分', mode: 'rail' },
             { from: 'tengachaya', to: 'hotel', label: '堺筋線 8分', mode: 'rail' },
             { from: 'hotel', to: 'ebisu', label: '堺筋線 3站', mode: 'rail' },
             { from: 'ebisu', to: 'spotaka', label: '步行 約6分', mode: 'walk' },
-            { from: 'spotaka', to: 'shinsaibashi', label: '步行 約20分到道頓堀', mode: 'walk' },
-            { from: 'shinsaibashi', to: 'namba', label: '步行回難波', mode: 'walk' },
-            { from: 'namba', to: 'hotel', label: '地鐵（日本橋轉乘）', mode: 'rail' }
+            { from: 'spotaka', to: 'bic', label: '步行 約15分', mode: 'walk' },
+            { from: 'bic', to: 'shinsaibashi', label: '步行 約5分到道頓堀', mode: 'walk' },
+            { from: 'shinsaibashi', to: 'hotel', label: '御堂筋線＋中央線', mode: 'rail' }
           ]
         },
         steps: [
@@ -3718,9 +3718,15 @@
             ]
           },
           {
+            time: '傍晚',
+            title: 'Bic Camera 難波店（從 Spotaka 走回難波，可辦退稅）',
+            desc: `逛完球具後從なんばエキカン往北走回難波，步行約 15 分鐘（估算）到 Bic Camera 難波店（千日前 2-10-1）。Google 顯示每天營業 10:00–22:00。3C、手錶、藥妝、玩具都有，可辦退稅（新制：店內先付含稅價，退稅方式見「機場退稅」分頁）。`,
+            maps: [{ label: 'Bic Camera 難波店', q: 'Bic Camera Namba' }]
+          },
+          {
             time: '傍晚～晚間',
-            title: '心齋橋筋商店街 ＆ 道頓堀固力果跑跑人散步',
-            desc: `逛完球具後不用再搭車，直接往北步行（從 Spotaka 走到道頓堀約 20 分鐘）到道頓堀固力果跑跑人打卡，附近或 ${st('心斎橋駅', 'しんさいばし', '心斎橋')} 商圈都可以逛，享用 4★+ 晚餐（有時間可順逛下方推薦的寶可夢中心大阪 DX、心齋橋 PARCO 6F 或 Bic Camera 難波店），逛完從 ${st('なんば駅', 'なんば', 'なんば')} 搭地鐵直接回飯店：依地鐵圖是千日前線坐 1 站到 ${st('日本橋駅', 'にっぽんばし', '日本橋')}，轉堺筋線坐 2 站到 ${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}（轉乘與時間請用 Google Maps 確認）。回到飯店附近順路到 LIFE 超市採買宵夜。`,
+            title: '道頓堀固力果跑跑人 ＆ 心齋橋筋商店街',
+            desc: `從 Bic Camera 步行約 5 分鐘（估算）到道頓堀固力果跑跑人打卡，再沿心齋橋筋往北走到 ${st('心斎橋駅', 'しんさいばし', '心斎橋')} 一帶（約 10–15 分鐘，估算），可順逛寶可夢中心大阪 DX、心齋橋 PARCO 6F。⚠️ 週六傍晚到晚上這一帶最擠，拍完照就走最省力。晚餐不排在這一帶，逛完從 ${st('心斎橋駅', 'しんさいばし', '心斎橋')} 搭御堂筋線往北 1 站到 ${st('本町駅', 'ほんまち', '本町')}，轉中央線 1 站到 ${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}（轉乘與時間請用 Google Maps 確認），晚餐請見下方「飯店周邊晚餐」小卡。回到飯店附近順路到 LIFE 超市採買宵夜。`,
             maps: [
               { label: '道頓堀跑跑人', q: 'Dotonbori Glico Sign' },
               { label: '心齋橋筋商店街', q: 'Shinsaibashi-suji Shopping Street' }
@@ -3771,8 +3777,60 @@
           {
             name: 'Bic Camera 難波店',
             tag: 'B2–8F 含 8F 電器 Outlet',
-            hours: '10:00 – 21:00',
+            hours: '10:00 – 22:00',
             desc: '大阪市區最大型電器行，3C、手錶、藥妝與玩具一應俱全；可辦退稅（新制先付含稅價，機場再退）。',
+            q: 'Bic Camera Namba'
+          }
+        ],
+        optionalsTitle: '🧩 Day 1 Optional 順路玩具／模型店（詢問 CaDA 現貨・體力／時間充裕時加碼）',
+        optionalsBadge: '彈性備案・不影響主線',
+        optionalsHint: {
+          title: '問店員有沒有 CaDA 積木',
+          jp: 'すみません、CaDA（カダ）のブロックは置（お）いていますか？',
+          speak: 'すみません、カダのブロックは置いていますか？',
+          zh: '不好意思，請問店裡有賣 CaDA 積木嗎？（亦可直接展示商品圖片給店員看）'
+        },
+        optionals: [
+          {
+            name: '1. EDION 難波本店（7 樓 Neverland 玩具、模型區）',
+            tag: '🥇 第一優先・模型玩具區',
+            hours: '營業時間出發前請於 Google Maps 確認',
+            address: '大阪市中央區難波 3-2-18',
+            tel: '06-6630-6733',
+            transitLabel: '🚶 順路走法：',
+            transit: `從 Spotaka Baseball（敷津東 1-2-12）往北步行約 <strong>800 公尺／約 11 分鐘</strong>即達；若先逛 Joshin 本店再過來，步行約 <strong>900 公尺／約 12 分鐘</strong>。逛完走到 Bic Camera 難波店只要 <strong>190 公尺／約 3 分鐘</strong>。`,
+            dirUrl: 'https://www.google.com/maps/dir/%E6%97%A5%E6%9C%AC,+%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%95%B7%E6%B4%A5%E6%9D%B1%EF%BC%91%E4%B8%81%E7%9B%AE%EF%BC%92%E2%88%92%EF%BC%91%EF%BC%92/EDION+NAMBA+MAIN+STORE,+%EF%BC%93%E4%B8%81%E7%9B%AE-%EF%BC%92-18+%E9%9B%A3%E6%B3%A2,+%E4%B8%AD%E5%A4%AE%E5%8C%BA+%E5%A4%A7%E9%98%AA%E5%B8%82+%E5%A4%A7%E9%98%AA%E5%BA%9C,+Japan/data=!4m14!4m13!1m5!1m1!19sChIJVSNkpGjnAGARg1ZmjiAvHnU!2m2!1d135.50240549999998!2d34.6582837!1m5!1m1!19sChIJDxu_S6nnAGARAQXGW2dKkq0!2m2!1d135.5018049!2d34.6652616!3e2?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+            dirLabel: '🚶 Spotaka 步行路線',
+            noteLabel: '建議與提醒：',
+            note: '難波附近，最方便先詢問。建議直上 7 樓 Neverland 玩具、模型區確認是否有 CaDA 現貨（庫存尚未確認，可先致電詢問）。',
+            q: 'EDION Namba Main Store 大阪市中央区難波3-2-18'
+          },
+          {
+            name: '2. Joshin Super Kids Land 本店（日本橋電電街）',
+            tag: '🥈 第二優先・多樓層模型玩具',
+            hours: '10:00 – 20:00（依手冊 Day 2 記載，出發前請再確認）',
+            address: '大阪市浪速區日本橋 4-12-4',
+            tel: '06-6634-0041',
+            transitLabel: '🚶 順路走法：',
+            transit: `從 Spotaka Baseball 步行約 <strong>450 公尺／約 6 分鐘</strong>（或從 ${st('恵美須町駅', 'えびすちょう', '恵美須町')} 出站步行約 <strong>260 公尺／約 4 分鐘</strong>）；逛完往北到 EDION 難波本店約 <strong>900 公尺／約 12 分鐘</strong>。`,
+            dirUrl: 'https://www.google.com/maps/dir/%E6%97%A5%E6%9C%AC,+%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%95%B7%E6%B4%A5%E6%9D%B1%EF%BC%91%E4%B8%81%E7%9B%AE%EF%BC%92%E2%88%92%EF%BC%91%EF%BC%92/Joshin+Super+Kids+Land+Main+Store,+%EF%BC%94%E4%B8%81%E7%9B%AE-%EF%BC%91%EF%BC%92-4+%E6%97%A5%E6%9C%AC%E6%A9%8B,+%E6%B5%AA%E9%80%9F%E5%8C%BA+%E5%A4%A7%E9%98%AA%E5%B8%82+%E5%A4%A7%E9%98%AA%E5%BA%9C,+Japan/data=!4m14!4m13!1m5!1m1!19sChIJVSNkpGjnAGARg1ZmjiAvHnU!2m2!1d135.50240549999998!2d34.6582837!1m5!1m1!19sChIJFzfO42fnAGARFUPA3T3woPk!2m2!1d135.505508!2d34.659303!3e2?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+            dirLabel: '🚶 Spotaka 步行路線',
+            noteLabel: '建議與提醒：',
+            note: '多樓層模型、玩具專門店；就在 Spotaka 旁邊，串連走「Spotaka → Joshin → EDION → Bic Camera」最省腳力。若 Day 1 時間較趕，也可改到 Day 2 晚上從恵美須町駅順逛（20:00 打烊；手冊 Day 2 購物推薦也有收錄）。',
+            q: 'Joshin Super Kids Land Main Store'
+          },
+          {
+            name: '3. Bic Camera 難波店（7 樓玩具、遊戲、文具區）',
+            tag: '🥉 順路詢問・已在 Day 1 主行程',
+            hours: '10:00 – 22:00（Google 顯示每日營業，出發前請再確認）',
+            address: '大阪市中央區千日前 2-10-1',
+            tel: '06-6634-1111',
+            transitLabel: '🚶 順路走法：',
+            transit: `<strong>已在 Day 1 主行程中</strong>：從 EDION 難波本店步行約 <strong>190 公尺／約 3 分鐘</strong>即達（或從 Spotaka 直接步行約 15–16 分鐘）；逛完往北走約 5 分鐘到道頓堀跑跑人。`,
+            dirUrl: 'https://www.google.com/maps/dir/EDION+NAMBA+MAIN+STORE,+%EF%BC%93%E4%B8%81%E7%9B%AE-%EF%BC%92-18+%E9%9B%A3%E6%B3%A2,+%E4%B8%AD%E5%A4%AE%E5%8C%BA+%E5%A4%A7%E9%98%AA%E5%B8%82+%E5%A4%A7%E9%98%AA%E5%BA%9C,+Japan/%E6%97%A5%E6%9C%AC,+%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%83%E6%97%A5%E5%89%8D%EF%BC%92%E4%B8%81%E7%9B%AE%EF%BC%91%EF%BC%90%E2%88%921,+Bic+Camera+%E9%9B%A3%E6%B3%A2%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJDxu_S6nnAGARAQXGW2dKkq0!2m2!1d135.5018049!2d34.6652616!1m5!1m1!19sChIJddTF62nnAGARhhyQ-LE9AgM!2m2!1d135.5025827!2d34.6666726!3e2?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+            dirLabel: '🚶 EDION 步行路線',
+            noteLabel: '建議與提醒：',
+            note: '可以順路到 7 樓玩具、遊戲、文具區詢問，但 CaDA 庫存未確認；可辦退稅（新制先付含稅價，出境時在機場海關確認後退稅）。',
             q: 'Bic Camera Namba'
           }
         ]
@@ -5991,13 +6049,13 @@
         1: {
           lv: ['🔴', '人潮：高（週六）', '混雑：高（土曜）', 'Crowds: high (Sat)'],
           tips: [
-            ['週六下午到晚上，心齋橋筋與道頓堀最擠。建議先去 Spotaka，傍晚前後再走商店街；晚餐在 17:00 前入店，或先抽號碼牌。', '土曜の午後〜夜は心斎橋筋・道頓堀が最も混雑。先にスポタカへ行き、商店街は夕方以降に。夕食は17時前に入店するか整理券を。', 'Saturday afternoon/evening is the peak on Shinsaibashi-suji and Dotonbori. Visit Spotaka first, stroll the arcade later, and sit down for dinner before 17:00 or take a ticket.'],
-            ['道頓堀只在固力果招牌前拍照，不必走完全程；想逛街改走平行小巷：堀江、南船場（街道較寬，人少）。', '道頓堀はグリコ看板前で撮影するだけにし、散策は堀江・南船場など並行する裏通りへ（道が広く空いている）。', 'At Dotonbori just photograph the Glico sign; for browsing use the parallel streets of Horie and Minami-Senba (wider, quieter).'],
+            ['你的路線是 Spotaka → Bic Camera → 道頓堀 → 心齋橋，最後一段正好在週六傍晚到晚上最擠的時間。道頓堀拍完照就走；想逛街可改走平行小巷：堀江、南船場（街道較寬，人少）。', 'ルートはスポタカ→ビックカメラ→道頓堀→心斎橋。最後の区間が土曜夕方〜夜の最混雑時間に重なります。道頓堀は撮影したらすぐ移動、散策は堀江・南船場など並行する裏通りへ（道が広く空いている）。', 'Your route is Spotaka → Bic Camera → Dotonbori → Shinsaibashi, so the last leg lands in Saturday evening peak. Snap Dotonbori and move on; for browsing use the parallel streets of Horie and Minami-Senba (wider, quieter).'],
+            ['晚餐不排在這一帶，逛完搭地鐵回飯店周邊用餐（見下方「飯店周邊晚餐」小卡）。', '夕食はこの一帯では取らず、地下鉄でホテル周辺へ戻って（下の「ホテル周辺の夕食」カード参照）。', 'Skip dinner here; take the subway back and eat near the hotel (see the "Dinner near the hotel" card).'],
             ['1/9–1/11 為今宮戎（十日戎），新今宮、惠美須町、日本橋南側會比平常擠；不想去就避開那一帶，要去就走早一點。（日期為一般資料，出發前再確認）', '1/9〜1/11は今宮戎（十日戎）。新今宮・恵美須町・日本橋南側が混みます。行かない場合はこの一帯を避けて。（日程は一般情報、出発前に要確認）', 'Jan 9–11 is Imamiya Ebisu (Toka Ebisu): Shin-Imamiya, Ebisucho and south Nipponbashi get crowded. Avoid or go early. (General info; confirm before departure.)']
           ],
-          walk: [['飯店 ⇄ 難波', 38], ['難波 ⇄ 道頓堀', 5], ['道頓堀 ⇄ 心齋橋', 11], ['心齋橋 ⇄ 飯店', 27], ['難波 ⇄ 日本橋電電城', 13]],
-          links: [['堺筋本町駅', 'なんばエキカン', '飯店→難波'], ['なんばエキカン', '心斎橋筋商店街', '難波→心齋橋']],
-          sum: ['全用走的：飯店→難波→道頓堀→心齋橋→飯店約 81 分（純走路，不含逛街）。建議單程搭地鐵（堺筋線／御堂筋線約 10–15 分），其餘在商圈內步行。', '全て徒歩：ホテル→難波→道頓堀→心斎橋→ホテルで約81分（歩行のみ）。片道は地下鉄（10〜15分）がおすすめ。', 'All on foot: hotel → Namba → Dotonbori → Shinsaibashi → hotel ≈ 81 min of pure walking. Taking the subway one way (10–15 min) is wiser.']
+          walk: [['Spotaka ⇄ Bic Camera 難波店', 16], ['Bic Camera ⇄ 道頓堀', 5], ['道頓堀 ⇄ 心齋橋', 11], ['心齋橋 ⇄ 飯店', 27]],
+          links: [['なんばエキカン', 'Bic Camera Namba', 'Spotaka→Bic Camera'], ['Bic Camera Namba', '心斎橋駅', 'Bic Camera→心齋橋']],
+          sum: ['步行的部分：Spotaka→Bic Camera 約 16 分、→道頓堀約 5 分、→心齋橋約 11 分，合計約 32 分（估算）。回飯店建議搭地鐵（心齋橋→本町→堺筋本町），不要走 27 分鐘。', '徒歩はスポタカ→ビックカメラ約16分、→道頓堀約5分、→心斎橋約11分、合計約32分（概算）。帰りは地下鉄（心斎橋→本町→堺筋本町）がおすすめ。', 'Walking: Spotaka → Bic Camera ~16 min, → Dotonbori ~5 min, → Shinsaibashi ~11 min, ~32 min total (estimate). Take the subway back (Shinsaibashi → Hommachi → Sakaisuji-Hommachi) instead of the 27-min walk.']
         },
         2: {
           lv: ['🟠', '人潮：中高（週日）', '混雑：中〜高（日曜）', 'Crowds: medium-high (Sun)'],
@@ -6165,12 +6223,25 @@
         </div>
       `).join('');
 
-      const optionalsSectionHtml = (d.optionals && d.optionals.length > 0) ? `
-        <div class="stack-md">
-          <div class="flex-between">
-            <h3 style="font-size:1.12rem; font-weight:800;">${L(`⚾ Day ${d.day} Optional 備案球具巡禮（體力／時間充裕時加碼）`, `⚾ Day ${d.day} オプション・グラブ店立ち寄り（余裕があれば）`, `⚾ Day ${d.day} Optional Glove Shop Detour`)}</h3>
-            <span class="badge badge-warn">${L('彈性備案・不影響主線', '任意プラン・主行程への影響なし', 'Optional · Flexible')}</span>
+      const optHint = d.optionalsHint;
+      const optHintHtml = optHint ? `
+        <div class="subtle-box flex-between" style="border-left:4px solid var(--accent-primary);">
+          <div style="font-size:0.92rem; font-weight:800; line-height:1.5;">
+            ${optHint.jp}
+            <div class="text-muted" style="font-size:0.78rem; font-weight:600;">${optHint.zh}</div>
           </div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick='speakJapanese(${JSON.stringify(optHint.speak || optHint.jp)}, 0.95, this)'>${L('🔊 發音', '🔊 再生', '🔊 Play')}</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick='openShowModal(${JSON.stringify(optHint.title || '')}, ${JSON.stringify(optHint.jp)}, ${JSON.stringify(optHint.zh || '')})'>${L('🔍 大字', '🔍 拡大', '🔍 Show')}</button>
+          </div>
+        </div>` : '';
+      const optionalsSectionHtml = (d.optionals && d.optionals.length > 0) ? `
+        <div id="sec-day-optionals" class="stack-md" style="scroll-margin-top:4.2rem;">
+          <div class="flex-between">
+            <h3 style="font-size:1.12rem; font-weight:800;">${d.optionalsTitle || L(`⚾ Day ${d.day} Optional 備案球具巡禮（體力／時間充裕時加碼）`, `⚾ Day ${d.day} オプション・グラブ店立ち寄り（余裕があれば）`, `⚾ Day ${d.day} Optional Glove Shop Detour`)}</h3>
+            <span class="badge badge-warn">${d.optionalsBadge || L('彈性備案・不影響主線', '任意プラン・主行程への影響なし', 'Optional · Flexible')}</span>
+          </div>
+          ${optHintHtml}
           ${d.optionals.map(opt => `
             <div class="card stack-sm" style="border-style:dashed; border-width:2px;">
               <div class="flex-between">
@@ -6178,20 +6249,23 @@
                   <span class="badge badge-accent">${opt.tag}</span>
                   <span class="text-muted" style="font-size:0.8rem; font-weight:700;">⏰ ${opt.hours}</span>
                 </div>
-                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(opt.q)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                  ${L('📍 Google Maps 導航', '📍 Googleマップ', '📍 Google Maps')}
-                </a>
+                <div class="controls-row">
+                  ${opt.dirUrl ? `<a href="${opt.dirUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${opt.dirLabel || L('🚶 步行路線', '🚶 徒歩ルート', '🚶 Walk Route')}</a>` : ''}
+                  <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(opt.q)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                    ${L('📍 Google Maps 導航', '📍 Googleマップ', '📍 Google Maps')}
+                  </a>
+                </div>
               </div>
               <div>
                 <h4 style="font-size:1.05rem; font-weight:800;">${opt.name}</h4>
                 ${rsvHtml(opt.q)}
-                <p class="text-muted" style="font-size:0.8rem;">📌 ${L('地址：', '住所：', 'Address: ')}${opt.address}</p>
+                <p class="text-muted" style="font-size:0.82rem;">📌 ${L('地址：', '住所：', 'Address: ')}${opt.address}${opt.tel ? `　｜　📞 <a href="tel:${opt.tel.replace(/[^0-9+]/g, '')}" style="font-weight:800; text-decoration:underline;">${opt.tel}</a>` : ''}</p>
               </div>
               <div class="text-muted" style="font-size:0.9rem; line-height:1.7;">
-                <strong style="color:var(--text-main);">${L('🚆 京都返程順路走法：', '🚆 京都からの帰り道アクセス：', '🚆 Access on Way Back from Kyoto: ')}</strong>${opt.transit}
+                <strong style="color:var(--text-main);">${opt.transitLabel || L('🚆 京都返程順路走法：', '🚆 京都からの帰り道アクセス：', '🚆 Access on Way Back from Kyoto: ')}</strong>${opt.transit}
               </div>
               <div class="warn-box">
-                💡 <strong>${L('體力與時間評估：', '体力・時間メモ：', 'Time & Energy Note: ')}</strong>${opt.note}
+                💡 <strong>${opt.noteLabel || L('體力與時間評估：', '体力・時間メモ：', 'Time & Energy Note: ')}</strong>${opt.note}
               </div>
             </div>
           `).join('')}
@@ -7510,6 +7584,7 @@
           { label: L(`📍 Day ${d} 主行程動線`, `📍 Day ${d} メイン行程`, `📍 Day ${d} Main Itinerary`), sel: '#dayContent .timeline' },
           { label: L(`🍜 Day ${d} 順路美食推薦`, `🍜 Day ${d} おすすめグルメ`, `🍜 Day ${d} Food Picks`), sel: '#dayContent .grid-3', nth: 0 },
           { label: L(`🛍️ Day ${d} 順路購物推薦`, `🛍️ Day ${d} 寄り道ショッピング`, `🛍️ Day ${d} Shopping`), sel: '#dayContent .grid-3', nth: 1 },
+          { label: L(`🧩 Day ${d} Optional 彈性備案`, `🧩 Day ${d} オプション立ち寄り`, `🧩 Day ${d} Optional Stops`), sel: '#sec-day-optionals' },
           { label: L(`✨ Day ${d} 順路加碼`, `✨ Day ${d} 寄り道スポット`, `✨ Day ${d} Side Extras`), sel: '#dayContent .grid-2', nth: -1 }
         ],
         gloves: [
@@ -7867,6 +7942,16 @@
           }
         });
       });
+      // Optional 備案行程（Day 1 模型店・Day 3 野球堂一球等）
+      DAYS_DATA.forEach(d => {
+        (d.optionals || []).forEach(opt => {
+          const cleanTr = stripHtml(opt.transit || '');
+          const cleanNt = stripHtml(opt.note || '');
+          if (hit(opt.name, opt.tag, opt.address, opt.tel || '', cleanTr, cleanNt, d.optionalsTitle || '', 'optional', '備案')) {
+            hits.push({ kind: '🧩 Optional 備案', badge: `Day ${d.day}・${opt.tag}`, title: opt.name, sub: `${opt.address}${opt.tel ? '｜' + opt.tel : ''}｜${cleanNt.slice(0, 48)}`, tab: 'itinerary', day: d.day, mapQ: opt.q });
+          }
+        });
+      });
       // 美食與加碼
       DAYS_DATA.forEach(d => {
         d.foods.forEach(f => {
@@ -7928,7 +8013,7 @@
         pageTitle: '2027 京阪神・京阪奈 5日間ひとり旅ハンドブック｜Alan グラブ工房巡礼版',
         siteTitle: '2027 京阪奈 4泊5日 ひとり旅ハンドブック',
         editionBadge: '⚾ Alan グラブ工房巡礼版',
-        verBadge: 'Version v73・2026/12/21',
+        verBadge: 'Version v75・2026/12/21',
         subtitle: '2027/01/09（土）～ 01/13（水）｜青枠の駅名をタップすると時刻表が開きます（Google／Yahoo! 切替可）',
         theme_leather: '🌸 桜抹茶', theme_indigo: '📜 羊皮紙',
         theme_transit: '⛩️ 和風', theme_matsuri: '🎆 祭典', theme_snow: '❄️ 雪景',
@@ -7941,13 +8026,13 @@
         portalNavitime: '🧭 NAVITIME Japan Travel ↗',
         portalGmaps: '📍 Googleマップ経路 ↗',
         fabSearch: '🔍 検索', fabCalc: '💴 換算', fabTop: '⬆️ トップへ', fabHelper: '🧰 お助け',
-        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜5テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v73（2026/12/21）'
+        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜5テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v75（2026/12/21）'
       },
       en: {
         pageTitle: '2027 Kansai 5-Day Solo Handbook | Alan\'s Baseball Glove Pilgrimage',
         siteTitle: '2027 Osaka · Kyoto · Nara 5-Day Solo Handbook',
         editionBadge: '⚾ Alan\'s Glove Workshop Edition',
-        verBadge: 'Version v73 · 2026/12/21',
+        verBadge: 'Version v75 · 2026/12/21',
         subtitle: 'Jan 9 (Sat) – Jan 13 (Wed), 2027 | Tap any blue-framed station for live timetables (Google / Yahoo!)',
         theme_leather: '🌸 Sakura', theme_indigo: '📜 Parchment',
         theme_transit: '⛩️ Washi', theme_matsuri: '🎆 Matsuri', theme_snow: '❄️ Snow',
@@ -7960,7 +8045,7 @@
         portalNavitime: '🧭 NAVITIME Japan ↗',
         portalGmaps: '📍 Google Maps ↗',
         fabSearch: '🔍 Search', fabCalc: '💴 JPY Calc', fabTop: '⬆️ Back to top', fabHelper: '🧰 Helper',
-        siteFooter: '2027 Kansai 5-Day Solo Travel Handbook (Offline Single-File Edition) · 5 Themes · 3 Languages · Glove Pilgrimage & Live Timetables ⚾🇯🇵 · v73 (2026/12/21)'
+        siteFooter: '2027 Kansai 5-Day Solo Travel Handbook (Offline Single-File Edition) · 5 Themes · 3 Languages · Glove Pilgrimage & Live Timetables ⚾🇯🇵 · v75 (2026/12/21)'
       }
     };
 
@@ -7984,11 +8069,12 @@
           date: '2027/01/09（土）', shortTitle: '関空到着・スポタカ巡礼',
           title: '関西空港到着・難波スポタカ グラブ巡礼＆心斎橋散策', ticketTag: 'ラピートデジタル券 + ICカード',
           scheduleNote: '土曜は「土休日ダイヤ」。南海特急ラピートは約30分間隔。スポタカ ベースボールは土曜 11:00–20:00 営業（完全キャッシュレス）。',
-          summary: '桃園発 CI152 で関西空港へ到着。南海電鉄で天下茶屋へ移動し、駅内乗換で堺筋線・堺筋本町へ直行し東横INN大阪本町2に荷物を預けます。午後は恵美須町から「スポタカ ベースボール（なんばエキカン）」を訪問後、難波・道頓堀・心斎橋を北上しながら散策・夕食へ。',
+          summary: '桃園発 CI152 で関西空港へ到着。南海電鉄で天下茶屋へ移動し、駅内乗換で堺筋線・堺筋本町へ直行し東横INN大阪本町2に荷物を預けます。午後は恵美須町から「スポタカ ベースボール（なんばエキカン）」を訪問後、難波へ歩いて戻りビックカメラ難波店、道頓堀、心斎橋へ。夕食はホテル周辺で。',
           steps: [
             { time: '13:20 到着', title: 'CI152 関西空港到着 ➔ 東横INN 大阪本町2 荷物預け（15:30頃着目安）', desc: `関西空港到着後、${st('関西空港駅', 'かんさいくうこう', '関西空港')}から南海電鉄（特急ラピートまたは空港急行）で${st('天下茶屋駅', 'てんがちゃや', '天下茶屋')}へ。改札連絡で大阪メトロ堺筋線に乗り換え、${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}から徒歩約5分でホテルに荷物を預けます。` },
             { time: '午後メイン', title: 'スポタカ ベースボール（なんばエキカン新店舗）', desc: `${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}から堺筋線で3駅の${st('恵美須町駅', 'えびすちょう', '恵美須町')}へ行き、南海難波南側高架下「なんばエキカン」まで徒歩約6分。⚾ <strong>重要：</strong>アメリカ村BIGSTEPの野球部門が独立移転した専門店。土曜 <strong>11:00–20:00</strong>、<strong>完全キャッシュレス</strong>（カード・電子決済のみ）。` },
-            { time: '夕方〜夜', title: '心斎橋筋商店街・道頓堀グリコ看板散策', desc: `スポタカから道頓堀まで徒歩約20分で北上し、グリコ看板や${st('心斎橋駅', 'しんさいばし', '心斎橋')}エリアを散策＆夕食（ポケモンセンター大阪DXやPARCO 6F、ビックカメラ難波も順路）。帰りは${st('なんば駅', 'なんば', 'なんば')}から千日前線で${st('日本橋駅', 'にっぽんばし', '日本橋')}乗換→堺筋線で${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}へ戻り、LIFEスーパーで夜食購入。` }
+            { time: '夕方', title: 'ビックカメラ なんば店（難波へ歩いて戻る・免税対応）', desc: `グラブ巡りの後、なんばエキカンから北へ徒歩約15分（概算）でビックカメラ なんば店（千日前2-10-1）。Googleマップ上の営業時間は毎日10:00–22:00。ガジェット・時計・ドラッグ・玩具が揃い、免税対応です（新制度：店頭では税込、返金方法は「空港リファンド」タブ参照）。` },
+            { time: '夕方〜夜', title: '道頓堀グリコ看板・心斎橋筋商店街', desc: `ビックカメラから徒歩約5分（概算）で道頓堀のグリコ看板へ。そこから心斎橋筋を北へ${st('心斎橋駅', 'しんさいばし', '心斎橋')}エリアまで約10〜15分（概算）。ポケモンセンターオーサカDXやPARCO 6Fにも寄れます。⚠️ 土曜の夕方〜夜は最も混むので、撮影したらサッと切り上げるのがおすすめ。夕食はこの一帯では取らず、${st('心斎橋駅', 'しんさいばし', '心斎橋')}から御堂筋線で1駅の${st('本町駅', 'ほんまち', '本町')}へ、中央線に乗り換え${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}へ戻ります（乗換はGoogleマップで確認）。夕食は下の「ホテル周辺の夕食」カードを参照。` }
           ],
           foods: [
             { name: '美津の（道頓堀お好み焼き名店）', tag: '山芋豚・海鮮焼', desc: 'ミシュラン・ビブグルマン掲載の老舗。山芋100%の看板メニュー「山芋焼」（豚・貝柱）が絶品。' },
@@ -8000,8 +8086,51 @@
             { name: '心斎橋PARCO 6F（POP CULTURE）', tag: 'アニメ・ホビーフロア', desc: '大丸のすぐ隣。ゴジラ・ジブリ・クレヨンしんちゃんなどキャラクター専門店が集結。' },
             { name: 'ビックカメラ なんば店', tag: 'B2〜8F・8Fアウトレット', desc: '大阪最大級の家電量販店。ガジェット・時計・ドラッグ・玩具が揃い免税リファンド対応。' }
           ],
-          mapNodes: { kix: { kana: 'CI152 到着 ✈️' }, hotel: { label: '東横INN 大阪本町2', kana: '堺筋本町駅' }, spotaka: { kana: 'なんばエキカン移転先' }, shinsaibashi: { label: '道頓堀・心斎橋', kana: 'グリコ看板散策' }, namba: { kana: 'ホテル帰路の起点' } },
-          mapEdges: ['南海電鉄 30分', '堺筋線 8分', '堺筋線 3駅', '徒歩 約6分', '道頓堀へ徒歩 約20分', '難波へ徒歩', '地下鉄（日本橋乗換）']
+          mapNodes: { kix: { kana: 'CI152 到着 ✈️' }, hotel: { label: '東横INN 大阪本町2', kana: '堺筋本町駅' }, spotaka: { kana: 'なんばエキカン移転先' }, bic: { label: 'ビックカメラ なんば店', kana: '家電・ドラッグ・免税' }, shinsaibashi: { label: '道頓堀・心斎橋', kana: 'グリコ看板散策' } },
+          optionalsTitle: '🧩 Day 1 オプション・玩具／模型店立ち寄り（CaDA 在庫確認・余裕があれば）',
+          optionalsBadge: '任意プラン・主行程への影響なし',
+          optionalsHint: {
+            title: 'CaDA ブロックの在庫を尋ねる',
+            jp: 'すみません、CaDA（カダ）のブロックは置（お）いていますか？',
+            speak: 'すみません、カダのブロックは置いていますか？',
+            zh: 'すみません、CaDAのブロックを置いていますか？（商品写真を見せるのもおすすめ）'
+          },
+          optionals: [
+            {
+              name: '1. EDION なんば本店（7F Neverland 玩具・模型フロア）',
+              tag: '🥇 最優先・玩具模型エリア',
+              hours: '営業時間は出発前に Googleマップでご確認ください',
+              address: '大阪市中央区難波 3-2-18',
+              transitLabel: '🚶 アクセス・歩き方：',
+              transit: `スポタカ ベースボール（敷津東1-2-12）から北へ徒歩約 <strong>800m／約11分</strong>。ジョーシン本店に先に寄る場合は約 <strong>900m／約12分</strong>。ビックカメラなんば店まで約 <strong>190m／約3分</strong>。`,
+              dirLabel: '🚶 スポタカから徒歩',
+              noteLabel: 'メモ：',
+              note: '難波エリアで最も立ち寄りやすい店舗。7階 Neverland 玩具・模型フロアで CaDA 在庫を確認（未確認のため事前電話も可）。'
+            },
+            {
+              name: '2. Joshin Super Kids Land 本店（日本橋でんでんタウン）',
+              tag: '🥈 第2優先・多階層モデル専門店',
+              hours: '10:00 – 20:00（Day 2 記載の目安・出発前に要確認）',
+              address: '大阪市浪速区日本橋 4-12-4',
+              transitLabel: '🚶 アクセス・歩き方：',
+              transit: `スポタカから徒歩約 <strong>450m／約6分</strong>（${st('恵美須町駅', 'えびすちょう', '恵美須町')}からは約 <strong>260m／約4分</strong>）。EDION なんば本店まで約 <strong>900m／約12分</strong>。`,
+              dirLabel: '🚶 スポタカから徒歩',
+              noteLabel: 'メモ：',
+              note: '「スポタカ → ジョーシン → EDION → ビックカメラ」の順が最も省力。Day 1 に余裕がなければ Day 2 夜に恵美須町駅からの立ち寄りも可（20:00 閉店）。'
+            },
+            {
+              name: '3. ビックカメラ なんば店（7F 玩具・ゲーム・文具）',
+              tag: '🥉 通り道で確認・主行程に含む',
+              hours: '10:00 – 22:00（Google表記・出発前に再確認）',
+              address: '大阪市中央区千日前 2-10-1',
+              transitLabel: '🚶 アクセス・歩き方：',
+              transit: `<strong>Day 1 主行程に組み込み済み</strong>：EDION なんば本店から徒歩約 <strong>190m／約3分</strong>（スポタカから直行なら約15〜16分）。道頓堀まで北へ徒歩約5分。`,
+              dirLabel: '🚶 EDIONから徒歩',
+              noteLabel: 'メモ：',
+              note: '7階 玩具・ゲーム・文具フロアでついでに確認可（CaDA 在庫は未確認）。新免税（税込決済→空港で還付）対応。'
+            }
+          ],
+          mapEdges: ['南海電鉄 30分', '堺筋線 8分', '堺筋線 3駅', '徒歩 約6分', '徒歩 約15分', '道頓堀へ徒歩 約5分', '御堂筋線＋中央線']
         },
         2: {
           date: '2027/01/10（日）', shortTitle: '大阪城・梅田グラブ・海',
@@ -8109,11 +8238,12 @@
           date: 'Jan 9, 2027 (Sat)', shortTitle: 'Arrival · Spotaka Gloves',
           title: 'Arrive at KIX · Spotaka Baseball Pilgrimage & Shinsaibashi Walk', ticketTag: 'Rapi:t Digital Ticket + IC Card',
           scheduleNote: 'Saturday uses the Weekend/Holiday timetable (Nankai Rapi:t runs every ~30 min). Spotaka Baseball is open Sat 11:00–20:00 (100% cashless).',
-          summary: 'Land at KIX on China Airlines CI152, ride Nankai to Tengachaya and transfer indoors to the Sakaisuji Line straight to Sakaisuji-Hommachi to drop bags at Toyoko INN Osaka Hommachi 2. Visit the relocated Spotaka Baseball at Namba Ekikan, then walk north through Namba, Dotonbori, and Shinsaibashi for dinner.',
+          summary: 'Land at KIX on China Airlines CI152, ride Nankai to Tengachaya and transfer indoors to the Sakaisuji Line straight to Sakaisuji-Hommachi to drop bags at Toyoko INN Osaka Hommachi 2. Visit the relocated Spotaka Baseball at Namba Ekikan, then walk back toward Namba for Bic Camera, Dotonbori and Shinsaibashi, and have dinner near the hotel.',
           steps: [
             { time: '13:20 Arrival', title: 'CI152 Lands at KIX ➔ Drop Bags at Toyoko INN Osaka Hommachi 2 (~15:30)', desc: `From ${st('関西空港駅', 'Kansai Airport', '関西空港')}, take Nankai Electric Railway (Rapi:t or Airport Express) to ${st('天下茶屋駅', 'Tengachaya', '天下茶屋')}, transfer indoors to the Osaka Metro Sakaisuji Line to ${st('堺筋本町駅', 'Sakaisuji-Hommachi', '堺筋本町')}, and walk ~5 min to Toyoko INN Osaka Hommachi 2.` },
             { time: 'Afternoon Highlight', title: 'Spotaka Baseball (Namba Ekikan Relocated Store)', desc: `Ride the Sakaisuji Line 3 stops from ${st('堺筋本町駅', 'Sakaisuji-Hommachi', '堺筋本町')} to ${st('恵美須町駅', 'Ebisucho', '恵美須町')}, then walk ~6 min to Namba Ekikan under the Nankai viaduct. ⚾ <strong>Note:</strong> Relocated from BIGSTEP! Open Sat <strong>11:00–20:00</strong>. <strong>Cashless only</strong> (card/e-money).` },
-            { time: 'Evening', title: 'Dotonbori Glico Sign & Shinsaibashi-suji Walk', desc: `Walk north ~20 min directly from Spotaka to Dotonbori Glico Sign and ${st('心斎橋駅', 'Shinsaibashi', '心斎橋')} for dinner & optional shopping (Pokemon Center DX, PARCO 6F, Bic Camera). Return from ${st('なんば駅', 'Namba', 'なんば')} via Sennichimae Line 1 stop to ${st('日本橋駅', 'Nippombashi', '日本橋')} → Sakaisuji Line 2 stops to ${st('堺筋本町駅', 'Sakaisuji-Hommachi', '堺筋本町')}.` }
+            { time: 'Early evening', title: 'Bic Camera Namba (walk back toward Namba, tax-free)', desc: `After the glove shop, walk north from Namba Ekikan ~15 min (estimate) to Bic Camera Namba (Sennichimae 2-10-1). Google lists 10:00–22:00 daily. Electronics, watches, drugstore and toys; tax-free supported (new system: pay tax-included in store; see the Airport Refund tab).` },
+            { time: 'Evening', title: 'Dotonbori Glico Sign & Shinsaibashi-suji', desc: `Walk ~5 min (estimate) from Bic Camera to the Dotonbori Glico Sign, then north along Shinsaibashi-suji to the ${st('心斎橋駅', 'Shinsaibashi', '心斎橋')} area (~10–15 min, estimate); Pokemon Center DX and PARCO 6F are on the way. ⚠️ Saturday evening is the peak here, so snap your photos and move on. Skip dinner in this area: from ${st('心斎橋駅', 'Shinsaibashi', '心斎橋')} take the Midosuji Line 1 stop to ${st('本町駅', 'Hommachi', '本町')}, then the Chuo Line 1 stop to ${st('堺筋本町駅', 'Sakaisuji-Hommachi', '堺筋本町')} (confirm transfers in Google Maps). See the "Dinner near the hotel" card below.` }
           ],
           foods: [
             { name: 'Mizuno (Dotonbori Okonomiyaki)', tag: 'Yam Pork & Seafood', desc: 'Michelin Bib Gourmand icon famous for its 100% mountain-yam Yamaimo-yaki with pork and scallops.' },
@@ -8125,8 +8255,51 @@
             { name: 'Shinsaibashi PARCO 6F (Pop Culture)', tag: 'Anime & Collectibles', desc: 'Right next to Daimaru; Godzilla, Ghibli, Crayon Shin-chan and character stores.' },
             { name: 'Bic Camera Namba', tag: 'B2–8F + 8F Outlet', desc: 'Mega electronics, watches, pharmacy & toys store; supports new airport tax-refund.' }
           ],
-          mapNodes: { kix: { label: 'Kansai Airport Stn', kana: 'CI152 Arrival ✈️' }, tengachaya: { label: 'Tengachaya Stn', kana: 'Nankai ⇄ Metro' }, ebisu: { label: 'Ebisucho Stn', kana: 'Walk to Spotaka' }, hotel: { label: 'Toyoko INN Hommachi 2', kana: 'Sakaisuji-Hommachi' }, spotaka: { label: 'Spotaka Baseball', kana: 'Namba Ekikan' }, shinsaibashi: { label: 'Dotonbori · Shinsaibashi', kana: 'Glico Sign Walk' }, namba: { label: 'Namba Stn', kana: 'Return to Hotel' } },
-          mapEdges: ['Nankai Rail 30m', 'Sakaisuji 8m', 'Sakaisuji 3 stops', 'Walk ~6m', 'Walk ~20m to Dotonbori', 'Walk to Namba', 'Metro (via Nippombashi)']
+          mapNodes: { kix: { label: 'Kansai Airport Stn', kana: 'CI152 Arrival ✈️' }, tengachaya: { label: 'Tengachaya Stn', kana: 'Nankai ⇄ Metro' }, ebisu: { label: 'Ebisucho Stn', kana: 'Walk to Spotaka' }, hotel: { label: 'Toyoko INN Hommachi 2', kana: 'Sakaisuji-Hommachi' }, spotaka: { label: 'Spotaka Baseball', kana: 'Namba Ekikan' }, bic: { label: 'Bic Camera Namba', kana: 'Tech · Drugstore · Tax-free' }, shinsaibashi: { label: 'Dotonbori · Shinsaibashi', kana: 'Glico Sign Walk' } },
+          optionalsTitle: '🧩 Day 1 Optional Toy & Model Shops (Check CaDA Stock · Flexible)',
+          optionalsBadge: 'Optional · Flexible',
+          optionalsHint: {
+            title: 'Ask for CaDA building blocks',
+            jp: 'すみません、CaDA（カダ）のブロックは置（お）いていますか？',
+            speak: 'すみません、カダのブロックは置いていますか？',
+            zh: 'Excuse me, do you carry CaDA building blocks? (Showing a photo helps too.)'
+          },
+          optionals: [
+            {
+              name: '1. EDION Namba Main Store (7F Neverland Toy & Model Zone)',
+              tag: '🥇 1st Priority · Toy & Model Floor',
+              hours: 'Check Google Maps for current hours before going',
+              address: '3-2-18 Namba, Chuo-ku, Osaka',
+              transitLabel: '🚶 Walking Route:',
+              transit: `From Spotaka Baseball (1-2-12 Shikitsuhigashi): walk north <strong>~800 m / ~11 min</strong>. From Joshin Super Kids Land: <strong>~900 m / ~12 min</strong>. Only <strong>~190 m / ~3 min</strong> to Bic Camera Namba.`,
+              dirLabel: '🚶 Walk from Spotaka',
+              noteLabel: 'Note:',
+              note: 'Most convenient stop near Namba to check first. Ask at the 7F Neverland toy/model section for CaDA stock (unconfirmed—call ahead if needed).'
+            },
+            {
+              name: '2. Joshin Super Kids Land Main Store (Den Den Town)',
+              tag: '🥈 2nd Priority · Multi-floor Model Store',
+              hours: '10:00 – 20:00 (per Day 2 listing; re-confirm)',
+              address: '4-12-4 Nipponbashi, Naniwa-ku, Osaka',
+              transitLabel: '🚶 Walking Route:',
+              transit: `From Spotaka Baseball: <strong>~450 m / ~6 min</strong> walk (or <strong>~260 m / ~4 min</strong> from ${st('恵美須町駅', 'Ebisucho', '恵美須町')}). Then <strong>~900 m / ~12 min</strong> to EDION Namba Main Store.`,
+              dirLabel: '🚶 Walk from Spotaka',
+              noteLabel: 'Note:',
+              note: 'Right next to Spotaka—best chain order is Spotaka → Joshin → EDION → Bic Camera. If short on time on Day 1, it is also listed on Day 2 evening via Ebisucho Stn (closes 20:00).'
+            },
+            {
+              name: '3. Bic Camera Namba (7F Toys, Games & Stationery)',
+              tag: '🥉 On Main Route · Ask in Passing',
+              hours: '10:00 – 22:00 (Google listing; re-confirm)',
+              address: '2-10-1 Sennichimae, Chuo-ku, Osaka',
+              transitLabel: '🚶 Walking Route:',
+              transit: `<strong>Already on the Day 1 main route</strong>: <strong>~190 m / ~3 min</strong> walk from EDION Namba Main Store (or ~15–16 min direct from Spotaka), then ~5 min north to Dotonbori.`,
+              dirLabel: '🚶 Walk from EDION',
+              noteLabel: 'Note:',
+              note: 'Easy to check 7F toys/games/stationery for CaDA (stock unconfirmed). Tax refund eligible (pay tax-inclusive first, refund after customs check at KIX).'
+            }
+          ],
+          mapEdges: ['Nankai Rail 30m', 'Sakaisuji 8m', 'Sakaisuji 3 stops', 'Walk ~6m', 'Walk ~15m', 'Walk ~5m to Dotonbori', 'Midosuji + Chuo']
         },
         2: {
           date: 'Jan 10, 2027 (Sun)', shortTitle: 'Castle · Umeda · Bay',
@@ -8247,6 +8420,9 @@
         foods: d.foods.map((f, i) => ov.foods && ov.foods[i] ? { ...f, ...ov.foods[i] } : f),
         foodsClosed: d.foodsClosed ? d.foodsClosed.map((c, i) => ov.foodsClosed && ov.foodsClosed[i] ? { ...c, ...ov.foodsClosed[i] } : c) : d.foodsClosed,
         shoppings: d.shoppings.map((sh, i) => ov.shoppings && ov.shoppings[i] ? { ...sh, ...ov.shoppings[i] } : sh),
+        optionalsTitle: ov.optionalsTitle || d.optionalsTitle,
+        optionalsBadge: ov.optionalsBadge || d.optionalsBadge,
+        optionalsHint: ov.optionalsHint || d.optionalsHint,
         optionals: d.optionals ? d.optionals.map((op, i) => ov.optionals && ov.optionals[i] ? { ...op, ...ov.optionals[i] } : op) : d.optionals,
         map: {
           nodes: d.map.nodes.map(n => (ov.mapNodes && ov.mapNodes[n.id]) ? { ...n, ...ov.mapNodes[n.id] } : n),
@@ -8862,7 +9038,7 @@
       ],
       1: [
         ['落地後排隊出關時可用 Klook 訂 Rapi:t，訂不到就去南海機場站的售票機買。', '入国待ちの列でKlook予約。取れなければ南海の券売機で購入。', 'Book Rapi:t on Klook while queuing at immigration; if it fails, use the Nankai ticket machine.'],
-        ['週六人潮高：先去 Spotaka，傍晚前後才逛心齋橋筋；晚餐 17:00 前入店。', '土曜は混雑。先にスポタカ、心斎橋筋は夕方以降。夕食は17時前に。', 'Saturday is crowded: Spotaka first, Shinsaibashi-suji later; dinner before 17:00.']
+        ['週六人潮高：Spotaka → Bic Camera → 道頓堀 → 心齋橋，拍完照就走；晚餐回飯店附近吃。', '土曜は混雑。スポタカ→ビックカメラ→道頓堀→心斎橋、撮影したら移動。夕食はホテル周辺で。', 'Saturday is crowded: Spotaka → Bic Camera → Dotonbori → Shinsaibashi, snap and go; eat dinner near the hotel.']
       ],
       2: [
         ['梅田球具請 10:00 開店就到；大阪周遊卡首次使用時才開始計時。', '梅田のグラブ店は10時の開店直後に。周遊パスは初回使用から有効。', 'Hit Umeda glove shops at 10:00 opening; the Pass starts at first use.']

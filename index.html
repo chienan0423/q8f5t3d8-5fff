@@ -1835,7 +1835,7 @@
           <div class="title-row">
             <h1 class="site-title" data-i18n="siteTitle">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent" data-i18n="editionBadge">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v75・2026/12/21</span>
+            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v78・2026/12/21</span>
           </div>
           <p class="subtitle hdr-sub" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -2482,10 +2482,22 @@
             </button>
           </div>
         </div>
-        <h2 style="font-size:1.35rem; font-weight:800;">京阪奈 4★+ 美食總覽（依區域分類）</h2>
+        <h2 style="font-size:1.35rem; font-weight:800;">京阪奈動線美食地圖（獨旅友善版）</h2>
         <p class="text-muted" style="font-size:0.92rem;">
-          依「難波／心齋橋」、「梅田／新世界」、「京都」、「奈良」四大區域整理精選美食，涵蓋豬骨／雞白湯拉麵、炸豬排、大阪燒、串炸、鰻魚飯與迴轉壽司，全部嚴格避開牛肉，獨旅一人用餐也輕鬆自在。
+          綁定每日動線與球具店周邊，每間標註<strong>動線位置</strong>與<strong>獨旅／時段標籤</strong>。不想排隊或逛超時，直接切到「免排隊備案」或回飯店周邊超市（LIFE／KOHYO／業務超市）補給熟食。
         </p>
+                <div class="controls-row" id="foodFilterBar" style="padding-top:0.2rem;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="openNearbyFoodModal()">🍽️ 美食搜尋</button>
+          <span style="font-size:0.8rem; font-weight:800; color:var(--text-muted);">快速篩選：</span>
+          <button type="button" class="btn btn-primary btn-sm food-flt-btn" data-flt="all" onclick="setFoodFilter('all')">全部</button>
+          <button type="button" class="btn btn-outline btn-sm food-flt-btn" data-flt="fast" onclick="setFoodFilter('fast')">⚡ 免排隊／快解</button>
+          <button type="button" class="btn btn-outline btn-sm food-flt-btn" data-flt="solo" onclick="setFoodFilter('solo')">🪑 獨旅吧台友善</button>
+          <button type="button" class="btn btn-outline btn-sm food-flt-btn" data-flt="cash" onclick="setFoodFilter('cash')">💴 現金備案</button>
+        </div>
+        <div class="subtle-box" style="font-size:0.82rem; line-height:1.6;">
+          <strong>🛒 飯店周邊救場補給（東橫 INN 大阪本町 2）：</strong>
+          LIFE 堺筋本町店（09:30–24:00，步行 5 分，冬季草莓與熟食便當齊全）・業務超市（09:00–21:00，步行 7 分，水／茶／零食）・KOHYO 南船場店（24 小時，步行 9 分，晚歸宵夜）。
+        </div>
       </div>
       <div id="allFoodContainer" class="stack-md" style="gap: 1.5rem;"></div>
 
@@ -2861,7 +2873,8 @@
   <div class="fab-dock">
     <div id="helperMenu" class="helper-menu" hidden>
       <div id="helperSecBox" class="helper-sec-card"></div>
-      <div class="helper-global-row">
+            <div class="helper-global-row">
+        <button type="button" class="fab-btn" onclick="toggleHelper(false); openNearbyFoodModal()" title="定位開啟地圖搜尋附近美食與連鎖店">🍽️ 美食搜尋</button>
         <button type="button" id="fabSearchBtn" class="fab-btn" onclick="toggleHelper(false); openSearchModal()" title="全手冊快速搜尋（快捷鍵 /）" data-i18n="fabSearch">🔍 搜尋</button>
         <button type="button" id="fabCalcBtn" class="fab-btn" onclick="toggleHelper(false); openCalcModal()" title="日圓速算與退稅試算" data-i18n="fabCalc">💴 換算</button>
         <button type="button" id="fabTopBtn" class="fab-btn" onclick="toggleHelper(false); scrollToTop()" data-i18n="fabTop">⬆️ 回到頁首</button>
@@ -2870,11 +2883,41 @@
     <button type="button" id="fabHelperBtn" class="fab-btn fab-primary" onclick="toggleHelper()" aria-expanded="false" aria-controls="helperMenu" data-i18n="fabHelper">🧰 小幫手</button>
   </div>
 
+  <!-- Nearby Food & Chain Search Modal (Geolocation + Google Maps) -->
+  <div id="nearbyFoodModal" class="modal-backdrop" onclick="closeNearbyFoodModal(event)">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="nearbyFoodTitle" onclick="event.stopPropagation()">
+      <div class="flex-between">
+        <span id="nearbyFoodTitle" class="badge badge-accent">🍽️ 美食搜尋（定位＋Google Maps）</span>
+        <button type="button" onclick="closeNearbyFoodModal()" class="btn btn-outline btn-sm">✕ 關閉</button>
+      </div>
+      <div id="nearbyGeoStatus" class="subtle-box" style="font-size:0.84rem; font-weight:700;">
+        尚未取得定位。可點下方「重新定位」或直接用目前行程區域備援開啟 Google Maps。
+      </div>
+      <div class="controls-row">
+        <button type="button" class="btn btn-primary btn-sm" onclick="refreshNearbyGeo()">📡 重新定位</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openNearbyMaps('グルメ ランチ ディナー')">🍜 附近美食</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openNearbyMaps('チェーン店 定食 ランチ')">🏪 附近連鎖店</button>
+      </div>
+      <div class="calc-chips">
+        <button type="button" class="btn btn-outline btn-sm" onclick="openNearbyMaps('やよい軒')">やよい軒</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openNearbyMaps('松屋')">松屋</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openNearbyMaps('餃子の王将')">餃子の王将</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openNearbyMaps('サイゼリヤ')">サイゼリヤ</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openNearbyMaps('ガスト')">ガスト</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openNearbyMaps('ファミレス')">ファミレス</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openNearbyMaps('スーパー 惣菜')">🛒 超市熟食</button>
+      </div>
+      <div class="text-muted" style="font-size:0.78rem; line-height:1.55;">
+        💡 需在 HTTPS 或本機安全環境才能取得 GPS；若在地下街定位失敗，會自動改用當天行程區域（Day 1/5 難波・心齋橋、Day 2 梅田・甲子園、Day 3 京都、Day 4 奈良）開啟 Google Maps。
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer" data-i18n="siteFooter">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・5 款主題・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v75（2026/12/21）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・5 款主題・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v78（2026/12/21）
   </footer>
 
   <script>
@@ -3949,13 +3992,13 @@
             rating: '4.2★',
             tag: '豚骨/白菜雞湯拉麵',
             price: '¥950–¥1,350',
-            desc: '梅田商圈選擇豐富，豚骨與白菜雞湯底濃郁暖胃，避開牛肉品項安心享用。',
+            desc: '梅田商圈選擇豐富，豚骨與白菜雞湯底濃郁暖胃。',
             q: 'Ippudo Umeda'
           },
           {
             name: '串かつ だるま（新世界元祖串炸）',
             rating: '4.1★',
-            tag: '新世界元祖串炸・請避開牛肉',
+            tag: '新世界元祖串炸',
             price: '¥1,500–¥2,200',
             desc: '通天閣旁必吃元祖串炸！提醒務必避開牛肉串，單點豬肉、蝦子、花枝、蓮藕與起司竹輪就超美味。',
             q: 'Kushikatsu Daruma Shinsekai Main Store'
@@ -4193,7 +4236,7 @@
           {
             name: 'びっくりうどん 三好野',
             rating: '—',
-            tag: '烏龍麵・請避開肉烏龍',
+            tag: '平價烏龍麵',
             price: '¥500–¥1,000',
             desc: '近鐵奈良站步行約 5 分的平價烏龍麵店，週三公休、週二有開。點豆皮或天婦羅烏龍麵，「肉うどん」多半是牛肉，請避開。',
             q: 'Bikkuri Udon Miyoshino Nara'
@@ -4295,9 +4338,9 @@
           {
             name: '關西機場 T1 午餐：ぼてぢゅう／神座拉麵／たこ昌',
             rating: '4.0★',
-            tag: '第 1 航廈・安檢前後無牛選擇',
+            tag: '第 1 航廈・餐飲區',
             price: '¥1,100–¥1,800',
-            desc: '11:15 到機場辦完退稅確認與託運後，可在 T1 餐飲區吃大阪燒、神座白菜雞湯拉麵或章魚燒（點餐仍請避開牛肉品項）。',
+            desc: '11:15 到機場辦完退稅確認與託運後，可在 T1 餐飲區吃大阪燒、神座白菜雞湯拉麵或章魚燒。',
             q: 'Kansai International Airport Terminal 1 Restaurants'
           }
         ],
@@ -4463,34 +4506,62 @@
     // 直接由每日行程的美食資料組成，只需要維護一份
     const FOOD_REGIONS = [
       { region: '① 難波／心齋橋區域（Day 1 & Day 5）', subtitle: '道頓堀、心齋橋筋商店街、黑門市場周邊', days: [1, 5] },
-      { region: '② 梅田／新世界區域（Day 2）', subtitle: '梅田球具街、藍天大廈、天保山，以及通天閣周邊（點串炸請避開牛肉串）', days: [2] },
+      { region: '② 梅田／新世界區域（Day 2）', subtitle: '梅田球具街、藍天大廈、天保山，以及通天閣周邊', days: [2] },
       { region: '③ 京都區域（Day 3）', subtitle: '伏見稻荷、清水寺、祇園四條周邊', days: [3] },
       { region: '④ 奈良區域（Day 4・週二）', subtitle: '奈良公園、東大寺、近鐵奈良商店街周邊（志津香、麺闘庵週二公休）', days: [4] }
     ];
+    let currentFoodFilter = 'all';
+    const FOOD_META = {
+      'Mizuno Okonomiyaki Dotonbori':   { route: '道頓堀（Spotaka 往北約 15–20 分）', flags: ['solo'], badges: ['⚠️ 常排隊', '🪑 吧台友善'] },
+      'Torisoba Zagin Shinsaibashi':    { route: '心齋橋筋周邊（回飯店順路）', flags: ['solo', 'fast'], badges: ['⚡ 翻桌快', '🪑 獨旅吧台'] },
+      'Daiki Suisan Kaitenzushi Dotonbori': { route: '道頓堀商圈（免預約）', flags: ['solo', 'fast'], badges: ['⚡ 免排隊備案', '🪑 單人友善'] },
+      'Katsudon Umeda Takimi Koji':     { route: '梅田（藍天大廈地下）', flags: ['solo', 'fast'], badges: ['⚡ 平價快解', '🪑 獨旅友善'] },
+      'Ippudo Umeda':                   { route: '梅田商圈（美津濃／球児先生順路）', flags: ['solo', 'fast'], badges: ['⚡ 免排隊備案', '🪑 獨旅吧台'] },
+      'Kushikatsu Daruma Shinsekai Main Store': { route: '新世界（通天閣旁）', flags: ['solo'], badges: ['🌙 宵夜'] },
+      'Hisago Gion Kyoto':              { route: '高台寺下河原（清水寺→祇園路上）', flags: ['cash'], badges: ['⏰ 15:30 最後點餐', '⚠️ 現場排隊'] },
+      'Menya Inoichi Kyoto':            { route: '四條河原町（祇園散步順路）', flags: ['solo'], badges: ['🪑 吧台友善', '⚠️ 公休日請再確認'] },
+      'Omen Pontocho Kyoto':            { route: '先斗町（四條河原町周邊）', flags: ['solo', 'fast'], badges: ['⚡ 備案', '⏰ 營業時段出發前確認'] },
+      'Tonkatsu Ganko Nara':            { route: '東向商店街（近鐵奈良站旁）', flags: ['solo', 'fast'], badges: ['⚡ 每天營業', '🍚 白飯湯品可續'] },
+      'Bikkuri Udon Miyoshino Nara':    { route: '近鐵奈良站步行 5 分', flags: ['solo', 'fast', 'cash'], badges: ['⚡ 平價快解', '✅ 週二有開'] },
+      'Nakatanidou Nara':               { route: '近鐵奈良站周邊（甜點）', flags: ['fast', 'cash'], badges: ['💴 只收現金', '⚠️ 週二公休資料不一'] },
+      'Kuromon Sanpei':                 { route: '黑門市場（Day 5 快閃順路）', flags: ['fast'], badges: ['⚡ 早市快解', '⏰ 09:00 後較多攤開'] },
+      'Kuromon Market Seafood Bowl':    { route: '難波／黑門市場周邊', flags: ['solo', 'fast'], badges: ['⚡ 免排隊備案', '🪑 單人友善'] },
+      'Kansai International Airport Terminal 1 Restaurants': { route: '關西機場 T1（託運後／安檢前後）', flags: ['solo', 'fast'], badges: ['✈️ 候機快解', '⏰ 依航班時段'] }
+    };
+    function setFoodFilter(flt) {
+      currentFoodFilter = flt;
+      document.querySelectorAll('.food-flt-btn').forEach(b => {
+        const on = b.dataset.flt === flt;
+        b.classList.toggle('btn-primary', on);
+        b.classList.toggle('btn-outline', !on);
+      });
+      renderAllFoodTab();
+    }
     function foodCardHtml(f) {
+      const meta = FOOD_META[f.q] || { route: '', flags: [], badges: [] };
       return `
-        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:0.85rem;">
-          <div class="stack-sm">
-            <div class="flex-between">
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:0.7rem; padding:1rem;">
+          <div class="stack-sm" style="gap:0.45rem;">
+            <div class="flex-between" style="gap:0.35rem;">
               <span class="badge badge-accent">${f.tag}</span>
-              <span class="text-accent" style="font-size:0.82rem; font-weight:800;">⭐ ${f.rating}${f.tabelog ? '　食べログ ' + f.tabelog : ''}</span>
+              <span class="text-accent" style="font-size:0.8rem; font-weight:800;">⭐ ${f.rating}</span>
             </div>
             <h4 style="font-size:1rem; font-weight:800;">${f.name}</h4>
-            <p class="text-muted" style="font-size:0.8rem; font-weight:700;">${L('預估價位：', '予算目安：', 'Est. Price: ')}${f.price}</p>
-            <p class="text-muted" style="font-size:0.86rem;">${f.desc}</p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.3rem; font-size:0.74rem;">
+              ${meta.route ? `<span class="badge badge-sec">📍 ${meta.route}</span>` : ''}
+              <span class="badge badge-accent">${f.price}</span>
+              ${(meta.badges || []).map(b => `<span class="badge" style="background:var(--bg-subtle); color:var(--text-main); border:1px solid var(--border-card);">${b}</span>`).join('')}
+            </div>
+            <p class="text-muted" style="font-size:0.84rem; line-height:1.55;">${f.desc}</p>
             ${rsvHtml(f.q)}
           </div>
-          <div class="controls-row">
-            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.q)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${L('📍 Google Maps 查看', '📍 Googleマップで見る', '📍 Google Maps')}</a>
-            <a href="https://www.google.com/search?q=${encodeURIComponent(f.name.replace(/[（(].*?[）)]/g, '').trim() + ' 食べログ')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${L('🍽️ 食べログ 評論', '🍽️ 食べログを見る', '🍽️ Tabelog Reviews')}</a>
-          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.q)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width:100%;">📍 Google Maps 查看</a>
         </div>`;
     }
     function closedFoodsHtml(list) {
       if (!list || !list.length) return '';
-      return `<div class="stack-sm">${list.map(c => `<div class="rsv rsv-closed"><b>${L('當天公休', '当日定休', 'Closed')}</b><span>${c.name}：${c.note}</span></div>`).join('')}</div>`;
+      return `<div class="stack-sm">${list.map(c => `<div class="rsv rsv-closed"><b>當天公休</b><span>${c.name}：${c.note}</span></div>`).join('')}</div>`;
     }
-
     // ==================== LOCAL EXTRAS (行程外加碼) ====================
     // kind: spot 景點 / food 小吃；lv 沿用預約標籤樣式
     const EXTRA_AREAS = [
@@ -5242,22 +5313,30 @@
       if (!container) return;
       const regMeta = [
         { region: L('① 難波／心齋橋區域（Day 1 & Day 5）', '① 難波・心斎橋エリア（Day 1・5）', '① Namba & Shinsaibashi (Day 1 & 5)'), subtitle: L('道頓堀、心齋橋筋商店街、黑門市場周邊', '道頓堀・心斎橋筋商店街・黒門市場周辺', 'Dotonbori, Shinsaibashi-suji & Kuromon Market') },
-        { region: L('② 梅田／新世界區域（Day 2）', '② 梅田・新世界エリア（Day 2）', '② Umeda & Shinsekai (Day 2)'), subtitle: L('梅田球具街、藍天大廈、天保山，以及通天閣周邊（點串炸請避開牛肉串）', '梅田グラブ巡り・スカイビル・天保山・通天閣周辺（串カツは牛肉に注意）', 'Umeda glove shops, Sky Building, Tempozan & Tsutenkaku (avoid beef skewers)') },
+        { region: L('② 梅田／新世界區域（Day 2）', '② 梅田・新世界エリア（Day 2）', '② Umeda & Shinsekai (Day 2)'), subtitle: L('梅田球具街、藍天大廈、天保山，以及通天閣周邊', '梅田グラブ巡り・スカイビル・天保山・通天閣周辺（串カツは牛肉に注意）', 'Umeda glove shops, Sky Building, Tempozan & Tsutenkaku (avoid beef skewers)') },
         { region: L('③ 京都區域（Day 3）', '③ 京都エリア（Day 3）', '③ Kyoto Area (Day 3)'), subtitle: L('伏見稻荷、清水寺、祇園四條周邊', '伏見稲荷・清水寺・祇園四条周辺', 'Fushimi Inari, Kiyomizu-dera & Gion-Shijo') },
         { region: L('④ 奈良區域（Day 4・週二）', '④ 奈良エリア（Day 4・火曜）', '④ Nara Area (Day 4 · Tue)'), subtitle: L('奈良公園、東大寺、近鐵奈良商店街周邊（志津香、麺闘庵週二公休）', '奈良公園・東大寺・近鉄奈良商店街周辺（志津香・麺闘庵は火曜定休）', 'Nara Park, Todai-ji & Higashimuki St. (Shizuka & Mentouan closed Tue)') }
       ];
       container.innerHTML = FOOD_REGIONS.map((reg, ri) => {
         const days = DAYS_DATA.filter(d => reg.days.includes(d.day)).map(d => typeof getLocalizedDay === 'function' ? getLocalizedDay(d) : d);
-        const foods = days.flatMap(d => d.foods);
+        let foods = days.flatMap(d => d.foods);
+        if (currentFoodFilter !== 'all') {
+          foods = foods.filter(f => {
+            const meta = FOOD_META[f.q];
+            if (!meta) return false;
+            return (meta.flags || []).includes(currentFoodFilter);
+          });
+        }
         const closed = days.flatMap(d => d.foodsClosed || []);
         const rm = regMeta[ri] || reg;
+        if (!foods.length) return '';
         return `
         <div class="stack-md">
           <div>
             <h3 style="font-size:1.12rem; font-weight:800;">${rm.region}</h3>
             <p class="text-muted" style="font-size:0.84rem;">${rm.subtitle}</p>
           </div>
-          ${closedFoodsHtml(closed)}
+          ${currentFoodFilter === 'all' ? closedFoodsHtml(closed) : ''}
           <div class="grid-3">${foods.map(foodCardHtml).join('')}</div>
         </div>`;
       }).join('');
@@ -8028,15 +8107,432 @@
     }
 
     // ==================== TRILINGUAL I18N ENGINE (繁中 / 日本語 / ENGLISH) ====================
-    // ==================== I18N REMOVED (ZH-ONLY) ====================
+    const STORIES_DATA = [
+      {
+        day: 'Day 1・1/9（六）', sub: '難波、道頓堀（2 則）', open: true,
+        items: [
+          { title: '道頓堀與固力果跑跑人', kana: 'どうとんぼり', verified: false,
+            body: '道頓堀是一條人工運河，名字來自開鑿者之一的商人成安道頓，工程約從 1612 年開始。後來沿岸慢慢聚集劇場和餐飲店，變成大阪最熱鬧的娛樂街。',
+            tip: '橋上拍「跑跑人」是經典打卡。固力果的招牌從 1935 年第一代開始，現在看到的是 2014 年換成 LED 的版本。',
+            see: '先在橋上看招牌，再沿運河邊走，晚上燈光倒映在水面最好看。' },
+          { title: '法善寺橫丁・水掛不動（可選）', kana: 'ほうぜんじよこちょう', verified: false,
+            body: '道頓堀旁的兩條石板小巷，寺院一般認為在江戶時代初期創建。巷內的「水掛不動」是一尊長滿青苔的不動明王像，信眾用水澆在它身上許願，久而久之整尊像被青苔包住。',
+            tip: '青苔越厚，代表越多人來許過願。這裡是大阪少見的、保留老街氣氛的地方。',
+            see: '舀水澆在像身上許願，澆完不用擦，也不要刮青苔。' }
+        ]
+      },
+      {
+        day: 'Day 2・1/10（日）', sub: '大阪城、梅田、天保山（5 則）', open: false,
+        items: [
+          { title: '大阪城', kana: 'おおさかじょう', verified: false,
+            body: '1583 年豐臣秀吉在石山本願寺的舊址開始建城，要做天下統一的象徵。1615 年大坂夏之陣，豐臣家滅亡，城也被燒毀。德川幕府重建後，天守又因落雷燒掉。現在看到的天守閣是 1931 年用市民捐款重建的，外觀是鋼筋混凝土。',
+            tip: '大阪城是「豐臣家的榮耀與落幕」的象徵，後來又成為大阪市民自己出錢重建的城。',
+            see: '看石垣的巨石，有些大到難以想像是怎麼搬上去的。天守閣裡可以看豐臣秀吉的歷史展示。' },
+          { title: '梅田藍天大廈・空中庭園', kana: 'うめだスカイビル', verified: false,
+            body: '1993 年完成的大樓，是兩棟 173 公尺的高樓在頂端用「空中連廊」連在一起，設計者是建築師原廣司。頂樓的「空中庭園展望台」就在這座連廊上，是 360 度的露天展望台。',
+            tip: '兩棟塔樓中間挖空，像一道巨大的門。這種造型在當時很前衛。',
+            see: '冬天頂層很冷，記得加外套。日落前後上去，可以同時看日景和夜景。' },
+          { title: '天保山・大摩天輪・聖瑪利亞號', kana: 'てんぽうざん', verified: true,
+            body: '天保山是 1831 年（天保 2 年）為了疏浚安治川，把挖出來的土堆起來形成的小山，當時約 20 公尺高。現在標高 4.53 公尺。它曾被稱為日本最低的山，但 2014 年國土地理院承認宮城縣石巻的日和山才是最低（約 3 公尺），所以天保山現在不再是第一。',
+            tip: '天保山港灣區現在有海遊館、大摩天輪和觀光帆船「聖瑪利亞號」。聖瑪利亞號是仿造哥倫布 1492 年航向新大陸的旗艦所造的觀光船。',
+            see: '聖瑪利亞號冬季停航的風險，手冊前面已經提醒。先確認班次再去。' },
+          { title: '今宮戎神社・十日戎（可選）', kana: 'いまみやえびすじんじゃ', verified: false,
+            body: '戎（えびす）是商業繁榮的神明，大阪人特別愛拜。十日戎是新年第一個大祭，1/9 是宵戎、1/10 是本戎、1/11 是殘福。民間說戎神耳朵比較不好，所以參拜後要去敲神殿後面的銅鑼，讓祂聽見願望。',
+            tip: '「福笹」是掛上小鯛魚、錢袋等吉祥物的竹枝，每年換新的。「福娘」是挑選出來協助授福笹的年輕女子。',
+            see: '1/10 是最熱鬧的一天，人很多。只想感受氣氛的話，傍晚前後去。' },
+          { title: '通天閣・新世界（可選）', kana: 'つうてんかく', verified: false,
+            body: '新世界一帶是 1903 年博覽會之後開發的區域。第一代通天閣在 1912 年落成，後來因火災受損、戰時被拆除。現在的塔是 1956 年重建，由建築師內藤多仲設計，高 103 公尺。',
+            tip: '塔裡的「比利肯」是一尊從美國傳來的幸福神像，摸它的腳底會帶來好運。',
+            see: '新世界的串炸店很多，吃的時候記得「醬汁不能二次沾」的規矩。' }
+        ]
+      },
+      {
+        day: 'Day 3・1/11（一・成人之日）', sub: '京都（5 則）', open: false,
+        items: [
+          { title: '伏見稻荷大社・千本鳥居', kana: 'ふしみいなりたいしゃ', verified: false,
+            body: '一般說法是 711 年由秦氏一族創建，供奉掌管稻米與五穀的稻荷神，後來擴大成商業繁榮的守護神。這也是全日本三萬多座稻荷神社的總本社（總數以神社本廳統計為準）。',
+            tip: '「千本鳥居」的每一座都是個人或企業許願後捐獻的，柱子背面刻著捐獻者名字和年月。狐狸是稻荷神的使者，常口銜鑰匙或稻穗。',
+            see: '走到奧社附近人會明顯變少。鳥居柱背面可以看捐獻日期。' },
+          { title: '清水寺・音羽之瀧', kana: 'きよみずでら', verified: true,
+            body: '傳說清水寺創建於 778 年。現在的本堂是 1633 年在火災後，由德川家光捐助重建。整座建築沒有用任何一根釘子，靠木頭榫接支撐「清水舞台」。',
+            tip: '日文有句諺語「從清水舞台跳下去」，意思是「下定決心做大事」。江戶時代有 234 件跳下舞台的紀錄，約 85.4% 的人活了下來（高度約 13 公尺）。',
+            see: '舞台下方的音羽瀧有三道水流，常見說法是各自對應不同的願望，三道都喝會太貪心（這是常見說法，非官方）。清水寺在 1994 年登錄為世界遺產。' },
+          { title: '二年坂・三年坂（產寧坂）', kana: 'にねんざか・さんねんざか', verified: false,
+            body: '通往清水寺的石板坡道。三年坂又叫「產寧坂」，傳說是祈求安產的人走的路。另一個流傳很廣的說法是：在這條坡上跌倒，三年內會有災厄。',
+            tip: '民間的「化解」方法是買一個葫蘆（瓢箪）帶在身上，用它來吸走厄運。',
+            see: '石板路在冬天潮濕容易滑，下坡時走慢一點。' },
+          { title: '祇園花見小路', kana: 'ぎおんはなみこうじ', verified: false,
+            body: '祇園是京都最有名的花街，花見小路是中心的一條石板街，兩旁是「御茶屋」和料亭。傍晚時有機會看到舞妓與藝妓走去工作。',
+            tip: '這一帶很多是私人土地，近年地方有發出禁止追拍、禁止擅闖私人巷弄的告示。',
+            see: '想拍舞妓請保持距離，不要擋路，也不要拉扯她們。' },
+          { title: '錦市場', kana: 'にしきいちば', verified: false,
+            body: '一條約 400 公尺的窄巷市集，人稱「京都的廚房」，歷史可追溯到江戶時代初期的魚市。現在賣京漬物、豆腐、玉子燒等京都食材和小吃。',
+            tip: '近年市場請遊客買了小吃在店前吃完，不要邊走邊吃。',
+            see: '注意店頭的告示，吃完的串或紙盒要交還店家或丟指定垃圾桶。' }
+        ]
+      },
+      {
+        day: 'Day 4・1/12（二）', sub: '三宅町、奈良（3 則）', open: false,
+        items: [
+          { title: '三宅町手套職人', kana: 'みやけちょう', verified: false,
+            body: '手冊前面的卡片寫三宅町是日本手套聖地，手套產業有百年歷史。這個說法我沒找到可靠的原始資料，所以這裡不寫具體的故事，免得講錯。',
+            tip: '建議到店後直接問職人：「為什麼三宅町有這麼多做手套的店？」這個問題很適合用日文單句問，也是旅行最好的紀念。',
+            see: '日文：「どうして三宅町にはグラブの工房が多いのですか？」（為什麼三宅町有這麼多手套工房呢？）' },
+          { title: '奈良公園的鹿', kana: 'ならこうえん', verified: false,
+            body: '奈良的鹿被視為春日大社的神使。流傳的說法是，神明武甕槌命騎著白鹿從鹿島來到奈良，所以鹿就成了神的使者。現在奈良公園裡的鹿被指定為國家天然紀念物，是受保護的野生動物。',
+            tip: '鹿會點頭像鞠躬來討鹿仙貝，是遊客最愛拍的畫面。',
+            see: '買鹿仙貝要拿穩，被圍的時候別舉高手；鹿也會吃紙和塑膠袋，所以手冊提醒先寄放戰利品。' },
+          { title: '東大寺・大佛殿', kana: 'とうだいじ', verified: true,
+            body: '東大寺是聖武天皇發願建造的國家大寺，盧舍那大佛在 752 年舉行開眼供養。現在的大佛殿是 1709 年重建，因為經費不足，正面寬度從 11 間縮成 7 間，比創建時約小三成，但仍是世界最大級的木造建築之一。',
+            tip: '大佛本身目前記載的高度是 14.98 公尺（創建時約 16 公尺）。大佛殿裡的一根柱子底下有個洞，據說大小和大佛的鼻孔一樣，鑽過去可以消災。',
+            see: '東大寺屬於「古都奈良的文化財」世界遺產。大佛殿內光線偏暗，人多時請依動線慢慢走。' }
+        ]
+      },
+      {
+        day: 'Day 5・1/13（三）', sub: '難波、黑門市場（1 則）', open: false,
+        items: [
+          { title: '黑門市場', kana: 'くろもんいちば', verified: false,
+            body: '「大阪的廚房」，名字一般說是來自附近圓明寺的黑色山門（寺院後來在 1912 年燒毀）。現在以生鮮海鮮和現烤小吃聞名，觀光客比本地人多。',
+            tip: '早上比較不擠，下午有些店會提早收。',
+            see: '手冊已提醒 Day 5 難波一帶要先看店家營業日，Spotaka 週三是否營業請再確認。' }
+        ]
+      }
+    ];
+    function renderStoriesTab() {
+      if (currentLang !== 'zh') return;
+      const el = document.getElementById('storiesContainer');
+      if (!el) return;
+      el.innerHTML = STORIES_DATA.map(g => `
+        <details class="lg-group"${g.open ? ' open' : ''}>
+          <summary><div class="lg-title">${g.day}</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">${g.sub}</div></summary>
+          <div style="padding:0.8rem 0.9rem;" class="stack-md">
+            ${g.items.map(it => `
+              <div class="card stack-sm">
+                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;">
+                  <h3 style="font-size:1.05rem;font-weight:800;">${it.title}</h3>
+                  <span class="text-muted" style="font-size:0.78rem;">${it.kana}</span>
+                  <span class="badge ${it.verified ? 'badge-hotel' : 'badge-warn'}">${it.verified ? '已用公開資料核對' : '一般資料整理'}</span>
+                </div>
+                <p style="font-size:0.92rem;line-height:1.75;">${it.body}</p>
+                <div class="subtle-box" style="font-size:0.86rem;line-height:1.7;">
+                  <div>📌 <strong>小知識：</strong>${it.tip}</div>
+                  <div>👀 <strong>現場可以看：</strong>${it.see}</div>
+                </div>
+              </div>`).join('')}
+          </div>
+        </details>`).join('');
+    }
+
+    const TAX_REFUND_DATA = [
+      { title: '① 新制一句話看懂', sub: '2026/11/01 起買的東西都適用這套', open: true, tag: 'ul', items: [
+        '以前：店裡<strong>免稅價</strong>買，護照釘收據。',
+        '現在：店裡先付<strong>含稅價</strong>，出境時給海關確認，<strong>之後才退稅</strong>。',
+        '海關確認要在<strong>購買日起 90 天內</strong>完成；你 1/9–1/13 買的，1/13 在機場辦就來得及。',
+        '同一家店、同一天，<strong>未稅 ¥5,000 以上</strong>才可退（可在店內櫃台合併多筆）。'
+      ] },
+      { title: '② 買東西時（店裡）', sub: '決定退稅順利與否的第一步', open: false, tag: 'ol', items: [
+        '結帳前先說：<strong>「Tax refund, please.」</strong>，並出示護照。',
+        '先付<strong>含稅價</strong>（刷 J card 或現金都可，刷卡額度多留約 10%）。',
+        '收據、退稅憑證<strong>全部留好，不要丟</strong>。',
+        '<strong>當場問店員：退款方式與多久會入帳</strong>（各店不同，見第⑥項）。',
+        '消耗品（食物、保養油、化妝品）<strong>在日本用掉就不能退</strong>；手套試戴可以，但別戴出去用。',
+        '<strong>問店員要不要掃 QR Code 登錄退款方式</strong>：有些店用 JP Refund、Global Blue 等退稅平台，結帳時要掃 QR Code 選現金或信用卡，沒登錄的話機場可能查不到紀錄（多份網路資料提到，未經官方證實）。可用「🗣️ 實用日文」分頁第 ⑥ 補充那句直接問。'
+      ] },
+      { title: '③ 1/13 機場當天流程', sub: 'CI153 14:30 起飛，建議 11:30 前到', open: true, tag: 'ol', items: [
+        '到<strong>國際線出境大廳</strong>（航空公司託運櫃台前）。',
+        '<strong>先不要託運</strong>，把有退稅的商品全部帶在身上。',
+        '到<strong>退稅確認終端機</strong>，掃護照、核對購買紀錄；若已用 Visit Japan Web 登錄，可走線上確認（見第④項）。',
+        '螢幕<strong>綠色＝完成</strong>；<strong>紅色＝要去海關櫃台</strong>，出示商品接受檢查。',
+        '完成後才去華航櫃台託運、過安檢。',
+        '<strong>須在登機前完成</strong>，建議預留 30–40 分鐘，排隊與被抽查都要算進去。'
+      ] },
+      { title: '④ Visit Japan Web 線上確認', sub: '關西機場在支援名單內（須事先設定）', open: false, tag: 'ul', items: [
+        '需有 VJW 帳號。<strong>入境日本後，要先在 VJW 完成退稅所需的資料登錄</strong>（官方頁面寫法），護照資料最晚離境當天前完成；建議在日本期間就先弄好。',
+        '在國際出境大廳的指定區域連<strong>專用 Wi-Fi</strong>（第 1 航廈 <strong>4 樓</strong>及第 2 航廈 1 樓），打開 VJW，依畫面掃描或登錄護照資料，結果會顯示在自己手機上。',
+        '畫面僅英文。結果有：Completed／Not Completed（要去海關驗貨）／Not approved or expired／No Purchase Records。',
+        '辦完也要記得截圖留存。'
+      ] },
+      { title: '⑤ 注意事項（容易踩雷）', sub: '一次講完', open: true, tag: 'ul', items: [
+        '<strong>以收據為單位</strong>：同一張收據只要少帶一件或用掉一件，整張都不能退。',
+        '<strong>不能託運在先</strong>：已託運的退稅品無法驗貨，整張作廢。',
+        '已使用、已丟、遺失的商品，請主動向海關人員說明。',
+        '沒確認就出境，之後可能被追繳稅款與罰款。',
+        '「Completed」只代表海關確認，<strong>不代表錢已入帳</strong>。',
+        '液體、膏狀（皮革保養油）超過 100 ml 須託運，所以保養油<strong>建議不要列入退稅</strong>，或先確認後另外處理。',
+        '手套要帶上機保護版型，可放登機箱。'
+      ] },
+      { title: '⑥ 退款方式與時間（未查證）', sub: '⚠️ 官方頁面沒有統一規定，請當場問店家', open: false, tag: 'ul', items: [
+        '方式因店而異：信用卡、銀行轉帳、App、現金等，<strong>買的時候店家會告知</strong>。',
+        '入帳天數沒有全國統一說法，<strong>我沒有查到可靠數字，請不要預設幾天</strong>。',
+        '退稅代辦公司的手續費由誰付，法律上沒有一致規定；若由旅客負擔，實拿會低於稅額。',
+        '建議在記帳分頁備註「待退稅」，之後對帳。'
+      ] },
+      { title: '⑦ 還沒查到的資訊', sub: '請出發前自己再確認', open: false, tag: 'ul', items: [
+        '第 1 航廈 4 樓終端機位置：<strong>已由大阪海關官方 PDF 證實</strong>（見「⑧」）；3 樓現金退稅櫃檯仍未證實。',
+        '退稅確認的<strong>服務時間</strong>：目前沒有官方數字。',
+        'CI153 從<strong>第 1 航廈</strong>出發（你已確認）；南海電鐵、JR 都在第 1 航廈站下車。',
+        '建議 1/12 晚上先看一次關西機場官網與海關公告。'
+      ] },
+      { title: '⑧ 第 1 航廈位置', sub: '4 樓已由大阪海關與關西機場官網證實；3 樓部分未證實，現場以指示牌為準', open: false, tag: 'ul', items: [
+        '<strong>海關確認（託運前）・官方已證實</strong>：第 1 航廈 <strong>4 樓</strong>，大阪海關官方圖上標示有 <strong>12 台退稅終端機</strong>、海關人員、海關檢查區與專用 Wi-Fi 區。',
+        '官方<strong>建議用 Visit Japan Web</strong>（手機辦，不用排終端機），因為終端機可能很擠。若用自助機：掃護照、依螢幕指示操作。',
+        '關西機場官網頁面（platinumaps 地圖）可查自助機位置：4 樓可見多處「海關退稅手續自助機」圖示。',
+        '<strong>官網提醒</strong>：要退稅的食品、飲料、化妝品<strong>請勿在日本境內食用、飲用或使用</strong>；可能被海關檢查，<strong>請提早抵達並預留充裕時間</strong>。',
+        '螢幕<strong>綠色</strong>＝海關確認完成，可以辦登機和託運；<strong>紅色</strong>＝須接受海關檢查。官方頁面沒有列服務時間。',
+        '官網第 3 步「領取退稅款」寫的是<strong>信用卡等方式或現金</strong>，實際怎麼退仍看店家。',
+        '官網另有一項：第 1 航廈國際線出境區的精品店（17 個品牌）選好商品可<strong>直接登機</strong>，不必辦退稅手續；是否有你要買的品項不確定，只是知道即可。',
+        '<strong>現金退稅櫃檯／退款機（出境審查後）・未證實</strong>：AI 搜尋說在 3 樓，人工櫃檯約 07:00–24:00，我沒找到官方出處。',
+        '<strong>自助機位置・多份網路資料一致、未經官方證實</strong>：4 樓出境大廳，報到櫃檯 <strong>B 島前方與 E 島前方</strong>（左右兩邊，各 12 台，共 24 台）；海關檢查區在機台旁。官方 PDF 只寫 12 台，現場以指示牌為準。',
+        '<strong>3 樓 Cash Japan・未證實</strong>：位於出境審查後管制區，KIX CURRENCY EXCHANGE 旁；自助機與人工櫃檯時間說法不一，人工櫃檯多數寫 07:00–24:00。',
+        '專用 Wi-Fi 名稱與密碼，請看關西機場官網「查看專用 Wi-Fi 位置及連線方式」，手冊不放網路上流傳的密碼。',
+        '第二點的作用要看你買東西時店家選的退款方式，<strong>不一定用得到</strong>，請買的時候問清楚。',
+        '到機場後先找 4 樓指定區域，找不到就問航空公司或海關人員。'
+      ] }
+    ];
+    function renderTaxRefundSection() {
+      if (currentLang !== 'zh') return;
+      const el = document.getElementById('sec-taxrefund');
+      if (!el) return;
+      el.innerHTML = `
+        <div class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);">
+          <h2 style="font-size:1.3rem; font-weight:800;">💴 關西機場退稅（2026/11 新制）</h2>
+          <p class="text-muted" style="font-size:0.86rem;">依日本觀光廳與海關官方說明整理（查詢日 2026/12/08）。重點：<strong>先付含稅價，出境前先給海關確認，託運之前完成</strong>。</p>
+          <div class="subtle-box" style="font-size:0.86rem;">1/13 時間軸：<strong>11:30</strong> 到關西機場<strong>第 1 航廈</strong> → 退稅確認 → 華航託運 → 安檢 → <strong>14:30</strong> 起飛</div>
+        </div>
+        <div class="stack-md">
+          ${TAX_REFUND_DATA.map(g => `<details class="lg-group"${g.open ? ' open' : ''}><summary><div class="lg-title">${g.title}</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">${g.sub}</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><${g.tag} style="padding-left:1.1rem;">${g.items.map(i => `<li>${i}</li>`).join('')}</${g.tag}></div></details>`).join('')}
+        </div>`;
+    }
+
+    const JCARD_DATA = [
+      { title: '① 先看結論', sub: '官方頁面寫到 2026/12/31，你 1 月出發要再確認', open: true, tag: 'ul', items: [
+        '日本實體消費基本回饋<strong>最高 3%、無上限</strong>；國內與其他海外 1%。',
+        '加碼有兩種，<strong>都要登錄、都有名額</strong>：日韓泰單筆滿 NT$1,000 加碼 3%、Apple Pay 儲值 ICOCA 加碼 7%。',
+        '前提：設定<strong>帳單自動扣繳或電子帳單</strong>，否則基本回饋會掉到 0.5%。',
+        '官方公告的活動期間是 <strong>2026/4/1–12/31</strong>。2027 年是否延續，官方頁面沒寫，我也沒查到公告，<strong>請出發前上官網確認</strong>。'
+      ] },
+      { title: '② 日本實體消費（基本 3%＋加碼 3%）', sub: '球具店、餐廳、藥妝都算一般消費', open: true, tag: 'ul', items: [
+        '<strong>基本 3%</strong>：日韓泰一般消費，無上限（期間內）。',
+        '<strong>加碼 3%</strong>：在日韓泰<strong>面對面單筆滿 NT$1,000</strong>，需先登錄；<strong>儲值不算</strong>。',
+        '加碼<strong>每戶每季上限 NT$1,000</strong>：累積約 NT$33,300 的合格消費就封頂（1,000 ÷ 3%）。',
+        '登錄有名額：每月 2 萬人、每季 6 萬人，額滿就沒有。',
+        '⚠️ <strong>アサダスポーツ 的手套只收現金</strong>（店家 12/1 回覆），這筆刷不了 J 卡；吉川清商店的付款方式不明，到店前請先問。',
+        '回饋<strong>每季入帳</strong>。官方舉例：4–6 月消費，8 月底前後入帳。照這個推算，1–3 月的消費約在 5 月底前後，<strong>這是我的推算，未證實</strong>。'
+      ] },
+      { title: '③ Apple Pay 儲值 ICOCA（最高 10%）', sub: '基本 3%＋加碼 7%', open: true, tag: 'ul', items: [
+        '要把 J 卡<strong>綁在 Apple 錢包</strong>，用 iPhone 8 以上。',
+        '<strong>單筆儲值帳單滿 NT$2,000</strong>，加碼 7% 才成立；加碼<strong>每戶上限 NT$200</strong>。',
+        '登錄名額：每月 1 萬人、每季 3 萬人。',
+        '以手冊記帳分頁的匯率 0.21 估算：NT$2,000 約 <strong>¥9,500</strong>；加碼拿滿 NT$200 要儲值約 NT$2,860（約 <strong>¥13,600</strong>）。匯率會變，請以當天帳單為準。',
+        '⚠️ 手冊先前寫「儲值 ¥5,000–6,000」，這樣<strong>不到 NT$2,000</strong>，拿不到加碼。我已在票券分頁和檢查清單改掉。',
+        'ICOCA 餘額上限為 ¥20,000，單次儲值別超過。'
+      ] },
+      { title: '④ 不回饋或會被扣回的項目', sub: '官方列出的排除項目，跟你這趟比較有關的', open: false, tag: 'ul', items: [
+        '<strong>儲值不算一般消費</strong>：不會拿到「實體加碼 3%」。',
+        '官方排除清單有「便利商店（含行動支付）」。我<strong>無法確認是否包含日本的便利商店</strong>，請不要預設日本超商有回饋。',
+        '分期、現金預借、稅費、保險費等也不回饋。',
+        '<strong>退款會扣回已得回饋</strong>。官方沒寫退稅款退回信用卡時是否也會扣，<strong>請把退稅退到這張卡以前先留意帳單</strong>。',
+        '回饋金額<strong>無條件捨去到整數元</strong>；J Cash／LINE POINTS 依申辦時的選擇，LINE POINTS 最後一次累積後 180 天到期。'
+      ] },
+      { title: '⑤ 手續費（未查證）', sub: '官方頁面沒寫費率', open: false, tag: 'ul', items: [
+        '官方只說「其他海外一般消費」是指系統會收國外交易手續費的交易，<strong>沒寫費率</strong>，另有手續費公告。',
+        '我沒有查到可靠的數字，所以<strong>手冊不列</strong>。要精算請看富邦手續費公告。',
+        '刷卡時如果店家問「台幣還是日幣」，<strong>選日幣</strong>，避免被店家換匯加價（DCC）。這是一般常識，不是官方頁面寫的。'
+      ] },
+      { title: '⑥ 出發前 6 件事', sub: '照順序勾', open: true, tag: 'ol', items: [
+        '上<strong>富邦官網</strong>確認 2027 年 1 月起日韓泰回饋與交通卡加碼是否延續。',
+        '設定<strong>帳單自動扣繳或電子帳單</strong>（並取消紙本），要在結帳日前生效。',
+        '<strong>登錄</strong>：實體加碼與 Apple Pay 加碼是分開登錄；每月日期不同、額滿為止，請看當期公告。',
+        'iPhone 錢包新增 ICOCA，<strong>單筆</strong>儲值到帳單滿 NT$2,000。',
+        '確認 J 卡<strong>海外刷卡與感應功能</strong>已開通。',
+        '記下掛失電話（SOS 分頁有欄位）。'
+      ] },
+      { title: '⑦ JCB 其他權益（參考）', sub: '來源是新聞稿，多數是高階卡或沒有日期', open: false, tag: 'ul', items: [
+        'JCB 2027 年權益新聞（2026/12/03）提到「MyJapan+ by JCB」App：有專屬優惠、藥妝與電器優惠券、eSIM 優惠與位置提醒。<strong>沒寫關西的合作店家，也沒寫哪些卡可以用，期限與條件不明</strong>。',
+        '機場貴賓室、接送、行李寄送等是<strong>極緻卡</strong>權益，您的 J 卡不一定適用。',
+        '要用的話，出發前先在 App 裡確認。'
+      ] }
+    ];
+    function renderJCardSection() {
+      if (currentLang !== 'zh') return;
+      const el = document.getElementById('sec-jcard');
+      if (!el) return;
+      el.innerHTML = `
+        <div class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);">
+          <h2 style="font-size:1.3rem; font-weight:800;">💳 富邦 J 卡優惠</h2>
+          <p class="text-muted" style="font-size:0.86rem;">依富邦官網頁面整理（查詢日 2026/12/09）。官方活動期間到 <strong>2026/12/31</strong>，你 1 月出發，<strong>2027 年是否延續要再確認</strong>。</p>
+          <div class="subtle-box" style="font-size:0.86rem;">三個重點：<strong>日本消費最高 3%</strong>・<strong>實體滿 NT$1,000 可加碼 3%（要登錄）</strong>・<strong>Apple Pay 單筆儲值滿 NT$2,000 可加碼 7%（要登錄，上限 NT$200）</strong></div>
+        </div>
+        <div class="stack-md">
+          ${JCARD_DATA.map(g => `<details class="lg-group"${g.open ? ' open' : ''}><summary><div class="lg-title">${g.title}</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">${g.sub}</div></summary><div style="padding:0.8rem 0.9rem; font-size:0.9rem; line-height:1.7;"><${g.tag} style="padding-left:1.1rem;">${g.items.map(i => `<li>${i}</li>`).join('')}</${g.tag}></div></details>`).join('')}
+        </div>`;
+    }
+
+    function fxLabel() {
+      const b = document.getElementById('fxBtn'); if (!b) return;
+      const off = document.documentElement.classList.contains('no-fx');
+      const t = { zh: ['✨ 主題特效：開', '✨ 主題特效：關'], ja: ['✨ テーマ演出：オン', '✨ テーマ演出：オフ'], en: ['✨ Theme FX: On', '✨ Theme FX: Off'] }[currentLang] || ['✨ 主題特效：開', '✨ 主題特效：關'];
+      b.textContent = off ? t[1] : t[0];
+      b.setAttribute('aria-pressed', off ? 'false' : 'true');
+      b.style.opacity = off ? '0.7' : '1';
+    }
+    function initFxPref() { try { if (localStorage.getItem('jp2027_fx') === 'off') document.documentElement.classList.add('no-fx'); } catch (e) {} }
+    function toggleFx() {
+      const off = document.documentElement.classList.toggle('no-fx');
+      try { localStorage.setItem('jp2027_fx', off ? 'off' : 'on'); } catch (e) {}
+      fxLabel();
+      showToast(off ? L('已關閉主題特效', 'テーマ演出をオフにしました', 'Theme effects off') : L('已開啟主題特效', 'テーマ演出をオンにしました', 'Theme effects on'));
+    }
+    initFxPref();
+    (function () { const _a = applyStaticI18n; applyStaticI18n = function () { const r = _a.apply(this, arguments); fxLabel(); return r; }; fxLabel(); })();
+
+
+    // ==================== v70 提醒（每日跳出＋匯出行事曆鬧鐘） ====================
+    const REM_TRIP = ['2027-01-09', '2027-01-10', '2027-01-11', '2027-01-12', '2027-01-13'];
+    const REM_DATA = {
+      pre: [
+        ['登錄 Visit Japan Web（退稅與入境用），截圖 QR 碼存在相簿。', 'Visit Japan Web に登録し、QRコードをスクショして保存。', 'Register on Visit Japan Web and screenshot the QR code.'],
+        ['在 Klook 買好 Day 5 的 Rapi:t（天下茶屋→關西機場）；Day 2 改去甲子園，周遊卡不用買。Day 1 機場→市區的票可先買、也可當天現場買。', 'KlookでDay 5のラピート（天下茶屋→関空）を予約。Day 2は甲子園のため周遊パス不要。Day 1は事前でも当日窓口でも可。', 'Book the Day 5 Rapi:t (Tengachaya → KIX) on Klook; skip the Amazing Pass for the Koshien Day 2. Day 1 airport ticket can wait.'],
+        ['聯絡阿薩達與吉川清：事先告知到訪日期與時間；阿薩達手套只收現金。', 'アサダスポーツと吉川清商店へ訪問日時を事前連絡。アサダのグラブは現金のみ。', 'Notify Asada Sports and Yoshikawa Kiyoshi of your visit; Asada gloves are cash only.'],
+        ['登錄富邦 J 卡日本回饋活動、準備日幣現金、確認手機網路（eSIM／漫遊）。', '富邦Jカードの特典登録、日本円の現金、eSIM／ローミングの準備。', 'Register the Fubon J card promo, get yen cash, and sort out mobile data (eSIM/roaming).']
+      ],
+      1: [
+        ['落地後排隊出關時可用 Klook 訂 Rapi:t，訂不到就去南海機場站的售票機買。', '入国待ちの列でKlook予約。取れなければ南海の券売機で購入。', 'Book Rapi:t on Klook while queuing at immigration; if it fails, use the Nankai ticket machine.'],
+        ['週六人潮高：Spotaka → Bic Camera → 道頓堀 → 心齋橋，拍完照就走；晚餐回飯店附近吃。', '土曜は混雑。スポタカ→ビックカメラ→道頓堀→心斎橋、撮影したら移動。夕食はホテル周辺で。', 'Saturday is crowded: Spotaka → Bic Camera → Dotonbori → Shinsaibashi, snap and go; eat dinner near the hotel.']
+      ],
+      2: [
+        ['大阪城 9:00 開門就到；下午去甲子園是搭「阪神」（不是阪急），用 ICOCA 刷卡。', '大阪城は9時開門に合わせて。午後の甲子園は「阪神」（阪急ではない）でICOCA利用。', 'Be at Osaka Castle by 9:00; for Koshien take the Hanshin (not Hankyu) line with ICOCA.']
+      ],
+      3: [
+        ['1/11 是成人之日連假：伏見稻荷 8:00 前到，清水寺開門即到；移動以電車為主。', '1/11は成人の日の連休。伏見稲荷は8時前、清水寺は開門直後。移動は電車中心。', 'Coming of Age Day holiday: Fushimi Inari before 8:00, Kiyomizu at opening; use trains.']
+      ],
+      4: [
+        ['阿薩達預計 9:30（只收現金）、吉川清預計 11:00（需事前告知，時間為暫定）。', 'アサダ 9:30頃（現金のみ）、吉川清 11:00頃（要事前連絡・暫定）。', 'Asada ~9:30 (cash only), Yoshikawa ~11:00 (notify first; tentative).'],
+        ['確認隔天回程：行李整理、手套戰利品怎麼帶（託運或手提）。', '翌日の帰国に備え、荷物とグラブの持ち帰り方を確認。', 'Prep for tomorrow: pack luggage and decide how to carry the gloves.']
+      ],
+      5: [
+        ['09:45 退房出發，搭堺筋線到天下茶屋轉南海 Rapi:t，目標 11:30 前到機場。', '9:45チェックアウト→堺筋線で天下茶屋→南海ラピート。11:30前に空港へ。', 'Check out 09:45, Sakaisuji Line to Tengachaya, Nankai Rapi:t; reach KIX by 11:30.'],
+        ['關西機場第 1 航廈 4 樓辦退稅海關確認，再托運；CI153 14:30 起飛。', '関空第1ターミナル4階で免税の税関確認→荷物預け。CI153は14:30発。', 'KIX T1 4F customs confirmation for tax refund, then check in; CI153 departs 14:30.']
+      ]
+    };
+    function remKey() {
+      const d = new Date(); const p = n => String(n).padStart(2, '0');
+      const today = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+      const i = REM_TRIP.indexOf(today);
+      if (i >= 0) return { key: i + 1, today, label: L(`旅行第 ${i + 1} 天`, `旅行${i + 1}日目`, `Trip day ${i + 1}`) };
+      if (today < REM_TRIP[0]) {
+        const days = Math.ceil((new Date(REM_TRIP[0] + 'T00:00:00') - new Date(today + 'T00:00:00')) / 86400000);
+        return { key: 'pre', today, label: L(`出發前 ${days} 天`, `出発まで${days}日`, `${days} days to go`) };
+      }
+      return { key: null, today, label: '' };
+    }
+    function remAutoOn() { try { return localStorage.getItem('jp2027_rem') !== 'off'; } catch (e) { return true; } }
+    function remRender(info) {
+      const items = (info.key && REM_DATA[info.key]) || [];
+      document.getElementById('remTitle').textContent = '🔔 ' + L('今日提醒', '今日のリマインド', "Today's reminders") + (info.label ? '｜' + info.label : '');
+      document.getElementById('remBody').innerHTML = items.length
+        ? '<ul style="margin-left:1.1rem; list-style:disc;">' + items.map(t => '<li style="margin-bottom:0.4rem;">' + L(t[0], t[1], t[2]) + '</li>').join('') + '</ul>'
+        : '<p>' + L('今天沒有特別的提醒。', '今日はリマインドはありません。', 'No reminders for today.') + '</p>';
+      document.getElementById('remOk').textContent = L('知道了', '了解', 'Got it');
+      document.getElementById('remIcs').textContent = L('📅 匯出行事曆鬧鐘', '📅 カレンダーに書き出す', '📅 Export calendar alarms');
+      document.getElementById('remAuto').textContent = remAutoOn() ? L('🔕 不再自動跳出', '🔕 自動表示をオフ', '🔕 Stop auto pop-up') : L('🔔 開啟自動跳出', '🔔 自動表示をオン', '🔔 Turn on auto pop-up');
+      document.getElementById('remNote').textContent = L('手冊關閉時無法跳出通知；想在手機鎖屏收到提醒，請匯出行事曆鬧鐘，加入手機行事曆。', 'ページを閉じている間は通知できません。スマホに通知したい場合はカレンダーに書き出してください。', 'This page cannot notify you while closed. Export the calendar alarms to get phone notifications.');
+    }
+    function openReminders(force) {
+      try {
+        const info = remKey();
+        if (!force) {
+          if (!remAutoOn() || !info.key) return;
+          if (localStorage.getItem('jp2027_rem_seen') === info.today) return;
+          localStorage.setItem('jp2027_rem_seen', info.today);
+        }
+        remRender(info);
+        document.getElementById('remModal').classList.add('open');
+      } catch (e) {}
+    }
+    function closeReminders(e) { if (e && e.target !== e.currentTarget) return; document.getElementById('remModal').classList.remove('open'); }
+    function toggleRemAuto() {
+      try { localStorage.setItem('jp2027_rem', remAutoOn() ? 'off' : 'on'); } catch (e) {}
+      remRender(remKey());
+    }
+    function remBtnLabel() { const b = document.getElementById('remBtn'); if (b) b.textContent = L('🔔 今日提醒', '🔔 リマインド', '🔔 Reminders'); }
+    // 行事曆鬧鐘（.ics）：時間以 UTC 表示，手機會依所在時區換算
+    const REM_ICS = [
+      ['2027-01-08T12:00:00Z', '出發前一晚：護照、VJW QR、eSIM、日幣現金、Klook 票', '台灣時間 20:00'],
+      ['2027-01-08T21:30:00Z', '出發：CI152 09:45 起飛（TPE→KIX），確認護照與 VJW QR', '台灣時間 05:30'],
+      ['2027-01-09T04:20:00Z', '落地：排隊出關時可用 Klook 訂 Rapi:t，訂不到就用南海售票機', '日本時間 13:20'],
+      ['2027-01-09T23:30:00Z', 'Day 2：9:00 大阪城；下午搭阪神去甲子園（ICOCA）', '日本時間 08:30（1/10）'],
+      ['2027-01-10T22:00:00Z', 'Day 3：成人之日連假，伏見稻荷 8:00 前到', '日本時間 07:00（1/11）'],
+      ['2027-01-11T23:30:00Z', 'Day 4：阿薩達 9:30（只收現金）、吉川清 11:00（暫定）', '日本時間 08:30（1/12）'],
+      ['2027-01-12T23:45:00Z', 'Day 5：09:45 退房出發；Rapi:t 目標 11:30 前到機場；退稅海關在 T1 4F', '日本時間 08:45（1/13）']
+    ];
+    function exportRemindersIcs() {
+      try {
+        const fmt = d => d.replace(/[-:]/g, '');
+        const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//jp2027 handbook//ZH', 'CALSCALE:GREGORIAN'];
+        REM_ICS.forEach((e, i) => {
+          const end = new Date(new Date(e[0]).getTime() + 30 * 60000).toISOString().replace(/\.\d{3}Z$/, 'Z');
+          lines.push('BEGIN:VEVENT', 'UID:jp2027-' + i + '@handbook', 'DTSTAMP:20261218T000000Z', 'DTSTART:' + fmt(e[0]), 'DTEND:' + fmt(end), 'SUMMARY:' + e[1], 'DESCRIPTION:' + e[2],
+            'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + e[1], 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT');
+        });
+        lines.push('END:VCALENDAR');
+        const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'japan-trip-reminders.ics';
+        document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+        showToast(L('已產生行事曆檔，請用手機行事曆開啟', 'カレンダーファイルを作成しました', 'Calendar file created — open it in your calendar app'));
+      } catch (e) {}
+    }
+    (function () {
+      const _a = applyStaticI18n; applyStaticI18n = function () { const r = _a.apply(this, arguments); remBtnLabel(); return r; };
+      remBtnLabel();
+      setTimeout(() => openReminders(false), 1200);
+    })();
+
+    function hdrSetLabel() {
+      const b = document.getElementById('hdrSetBtn'); if (!b) return;
+      const open = document.body.classList.contains('hdr-open');
+      const t = { zh: ['⚙️ 設定與外觀', '✖ 收起設定'], ja: ['⚙️ 設定・表示', '✖ 閉じる'], en: ['⚙️ Settings', '✖ Close'] }[currentLang] || ['⚙️ 設定', '✖ 收起'];
+      b.textContent = open ? t[1] : t[0];
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function toggleHdrSettings() { document.body.classList.toggle('hdr-open'); hdrSetLabel(); }
+    (function () {
+      const _asi = applyStaticI18n;
+      applyStaticI18n = function () { const r = _asi.apply(this, arguments); hdrSetLabel(); return r; };
+      hdrSetLabel();
+      // helper button collapses to an icon while scrolling
+      let tmr = null;
+      window.addEventListener('scroll', () => {
+        const b = document.getElementById('fabHelperBtn'); if (!b) return;
+        const menu = document.getElementById('helperMenu');
+        if (menu && !menu.hidden) return;
+        b.classList.add('fab-mini');
+        clearTimeout(tmr); tmr = setTimeout(() => b.classList.remove('fab-mini'), 1400);
+      }, { passive: true });
+    })();
+
+
+    // ==================== I18N REMOVED (ZH-ONLY, FUNCTIONAL HELPERS RESTORED) ====================
     function getLocalizedDay(d) { return d; }
     function getLocalizedGlove(g) { return g; }
     function getLocalizedExtra(x) { return x; }
     function getLocalizedCheckCat(idx, fallback) { return fallback; }
     function getLocalizedCheckItem(item) { return item.text; }
-    function applyStaticI18n() {}
     function setLang() {}
-    function initLang() {}
+    function applyStaticI18n() {
+      if (typeof renderStoriesTab === 'function') renderStoriesTab();
+      if (typeof renderTaxRefundSection === 'function') renderTaxRefundSection();
+      if (typeof renderJCardSection === 'function') renderJCardSection();
+      if (typeof fxLabel === 'function') fxLabel();
+      if (typeof remBtnLabel === 'function') remBtnLabel();
+      if (typeof hdrSetLabel === 'function') hdrSetLabel();
+    }
+    function initLang() {
+      if (typeof initFxPref === 'function') initFxPref();
+      applyStaticI18n();
+    }
+
+
 
     // ==================== INITIALIZE ====================
     window.addEventListener('DOMContentLoaded', () => {
@@ -8145,6 +8641,73 @@
       });
       window.addEventListener('beforeprint', () => document.querySelectorAll('.rv').forEach(c => c.classList.add('rv-in')));
     })();
+
+    // ==================== NEARBY FOOD & CHAIN SEARCH (v77) ====================
+    let _nearbyCoords = null;
+    function fallbackAreaQuery(query) {
+      const dayMap = {
+        1: '難波 心斎橋',
+        2: '梅田 甲子園',
+        3: '京都 河原町',
+        4: '近鉄奈良',
+        5: '難波 黒門市場'
+      };
+      const area = dayMap[currentDay] || '堺筋本町';
+      return `${query} ${area}`;
+    }
+    function buildNearbyMapsUrl(query) {
+      if (_nearbyCoords && Number.isFinite(_nearbyCoords.lat) && Number.isFinite(_nearbyCoords.lng)) {
+        const q = `${query} near ${_nearbyCoords.lat.toFixed(5)},${_nearbyCoords.lng.toFixed(5)}`;
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+      }
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fallbackAreaQuery(query))}`;
+    }
+    function openNearbyMaps(query) {
+      const url = buildNearbyMapsUrl(query);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+    function refreshNearbyGeo() {
+      const stEl = document.getElementById('nearbyGeoStatus');
+      if (!navigator.geolocation) {
+        if (stEl) stEl.textContent = '此瀏覽器不支援定位，將改用當天行程區域備援搜尋。';
+        showToast('不支援定位，改用區域備援');
+        return;
+      }
+      if (stEl) stEl.textContent = '📡 正在取得 GPS 定位中…';
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          _nearbyCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          if (stEl) {
+            stEl.textContent = `✅ 已鎖定定位（${_nearbyCoords.lat.toFixed(4)}, ${_nearbyCoords.lng.toFixed(4)}）— 點下方按鈕直接開 Google Maps`;
+          }
+          showToast('已取得目前定位');
+        },
+        err => {
+          _nearbyCoords = null;
+          const reason = err && err.code === 1 ? '未授權定位權限' : '定位逾時或無訊號';
+          if (stEl) {
+            stEl.textContent = `⚠️ ${reason}，已自動切換為當天行程區域備援（可點按鈕開地圖）。`;
+          }
+          showToast('定位失敗，改用區域備援');
+        },
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+      );
+    }
+    function openNearbyFoodModal() {
+      const modal = document.getElementById('nearbyFoodModal');
+      if (!modal) return;
+      window._modalReturnFocus = document.activeElement;
+      modal.classList.add('open');
+      refreshNearbyGeo();
+    }
+    function closeNearbyFoodModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      const modal = document.getElementById('nearbyFoodModal');
+      if (modal) modal.classList.remove('open');
+      const back = window._modalReturnFocus;
+      if (back && typeof back.focus === 'function') back.focus();
+      window._modalReturnFocus = null;
+    }
   </script>
 
   <div id="remModal" class="modal-backdrop" onclick="closeReminders(event)" role="dialog" aria-modal="true" aria-labelledby="remTitle">

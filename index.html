@@ -1844,7 +1844,6 @@
         <div class="controls-row hdr-ctl">
           <div class="pill-group" role="group" aria-label="語言切換">
             <button type="button" data-lang="zh" onclick="setLang('zh')" class="ctrl-btn lang-btn">繁中</button>
-            <button type="button" data-lang="ja" onclick="setLang('ja')" class="ctrl-btn lang-btn">日本語</button>
             <button type="button" data-lang="en" onclick="setLang('en')" class="ctrl-btn lang-btn">EN</button>
           </div>
 
@@ -2168,7 +2167,7 @@
           </div>
           <div class="subtle-box stack-sm" style="font-size:0.84rem; line-height:1.7;">
             <div style="font-weight:800;">🎫 特別注意</div>
-            • Day 2 地鐵用周遊卡 QR Code，不用刷卡<br>
+            • Day 2 地鐵與阪神電車（甲子園）都用 ICOCA 刷卡<br>
             • Rapi:t 特急券要另外買數位票，感應不含特急券<br>
             • J 卡實體卡要有感應標誌（無線波紋）才能刷，Apple 錢包裡的 J 卡也可以，但進出要同一個<br>
             • 若改用 Suica，請先確認 J 卡的交通卡儲值回饋是否適用
@@ -2222,7 +2221,7 @@
         <div class="warn-box">💴 2026 年度官方 1 日券為 ¥3,500（電子票，只有成人票）。各設施原價依 2026 年網路資料估算，2027 年可能再調整，<strong>購買前請以大阪周遊卡官網為準</strong>：<a href="https://osaka-amazing-pass.com/cht/service_about_train.html" target="_blank" rel="noopener noreferrer">可搭乘的交通 ↗</a>、<a href="https://osaka-amazing-pass.com/cht/service_free.html" target="_blank" rel="noopener noreferrer">免費設施清單 ↗</a>。</div>
         <div id="passCalcItems" class="grid-2"></div>
         <div class="warn-box">
-          ⚠️ <strong>入場規則提醒：</strong>梅田藍天大廈空中庭園展望台持周遊卡須於 <strong>15:00 前</strong>入場免費（15:00 後為團體折扣價），請務必排在下午第一站！
+          ⚠️ <strong>Day 2 改去甲子園後的結論：</strong>預設只勾大阪城（¥1,200）＋ 3 趟地鐵（約 ¥620），合計約 ¥1,820，比 1 日券 ¥3,500 <strong>少約 ¥1,680，不划算</strong>。甲子園在兵庫縣西宮市，阪神電車去甲子園不在周遊卡範圍。除非當天再加大阪城御座船（¥1,800）或晚上通天閣（¥1,500）等設施，否則建議用 ICOCA 刷卡、天守閣現場買票。
         </div>
       </div>
 
@@ -2333,10 +2332,10 @@
         <div class="flex-between">
           <div>
             <h2 style="font-size:1.25rem; font-weight:800;">💴 5 天交通費預估明細表</h2>
-            <p class="text-muted" style="font-size:0.85rem;">以「ICOCA / Suica 刷卡 + 南海 Rapi:t 數位票 + Day 2 大阪周遊卡 1 日券（以 <span id="transportPassNote">¥3,500</span> 估，跟著上方試算器的票價切換）」計算</p>
+            <p class="text-muted" style="font-size:0.85rem;">以「ICOCA / Suica 刷卡 + 南海 Rapi:t 數位票」計算；Day 2 改去甲子園後不買周遊卡（1 日券 <span id="transportPassNote">¥3,500</span> 不划算，見上方試算器）</p>
           </div>
           <div class="subtle-box" style="text-align:right; border-color:var(--accent-primary);">
-            <div style="font-size:0.75rem; font-weight:700;">預估交通總計（含周遊卡）</div>
+            <div style="font-size:0.75rem; font-weight:700;">預估交通總計</div>
             <div id="transportTotal" class="text-accent" style="font-size:1.3rem; font-weight:800;">約 ¥10,490</div>
           </div>
         </div>
@@ -2360,9 +2359,9 @@
               </tr>
               <tr>
                 <td style="font-weight:800; white-space:nowrap;">Day 2 (1/10 日)</td>
-                <td>大阪城 ➔ 東梅田（谷町線）➔ 梅田 ➔ 本町 ➔ 大阪港（天保山）➔ 回飯店（地鐵全包）</td>
-                <td><span class="badge badge-accent">大阪周遊卡 1 日券</span></td>
-                <td id="transportDay2" style="text-align:right; font-weight:700;">¥3,500</td>
+                <td>堺筋本町 ➔ 谷町四丁目（大阪城）➔ 天満橋 ➔ 東梅田（谷町線）➔ 大阪梅田 ⇄ 甲子園（阪神，來回約 ¥600）➔ 梅田 ➔ 回飯店</td>
+                <td><span class="badge badge-sec">IC卡</span></td>
+                <td id="transportDay2" style="text-align:right; font-weight:700;">約 ¥1,250</td>
               </tr>
               <tr>
                 <td style="font-weight:800; white-space:nowrap;">Day 3 (1/11 一)</td>
@@ -2886,8 +2885,8 @@
     // ==================== STATE ====================
     let currentDay = 1;
     let currentLang = 'zh';
-    try { const _sl = localStorage.getItem('jp2027_lang'); if (_sl === 'ja' || _sl === 'en' || _sl === 'zh') currentLang = _sl; } catch (e) {}
-    function L(zh, ja, en) { return currentLang === 'ja' ? ja : (currentLang === 'en' ? en : zh); }
+    try { const _sl = localStorage.getItem('jp2027_lang'); if (_sl === 'en' || _sl === 'zh') currentLang = _sl; else currentLang = 'zh'; } catch (e) {}
+    function L(zh, ja, en) { return currentLang === 'en' ? en : zh; }
 
     // ==================== CLICKABLE STATION TIMETABLE HELPER ====================
     let ttMode = 'google';
@@ -2955,13 +2954,15 @@
       kA:     { letter: 'A', name: '近鐵奈良線', company: '近鐵', color: '#B5322C', note: 'Day 4 回程・近鐵奈良 A28' },
       kB:     { letter: 'B', name: '近鐵橿原線・京都線', company: '近鐵', color: '#B5322C', note: 'Day 4 田原本 → 大和西大寺' },
       kTW:    { letter: '近', name: '近鐵田原本線', company: '近鐵', color: '#B5322C', note: 'Day 4 新王寺 → 但馬' },
-      hk:     { letter: 'HK', name: '阪急京都線', company: '阪急電鐵', color: '#6B2C2F', note: '加碼路線' }
+      hk:     { letter: 'HK', name: '阪急京都線', company: '阪急電鐵', color: '#6B2C2F', note: '加碼路線' },
+      hs:     { letter: 'HS', name: '阪神本線', company: '阪神電鐵', color: '#E85A1A', note: 'Day 2 大阪梅田 ⇄ 甲子園' }
     };
     // 文字中的路線名稱 → 路線（長名稱放前面，避免只比對到一半）
     const OTHER_NAME_TO = {
       '近鐵田原本線': 'kTW', '田原本線': 'kTW', '近鐵奈良線': 'kA', '近鐵橿原線': 'kB', '橿原線': 'kB',
       '大阪環狀線': 'jrO', '環狀線': 'jrO', '大和路線': 'jrQ', '京阪本線': 'kh', '阪急京都線': 'hk',
-      '地鐵東西線': 'kyotoT', '東西線': 'kyotoT', '烏丸線': 'kyotoK'
+      '地鐵東西線': 'kyotoT', '東西線': 'kyotoT', '烏丸線': 'kyotoK',
+      '阪神本線': 'hs', '阪神電車': 'hs', '阪神': 'hs'
     };
     const OTHER_STN = {
       '北浜': ['KH02'], '天満橋': ['KH03'], '香里園': ['KH18'], '伏見稲荷': ['KH34'], '清水五条': ['KH38'], '祇園四条': ['KH39'], '三条': ['KH40'],
@@ -2969,6 +2970,7 @@
     };
     function otherColorOfCode(code) {
       if (/^KH/.test(code)) return OTHER_LINES.kh.color;
+      if (/^HS/.test(code)) return OTHER_LINES.hs.color;
       if (/^[AB]\d/.test(code)) return OTHER_LINES.kA.color;
       return null;
     }
@@ -3838,77 +3840,79 @@
       {
         day: 2,
         date: '2027/01/10（日）',
-        shortTitle: '大阪城・球具・海邊',
-        title: '大阪城・梅田球具巡禮＆天保山海邊日落（周遊卡日）',
-        ticketTag: '大阪周遊卡 1 日券',
+        shortTitle: '大阪城・球具・甲子園',
+        title: '大阪城・梅田球具巡禮＆阪神甲子園球場',
+        ticketTag: 'ICOCA 刷卡（周遊卡不划算）',
         scheduleType: 'holiday',
-        scheduleNote: '週日適用「土休日時刻表」，地鐵班次密集；大阪周遊卡 1 日券（2026 年 ¥3,500）依試算器勾選估算可省約 ¥3,700；空中庭園請於 15:00 前入場。⚠️ 美津濃茶屋町週日只營業到 18:00。⚠️ 帆船聖瑪利亞號冬季停航風險：官方資料顯示 2027/1/12 起休航，出發前請再確認。',
-        summary: '上午攻佔大阪城天守閣，中午到梅田登空中庭園並在藍天大廈吃午餐，下午逛美津濃茶屋町旗艦店與球児先生，15:00 搭地鐵到天保山，搭帆船聖瑪利亞號與大摩天輪看海邊日落，再從大阪港搭中央線直達回飯店。',
+        scheduleNote: '週日適用「土休日時刻表」。⚠️ 改去甲子園後，周遊卡 1 日券（¥3,500）只用得到大阪城（¥1,200）＋幾趟地鐵，不划算，建議 ICOCA 刷卡＋現場買天守閣門票（細節見周遊卡試算器）。阪神電車的甲子園站在兵庫縣西宮市，不在周遊卡範圍。⚠️ 美津濃茶屋町週日只營業到 18:00。',
+        summary: '上午登大阪城天守閣，搭谷町線到梅田吃午餐、逛美津濃茶屋町旗艦店與球児先生，下午從大阪梅田搭阪神電車到甲子園站，看阪神甲子園球場外觀與甲子園歷史館，傍晚搭阪神電車回梅田逛寶可夢中心與 Yodobashi，再搭地鐵回飯店。',
         stations: [
           { name: '堺筋本町', kana: '出發/返回' },
           { name: '谷町四丁目', kana: '大阪城南側' },
           { name: '天満橋', kana: '大阪城北側・谷町線' },
           { name: '東梅田', kana: '谷町線抵達梅田' },
-          { name: '梅田', kana: '美津濃/藍天大廈' },
-          { name: '本町', kana: '御堂筋線轉中央線' },
-          { name: '大阪港', kana: '中央線・天保山海邊' }
+          { name: '大阪梅田（阪神）', kana: '美津濃/球児先生・阪神電車' },
+          { name: '甲子園', kana: '阪神本線・甲子園球場' }
         ],
         map: {
           nodes: [
             { id: 'hotel', x: 440, y: 205, type: 'hotel', label: '東橫 INN / 堺筋本町', kana: 'さかいすじほんまち' },
             { id: 'castle', x: 700, y: 150, type: 'spot', label: '大阪城・天守閣', kana: '谷町四丁目/天満橋駅' },
-            { id: 'umeda', x: 285, y: 70, type: 'station', label: '梅田駅 / 大阪駅', kana: '空中庭園・美津濃・球児先生' },
-            { id: 'bay', x: 140, y: 300, type: 'spot', label: '大阪港・天保山', kana: '聖瑪利亞號・大摩天輪' }
+            { id: 'umeda', x: 285, y: 70, type: 'station', label: '梅田駅 / 大阪梅田駅', kana: '美津濃・球児先生' },
+            { id: 'bay', x: 110, y: 120, type: 'spot', label: '甲子園駅・阪神甲子園球場', kana: 'こうしえん' }
           ],
           edges: [
             { from: 'hotel', to: 'castle', label: '中央線 6分', mode: 'rail' },
             { from: 'castle', to: 'umeda', label: '谷町線 10分', mode: 'rail' },
-            { from: 'umeda', to: 'bay', label: '御堂筋線＋中央線 約30分', mode: 'rail' },
-            { from: 'bay', to: 'hotel', label: '中央線直達', mode: 'rail' }
+            { from: 'umeda', to: 'bay', label: '阪神本線 約15分', mode: 'rail' },
+            { from: 'bay', to: 'hotel', label: '阪神→梅田→地鐵', mode: 'rail' }
           ]
         },
         steps: [
           {
             time: '09:00 上午',
             title: '大阪城公園＆大阪城天守閣（おおさかじょう）',
-            desc: `從 ${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')} 搭中央線至 ${st('谷町四丁目駅', 'たにまちよんちょうめ', '谷町四丁目')} 進大手門，持大阪周遊卡免費登上天守閣，約 11:15 逛完，從北側步行約 15 分至 ${st('天満橋駅', 'てんまばし', '天満橋')}（或走回 ${st('谷町四丁目駅', 'たにまちよんちょうめ', '谷町四丁目')}），搭谷町線直達 ${st('東梅田駅', 'ひがしうめだ', '東梅田')}（約 10 分，周遊卡可搭）。⚠️ 長堀鶴見綠地線不經過梅田，別搭錯。`,
+            desc: `從 ${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')} 搭中央線至 ${st('谷町四丁目駅', 'たにまちよんちょうめ', '谷町四丁目')} 進大手門，在天守閣售票處買票（¥1,200，以現場為準）登上天守閣，約 11:15 逛完，從北側步行約 15 分至 ${st('天満橋駅', 'てんまばし', '天満橋')}（或走回 ${st('谷町四丁目駅', 'たにまちよんちょうめ', '谷町四丁目')}），搭谷町線直達 ${st('東梅田駅', 'ひがしうめだ', '東梅田')}（約 10 分，ICOCA 刷卡）。⚠️ 長堀鶴見綠地線不經過梅田，別搭錯。`,
             maps: [{ label: '大阪城天守閣', q: 'Osaka Castle' }]
           },
           {
             time: '11:30 中午',
-            title: '梅田藍天大廈 空中庭園展望台 ＆ 午餐',
-            desc: `從 ${st('東梅田駅', 'ひがしうめだ', '東梅田')} 步行前往梅田藍天大廈（約 15 分，用 Google Maps 走地下道）。持周遊卡免費入場「空中庭園展望台」（360 度露天展望，<strong>必須 15:00 前入場</strong>）。午餐在大廈地下的「滝見小路」昭和美食街解決（下方推薦「喝鈍」豬排蓋飯）。`,
-            maps: [{ label: '梅田藍天大廈空中庭園', q: 'Umeda Sky Building' }]
-          },
-          {
-            time: '13:15 下午',
-            title: '梅田球具巡禮：ミズノ オオサカ チャヤマチ ＆ 球児先生',
-            desc: `先逛美津濃大阪茶屋町旗艦店（Mizuno Pro 手套專區，<strong>週日只到 18:00</strong>），再到「球児先生」挖寶。這是二手／新古球具店，週六日有手套職人駐店，可以請職人幫你挑三壘手套、看型付。⏰ <strong>時間取捨點：</strong>若 13:30 過後才離開藍天大廈，建議把時間留給球児先生與美津濃，天保山改「只搭大摩天輪＋碼頭看夕陽」，直接放棄聖瑪利亞號就不會趕場。`,
+            title: '梅田午餐 ＆ 球具巡禮：ミズノ オオサカ チャヤマチ ＆ 球児先生',
+            desc: `午餐在梅田解決（下方推薦的豬排蓋飯、拉麵，或阪神百貨 B1 的花枝燒）。接著逛美津濃大阪茶屋町旗艦店（Mizuno Pro 手套專區，<strong>週日只到 18:00</strong>），再到「球児先生」挖寶。這是二手／新古球具店，週六日有手套職人駐店，可以請職人幫你挑三壘手套、看型付。⏰ <strong>14:30 左右</strong>往阪神百貨地下的大阪梅田駅（阪神）移動。`,
             maps: [
               { label: 'ミズノ オオサカ チャヤマチ', q: 'MIZUNO OSAKA CHAYAMACHI' },
               { label: '球児先生', q: 'Kyujisensei Osaka' }
             ]
           },
           {
-            time: '15:00 前往海邊',
-            title: '前往大阪港・天保山，搭大摩天輪',
-            desc: `從 ${st('梅田駅', 'うめだ', '梅田')} 搭御堂筋線 2 站到 ${st('本町駅', 'ほんまち', '本町')}，轉中央線到 ${st('大阪港駅', 'おおさかこう', '大阪港')}（全程約 30 分，轉乘以 Google Maps 為準），1 號出口步行約 10 分到天保山。周遊卡可免費搭「天保山大摩天輪」（約 ¥1,000，營運時間請現場確認）。海遊館本身不含周遊卡，不進去的話，外面的碼頭邊也能看海。`,
+            time: '14:45 前往甲子園',
+            title: '阪神電車：大阪梅田 → 甲子園',
+            desc: `從 ${st('大阪梅田駅', 'おおさかうめだ', '大阪梅田')}（阪神，在阪神百貨地下）搭阪神本線往三宮・神戸方向的特急或急行，到 ${st('甲子園駅', 'こうしえん', '甲子園')} 約 15 分，車資約 ¥300（ICOCA 刷卡；正確票價請看阪神官網或 Google Maps）。⚠️ 是「阪神」不是「阪急」，兩個大阪梅田駅位置不同。甲子園在兵庫縣西宮市，不在大阪周遊卡範圍內。`,
+            maps: [{ label: '阪神 大阪梅田駅', q: 'Hanshin Osaka-Umeda Station' }]
+          },
+          {
+            time: '15:00 下午',
+            title: '阪神甲子園球場 ＆ 甲子園歷史館',
+            desc: `出站就是球場，先繞外牆看爬滿常春藤的外觀、拍「阪神甲子園球場」招牌。「甲子園歷史館」可以看高中棒球（春夏甲子園）與阪神虎的歷史展示（門票約 ¥900，週一休館，冬季營業時間與 1/10 是否開館請出發前在官網確認）。球場旁有阪神虎官方商品店，對面的 Lalaport 甲子園也能逛。1 月是休賽季，沒有比賽。`,
             maps: [
-              { label: '天保山大摩天輪', q: 'Tempozan Giant Ferris Wheel' },
-              { label: '海遊館西はとば（乘船處）', q: 'Osaka Port Santa Maria Cruise' }
+              { label: '阪神甲子園球場', q: 'Hanshin Koshien Stadium' },
+              { label: '甲子園歷史館', q: 'Koshien History Museum' }
             ]
           },
           {
-            time: '16:00 或 17:00 出航',
-            title: '帆船聖瑪利亞號 ＋ 海邊夕陽（周遊卡免費）',
-            desc: `乘船處在海遊館西側的「海遊館西はとば」，航程約 45 分鐘，週日每小時整點出航（約 11:00–17:00）。目標搭 <strong>16:00 班</strong>，一月日落約 17:10，回程剛好看夕陽；趕不上就搭 17:00 班。持周遊卡免費，登船出示 QR Code，提早 15 分到。<br>⚠️ <strong>冬季停航風險：</strong>官方資料顯示這艘船 2027/1/12 起休航，1/10 理論上還有開，但出發前 1 週請務必看官網或打電話（06-6942-5511，9:15–17:00）確認，天氣不佳也可能停駛。備案：只搭摩天輪，在碼頭邊散步看夕陽。`,
-            maps: [{ label: '海遊館西はとば（乘船處）', q: 'Osaka Port Santa Maria Cruise' }]
+            time: '17:00 傍晚',
+            title: '回梅田：寶可夢中心大阪 ＆ Yodobashi 梅田',
+            desc: `從 ${st('甲子園駅', 'こうしえん', '甲子園')} 搭阪神本線回 ${st('大阪梅田駅', 'おおさかうめだ', '大阪梅田')}（約 15 分）。先去 JR 大阪站旁大丸梅田 13 樓的「寶可夢中心大阪」（同層有 Nintendo OSAKA，<strong>20:00 關門</strong>，所以排在前面），再走到大阪站北側的「Yodobashi 梅田」（營業到 22:00，玩具、模型、電器，可退稅）。晚餐可在 Yodobashi 樓上的餐廳街或梅田一帶解決。`,
+            maps: [
+              { label: '寶可夢中心大阪（大丸梅田）', q: 'Pokemon Center Osaka' },
+              { label: 'Yodobashi 梅田', q: 'Yodobashi Camera Multimedia Umeda' }
+            ]
           },
           {
-            time: '18:00 晚間',
-            title: '大阪港搭中央線直達回飯店',
-            desc: `從 ${st('大阪港駅', 'おおさかこう', '大阪港')} 搭中央線<strong>直達</strong> ${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}（我沒實查時間，請用 Google Maps 確認）。🎍 若還有體力：1/10 是今宮戎神社「十日戎」的本戎日，可從堺筋本町搭堺筋線 3 站到 ${st('恵美須町駅', 'えびすちょう', '恵美須町')}，逛神社並看通天閣夜景（周遊卡可免費上展望台，請先確認周遊卡當天的有效時間），晚上人潮很擠。`,
-            maps: [{ label: '今宮戎神社', q: 'Imamiya Ebisu Shrine' }]
+            time: '20:30 晚間',
+            title: '搭地鐵回飯店',
+            desc: `從 ${st('梅田駅', 'うめだ', '梅田')} 搭御堂筋線到 ${st('本町駅', 'ほんまち', '本町')}，轉中央線 1 站到 ${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}（或從本町步行約 10 分），全程約 15–20 分。購物戰利品多的話，Yodobashi 有地下通道可直接進梅田站。`,
+            maps: [{ label: '東橫 INN 飯店', q: 'Toyoko INN Osaka Hommachi 2' }]
           }
         ],
         foods: [
@@ -4293,17 +4297,17 @@
     let PASS_PRICE = 3500;
     const PASS_CALC_ITEMS = [
       { id: 'p_castle', name: '🏯 大阪城天守閣門票（2025/4 起 ¥1,200）', price: 1200, checked: true },
-      { id: 'p_sky', name: '🏙️ 梅田藍天大廈空中庭園（⚠️ 15:00前免費）', price: 2000, checked: true },
+      { id: 'p_sky', name: '🏙️ 梅田藍天大廈空中庭園（已從行程移除）', price: 2000, checked: false },
       { id: 'p_hep', name: '🎡 HEP FIVE 摩天輪（已排除，要加可勾選）', price: 1000, checked: false },
       { id: 'p_cruise', name: '🚤 道頓堀水上觀光船（已排除，要加可勾選）', price: 2000, checked: false },
       { id: 'p_tsuten', name: '🗼 通天閣展望台（已排除，十日戎晚上想去再勾選）', price: 1500, checked: false },
-      { id: 'p_wheel', name: '🎡 天保山大摩天輪', price: 1000, checked: true },
-      { id: 'p_santamaria', name: '⛵ 帆船聖瑪利亞號（⚠️ 冬季可能休航，出發前確認）', price: 2000, checked: true },
+      { id: 'p_wheel', name: '🎡 天保山大摩天輪（已從行程移除）', price: 1000, checked: false },
+      { id: 'p_santamaria', name: '⛵ 帆船聖瑪利亞號（已從行程移除）', price: 2000, checked: false },
       { id: 'p_kinutani', name: '🎨 絹谷幸二 天空美術館（藍天大廈內，順路）', price: 1300, checked: false },
       { id: 'p_gozabune', name: '⛵ 大阪城 御座船（順路）', price: 1800, checked: false },
       { id: 'p_history', name: '🏛️ 大阪歷史博物館（大阪城旁，順路）', price: 600, checked: false },
       { id: 'p_zoo', name: '🦁 天王寺動物園（通天閣旁，傍晚前入園）', price: 800, checked: false },
-      { id: 'p_metro', name: '🚇 當日大阪地鐵無限搭乘（約 4–5 趟車資）', price: 1000, checked: true }
+      { id: 'p_metro', name: '🚇 當日大阪地鐵（甲子園版只搭 3 趟：¥190＋¥190＋¥240；阪神去甲子園不含）', price: 620, checked: true }
     ];
 
     // ==================== FOOD OVERVIEW BY REGION (TAB 5) ====================
@@ -4312,15 +4316,13 @@
     const RESERVE = [
       { q: 'Asada Sports Miyake Nara', day: 4, name: 'アサダスポーツ（三宅町工坊）', lv: 'must', t: '店家已回覆：可參觀也可購買，平日整天營業，到訪前先聯絡；有特價品但種類不一定；手套只收現金。電話 0745-56-6530／080-7474-9468，或 @asada_sports 私訊。' },
       { q: '吉川清商店 奈良県磯城郡三宅町但馬395-1', day: 4, name: '吉川清商店（三宅町手套製造商）', lv: 'warn', t: '店家已回信：1/11–13 都可來，須事前告知日期與時間；以接單生產為主，現貨有限，當天可能沒有。電話 0745-56-2427，9:00–18:00，週日、國定假日公休。' },
-      { q: 'Osaka Port Santa Maria Cruise', day: 2, name: '帆船聖瑪利亞號（天保山）', lv: 'warn', t: '冬季休航風險：官方資料顯示 2027/1/12 起休航，1/10 理論上有開，出發前請確認（電話 06-6942-5511）。週日約 11:00–17:00 每小時整點出航，天氣不佳可能停駛。' },
-      { q: 'Tempozan Giant Ferris Wheel', day: 2, name: '天保山大摩天輪', lv: 'no', t: '不需預約，出示周遊卡。營運時間請現場確認。' },
-      { q: 'Umeda Sky Building', day: 2, name: '梅田藍天大廈 空中庭園', lv: 'warn', t: '不需預約，但周遊卡免費只限 15:00 前入場。' },
+      { q: 'Koshien History Museum', day: 2, name: '甲子園歷史館', lv: 'warn', t: '不需預約，現場買票（約 ¥900）。週一休館；冬季營業時間與 1/10 是否開館未查證，出發前看官網確認。' },
       { q: 'MIZUNO OSAKA CHAYAMACHI', day: 2, name: '美津濃 大阪茶屋町', lv: 'warn', t: '不需預約。週日與國定假日只營業到 18:00。' },
       { q: 'Spotaka Baseball Namba Ekikan', day: 1, name: 'スポタカ ベースボール', lv: 'warn', t: '不需預約。完全無現金店舖，只能刷卡或電子支付；週三公休。' },
       { q: 'Kyujisensei Osaka', day: 2, name: '球児先生（二手球具）', lv: 'no', t: '不需預約。週六日有手套職人駐店；不接受電話查詢。' },
       { q: 'BEST 9 京都市中京区西ノ京下合町37-37', day: 3, name: 'BEST 9（京都球具店）', lv: 'warn', t: '不需預約，但公休日和 1/11 國定假日是否營業未查證，出發前確認。截圖顯示營業到 20:00。' },
       { q: 'Yakyudo Ikkyu Neyagawa', day: 3, name: '野球堂一球（備案）', lv: 'no', t: '不需預約。週四、每月第 3 個週三公休，1/11 有營業。' },
-      { q: 'Osaka Castle', day: 2, name: '大阪城天守閣', lv: 'no', t: '不需預約，周遊卡直接入場。9:00–18:00（17:30 最後入場）。' },
+      { q: 'Osaka Castle', day: 2, name: '大阪城天守閣', lv: 'no', t: '不需預約，現場買票（¥1,200）。9:00–18:00（17:30 最後入場）。' },
       { q: 'Fushimi Inari Taisha', day: 3, name: '伏見稻荷大社', lv: 'no', t: '不需預約，免費參拜。' },
       { q: 'Kiyomizu-dera', day: 3, name: '清水寺', lv: 'no', t: '不需預約，現場買票。' },
       { q: 'Todai-ji', day: 4, name: '東大寺大佛殿', lv: 'no', t: '不需預約，現場買票（¥800）。冬季建議 16:00 前入殿。' },
@@ -4373,7 +4375,7 @@
       { id: 'bay', title: '大阪灣・其他（離行程較遠）' }
     ];
     const AMAZING_SPOTS = [
-      { a: 'umeda', n: '梅田藍天大廈 空中庭園展望台', p: 2000, st: 'plan', c: '15:00 前入場才免費，之後打 9 折' },
+      { a: 'umeda', n: '梅田藍天大廈 空中庭園展望台', p: 2000, st: 'near', c: '15:00 前入場才免費，之後打 9 折（已從行程移除）' },
       { a: 'umeda', n: '絹谷幸二 天空美術館（藍天大廈內）', p: 1300, st: 'near', c: '就在空中庭園同一棟樓，順便看' },
       { a: 'umeda', n: 'HEP FIVE 摩天輪', p: 1000, st: 'near', c: '' },
       { a: 'umeda', n: '大阪くらしの今昔館（住まいのミュージアム）', p: 600, st: 'near', c: '整修到 2027/1/5，1/10 已重新開放；週二休' },
@@ -4394,8 +4396,8 @@
       { a: 'tennoji', n: '天王寺動物園', p: 800, st: 'near', c: '通天閣步行約 5 分；傍晚前要入園' },
       { a: 'tennoji', n: '四天王寺', p: 500, st: 'near', c: '日本最古老的官寺之一' },
       { a: 'tennoji', n: '慶澤園（日式庭園）', p: 300, st: 'near', c: '天王寺公園內' },
-      { a: 'bay', n: '天保山大摩天輪', p: 1000, st: 'plan', c: '海遊館旁（海遊館本身不含）' },
-      { a: 'bay', n: '帆船聖瑪利亞號（日間／黃昏航班）', p: 2000, st: 'plan', c: '登船出示 QR Code，提早 15 分到；官方資料顯示 2027/1/12 起休航，1/10 出發前請確認' },
+      { a: 'bay', n: '天保山大摩天輪', p: 1000, st: 'far', c: '海遊館旁（海遊館本身不含；已從行程移除）' },
+      { a: 'bay', n: '帆船聖瑪利亞號（日間／黃昏航班）', p: 2000, st: 'far', c: '官方資料顯示 2027/1/12 起休航（已從行程移除）' },
       { a: 'bay', n: '咲洲 Cosmo Tower 展望台', p: 1200, st: 'far', c: '' },
       { a: 'bay', n: 'Captain Line 渡輪', p: 1700, st: 'far', c: '往返 USJ 附近' },
       { a: 'bay', n: 'LEGOLAND Discovery Center', p: 2900, st: 'far', c: '大人必須帶 15 歲以下小孩才能入場' },
@@ -4581,7 +4583,7 @@
       {
         category: '📱 交通票券與離線工具',
         items: [
-          { id: 'fin_tickets', text: '購買南海電鐵 Rapi:t 數位票、大阪周遊卡 1 日券（Day 2 用；可在「票券與交通分析」分頁用 Klook 連結訂購），並確認 iPhone ICOCA 餘額' },
+          { id: 'fin_tickets', text: '購買南海電鐵 Rapi:t 數位票，並確認 iPhone ICOCA 餘額（Day 2 改去甲子園，周遊卡 1 日券不划算，不用買）' },
           { id: 'fin_passcheck', text: '到大阪周遊卡官網確認 1 日券現行票價與免費設施清單（空中庭園 15:00 前入場、大阪城是否仍含），再決定是否購買' },
           { id: 'tech_esim', text: '日本 5 天 eSIM / 漫遊方案開通設定（確保點擊藍框車站開啟時刻表與 Google Maps 順暢）' },
           { id: 'tech_offline', text: '將本手冊 HTML 檔存入手機／Synology NAS 離線書籤，用 Safari 或 Chrome 打開（從 LINE／檔案預覽開啟可能不會保存記帳）' },
@@ -5168,7 +5170,7 @@
       updatePassCalcSummary();
     }
 
-    const PASS_KEY = 'jp2027_pass';
+    const PASS_KEY = 'jp2027_pass_v2'; // v2：Day 2 改甲子園，重設勾選
     function savePassState() {
       try { localStorage.setItem(PASS_KEY, JSON.stringify({ price: PASS_PRICE, off: PASS_CALC_ITEMS.filter(i => !i.checked).map(i => i.id) })); } catch (e) {}
     }
@@ -5277,6 +5279,7 @@
       if (/京阪/.test(e.label)) return '#2D5A88';
       if (/近鐵|近鉄/.test(e.label)) return '#B5322C';
       if (/阪急/.test(e.label)) return '#6B2C2F';
+      if (/阪神/.test(e.label)) return '#E85A1A';
       if (/JR|大和路/.test(e.label)) return '#009944';
       return 'var(--accent-primary)';
     }
@@ -5360,16 +5363,11 @@
           <path d="M 185 ${minY} C 165 ${minY + H * 0.28}, 212 ${minY + H * 0.56}, 248 ${minY + H * 0.78} C 266 ${maxY - 24}, 255 ${maxY}, 270 ${maxY}" fill="none" stroke="var(--station-border)" stroke-opacity="0.28" stroke-width="2"/>
           <path d="M 171 ${minY} C 151 ${minY + H * 0.28}, 197 ${minY + H * 0.56}, 233 ${minY + H * 0.78} C 250 ${maxY - 24}, 240 ${maxY}, 254 ${maxY}" fill="none" stroke="var(--station-border)" stroke-opacity="0.14" stroke-width="1.4" stroke-dasharray="6 6"/>
           ${makeWaves([[28, minY + 75, 1], [52, minY + 145, 0.9], [22, minY + 215, 1.05], [38, maxY - 42, 0.95]])}
-          <!-- 迷你摩天輪＆帆船港灣剪影 -->
-          <g transform="translate(56, ${minY + 165})" stroke="var(--station-border)" stroke-opacity="0.25" fill="none" stroke-width="1.5">
-            <g class="map-spin">
-              <circle cx="0" cy="0" r="18"/>
-              <circle cx="0" cy="0" r="5"/>
-              <line x1="-18" y1="0" x2="18" y2="0"/><line x1="0" y1="-18" x2="0" y2="18"/>
-              <line x1="-12" y1="-12" x2="12" y2="12"/><line x1="-12" y1="12" x2="12" y2="-12"/>
-              <circle cx="18" cy="0" r="2.2" fill="var(--station-border)"/><circle cx="-18" cy="0" r="2.2" fill="var(--station-border)"/><circle cx="0" cy="18" r="2.2" fill="var(--station-border)"/><circle cx="0" cy="-18" r="2.2" fill="var(--station-border)"/>
-            </g>
-            <path d="M -11 26 L 0 4 L 11 26"/>
+          <!-- 甲子園球場（棒球場鑽石剪影） -->
+          <g transform="translate(76, ${minY + 185})" stroke="#E85A1A" stroke-opacity="0.32" fill="none" stroke-width="1.6">
+            <path d="M 0 18 L -22 -4 A 30 30 0 0 1 22 -4 Z" fill="#E85A1A" fill-opacity="0.06"/>
+            <polygon points="0,14 -11,3 0,-8 11,3" stroke-width="1.4"/>
+            <circle cx="0" cy="3" r="2" fill="#E85A1A" fill-opacity="0.35"/>
           </g>
           <!-- 淀川・大川橫貫水系 -->
           <path d="M 175 ${minY + 128} C 310 ${minY + 106}, 450 ${minY + 148}, 610 ${minY + 102} C 720 ${minY + 72}, 810 ${minY + 55}, ${W} ${minY + 35}" fill="none" stroke="var(--station-border)" stroke-opacity="0.16" stroke-width="16" stroke-linecap="round"/>
@@ -5382,7 +5380,7 @@
             <polygon points="18,15 2,25 34,25"/>
             <path d="M 5 25 L 31 25 L 35 37 L 1 37 Z"/>
           </g>
-          <text x="24" y="${minY + 32}" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="var(--station-border)" fill-opacity="0.65">${L('大阪灣・天保山港', '大阪湾・天保山港', 'Osaka Bay · Tempozan')}</text>
+          <text x="24" y="${minY + 32}" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="#E85A1A" fill-opacity="0.72">${L('兵庫西宮・甲子園方面', '兵庫西宮・甲子園方面', 'Hyogo · Koshien Area')}</text>
           <text x="${W - 22}" y="${maxY - 18}" text-anchor="end" font-size="11.5" font-weight="800" letter-spacing="2.5" fill="var(--svg-walk)" fill-opacity="0.72">${L('東 ▶ 大阪城・生駒山', '東 ▶ 大阪城・生駒山', 'E ▶ Osaka Castle · Ikoma')}</text>`;
       } else {
         // Day 1 & Day 5：大阪灣、關西空港人工島＋聯絡橋、大阪市區水系與生駒山脈
@@ -5852,7 +5850,7 @@
     // ==================== RENDER DAY SELECTOR ====================
     const SCOREBOARD = [
       { place: '難波', gear: 'Spotaka', place_ja: '難波', gear_ja: 'Spotaka', place_en: 'Namba', gear_en: 'Spotaka' },
-      { place: '梅田・海', gear: '美津濃', place_ja: '梅田・湾岸', gear_ja: 'ミズノ', place_en: 'Umeda & Bay', gear_en: 'Mizuno' },
+      { place: '梅田・甲子園', gear: '美津濃', place_ja: '梅田・甲子園', gear_ja: 'ミズノ', place_en: 'Umeda & Koshien', gear_en: 'Mizuno' },
       { place: '京都', gear: '一球備案', place_ja: '京都', gear_ja: 'BEST 9 / 一球', place_en: 'Kyoto', gear_en: 'BEST 9 / Opt.' },
       { place: '奈良', gear: 'Asada', place_ja: '奈良・三宅町', gear_ja: 'アサダ工房', place_en: 'Nara · Miyake', gear_en: 'Asada Craft' },
       { place: '機場', gear: '補貨', place_ja: '関空・帰国', gear_ja: '買出し', place_en: 'KIX Return', gear_en: 'Last Shop' }
@@ -6495,13 +6493,15 @@
     // ==================== BUDGET + LEDGER ====================
     const FLIGHT_TWD = 15690;
     const HOTEL_JPY = 28312;
-    // 交通費 = 周遊卡以外各日 IC 卡／Rapi:t 車資 + 周遊卡票價（跟著試算器切換）
+    // 交通費 = 各日 IC 卡／Rapi:t 車資；Day 2 改去甲子園後不買周遊卡，用 IC 卡估
+    // Day 2：中央線 ¥190 + 谷町線 ¥190 + 阪神 大阪梅田⇄甲子園 約 ¥300×2 + 梅田→堺筋本町 ¥240 ≈ ¥1,250
     const TRANSPORT_EXCL_PASS_JPY = 1900 + 1200 + 2350 + 1540;
-    function transportJpy() { return TRANSPORT_EXCL_PASS_JPY + PASS_PRICE; }
+    const TRANSPORT_DAY2_JPY = 1250;
+    function transportJpy() { return TRANSPORT_EXCL_PASS_JPY + TRANSPORT_DAY2_JPY; }
     function renderTransportTotals() {
       const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
       set('transportTotal', L('約 ', '約 ', '~') + fmtJ(transportJpy()));
-      set('transportDay2', fmtJ(PASS_PRICE));
+      set('transportDay2', L('約 ', '約 ', '~') + fmtJ(TRANSPORT_DAY2_JPY));
       set('transportPassNote', fmtJ(PASS_PRICE));
     }
     const LEDGER_KEY = 'jp2027_ledger', RATE_KEY = 'jp2027_rate', SEED_KEY = 'jp2027_ledger_seeded';
@@ -8133,17 +8133,17 @@
           mapEdges: ['南海電鉄 30分', '堺筋線 8分', '堺筋線 3駅', '徒歩 約6分', '徒歩 約15分', '道頓堀へ徒歩 約5分', '御堂筋線＋中央線']
         },
         2: {
-          date: '2027/01/10（日）', shortTitle: '大阪城・梅田グラブ・海',
-          title: '大阪城・梅田グラブ巡り＆天保山サンセット（周遊パス日）', ticketTag: '大阪周遊パス 1日券',
-          scheduleNote: '日曜は「土休日ダイヤ」。大阪周遊パス1日券（¥3,500）活用日。空中庭園は15:00前入場で無料。⚠️ ミズノ茶屋町は日曜18:00閉店。⚠️ サンタマリア号は冬季運休リスクあり（1/12〜運休予定、出発前要確認）。',
-          summary: '午前は大阪城天守閣、昼は梅田スカイビル空中庭園＆滝見小路ランチ、午後はミズノ茶屋町旗艦店と球児先生を巡り、15:00に天保山へ移動。帆船サンタマリア号と大観覧車で大阪湾の夕日を満喫し、中央線でホテルへ直帰します。',
+          date: '2027/01/10（日）', shortTitle: '大阪城・梅田グラブ・甲子園',
+          title: '大阪城・梅田グラブ巡り＆阪神甲子園球場', ticketTag: 'ICOCA（周遊パスは割高）',
+          scheduleNote: '日曜は「土休日ダイヤ」。甲子園は兵庫県西宮市で周遊パス対象外のため、周遊パス1日券（¥3,500）は元が取れません。ICOCA＋天守閣は現地購入がおすすめ。⚠️ ミズノ茶屋町は日曜18:00閉店。',
+          summary: '午前は大阪城天守閣、昼は梅田でランチとミズノ茶屋町旗艦店・球児先生、午後は阪神電車で甲子園駅へ。阪神甲子園球場と甲子園歴史館を見て、夕方は梅田に戻ってポケモンセンターとヨドバシ梅田を巡り、地下鉄でホテルへ。',
           steps: [
-            { time: '09:00 午前', title: '大阪城公園・大阪城天守閣', desc: `${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}から中央線で${st('谷町四丁目駅', 'たにまちよんちょうめ', '谷町四丁目')}へ。周遊パスで天守閣へ入場。11:15頃に北側から徒歩約15分で${st('天満橋駅', 'てんまばし', '天満橋')}へ出て、谷町線で${st('東梅田駅', 'ひがしうめだ', '東梅田')}へ直通（約10分）。` },
-            { time: '11:30 昼', title: '梅田スカイビル 空中庭園展望台＆滝見小路ランチ', desc: `${st('東梅田駅', 'ひがしうめだ', '東梅田')}から地下道経由で徒歩約15分。周遊パス無料は<strong>15:00前入場限定</strong>。昼食は地下の昭和レトロ食堂街「滝見小路」の「喝鈍」カツ丼がおすすめ。` },
-            { time: '13:15 午後', title: '梅田グラブ巡り：ミズノ オオサカ チャヤマチ ＆ 球児先生', desc: `7階建てのミズノ関西旗艦店（日曜は18:00閉店）でMizuno Proを見学後、中古・新古グラブ専門「球児先生」へ。土日はグラブ職人常駐で型付け相談も可。⏰ 海辺移動のため<strong>14:45前</strong>に出発。` },
-            { time: '15:00 海辺へ', title: '大阪港・天保山大観覧車', desc: `${st('梅田駅', 'うめだ', '梅田')}から御堂筋線→${st('本町駅', 'ほんまち', '本町')}で中央線乗換→${st('大阪港駅', 'おおさかこう', '大阪港')}へ（約30分）。1番出口から徒歩約10分で周遊パス無料の「天保山大観覧車」へ。` },
-            { time: '16:00 / 17:00', title: '帆船型観光船サンタマリア号 夕日クルーズ（周遊パス無料）', desc: `海遊館西はとば発着・所要約45分。1月の日没17:10に合わせ<strong>16:00便</strong>がベスト（15分前集合）。⚠️ 冬季運休・天候欠航の可能性があるため出発1週間前に公式確認（TEL 06-6942-5511）。` },
-            { time: '18:00 夜', title: '大阪港から中央線でホテル直帰（任意：十日戎）', desc: `${st('大阪港駅', 'おおさかこう', '大阪港')}から中央線で${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}へ乗換なし直通。🎍 体力があれば1/10本戎の「今宮戎神社」＆通天閣夜景へ（${st('恵美須町駅', 'えびすちょう', '恵美須町')}）。` }
+            { time: '09:00 午前', title: '大阪城公園・大阪城天守閣', desc: `${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}から中央線で${st('谷町四丁目駅', 'たにまちよんちょうめ', '谷町四丁目')}へ。天守閣は現地でチケット購入（¥1,200）。11:15頃に北側から徒歩約15分で${st('天満橋駅', 'てんまばし', '天満橋')}へ出て、谷町線で${st('東梅田駅', 'ひがしうめだ', '東梅田')}へ直通（約10分）。` },
+            { time: '11:30 昼', title: '梅田ランチ＆グラブ巡り：ミズノ オオサカ チャヤマチ ＆ 球児先生', desc: `梅田で昼食後、7階建てのミズノ関西旗艦店（日曜は18:00閉店）でMizuno Proを見学し、中古・新古グラブ専門「球児先生」へ。土日はグラブ職人常駐で型付け相談も可。⏰ <strong>14:30頃</strong>に阪神の大阪梅田駅へ。` },
+            { time: '14:45 甲子園へ', title: '阪神電車：大阪梅田 → 甲子園', desc: `${st('大阪梅田駅', 'おおさかうめだ', '大阪梅田')}（阪神・阪神百貨店地下）から阪神本線の特急・急行で${st('甲子園駅', 'こうしえん', '甲子園')}へ約15分・約¥300（ICOCA）。⚠️「阪急」ではなく「阪神」。周遊パス対象外。` },
+            { time: '15:00 午後', title: '阪神甲子園球場＆甲子園歴史館', desc: `駅前すぐの球場でツタの外壁を見学。「甲子園歴史館」（約¥900・月曜休館、冬季の開館時間は事前確認）で高校野球と阪神タイガースの歴史を。球場横のタイガースショップやららぽーと甲子園も。1月はオフシーズンで試合なし。` },
+            { time: '17:00 夕方', title: '梅田へ戻る：ポケモンセンターオーサカ＆ヨドバシ梅田', desc: `${st('甲子園駅', 'こうしえん', '甲子園')}から阪神本線で${st('大阪梅田駅', 'おおさかうめだ', '大阪梅田')}へ（約15分）。先に大丸梅田13階の「ポケモンセンターオーサカ」（Nintendo OSAKA併設、<strong>20:00閉店</strong>）、その後「ヨドバシ梅田」（22:00まで・免税対応）。夕食は梅田周辺で。` },
+            { time: '20:30 夜', title: '地下鉄でホテルへ', desc: `${st('梅田駅', 'うめだ', '梅田')}から御堂筋線→${st('本町駅', 'ほんまち', '本町')}で中央線に乗り換え${st('堺筋本町駅', 'さかいすじほんまち', '堺筋本町')}へ（約15〜20分）。` }
           ],
           foods: [
             { name: '喝鈍（梅田・滝見小路店）', tag: '厚切りカツ丼', desc: '梅田スカイビル地下の名物カツ丼。サクサク厚切り豚カツにとろとろ卵が絶妙。' },
@@ -8155,8 +8155,8 @@
             { name: 'ヨドバシカメラ マルチメディア梅田', tag: '大型家電・ホビー充実', desc: '夜22:00まで営業！模型・玩具・ゲーム売り場が圧巻。免税リファンド対応。' },
             { name: '日本橋でんでんタウン（スーパーキッズランド本店）', tag: '模型・フィギュア街', desc: '道頓堀〜通天閣エリアの関西最大級ホビー街。ガンプラ・鉄道模型・中古掘り出し物満載。' }
           ],
-          mapNodes: { hotel: { label: '東横INN / 堺筋本町' }, castle: { label: '大阪城・天守閣', kana: '谷町四丁目・天満橋駅' }, umeda: { kana: '空中庭園・ミズノ・球児先生' }, bay: { label: '大阪港・天保山', kana: 'サンタマリア号・大観覧車' } },
-          mapEdges: ['中央線 6分', '谷町線 10分', '御堂筋線＋中央線 約30分', '中央線 直通']
+          mapNodes: { hotel: { label: '東横INN / 堺筋本町' }, castle: { label: '大阪城・天守閣', kana: '谷町四丁目・天満橋駅' }, umeda: { kana: 'ミズノ・球児先生' }, bay: { label: '甲子園駅・阪神甲子園球場', kana: 'こうしえん' } },
+          mapEdges: ['中央線 6分', '谷町線 10分', '阪神本線 約15分', '阪神→梅田→地下鉄']
         },
         3: {
           date: '2027/01/11（月・成人の日）', shortTitle: '京都古都巡り',
@@ -8302,17 +8302,17 @@
           mapEdges: ['Nankai Rail 30m', 'Sakaisuji 8m', 'Sakaisuji 3 stops', 'Walk ~6m', 'Walk ~15m', 'Walk ~5m to Dotonbori', 'Midosuji + Chuo']
         },
         2: {
-          date: 'Jan 10, 2027 (Sun)', shortTitle: 'Castle · Umeda · Bay',
-          title: 'Osaka Castle · Umeda Glove Shops & Tempozan Sunset (Amazing Pass)', ticketTag: 'Osaka Amazing Pass 1-Day',
-          scheduleNote: 'Sunday uses Weekend/Holiday timetable. Great value with Osaka Amazing Pass 1-Day (¥3,500). Umeda Sky free entry requires arrival before 15:00. ⚠️ Mizuno Chayamachi closes at 18:00 Sun. ⚠️ Santa Maria winter maintenance starts Jan 12—recheck before departure.',
-          summary: 'Visit Osaka Castle in the morning, head to Umeda Sky Building & lunch at Takimi-Koji, explore Mizuno Flagship & Kyujisensei glove shops, then ride to Osaka Port at 15:00 for the Tempozan Ferris Wheel & Santa Maria sunset cruise before taking the Chuo Line straight back.',
+          date: 'Jan 10, 2027 (Sun)', shortTitle: 'Castle · Umeda · Koshien',
+          title: 'Osaka Castle · Umeda Glove Shops & Hanshin Koshien Stadium', ticketTag: 'ICOCA (Pass not worth it)',
+          scheduleNote: 'Sunday uses Weekend/Holiday timetable. Koshien is in Nishinomiya (Hyogo), outside the Amazing Pass area, so the 1-Day Pass (¥3,500) no longer pays off — use ICOCA and buy the castle ticket on site. ⚠️ Mizuno Chayamachi closes at 18:00 Sun.',
+          summary: 'Osaka Castle in the morning, lunch plus Mizuno Flagship & Kyujisensei glove shops in Umeda, then the Hanshin Line to Koshien Station for Hanshin Koshien Stadium and the Koshien History Museum, then back to Umeda for Pokemon Center & Yodobashi before the Metro to the hotel.',
           steps: [
-            { time: '09:00 Morning', title: 'Osaka Castle Park & Main Keep', desc: `Take the Chuo Line from ${st('堺筋本町駅', 'Sakaisuji-Hommachi', '堺筋本町')} to ${st('谷町四丁目駅', 'Tanimachi 4-chome', '谷町四丁目')} (free entry with Amazing Pass). Around 11:15 walk north ~15 min to ${st('天満橋駅', 'Temmabashi', '天満橋')} and take the Tanimachi Line straight to ${st('東梅田駅', 'Higashi-Umeda', '東梅田')} (~10 min).` },
-            { time: '11:30 Noon', title: 'Umeda Sky Building Observatory & Lunch', desc: `Walk ~15 min from ${st('東梅田駅', 'Higashi-Umeda', '東梅田')} via underground passages. Free pass entry is strictly <strong>before 15:00</strong>. Grab pork katsu-don lunch downstairs in retro Takimi-Koji.` },
-            { time: '13:15 Afternoon', title: 'Umeda Glove Tour: Mizuno Chayamachi & Kyujisensei', desc: `Tour Mizuno's 7-story Kansai flagship (closes 18:00 Sun), then browse pre-owned/mint specialty store Kyujisensei (glove craftsman on site weekends). ⏰ Leave by <strong>14:45</strong> for the bay.` },
-            { time: '15:00 Bay Area', title: 'Osaka Port · Tempozan Giant Ferris Wheel', desc: `Ride Midosuji Line from ${st('梅田駅', 'Umeda', '梅田')} 2 stops to ${st('本町駅', 'Hommachi', '本町')}, transfer to Chuo Line to ${st('大阪港駅', 'Osakako', '大阪港')} (~30 min), walk 10 min for the free Ferris Wheel ride.` },
-            { time: '16:00 / 17:00', title: 'Santa Maria Sailing Cruise Sunset (Pass Free)', desc: `Departs hourly from Kaiyukan West Pier (~45 min). Aim for the <strong>16:00 sailing</strong> to catch the ~17:10 January sunset (arrive 15 min early). ⚠️ Check winter schedule before going (06-6942-5511).` },
-            { time: '18:00 Evening', title: 'Direct Chuo Line Return (Optional: Toka Ebisu Festival)', desc: `Direct Chuo Line from ${st('大阪港駅', 'Osakako', '大阪港')} back to ${st('堺筋本町駅', 'Sakaisuji-Hommachi', '堺筋本町')}. 🎍 Optional: Jan 10 is main Toka Ebisu festival night at Imamiya Ebisu Shrine & Tsutenkaku via ${st('恵美須町駅', 'Ebisucho', '恵美須町')}.` }
+            { time: '09:00 Morning', title: 'Osaka Castle Park & Main Keep', desc: `Take the Chuo Line from ${st('堺筋本町駅', 'Sakaisuji-Hommachi', '堺筋本町')} to ${st('谷町四丁目駅', 'Tanimachi 4-chome', '谷町四丁目')} and buy the keep ticket on site (¥1,200). Around 11:15 walk north ~15 min to ${st('天満橋駅', 'Temmabashi', '天満橋')} and take the Tanimachi Line straight to ${st('東梅田駅', 'Higashi-Umeda', '東梅田')} (~10 min).` },
+            { time: '11:30 Noon', title: 'Umeda Lunch & Glove Tour: Mizuno Chayamachi & Kyujisensei', desc: `Lunch in Umeda, then Mizuno's 7-story Kansai flagship (closes 18:00 Sun) and pre-owned/mint specialty store Kyujisensei (glove craftsman on site weekends). ⏰ Head to Hanshin Osaka-Umeda Station around <strong>14:30</strong>.` },
+            { time: '14:45 To Koshien', title: 'Hanshin Line: Osaka-Umeda → Koshien', desc: `From ${st('大阪梅田駅', 'Osaka-Umeda (Hanshin)', '大阪梅田')} under Hanshin Dept. Store, take a Hanshin Main Line limited express/express to ${st('甲子園駅', 'Koshien', '甲子園')} (~15 min, ~¥300 by ICOCA). ⚠️ Hanshin, not Hankyu. Not covered by the Amazing Pass.` },
+            { time: '15:00 Afternoon', title: 'Hanshin Koshien Stadium & Koshien History Museum', desc: `The ivy-covered stadium is right by the station. The Koshien History Museum (~¥900, closed Mon; check winter hours) covers high-school baseball and the Hanshin Tigers. Tigers shop next door and Lalaport Koshien nearby. January is off-season — no games.` },
+            { time: '17:00 Evening', title: 'Back to Umeda: Pokemon Center Osaka & Yodobashi Umeda', desc: `Hanshin Line from ${st('甲子園駅', 'Koshien', '甲子園')} to ${st('大阪梅田駅', 'Osaka-Umeda', '大阪梅田')} (~15 min). Pokemon Center Osaka first (Daimaru Umeda 13F with Nintendo OSAKA, <strong>closes 20:00</strong>), then Yodobashi Umeda (open till 22:00, tax-free). Dinner around Umeda.` },
+            { time: '20:30 Night', title: 'Metro back to the hotel', desc: `Midosuji Line from ${st('梅田駅', 'Umeda', '梅田')} to ${st('本町駅', 'Hommachi', '本町')}, then Chuo Line to ${st('堺筋本町駅', 'Sakaisuji-Hommachi', '堺筋本町')} (~15–20 min).` }
           ],
           foods: [
             { name: 'Katsudon (Umeda Takimi-Koji)', tag: 'Thick Pork Katsudon', desc: 'Crispy thick-cut pork cutlet simmered in silky egg right under Umeda Sky Building.' },
@@ -8324,8 +8324,8 @@
             { name: 'Yodobashi Camera Umeda', tag: 'Mega Tech & Toy Floor', desc: 'Open late until 22:00 with huge model kit, toy, and electronics floors; tax-refund ready.' },
             { name: 'Nipponbashi Den-Den Town (Super Kids Land)', tag: 'Models & Hobby District', desc: 'Kansai\'s largest hobby street between Dotonbori and Tsutenkaku for kits & collectibles.' }
           ],
-          mapNodes: { hotel: { label: 'Hotel / Sakaisuji-Hommachi', kana: 'Base Camp' }, castle: { label: 'Osaka Castle', kana: 'Tanimachi 4 / Temmabashi' }, umeda: { label: 'Umeda / Osaka Stn', kana: 'Sky Bldg · Mizuno · Kyuji' }, bay: { label: 'Osaka Port · Tempozan', kana: 'Santa Maria · Ferris Wheel' } },
-          mapEdges: ['Chuo Line 6m', 'Tanimachi 10m', 'Midosuji + Chuo ~30m', 'Chuo Direct']
+          mapNodes: { hotel: { label: 'Hotel / Sakaisuji-Hommachi', kana: 'Base Camp' }, castle: { label: 'Osaka Castle', kana: 'Tanimachi 4 / Temmabashi' }, umeda: { label: 'Umeda / Osaka Stn', kana: 'Mizuno · Kyuji' }, bay: { label: 'Koshien Stn · Stadium', kana: 'Hanshin Koshien' } },
+          mapEdges: ['Chuo Line 6m', 'Tanimachi 10m', 'Hanshin ~15m', 'Hanshin → Umeda → Metro']
         },
         3: {
           date: 'Jan 11, 2027 (Mon · Holiday)', shortTitle: 'Kyoto Heritage Loop',
@@ -8507,7 +8507,7 @@
           fin_cash: '日本円現金（千円札・小銭含む。アサダスポーツのグラブは現金のみのため予算確保）',
           fin_ins: '海外旅行保険加入（電子証券オフライン保存・SOSタブに緊急電話入力）',
           tax_new: '2026/11新免税制度の確認：店頭税込払→QR登録→出国時預け入れ前に税関確認',
-          fin_tickets: '南海ラピートデジタル券・大阪周遊パス1日券（Day 2）購入＆ICOCA残高確認',
+          fin_tickets: '南海ラピートデジタル券購入＆ICOCA残高確認（Day 2は甲子園のため周遊パス不要）',
           fin_passcheck: '大阪周遊パス公式サイトで最新料金・無料施設一覧を再確認',
           tech_esim: '日本5日間eSIM／ローミング開通（駅時刻表・Googleマップ用）',
           tech_offline: '本HTMLファイルをスマホ／NASにオフライン保存（Safari/Chromeで開く）',
@@ -8535,7 +8535,7 @@
           fin_cash: 'JPY cash (include ¥1,000 bills & coins; Asada Sports gloves are cash-only)',
           fin_ins: 'Travel & delay insurance policy saved offline; emergency numbers added in SOS tab',
           tax_new: 'Review Nov 2026 Tax Refund rule: pay tax-incl. in store → QR register → customs verify before bag drop',
-          fin_tickets: 'Buy Nankai Rapi:t digital tickets & Day 2 Osaka Amazing Pass; verify ICOCA balance',
+          fin_tickets: 'Buy Nankai Rapi:t digital tickets; verify ICOCA balance (Amazing Pass not needed for the Koshien Day 2)',
           fin_passcheck: 'Verify latest Osaka Amazing Pass price & free-entry list on official site',
           tech_esim: 'Activate 5-day Japan eSIM / roaming for live timetables & Google Maps',
           tech_offline: 'Save this offline HTML handbook to phone/NAS & open in Safari or Chrome',
@@ -9032,7 +9032,7 @@
     const REM_DATA = {
       pre: [
         ['登錄 Visit Japan Web（退稅與入境用），截圖 QR 碼存在相簿。', 'Visit Japan Web に登録し、QRコードをスクショして保存。', 'Register on Visit Japan Web and screenshot the QR code.'],
-        ['在 Klook 買好 Day 5 的 Rapi:t（天下茶屋→關西機場）和 Day 2 周遊卡；Day 1 機場→市區的票可先買、也可當天現場買。', 'KlookでDay 5のラピート（天下茶屋→関空）とDay 2周遊パスを予約。Day 1は事前でも当日窓口でも可。', 'Book the Day 5 Rapi:t (Tengachaya → KIX) and Day 2 Amazing Pass on Klook; Day 1 airport ticket can wait.'],
+        ['在 Klook 買好 Day 5 的 Rapi:t（天下茶屋→關西機場）；Day 2 改去甲子園，周遊卡不用買。Day 1 機場→市區的票可先買、也可當天現場買。', 'KlookでDay 5のラピート（天下茶屋→関空）を予約。Day 2は甲子園のため周遊パス不要。Day 1は事前でも当日窓口でも可。', 'Book the Day 5 Rapi:t (Tengachaya → KIX) on Klook; skip the Amazing Pass for the Koshien Day 2. Day 1 airport ticket can wait.'],
         ['聯絡阿薩達與吉川清：事先告知到訪日期與時間；阿薩達手套只收現金。', 'アサダスポーツと吉川清商店へ訪問日時を事前連絡。アサダのグラブは現金のみ。', 'Notify Asada Sports and Yoshikawa Kiyoshi of your visit; Asada gloves are cash only.'],
         ['登錄富邦 J 卡日本回饋活動、準備日幣現金、確認手機網路（eSIM／漫遊）。', '富邦Jカードの特典登録、日本円の現金、eSIM／ローミングの準備。', 'Register the Fubon J card promo, get yen cash, and sort out mobile data (eSIM/roaming).']
       ],
@@ -9041,7 +9041,7 @@
         ['週六人潮高：Spotaka → Bic Camera → 道頓堀 → 心齋橋，拍完照就走；晚餐回飯店附近吃。', '土曜は混雑。スポタカ→ビックカメラ→道頓堀→心斎橋、撮影したら移動。夕食はホテル周辺で。', 'Saturday is crowded: Spotaka → Bic Camera → Dotonbori → Shinsaibashi, snap and go; eat dinner near the hotel.']
       ],
       2: [
-        ['梅田球具請 10:00 開店就到；大阪周遊卡首次使用時才開始計時。', '梅田のグラブ店は10時の開店直後に。周遊パスは初回使用から有効。', 'Hit Umeda glove shops at 10:00 opening; the Pass starts at first use.']
+        ['大阪城 9:00 開門就到；下午去甲子園是搭「阪神」（不是阪急），用 ICOCA 刷卡。', '大阪城は9時開門に合わせて。午後の甲子園は「阪神」（阪急ではない）でICOCA利用。', 'Be at Osaka Castle by 9:00; for Koshien take the Hanshin (not Hankyu) line with ICOCA.']
       ],
       3: [
         ['1/11 是成人之日連假：伏見稻荷 8:00 前到，清水寺開門即到；移動以電車為主。', '1/11は成人の日の連休。伏見稲荷は8時前、清水寺は開門直後。移動は電車中心。', 'Coming of Age Day holiday: Fushimi Inari before 8:00, Kiyomizu at opening; use trains.']
@@ -9101,7 +9101,7 @@
       ['2027-01-08T12:00:00Z', '出發前一晚：護照、VJW QR、eSIM、日幣現金、Klook 票', '台灣時間 20:00'],
       ['2027-01-08T21:30:00Z', '出發：CI152 09:45 起飛（TPE→KIX），確認護照與 VJW QR', '台灣時間 05:30'],
       ['2027-01-09T04:20:00Z', '落地：排隊出關時可用 Klook 訂 Rapi:t，訂不到就用南海售票機', '日本時間 13:20'],
-      ['2027-01-09T23:30:00Z', 'Day 2：梅田球具 10:00 開店就到；周遊卡首次使用才計時', '日本時間 08:30（1/10）'],
+      ['2027-01-09T23:30:00Z', 'Day 2：9:00 大阪城；下午搭阪神去甲子園（ICOCA）', '日本時間 08:30（1/10）'],
       ['2027-01-10T22:00:00Z', 'Day 3：成人之日連假，伏見稻荷 8:00 前到', '日本時間 07:00（1/11）'],
       ['2027-01-11T23:30:00Z', 'Day 4：阿薩達 9:30（只收現金）、吉川清 11:00（暫定）', '日本時間 08:30（1/12）'],
       ['2027-01-12T23:45:00Z', 'Day 5：09:45 退房出發；Rapi:t 目標 11:30 前到機場；退稅海關在 T1 4F', '日本時間 08:45（1/13）']
@@ -9152,7 +9152,7 @@
     })();
 
     function setLang(lang) {
-      if (lang !== 'zh' && lang !== 'ja' && lang !== 'en') return;
+      if (lang !== 'zh' && lang !== 'en') return;
       currentLang = lang;
       try { localStorage.setItem('jp2027_lang', lang); } catch (e) {}
       applyStaticI18n();
@@ -9173,7 +9173,7 @@
       refreshTTLinks();
       if (typeof renderHelperSections === 'function') renderHelperSections();
       if (typeof loadJapaneseVoice === 'function') loadJapaneseVoice();
-      showToast(lang === 'ja' ? '表示言語：日本語' : (lang === 'en' ? 'Language: English' : '顯示語言：繁體中文'));
+      showToast(lang === 'en' ? 'Language: English' : '顯示語言：繁體中文');
     }
 
     function initLang() {

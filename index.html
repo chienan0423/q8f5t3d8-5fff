@@ -1835,7 +1835,7 @@
           <div class="title-row">
             <h1 class="site-title" data-i18n="siteTitle">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent" data-i18n="editionBadge">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v72・2026/12/21</span>
+            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v73・2026/12/21</span>
           </div>
           <p class="subtitle hdr-sub" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -2879,7 +2879,7 @@
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer" data-i18n="siteFooter">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・5 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v72（2026/12/21）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・5 款主題・3 語切換・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v73（2026/12/21）
   </footer>
 
   <script>
@@ -6048,6 +6048,54 @@
       </details>`;
     }
 
+
+    // ==================== v73 飯店周邊晚餐小卡（Google 3.5★以上） ====================
+    const DINNER_NEAR = [
+      { n: 'そばと地酒 天ぷら さき', r: '4.6', c: 105, t: ['蕎麥麵・天婦羅', 'そば・天ぷら', 'Soba & tempura'], pid: 'ChIJNVwu6xTnAGARFEANG5RFS14',
+        h: { 1: '17:30–22:30', 2: '17:30–22:30', 3: '17:30–22:30', 4: '17:30–22:30' },
+        note: ['週六日也有晚餐，以蕎麥麵和天婦羅為主。', '土日も夜営業。そばと天ぷらが中心。', 'Open for dinner on weekends too; soba and tempura.'] },
+      { n: 'Wataya', r: '4.6', c: 67, t: ['炸豬排', 'とんかつ', 'Tonkatsu'], pid: 'ChIJ6Uf-BpHnAGARvnEKMx8l-Vw',
+        h: { 4: '17:00–21:00' },
+        note: ['小店，評論提到不收信用卡，請帶現金；週六只開午餐、週日休。', '小さな店。カード不可との口コミあり、現金を。土曜は昼のみ、日曜休み。', 'Tiny shop; a review says no credit cards — bring cash. Saturday lunch only, closed Sunday.'] },
+      { n: 'Tonmasa', r: '4.4', c: 170, t: ['炸豬排', 'とんかつ', 'Tonkatsu'], pid: 'ChIJP25XNyDnAGARuquAijaSLyk',
+        h: { 3: '至 20:00', 4: '至 20:00' },
+        note: ['晚餐只到 20:00，要早一點去；週六只到 14:00、週日休。', '夜は20:00まで。土曜は14:00まで、日曜休み。', 'Dinner only until 20:00; Saturday until 14:00; closed Sunday.'] },
+      { n: 'Tonkatsu Taisho', r: '4.4', c: 165, t: ['炸豬排', 'とんかつ', 'Tonkatsu'], pid: 'ChIJMadw0yTnAGARraIwBYV5A7w',
+        h: { 1: '18:00–20:30', 3: '18:00–20:30', 4: '18:00–20:30' },
+        note: ['晚餐 18:00–20:30，週日休。', '夜は18:00〜20:30、日曜休み。', 'Dinner 18:00–20:30; closed Sunday.'] },
+      { n: 'Menya-Yama Honmachidori', r: '4.4', c: 343, t: ['拉麵', 'ラーメン', 'Ramen'], pid: 'ChIJTd8NRyDnAGARJHZdzfM4L7A',
+        h: { 1: '18:00 起', 2: '18:00–23:00', 3: '18:00–23:00', 4: '18:00–23:00' },
+        note: ['先在販賣機買票，評論提到只收現金。', '券売機で先に購入。口コミでは現金のみ。', 'Buy a ticket at the machine first; a review says cash only.'] },
+      { n: 'Ramen stand Men box', r: '4.3', c: 588, t: ['拉麵', 'ラーメン', 'Ramen'], pid: 'ChIJz1E7CtLnAGAREryeDkq7AUc',
+        h: { 1: '18:00–22:00', 3: '18:00–22:00', 4: '18:00–22:00' },
+        note: ['週日休；有英文菜單。', '日曜休み。英語メニューあり。', 'Closed Sunday; English menu available.'] },
+      { n: 'Udo-An', r: '4.3', c: 238, t: ['手打蕎麥麵', '手打ちそば', 'Handmade soba'], pid: 'ChIJZ4HJUh_nAGARelj_eGaT9Hw',
+        h: { 3: '17:10–22:00', 4: '17:10–22:00' },
+        note: ['有評論說 17:45 到店被告知已打烊，營業時間可能不準，建議先確認；週六只開午餐、週日休。', '17:45に閉店と言われた口コミあり。事前に確認を。土曜は昼のみ、日曜休み。', 'One review was told it was closed at 17:45 — confirm first. Saturday lunch only; closed Sunday.'] },
+      { n: 'どろそば将 堺筋本町店', r: '4.1', c: 566, t: ['濃厚拉麵', '濃厚ラーメン', 'Rich ramen'], pid: 'ChIJwfckbRznAGAR1Lez3O7GhRo',
+        h: { 1: '至 23:00', 2: '至 23:00', 3: '至 23:00', 4: '至 23:00' },
+        note: ['每天營業；評論提到只收現金，濃度可選 4 段。', '毎日営業。口コミでは現金のみ。濃さは4段階。', 'Open daily; a review says cash only; four thickness levels.'] },
+      { n: 'OSAKA ENGINE RAMEN', r: '4.7', c: 1269, t: ['拉麵（有素食選項）', 'ラーメン（ベジあり）', 'Ramen (vegetarian options)'], pid: 'ChIJtyVkFwDnAGARssbrLQ12Nc4',
+        h: { 1: '請再確認', 2: '請再確認', 3: '請再確認', 4: '請再確認' },
+        note: ['評論提到有素食拉麵；Google 顯示的營業時間不一致，請出發前再確認，遊客多可能排隊。', 'ベジラーメンありとの口コミ。営業時間の表示が不一致のため要確認。観光客が多く行列の可能性。', 'Reviews mention vegetarian ramen; Google hours look inconsistent — confirm before going; may queue.'] }
+    ];
+    function dinnerCardHtml(day) {
+      if (day < 1 || day > 4) return '';
+      const rows = DINNER_NEAR.filter(x => x.h[day]);
+      if (!rows.length) return '';
+      const warn = day === 3
+        ? L('⚠️ 1/11 是國定假日，Google 顯示的是平常週一的時間；週日休的店假日也可能休，出發前請再確認。', '⚠️ 1/11は祝日。表示は通常の月曜の時間です。日曜休みの店は祝日も休みの可能性があるため要確認。', '⚠️ Jan 11 is a public holiday; hours shown are for a normal Monday. Shops closed on Sundays may also close — confirm first.')
+        : day === 1 ? L('週六晚餐：Wataya、Tonmasa、Udo-An 週六只開午餐，所以不列入。', '土曜の夜：Wataya・Tonmasa・Udo-Anは昼のみのため除外。', 'Saturday dinner: Wataya, Tonmasa and Udo-An are lunch-only, so they are left out.')
+        : day === 2 ? L('週日：多數店公休，只列出週日有晚餐的店。', '日曜：休みの店が多く、夜営業のみ掲載。', 'Sunday: many shops are closed; only dinner-open ones are listed.') : '';
+      const items = rows.map(x => `<li style="margin-bottom:0.55rem;"><div style="display:flex; justify-content:space-between; gap:0.5rem; align-items:flex-start;"><div><b>${x.n}</b> <span class="badge badge-sec">${x.r}★（${x.c}）</span><br><span class="text-muted" style="font-size:0.82rem;">${L(x.t[0], x.t[1], x.t[2])}｜${x.h[day]}</span></div><a class="btn btn-outline btn-sm" style="flex-shrink:0;" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.n + ' Osaka')}&query_place_id=${x.pid}">📍 Maps</a></div><div style="font-size:0.84rem;">${L(x.note[0], x.note[1], x.note[2])}</div></li>`).join('');
+      return `<details class="card" id="dinnerCard${day}"><summary style="cursor:pointer; font-weight:800;">🍽️ ${L('飯店周邊晚餐（避開難波、心齋橋）', 'ホテル周辺の夕食（難波・心斎橋を避けて）', 'Dinner near the hotel (away from Namba/Shinsaibashi)')}</summary>
+        <p class="text-muted" style="font-size:0.8rem; margin-top:0.5rem;">${L('堺筋本町・本町一帶，Google 地圖評分 3.5★以上。Google 評分比日本的食べログ寬鬆，所以我挑的多是 4★上下。評分與營業時間為 2026/12/21 查詢，出發前請再確認。', '堺筋本町・本町周辺、Googleマップ3.5★以上。食べログより高めに出るためほぼ4★前後を選びました。評価と営業時間は2026/12/21時点、出発前に要確認。', 'Around Sakaisuji-Hommachi/Hommachi, Google rating 3.5★+. Google runs higher than Tabelog, so most picks are around 4★. Ratings and hours checked 2026/12/21 — confirm before going.')}</p>
+        ${warn ? `<p style="font-size:0.84rem; margin:0.4rem 0;">${warn}</p>` : ''}
+        <ul style="margin-top:0.5rem; list-style:none; padding:0;">${items}</ul>
+        <p class="text-muted" style="font-size:0.78rem;">${L('點餐前可以問：「牛肉は入っていますか？」', '注文前に：「牛肉は入っていますか？」', 'Before ordering ask: 「牛肉は入っていますか？」 (Does it contain beef?)')}</p>
+      </details>`;
+    }
+
     function renderDayContent(dayNum) {
       const rawD = DAYS_DATA.find(item => item.day === dayNum);
       if (!rawD) return;
@@ -6179,6 +6227,7 @@
 
         ${crowdCardHtml(d.day)}
         ${rapitCardHtml(d.day)}
+        ${dinnerCardHtml(d.day)}
 
         <!-- Responsive SVG Route Map -->
         <div class="card stack-sm">
@@ -7879,7 +7928,7 @@
         pageTitle: '2027 京阪神・京阪奈 5日間ひとり旅ハンドブック｜Alan グラブ工房巡礼版',
         siteTitle: '2027 京阪奈 4泊5日 ひとり旅ハンドブック',
         editionBadge: '⚾ Alan グラブ工房巡礼版',
-        verBadge: 'Version v72・2026/12/21',
+        verBadge: 'Version v73・2026/12/21',
         subtitle: '2027/01/09（土）～ 01/13（水）｜青枠の駅名をタップすると時刻表が開きます（Google／Yahoo! 切替可）',
         theme_leather: '🌸 桜抹茶', theme_indigo: '📜 羊皮紙',
         theme_transit: '⛩️ 和風', theme_matsuri: '🎆 祭典', theme_snow: '❄️ 雪景',
@@ -7892,13 +7941,13 @@
         portalNavitime: '🧭 NAVITIME Japan Travel ↗',
         portalGmaps: '📍 Googleマップ経路 ↗',
         fabSearch: '🔍 検索', fabCalc: '💴 換算', fabTop: '⬆️ トップへ', fabHelper: '🧰 お助け',
-        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜5テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v72（2026/12/21）'
+        siteFooter: '2027 京阪奈 4泊5日 ひとり旅ハンドブック（オフライン単一HTML版）｜5テーマ・3言語切替・駅時刻表・グラブ工房ガイド｜良い旅を！⚾🇯🇵｜v73（2026/12/21）'
       },
       en: {
         pageTitle: '2027 Kansai 5-Day Solo Handbook | Alan\'s Baseball Glove Pilgrimage',
         siteTitle: '2027 Osaka · Kyoto · Nara 5-Day Solo Handbook',
         editionBadge: '⚾ Alan\'s Glove Workshop Edition',
-        verBadge: 'Version v72 · 2026/12/21',
+        verBadge: 'Version v73 · 2026/12/21',
         subtitle: 'Jan 9 (Sat) – Jan 13 (Wed), 2027 | Tap any blue-framed station for live timetables (Google / Yahoo!)',
         theme_leather: '🌸 Sakura', theme_indigo: '📜 Parchment',
         theme_transit: '⛩️ Washi', theme_matsuri: '🎆 Matsuri', theme_snow: '❄️ Snow',
@@ -7911,7 +7960,7 @@
         portalNavitime: '🧭 NAVITIME Japan ↗',
         portalGmaps: '📍 Google Maps ↗',
         fabSearch: '🔍 Search', fabCalc: '💴 JPY Calc', fabTop: '⬆️ Back to top', fabHelper: '🧰 Helper',
-        siteFooter: '2027 Kansai 5-Day Solo Travel Handbook (Offline Single-File Edition) · 5 Themes · 3 Languages · Glove Pilgrimage & Live Timetables ⚾🇯🇵 · v72 (2026/12/21)'
+        siteFooter: '2027 Kansai 5-Day Solo Travel Handbook (Offline Single-File Edition) · 5 Themes · 3 Languages · Glove Pilgrimage & Live Timetables ⚾🇯🇵 · v73 (2026/12/21)'
       }
     };
 

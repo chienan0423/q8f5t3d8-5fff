@@ -1899,9 +1899,10 @@
         <button type="button" role="tab" aria-selected="true" data-tab="itinerary" onclick="switchTab('itinerary')" class="nav-tab active">📅 5日行程</button>
         <button type="button" role="tab" aria-selected="false" data-tab="gloves" onclick="switchTab('gloves')" class="nav-tab">⚾ 球具朝聖地圖</button>
         <button type="button" role="tab" aria-selected="false" data-tab="japanese" onclick="switchTab('japanese')" class="nav-tab">🗣️ 實用日文</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="tickets" onclick="switchTab('tickets')" class="nav-tab">🎫 交通・刷卡・退稅</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="tickets" onclick="switchTab('tickets')" class="nav-tab">🚆 交通・票券</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="pay" onclick="switchTab('pay')" class="nav-tab">💳 刷卡・退稅</button>
         <button type="button" role="tab" aria-selected="false" data-tab="food" onclick="switchTab('food')" class="nav-tab">🍜 美食與加碼</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="stories" onclick="switchTab('stories')" class="nav-tab">📖 景點故事</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="drug" onclick="switchTab('drug')" class="nav-tab">💊 藥妝</button>
         <button type="button" role="tab" aria-selected="false" data-tab="local" onclick="switchTab('local')" class="nav-tab">🌤️ 天氣・新聞</button>
         <button type="button" role="tab" aria-selected="false" data-tab="ledger" onclick="switchTab('ledger')" class="nav-tab">💰 記帳</button>
         <button type="button" role="tab" aria-selected="false" data-tab="checklist" onclick="switchTab('checklist')" class="nav-tab">✅ 行前檢核</button>
@@ -2088,23 +2089,44 @@
       </div>
     </section>
 
-    <!-- ==================== TAB: SPOT STORIES ==================== -->
-    <section id="tab-stories" class="tab-panel hidden">
-      <div class="card stack-md" style="border-width:2px; border-color:var(--accent-primary);">
-        <h2 style="font-size:1.3rem; font-weight:800;">📖 景點故事</h2>
-        <p class="text-muted" style="font-size:0.86rem;">依行程順序，簡單講每個景點的來歷與小知識。標「已用公開資料核對」的（天保山、清水寺、東大寺）是我查過維基百科英文版；標「一般資料整理」的是一般公開資料，<strong>年代與數字請當參考</strong>，現場說明牌為準。</p>
+    <!-- ==================== TAB: DRUGSTORES ==================== -->
+    <section id="tab-drug" class="tab-panel hidden">
+      <div class="card stack-sm" style="border-width:2px; border-color:var(--accent-primary);">
+        <h2 style="font-size:1.3rem; font-weight:800;">💊 藥妝採買（松本清・大國）</h2>
+        <p class="text-muted" style="font-size:0.86rem;">不綁定哪一天，哪天順路就去。大阪集中在<strong>難波、道頓堀、心齋橋筋</strong>，走路 10 分鐘內有 6 間；京都在錦市場有一間 Sundrug 可順路看看。營業時間取自 Google Maps（2026/12/29 查詢），出發前請再確認。</p>
       </div>
-      <div id="storiesContainer" class="stack-md"></div>
+
+      <div class="card stack-sm">
+        <h3 style="font-size:1.05rem; font-weight:800;">🧭 什麼時候去比較順？</h3>
+        <div class="grid-3">
+          <div class="subtle-box stack-sm"><div class="text-accent" style="font-weight:800; font-size:0.9rem;">Day 1 傍晚（最順）</div><div class="text-muted" style="font-size:0.84rem;">Spotaka → Bic Camera → 道頓堀 → 心齋橋筋，路上就會經過，這些店都開到 23:00 後。</div></div>
+          <div class="subtle-box stack-sm"><div class="text-accent" style="font-weight:800; font-size:0.9rem;">Day 2 晚上（備案）</div><div class="text-muted" style="font-size:0.84rem;">梅田回飯店後若還有體力，可地鐵到心齋橋或難波補買。</div></div>
+          <div class="subtle-box stack-sm"><div class="text-accent" style="font-weight:800; font-size:0.9rem;">Day 5 上午（不建議）</div><div class="text-muted" style="font-size:0.84rem;">CI153 14:30 起飛，上午只有約 30 分鐘空檔，只適合補買一兩樣小東西。</div></div>
+        </div>
+      </div>
+
+      <div id="drugShopsContainer" class="grid-2"></div>
+
+      <div class="card stack-sm" style="border-left:4px solid var(--accent-primary);">
+        <h3 style="font-size:1.05rem; font-weight:800;">🛍️ 買的時候注意</h3>
+        <div class="text-muted stack-sm" style="font-size:0.86rem;">
+          <div>• <strong>這幾間觀光區分店 Google 評價偏低</strong>，多半是店員態度與結帳糾紛：有人說優惠「只限一件」、被多加品項、被告知不能退稅。<strong>付款前請核對收據品項和金額。</strong></div>
+          <div>• <strong>先比價再買：</strong>用手機拍架上標價，在 2–3 間比較。大國是大阪本地連鎖，一般口碑偏便宜，但我沒有可靠的逐項比價資料。</div>
+          <div>• <strong>退稅（2026/11 新制）：</strong>先付含稅價，出境時在機場經海關確認後才退款；多數店同店同日消費滿約 ¥5,000（未稅）才能辦，要帶<strong>實體護照</strong>。流程見「💳 刷卡・退稅」分頁。</div>
+          <div>• <strong>J 卡：</strong>面對面刷卡單筆滿 NT$1,000 才有加碼，需先登錄（見「💳 刷卡・退稅」分頁）。</div>
+          <div>• <strong>京都價格：</strong>我沒查到京都比大阪便宜的證據，大阪（尤其大國）通常更划算，不必特地等到京都再買。</div>
+          <div>• <strong>飯店附近：</strong>東橫INN 大阪本町2 附近有杉藥局 本町二丁目店（堺筋本町站走路約 5 分），但只開週一到週五 10:00–19:00、週六 10:00–14:00、週日與國定假日休，較像調劑藥局，不適合晚上補貨。</div>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== TAB 4: TICKETS, TRANSIT, J-CARD & TAX REFUND (MERGED) ==================== -->
+    <!-- ==================== TAB 4: TICKETS & TRANSIT ==================== -->
     <section id="tab-tickets" class="tab-panel hidden">
       <div class="card stack-sm" style="padding:0.85rem 1.1rem;">
         <div class="controls-row">
           <span style="font-size:0.82rem; font-weight:800; color:var(--text-muted);">快速跳轉：</span>
           <button type="button" class="btn btn-primary btn-sm" onclick="scrollToSec('sec-transit')">🚦 今日交通・路線色</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="scrollToSec('sec-jcard')">💳 J 卡優惠</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="scrollToSec('sec-taxrefund')">💴 機場退稅</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('pay')">💳 刷卡・退稅分頁 →</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="scrollToSec('sec-passcalc')">🧮 周遊卡試算</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="scrollToSec('sec-icoca-cash')">📱 ICOCA 現金儲值</button>
         </div>
@@ -2458,6 +2480,19 @@
           </div>
           <div id="trTypes" class="stack-md"></div>
           <p class="text-muted" style="font-size:0.78rem;">標「已查證」的是官方或相關資料確認過，標「一般認知」的我沒有逐條對照官方，實際停站與開行時段請以車站時刻表為準。</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB: PAYMENT (J CARD) & TAX REFUND ==================== -->
+    <section id="tab-pay" class="tab-panel hidden">
+      <div class="card stack-sm" style="padding:0.85rem 1.1rem;">
+        <div class="controls-row">
+          <span style="font-size:0.82rem; font-weight:800; color:var(--text-muted);">快速跳轉：</span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="scrollToSec('sec-taxrefund')">💴 機場退稅</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="scrollToSec('sec-jcard')">💳 J 卡優惠</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('tickets')">🚆 交通・票券分頁 →</button>
         </div>
       </div>
 
@@ -3246,8 +3281,8 @@
     const TAB_ALIASES = {
       jputil: { tab: 'japanese', anchor: 'sec-jputil' },
       transit: { tab: 'tickets', anchor: 'sec-transit' },
-      taxrefund: { tab: 'tickets', anchor: 'sec-taxrefund' },
-      jcard: { tab: 'tickets', anchor: 'sec-jcard' },
+      taxrefund: { tab: 'pay', anchor: 'sec-taxrefund' },
+      jcard: { tab: 'pay', anchor: 'sec-jcard' },
       extras: { tab: 'food', anchor: 'sec-extras' }
     };
     function scrollToSec(id) {
@@ -7722,6 +7757,9 @@
           { label: L('🧮 周遊卡 1 日券回本試算', '🧮 周遊パス元取り試算', '🧮 Amazing Pass Calc'), sel: '#sec-passcalc' },
           { label: L('📱 ICOCA 超商現金儲值備援', '📱 ICOCA 現金チャージ', '📱 ICOCA Cash Top-Up'), sel: '#sec-icoca-cash' },
           { label: L('🚦 今日交通面板與路線色', '🚦 本日の運行パネル', '🚦 Live Transit & Metro Colors'), sel: '#trNow' },
+          { label: L('🚃 車種說明（特急・急行）', '🚃 列車種別', '🚃 Train Types'), sel: '#sec-transit' }
+        ],
+        pay: [
           { label: L('💴 關西機場退稅（2026/11 新制）', '💴 関西空港 免税リファンド', '💴 KIX Tax Refund'), sel: '#sec-taxrefund' },
           { label: L('💳 富邦 J 卡優惠攻略', '💳 富邦 Jカード特典', '💳 Fubon J-Card Perks'), sel: '#sec-jcard' }
         ],
@@ -7734,12 +7772,10 @@
           { label: L('✨ 在地加碼＆十日戎', '✨ 寄り道・十日戎', '✨ Local Extras & Festival'), sel: '#sec-extras' },
           { label: L('🚫🐄 大阪小吃「牛肉陷阱」', '🚫🐄 牛肉トラップ一覧', '🚫🐄 Beef Traps to Avoid'), sel: '#sec-beef-trap' }
         ],
-        stories: [
-          { label: L('Day 1・難波・道頓堀', 'Day 1・難波・道頓堀', 'Day 1 · Namba & Dotonbori'), sel: '#tab-stories details.lg-group:nth-of-type(1)', openDetails: true },
-          { label: L('Day 2・大阪城・梅田・天保山', 'Day 2・大阪城・梅田・湾岸', 'Day 2 · Castle, Umeda & Bay'), sel: '#tab-stories details.lg-group:nth-of-type(2)', openDetails: true },
-          { label: L('Day 3・伏見稻荷・清水寺・祇園', 'Day 3・伏見稲荷・清水・祇園', 'Day 3 · Kyoto Landmarks'), sel: '#tab-stories details.lg-group:nth-of-type(3)', openDetails: true },
-          { label: L('Day 4・三宅町職人・奈良東大寺', 'Day 4・三宅町工房・奈良', 'Day 4 · Miyake & Nara'), sel: '#tab-stories details.lg-group:nth-of-type(4)', openDetails: true },
-          { label: L('Day 5・黑門市場', 'Day 5・黒門市場', 'Day 5 · Kuromon Market'), sel: '#tab-stories details.lg-group:nth-of-type(5)', openDetails: true }
+        drug: [
+          { label: L('🧭 什麼時候去比較順', '🧭 行くタイミング', '🧭 When to Go'), sel: '#tab-drug > .card:nth-child(2)' },
+          { label: L('🏪 大阪・京都藥妝店', '🏪 大阪・京都のドラッグストア', '🏪 Drugstores'), sel: '#drugShopsContainer' },
+          { label: L('🛍️ 買的時候注意', '🛍️ 買い物の注意', '🛍️ Shopping Notes'), sel: '#tab-drug > .card:last-child' }
         ],
         local: [
           { label: L('🌤️ 大阪・京都・奈良即時天氣', '🌤️ 大阪・京都・奈良 天気予報', '🌤️ Osaka/Kyoto/Nara Weather'), sel: '#tab-local > .card:nth-child(1)' },
@@ -8024,14 +8060,12 @@
           }
         });
       }
-      // 景點故事
-      if (typeof STORIES_DATA !== 'undefined') {
-        STORIES_DATA.forEach(grp => {
-          grp.items.forEach(stItem => {
-            if (hit(grp.day, grp.sub, stItem.title, stItem.kana || '', stItem.body, stItem.tip || '', '故事', '歷史')) {
-              hits.push({ kind: '📖 景點故事', badge: grp.day, title: stItem.title, sub: stItem.body.slice(0, 72) + '…', tab: 'stories' });
-            }
-          });
+      // 藥妝
+      if (typeof DRUG_SHOPS !== 'undefined') {
+        DRUG_SHOPS.forEach(d => {
+          if (hit(d.brand, d.name, d.area, d.address, d.note, '藥妝', '松本清', '大國', 'ダイコク', 'マツモトキヨシ', 'drug')) {
+            hits.push({ kind: '💊 藥妝', badge: d.brand, title: d.name, sub: d.area + '・' + d.hours, tab: 'drug' });
+          }
         });
       }
       // 球具店
@@ -8119,120 +8153,41 @@
     }
 
     // ==================== TRILINGUAL I18N ENGINE (繁中 / 日本語 / ENGLISH) ====================
-    const STORIES_DATA = [
-      {
-        day: 'Day 1・1/9（六）', sub: '難波、道頓堀（2 則）', open: true,
-        items: [
-          { title: '道頓堀與固力果跑跑人', kana: 'どうとんぼり', verified: false,
-            body: '道頓堀是一條人工運河，名字來自開鑿者之一的商人成安道頓，工程約從 1612 年開始。後來沿岸慢慢聚集劇場和餐飲店，變成大阪最熱鬧的娛樂街。',
-            tip: '橋上拍「跑跑人」是經典打卡。固力果的招牌從 1935 年第一代開始，現在看到的是 2014 年換成 LED 的版本。',
-            see: '先在橋上看招牌，再沿運河邊走，晚上燈光倒映在水面最好看。' },
-          { title: '法善寺橫丁・水掛不動（可選）', kana: 'ほうぜんじよこちょう', verified: false,
-            body: '道頓堀旁的兩條石板小巷，寺院一般認為在江戶時代初期創建。巷內的「水掛不動」是一尊長滿青苔的不動明王像，信眾用水澆在它身上許願，久而久之整尊像被青苔包住。',
-            tip: '青苔越厚，代表越多人來許過願。這裡是大阪少見的、保留老街氣氛的地方。',
-            see: '舀水澆在像身上許願，澆完不用擦，也不要刮青苔。' }
-        ]
-      },
-      {
-        day: 'Day 2・1/10（日）', sub: '大阪城、梅田、天保山（5 則）', open: false,
-        items: [
-          { title: '大阪城', kana: 'おおさかじょう', verified: false,
-            body: '1583 年豐臣秀吉在石山本願寺的舊址開始建城，要做天下統一的象徵。1615 年大坂夏之陣，豐臣家滅亡，城也被燒毀。德川幕府重建後，天守又因落雷燒掉。現在看到的天守閣是 1931 年用市民捐款重建的，外觀是鋼筋混凝土。',
-            tip: '大阪城是「豐臣家的榮耀與落幕」的象徵，後來又成為大阪市民自己出錢重建的城。',
-            see: '看石垣的巨石，有些大到難以想像是怎麼搬上去的。天守閣裡可以看豐臣秀吉的歷史展示。' },
-          { title: '梅田藍天大廈・空中庭園', kana: 'うめだスカイビル', verified: false,
-            body: '1993 年完成的大樓，是兩棟 173 公尺的高樓在頂端用「空中連廊」連在一起，設計者是建築師原廣司。頂樓的「空中庭園展望台」就在這座連廊上，是 360 度的露天展望台。',
-            tip: '兩棟塔樓中間挖空，像一道巨大的門。這種造型在當時很前衛。',
-            see: '冬天頂層很冷，記得加外套。日落前後上去，可以同時看日景和夜景。' },
-          { title: '天保山・大摩天輪・聖瑪利亞號', kana: 'てんぽうざん', verified: true,
-            body: '天保山是 1831 年（天保 2 年）為了疏浚安治川，把挖出來的土堆起來形成的小山，當時約 20 公尺高。現在標高 4.53 公尺。它曾被稱為日本最低的山，但 2014 年國土地理院承認宮城縣石巻的日和山才是最低（約 3 公尺），所以天保山現在不再是第一。',
-            tip: '天保山港灣區現在有海遊館、大摩天輪和觀光帆船「聖瑪利亞號」。聖瑪利亞號是仿造哥倫布 1492 年航向新大陸的旗艦所造的觀光船。',
-            see: '聖瑪利亞號冬季停航的風險，手冊前面已經提醒。先確認班次再去。' },
-          { title: '今宮戎神社・十日戎（可選）', kana: 'いまみやえびすじんじゃ', verified: false,
-            body: '戎（えびす）是商業繁榮的神明，大阪人特別愛拜。十日戎是新年第一個大祭，1/9 是宵戎、1/10 是本戎、1/11 是殘福。民間說戎神耳朵比較不好，所以參拜後要去敲神殿後面的銅鑼，讓祂聽見願望。',
-            tip: '「福笹」是掛上小鯛魚、錢袋等吉祥物的竹枝，每年換新的。「福娘」是挑選出來協助授福笹的年輕女子。',
-            see: '1/10 是最熱鬧的一天，人很多。只想感受氣氛的話，傍晚前後去。' },
-          { title: '通天閣・新世界（可選）', kana: 'つうてんかく', verified: false,
-            body: '新世界一帶是 1903 年博覽會之後開發的區域。第一代通天閣在 1912 年落成，後來因火災受損、戰時被拆除。現在的塔是 1956 年重建，由建築師內藤多仲設計，高 103 公尺。',
-            tip: '塔裡的「比利肯」是一尊從美國傳來的幸福神像，摸它的腳底會帶來好運。',
-            see: '新世界的串炸店很多，吃的時候記得「醬汁不能二次沾」的規矩。' }
-        ]
-      },
-      {
-        day: 'Day 3・1/11（一・成人之日）', sub: '京都（5 則）', open: false,
-        items: [
-          { title: '伏見稻荷大社・千本鳥居', kana: 'ふしみいなりたいしゃ', verified: false,
-            body: '一般說法是 711 年由秦氏一族創建，供奉掌管稻米與五穀的稻荷神，後來擴大成商業繁榮的守護神。這也是全日本三萬多座稻荷神社的總本社（總數以神社本廳統計為準）。',
-            tip: '「千本鳥居」的每一座都是個人或企業許願後捐獻的，柱子背面刻著捐獻者名字和年月。狐狸是稻荷神的使者，常口銜鑰匙或稻穗。',
-            see: '走到奧社附近人會明顯變少。鳥居柱背面可以看捐獻日期。' },
-          { title: '清水寺・音羽之瀧', kana: 'きよみずでら', verified: true,
-            body: '傳說清水寺創建於 778 年。現在的本堂是 1633 年在火災後，由德川家光捐助重建。整座建築沒有用任何一根釘子，靠木頭榫接支撐「清水舞台」。',
-            tip: '日文有句諺語「從清水舞台跳下去」，意思是「下定決心做大事」。江戶時代有 234 件跳下舞台的紀錄，約 85.4% 的人活了下來（高度約 13 公尺）。',
-            see: '舞台下方的音羽瀧有三道水流，常見說法是各自對應不同的願望，三道都喝會太貪心（這是常見說法，非官方）。清水寺在 1994 年登錄為世界遺產。' },
-          { title: '二年坂・三年坂（產寧坂）', kana: 'にねんざか・さんねんざか', verified: false,
-            body: '通往清水寺的石板坡道。三年坂又叫「產寧坂」，傳說是祈求安產的人走的路。另一個流傳很廣的說法是：在這條坡上跌倒，三年內會有災厄。',
-            tip: '民間的「化解」方法是買一個葫蘆（瓢箪）帶在身上，用它來吸走厄運。',
-            see: '石板路在冬天潮濕容易滑，下坡時走慢一點。' },
-          { title: '祇園花見小路', kana: 'ぎおんはなみこうじ', verified: false,
-            body: '祇園是京都最有名的花街，花見小路是中心的一條石板街，兩旁是「御茶屋」和料亭。傍晚時有機會看到舞妓與藝妓走去工作。',
-            tip: '這一帶很多是私人土地，近年地方有發出禁止追拍、禁止擅闖私人巷弄的告示。',
-            see: '想拍舞妓請保持距離，不要擋路，也不要拉扯她們。' },
-          { title: '錦市場', kana: 'にしきいちば', verified: false,
-            body: '一條約 400 公尺的窄巷市集，人稱「京都的廚房」，歷史可追溯到江戶時代初期的魚市。現在賣京漬物、豆腐、玉子燒等京都食材和小吃。',
-            tip: '近年市場請遊客買了小吃在店前吃完，不要邊走邊吃。',
-            see: '注意店頭的告示，吃完的串或紙盒要交還店家或丟指定垃圾桶。' }
-        ]
-      },
-      {
-        day: 'Day 4・1/12（二）', sub: '三宅町、奈良（3 則）', open: false,
-        items: [
-          { title: '三宅町手套職人', kana: 'みやけちょう', verified: false,
-            body: '手冊前面的卡片寫三宅町是日本手套聖地，手套產業有百年歷史。這個說法我沒找到可靠的原始資料，所以這裡不寫具體的故事，免得講錯。',
-            tip: '建議到店後直接問職人：「為什麼三宅町有這麼多做手套的店？」這個問題很適合用日文單句問，也是旅行最好的紀念。',
-            see: '日文：「どうして三宅町にはグラブの工房が多いのですか？」（為什麼三宅町有這麼多手套工房呢？）' },
-          { title: '奈良公園的鹿', kana: 'ならこうえん', verified: false,
-            body: '奈良的鹿被視為春日大社的神使。流傳的說法是，神明武甕槌命騎著白鹿從鹿島來到奈良，所以鹿就成了神的使者。現在奈良公園裡的鹿被指定為國家天然紀念物，是受保護的野生動物。',
-            tip: '鹿會點頭像鞠躬來討鹿仙貝，是遊客最愛拍的畫面。',
-            see: '買鹿仙貝要拿穩，被圍的時候別舉高手；鹿也會吃紙和塑膠袋，所以手冊提醒先寄放戰利品。' },
-          { title: '東大寺・大佛殿', kana: 'とうだいじ', verified: true,
-            body: '東大寺是聖武天皇發願建造的國家大寺，盧舍那大佛在 752 年舉行開眼供養。現在的大佛殿是 1709 年重建，因為經費不足，正面寬度從 11 間縮成 7 間，比創建時約小三成，但仍是世界最大級的木造建築之一。',
-            tip: '大佛本身目前記載的高度是 14.98 公尺（創建時約 16 公尺）。大佛殿裡的一根柱子底下有個洞，據說大小和大佛的鼻孔一樣，鑽過去可以消災。',
-            see: '東大寺屬於「古都奈良的文化財」世界遺產。大佛殿內光線偏暗，人多時請依動線慢慢走。' }
-        ]
-      },
-      {
-        day: 'Day 5・1/13（三）', sub: '難波、黑門市場（1 則）', open: false,
-        items: [
-          { title: '黑門市場', kana: 'くろもんいちば', verified: false,
-            body: '「大阪的廚房」，名字一般說是來自附近圓明寺的黑色山門（寺院後來在 1912 年燒毀）。現在以生鮮海鮮和現烤小吃聞名，觀光客比本地人多。',
-            tip: '早上比較不擠，下午有些店會提早收。',
-            see: '手冊已提醒 Day 5 難波一帶要先看店家營業日，Spotaka 週三是否營業請再確認。' }
-        ]
-      }
+    const DRUG_SHOPS = [
+      { brand: '大國', name: 'ダイコクドラッグメガ心斎橋店', area: '心齋橋筋 1 丁目（北段）', address: '大阪市中央區心斎橋筋 1-3-20', hours: '約 9:05–23:50（每天）', note: '從心齋橋站走過來最先遇到，營業時間最長。', q: 'ダイコクドラッグメガ心斎橋店', pid: 'ChIJz9CyFU3nAGARgJdz6f6ZqA8' },
+      { brand: '大國', name: 'Daikoku Drug 道頓堀（廣田大樓 3F）', area: '心齋橋筋 2 丁目', address: '大阪市中央區心斎橋筋 2-3-19 心斎橋ヒロタビル 3F', hours: '約 10:05–23:20（每天）', note: '結帳在 3 樓，進店前先看清楚優惠條件。', q: 'Daikoku Drug Dotonbori Shinsaibashi Hirota Building', pid: 'ChIJAQBkiRPnAGAR6puM7oEBjUw' },
+      { brand: '大國', name: 'Daikoku Drug（道頓堀主街）', area: '道頓堀 1 丁目', address: '大阪市中央區道頓堀 1-6-6 メインストリート道頓堀', hours: '約 10:05–23:20（每天）', note: '道頓堀主街上，有免稅櫃台，人多時要排隊。', q: 'Daikoku Drug Dotonbori Main Street', pid: 'ChIJkfJM0ivnAGAR8WoaqiRITDk' },
+      { brand: '松本清', name: 'Matsumoto Kiyoshi（DOTONE ZA）', area: '道頓堀 1 丁目（戎橋旁）', address: '大阪市中央區道頓堀 1-8-22 DOTONE ZA', hours: 'Google Maps 顯示 24 小時', note: '商品集中在同一層，逛起來較輕鬆；離固力果招牌很近。', q: 'Matsumoto Kiyoshi DOTONE ZA Dotonbori', pid: 'ChIJHwpdCYvnAGARrfZbN8tQWbg' },
+      { brand: '松本清', name: '松本清 道頓堀千日前店', area: '千日前 1 丁目（靠難波）', address: '大阪市中央區千日前 1-7-15', hours: '約 10:00–24:00（每天）', note: '靠難波這側，從 Spotaka／Bic Camera 方向走過來順路。', q: 'Matsumoto Kiyoshi Dotonbori Sennichimae', pid: 'ChIJ2-qO2VbnAGAR5w_WYJGqJkI' },
+      { brand: '松本清', name: '松本清 道頓堀 1 丁目店', area: '道頓堀 1 丁目（東側）', address: '大阪市中央區道頓堀 1-4-27', hours: '約 10:00–24:00（每天）', note: '道頓堀東側。有旅客反映化妝品沒折扣、SK-II 比別家貴，請先比價。', q: 'Matsumoto Kiyoshi Dotonbori 1-chome', pid: 'ChIJmyw1U4fnAGARaK0SejR6klc' },
+      { brand: 'Sundrug', name: 'サンドラッグ 錦店（京都）', area: '京都・錦市場內', address: '京都市中京區錦小路通柳馬場東入東魚屋町 175', hours: '9:30–20:00（資料較舊，請再確認）', note: 'Day 3 逛錦市場時可順路看看，但不必當主要採買點。', q: 'サンドラッグ 錦店 京都', pid: '' }
     ];
-    function renderStoriesTab() {
-      if (currentLang !== 'zh') return;
-      const el = document.getElementById('storiesContainer');
+    function renderDrugTab() {
+      const el = document.getElementById('drugShopsContainer');
       if (!el) return;
-      el.innerHTML = STORIES_DATA.map(g => `
-        <details class="lg-group"${g.open ? ' open' : ''}>
-          <summary><div class="lg-title">${g.day}</div><div class="lg-total"></div><div class="lg-sub" style="grid-column:1/-1;">${g.sub}</div></summary>
-          <div style="padding:0.8rem 0.9rem;" class="stack-md">
-            ${g.items.map(it => `
-              <div class="card stack-sm">
-                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;">
-                  <h3 style="font-size:1.05rem;font-weight:800;">${it.title}</h3>
-                  <span class="text-muted" style="font-size:0.78rem;">${it.kana}</span>
-                  <span class="badge ${it.verified ? 'badge-hotel' : 'badge-warn'}">${it.verified ? '已用公開資料核對' : '一般資料整理'}</span>
-                </div>
-                <p style="font-size:0.92rem;line-height:1.75;">${it.body}</p>
-                <div class="subtle-box" style="font-size:0.86rem;line-height:1.7;">
-                  <div>📌 <strong>小知識：</strong>${it.tip}</div>
-                  <div>👀 <strong>現場可以看：</strong>${it.see}</div>
-                </div>
-              </div>`).join('')}
+      el.innerHTML = DRUG_SHOPS.map(d => {
+        const mapQ = encodeURIComponent(d.q) + (d.pid ? '&query_place_id=' + d.pid : '');
+        const dirQ = d.pid ? encodeURIComponent(d.q) + '&destination_place_id=' + d.pid : encodeURIComponent(d.q);
+        return `
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+          <div class="stack-sm">
+            <div class="flex-between">
+              <span class="badge badge-accent">${d.brand}</span>
+              <span class="badge badge-sec">${d.area}</span>
+            </div>
+            <h3 style="font-size:1.05rem; font-weight:800;">${d.name}</h3>
+            <div class="text-muted stack-sm" style="font-size:0.84rem; gap:0.35rem;">
+              <div>📍 ${d.address}</div>
+              <div>⏰ ${d.hours}</div>
+            </div>
+            <p class="text-muted" style="font-size:0.88rem; padding-top:0.5rem; border-top:1px dashed var(--border-card);">${d.note}</p>
           </div>
-        </details>`).join('');
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <a href="https://www.google.com/maps/search/?api=1&query=${mapQ}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1;">📍 Google Maps 查看</a>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=${dirQ}&travelmode=transit" target="_blank" rel="noopener noreferrer" class="btn btn-outline">🧭 從目前位置導航</a>
+          </div>
+        </div>`;
+      }).join('');
     }
 
     const TAX_REFUND_DATA = [
@@ -8530,7 +8485,7 @@
     function getLocalizedCheckItem(item) { return item.text; }
     function setLang() {}
     function applyStaticI18n() {
-      if (typeof renderStoriesTab === 'function') renderStoriesTab();
+      if (typeof renderDrugTab === 'function') renderDrugTab();
       if (typeof renderTaxRefundSection === 'function') renderTaxRefundSection();
       if (typeof renderJCardSection === 'function') renderJCardSection();
       if (typeof fxLabel === 'function') fxLabel();
@@ -8569,7 +8524,7 @@
       renderExtrasTab();
       renderChecklist();
       renderReserveOverview();
-      renderStoriesTab();
+      renderDrugTab();
       renderTaxRefundSection();
       renderJCardSection();
       loadSos();

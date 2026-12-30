@@ -1836,7 +1836,7 @@
             <h1 class="site-title" data-i18n="siteTitle">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent" data-i18n="editionBadge">⚾ Alan 棒球工坊朝聖版</span>
             <button type="button" id="siteTag" class="badge badge-sec" onclick="editSiteTag()" title="點一下修改：這份手冊放在哪（NAS／GitHub）" style="cursor:pointer; font:inherit; font-size:0.78rem; font-weight:800;"></button>
-            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v86・2026/12/30</span>
+            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v89・2026/12/30</span>
           </div>
           <p class="subtitle hdr-sub" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -3077,7 +3077,7 @@
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer" data-i18n="siteFooter">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・5 款主題・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v86（2026/12/30）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・5 款主題・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v89（2026/12/30）
   </footer>
 
   <script>
@@ -3516,15 +3516,15 @@
         q: 'Yakyudo Ikkyu Neyagawa'
       },
       {
-        dayBadge: 'Day 4（1/12 二）下午・順路',
-        statusBadge: '球具店・奈良市區',
+        dayBadge: '未排入行程',
+        statusBadge: '球具店・JR 奈良站一帶・與近鐵奈良不順路',
         name: 'Matsuda Sports Nara（マツダスポーツ 奈良店）',
-        area: '奈良縣・奈良市（近鐵奈良站周邊）',
-        stationHtml: `${st('近鉄奈良駅', 'きんてつなら', '近鉄奈良')} 步行可達（三條宮町一帶）`,
+        area: '奈良縣・奈良市（JR 奈良站一帶）',
+        stationHtml: 'JR 奈良站一帶（三條宮前町），離近鐵奈良站不順路；實際步行時間請用 Google Maps 確認',
         address: '2-20 Sanjoomiyacho, Nara, 630-8123｜TEL +81 742-30-5800',
         hours: '截圖顯示週二 11:00 起營業（實際時段以官網／Google Maps 為準）',
         closed: '出發前請於官網 matsudasports.com 或 Google Maps 確認',
-        highlights: 'Google Maps 4.5★（128 則），可搭配 Day 4 奈良公園／東大寺行程順路確認現貨與手套諮詢。',
+        highlights: 'Google Maps 4.5★（128 則）。位置在 JR 奈良站一帶，和 Day 4 的近鐵奈良站、東大寺動線不順路，且下午營業時間不明，所以<strong>未排入 Day 4 行程</strong>，只留在地圖當備案。',
         q: 'Matsuda Sports Nara 2-20 Sanjoomiyacho'
       },
       {
@@ -4129,10 +4129,11 @@
           {
             time: '15:00 下午',
             title: '阪神甲子園球場 ＆ 甲子園歷史館',
-            desc: `出站就是球場，先繞外牆看爬滿常春藤的外觀、拍「阪神甲子園球場」招牌。「甲子園歷史館」可以看高中棒球（春夏甲子園）與阪神虎的歷史展示（門票約 ¥900，週一休館，冬季營業時間與 1/10 是否開館請出發前在官網確認）。球場旁有阪神虎官方商品店，對面的 Lalaport 甲子園也能逛。1 月是休賽季，沒有比賽。`,
+            desc: `出站就是球場，先繞外牆看爬滿常春藤的外觀、拍「阪神甲子園球場」招牌。「甲子園歷史館」可以看高中棒球（春夏甲子園）與阪神虎的歷史展示（門票約 ¥900，週一休館，冬季營業時間與 1/10 是否開館請出發前在官網確認）。球場旁有阪神虎官方商品店，對面的 Lalaport 甲子園也能逛。1 月是休賽季，沒有比賽。<br>⚾ <strong>球具店順路：ベースボールパーク スタンドイン 甲子園</strong>在「甲子園プラス」1 樓，從甲子園站步行可達（地址：西宮市甲子園町 8-15，TEL +81 798-42-8955）。Google Maps 4.5★（26 則）。我只確認到店家當日 19:00 打烊、週二 11:00 開始營業，<strong>1/10（週日）的營業時間沒有查到</strong>，請出發前看 stand-in.jp 或 Google Maps。`,
             maps: [
               { label: '阪神甲子園球場', q: 'Hanshin Koshien Stadium' },
-              { label: '甲子園歷史館', q: 'Koshien History Museum' }
+              { label: '甲子園歷史館', q: 'Koshien History Museum' },
+              { label: 'スタンドイン 甲子園', q: 'ベースボールパーク スタンドイン 甲子園 甲子園プラス' }
             ]
           },
           {
@@ -8033,7 +8034,7 @@
           { label: L('④ アサダスポーツ（Day 4 奈良）', '④ アサダスポーツ（Day 4 奈良）', '④ Asada Sports (Day 4 Nara)'), sel: '#gloveShopsContainer > .card:nth-child(4)' },
           { label: L('⑤ 吉川清商店（Day 4 奈良）', '⑤ 吉川清商店（Day 4 奈良）', '⑤ Yoshikawa Sei (Day 4 Nara)'), sel: '#gloveShopsContainer > .card:nth-child(5)' },
           { label: L('⑥ 野球堂一球（Day 3 備案）', '⑥ 野球堂一球（Day 3 任意）', '⑥ Yakyudo Ikkyu (Day 3 Opt.)'), sel: '#gloveShopsContainer > .card:nth-child(6)' },
-          { label: L('⑦ Matsuda Sports（Day 4 奈良）', '⑦ マツダスポーツ（Day 4 奈良）', '⑦ Matsuda Sports (Day 4 Nara)'), sel: '#gloveShopsContainer > .card:nth-child(7)' },
+          { label: L('⑦ Matsuda Sports（未排入）', '⑦ マツダスポーツ（未排入）', '⑦ Matsuda Sports (Not Scheduled)'), sel: '#gloveShopsContainer > .card:nth-child(7)' },
           { label: L('⑧ スタンドイン甲子園（Day 2）', '⑧ スタンドイン甲子園（Day 2）', '⑧ Stand-In Koshien (Day 2)'), sel: '#gloveShopsContainer > .card:nth-child(8)' },
           { label: L('⑨ BEST 9（Day 3 京都）', '⑨ BEST 9（Day 3 京都）', '⑨ BEST 9 (Day 3 Kyoto)'), sel: '#gloveShopsContainer > .card:nth-child(9)' },
           { label: L('⑩ Fujispo（Optional 藤井寺）', '⑩ フジスポ（任意・藤井寺）', '⑩ Fujispo (Optional)'), sel: '#gloveShopsContainer > .card:nth-child(10)' }

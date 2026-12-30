@@ -1835,7 +1835,7 @@
           <div class="title-row">
             <h1 class="site-title" data-i18n="siteTitle">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent" data-i18n="editionBadge">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v83・2026/12/30</span>
+            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v84・2026/12/30</span>
           </div>
           <p class="subtitle hdr-sub" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -1905,6 +1905,7 @@
         <button type="button" role="tab" aria-selected="false" data-tab="drug" onclick="switchTab('drug')" class="nav-tab">💊 藥妝</button>
         <button type="button" role="tab" aria-selected="false" data-tab="local" onclick="switchTab('local')" class="nav-tab">🌤️ 天氣・新聞</button>
         <button type="button" role="tab" aria-selected="false" data-tab="ledger" onclick="switchTab('ledger')" class="nav-tab">💰 記帳</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="gifts" onclick="switchTab('gifts')" class="nav-tab">🎁 伴手禮</button>
         <button type="button" role="tab" aria-selected="false" data-tab="checklist" onclick="switchTab('checklist')" class="nav-tab">✅ 行前檢核</button>
         <button type="button" role="tab" aria-selected="false" data-tab="sos" onclick="switchTab('sos')" class="nav-tab">🆘 緊急</button>
       </nav>
@@ -2825,6 +2826,70 @@
       </div>
     </section>
 
+    <!-- ==================== TAB: GIFTS (伴手禮／代購) ==================== -->
+    <section id="tab-gifts" class="tab-panel hidden">
+      <div class="card stack-md">
+        <div class="flex-between">
+          <div>
+            <h2 style="font-size:1.3rem; font-weight:800;">🎁 伴手禮・代購清單</h2>
+            <p class="text-muted" style="font-size:0.86rem;">行前可先列「想買」，買到再勾「已買」。資料只存在這支手機的瀏覽器，會包含在「備份全部資料」裡。</p>
+          </div>
+          <label class="rate-line">匯率 1 ¥ ＝ NT$ <input type="number" class="rate-input" inputmode="decimal" step="0.001" min="0.05" max="1" onchange="setRate(this.value)" aria-label="日圓兌台幣匯率" /></label>
+        </div>
+        <div id="giftStats" class="stat-grid"></div>
+        <div id="giftByPerson" class="stack-sm"></div>
+      </div>
+
+      <form id="giftForm" class="card stack-md" onsubmit="giftSubmit(event)" autocomplete="off">
+        <div class="flex-between">
+          <h3 id="giftFormTitle" style="font-size:1.05rem; font-weight:800;">新增一項</h3>
+          <button type="button" id="giftCancelBtn" class="btn btn-outline btn-sm hidden" onclick="giftCancelEdit()">取消修改</button>
+        </div>
+        <div class="field-grid">
+          <div class="field field-wide"><label for="gfItem">品項</label><input id="gfItem" type="text" maxlength="40" required placeholder="例如：東京香蕉、白色戀人、抹茶 KitKat" /></div>
+          <div class="field"><label for="gfKind">用途</label>
+            <select id="gfKind"><option value="送禮">送禮</option><option value="代購">代購（幫人買）</option><option value="自用">自用</option></select></div>
+          <div class="field"><label for="gfWho">送禮對象／代購人</label><input id="gfWho" type="text" maxlength="20" list="gfWhoList" placeholder="例如：同事、媽媽、小明" /></div>
+          <div class="field"><label for="gfAmt">單價</label><input id="gfAmt" type="number" inputmode="decimal" step="any" min="0" placeholder="0" /></div>
+          <div class="field"><label for="gfCur">幣別</label>
+            <select id="gfCur"><option value="JPY">日圓 ¥</option><option value="TWD">台幣 NT$</option></select></div>
+          <div class="field"><label for="gfQty">數量</label><input id="gfQty" type="number" inputmode="numeric" step="1" min="1" value="1" /></div>
+          <div class="field"><label for="gfWhere">購買地點</label><input id="gfWhere" type="text" maxlength="30" list="gfWhereList" placeholder="例如：關西機場、黑門市場" /></div>
+          <div class="field field-wide"><label for="gfMemo">備註（選填）</label><input id="gfMemo" type="text" maxlength="60" placeholder="例如：要抹茶口味、保存期限、對方指定款式" /></div>
+          <div class="field field-wide">
+            <label style="display:inline-flex; align-items:center; gap:0.45rem; margin:0; cursor:pointer; font-size:0.9rem; font-weight:800; color:var(--text-main);">
+              <input id="gfBought" type="checkbox" style="width:18px; height:18px; min-height:0; accent-color:var(--accent-primary);" />
+              <span>已買</span>
+            </label>
+          </div>
+        </div>
+        <datalist id="gfWhoList"></datalist>
+        <datalist id="gfWhereList"><option value="關西機場"><option value="難波"><option value="心齋橋"><option value="道頓堀"><option value="黑門市場"><option value="大丸梅田"><option value="京都站"><option value="錦市場"><option value="奈良"><option value="藥妝店"><option value="超市"></datalist>
+        <div class="controls-row">
+          <button type="submit" id="giftSubmitBtn" class="btn btn-primary">加入清單</button>
+        </div>
+      </form>
+
+      <div class="card stack-md">
+        <div class="flex-between">
+          <h3 style="font-size:1.05rem; font-weight:800;">清單</h3>
+          <div class="controls-row">
+            <select id="gfFilterStatus" class="lg-filter" onchange="renderGifts()" aria-label="狀態篩選">
+              <option value="all">全部</option><option value="todo">還沒買</option><option value="done">已買</option>
+            </select>
+            <select id="gfFilterKind" class="lg-filter" onchange="renderGifts()" aria-label="用途篩選">
+              <option value="all">全部用途</option><option value="送禮">送禮</option><option value="代購">代購</option><option value="自用">自用</option>
+            </select>
+            <select id="gfFilterWho" class="lg-filter" onchange="renderGifts()" aria-label="對象篩選"></select>
+          </div>
+        </div>
+        <div id="giftList" class="stack-md"></div>
+        <div class="controls-row">
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportGifts()">匯出 CSV</button>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== TAB 6: CHECKLIST ==================== -->
     <section id="tab-checklist" class="tab-panel hidden">
       <div class="card stack-md">
@@ -3011,7 +3076,7 @@
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer" data-i18n="siteFooter">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・5 款主題・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v83（2026/12/30）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・5 款主題・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v84（2026/12/30）
   </footer>
 
   <script>
@@ -3364,6 +3429,7 @@
       const navEl = document.getElementById('mainNav'), act = navEl && navEl.querySelector('.nav-tab.active');
       if (navEl && act && navEl.scrollWidth > navEl.clientWidth) navEl.scrollTo({ left: act.offsetLeft - (navEl.clientWidth - act.offsetWidth) / 2, behavior: 'smooth' });
       if (realTab === 'ledger' && typeof refreshFormDate === 'function') { refreshFormDate(); renderLedger(); }
+      if (realTab === 'gifts' && typeof renderGifts === 'function') renderGifts();
       if (realTab === 'local' && typeof loadWeather === 'function') loadWeather(false);
       if (realTab === 'tickets' && typeof renderTransit === 'function') renderTransit();
       if (typeof renderHelperSections === 'function') renderHelperSections();
@@ -6746,6 +6812,7 @@
       twdPerJpy = r;
       try { localStorage.setItem(RATE_KEY, String(r)); } catch (e) {}
       syncRateInputs(); renderBudgetSummary(); renderLedger();
+      if (typeof renderGifts === 'function') renderGifts();
     }
     function syncRateInputs() { document.querySelectorAll('.rate-input').forEach(i => { i.value = twdPerJpy; }); }
 
@@ -7129,6 +7196,142 @@
       }
     }
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { refreshFormDate(); renderLedger(); } });
+
+    // ==================== 伴手禮・代購 ====================
+    const GIFT_KEY = 'jp2027_gifts';
+    let gifts = [], giftEditId = null;
+    try { const a = JSON.parse(localStorage.getItem(GIFT_KEY) || '[]'); gifts = Array.isArray(a) ? a : []; } catch (e) { gifts = []; }
+    function giftSave() { try { localStorage.setItem(GIFT_KEY, JSON.stringify(gifts)); } catch (e) { showToast('無法儲存，請確認瀏覽器允許儲存資料'); } }
+    const gTotalJ = g => (g.cur === 'JPY' ? g.amt : g.amt / twdPerJpy) * (g.qty || 1);
+    const gTotalT = g => (g.cur === 'TWD' ? g.amt : g.amt * twdPerJpy) * (g.qty || 1);
+    function giftFmtOrig(g) { const t = (g.amt || 0) * (g.qty || 1); return g.cur === 'JPY' ? '¥' + Math.round(t).toLocaleString() : 'NT$' + Math.round(t).toLocaleString(); }
+    function giftSubmit(ev) {
+      ev.preventDefault();
+      const v = id => document.getElementById(id).value.trim();
+      const item = v('gfItem');
+      if (!item) return;
+      const amt = Math.max(0, parseFloat(v('gfAmt')) || 0);
+      const qty = Math.max(1, parseInt(v('gfQty'), 10) || 1);
+      const data = { item, kind: v('gfKind') || '送禮', who: v('gfWho'), amt, cur: v('gfCur') || 'JPY', qty, where: v('gfWhere'), memo: v('gfMemo'), bought: document.getElementById('gfBought').checked };
+      if (giftEditId) {
+        const g = gifts.find(x => x.id === giftEditId);
+        if (g) Object.assign(g, data);
+        giftEditId = null; showToast('已儲存修改');
+      } else {
+        gifts.push(Object.assign({ id: 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), ts: Date.now() }, data));
+        showToast('已加入清單');
+      }
+      giftSave(); giftResetForm(); renderGifts();
+    }
+    function giftResetForm() {
+      document.getElementById('giftForm').reset();
+      document.getElementById('gfQty').value = 1;
+      document.getElementById('giftFormTitle').textContent = '新增一項';
+      document.getElementById('giftSubmitBtn').textContent = '加入清單';
+      document.getElementById('giftCancelBtn').classList.add('hidden');
+    }
+    function giftCancelEdit() { giftEditId = null; giftResetForm(); }
+    function giftEdit(id) {
+      const g = gifts.find(x => x.id === id); if (!g) return;
+      giftEditId = id;
+      const set = (k, val) => { document.getElementById(k).value = val; };
+      set('gfItem', g.item); set('gfKind', g.kind || '送禮'); set('gfWho', g.who || ''); set('gfAmt', g.amt || ''); set('gfCur', g.cur || 'JPY');
+      set('gfQty', g.qty || 1); set('gfWhere', g.where || ''); set('gfMemo', g.memo || '');
+      document.getElementById('gfBought').checked = !!g.bought;
+      document.getElementById('giftFormTitle').textContent = '修改這一項';
+      document.getElementById('giftSubmitBtn').textContent = '儲存修改';
+      document.getElementById('giftCancelBtn').classList.remove('hidden');
+      document.getElementById('giftForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function giftToggle(id) { const g = gifts.find(x => x.id === id); if (!g) return; g.bought = !g.bought; giftSave(); renderGifts(); }
+    function giftDelete(id) {
+      const g = gifts.find(x => x.id === id); if (!g) return;
+      if (!confirm('刪除「' + g.item + '」？')) return;
+      gifts = gifts.filter(x => x.id !== id);
+      if (giftEditId === id) { giftEditId = null; giftResetForm(); }
+      giftSave(); renderGifts(); showToast('已刪除');
+    }
+    function renderGifts() {
+      const listEl = document.getElementById('giftList');
+      if (!listEl) return;
+      const sumJ = a => a.reduce((n, g) => n + gTotalJ(g), 0);
+      const fJ = n => '¥' + Math.round(n).toLocaleString();
+      const fT = n => 'NT$' + Math.round(n).toLocaleString();
+      const done = gifts.filter(g => g.bought), todo = gifts.filter(g => !g.bought);
+      const stat = (label, list) => `<div class="subtle-box"><div style="font-size:0.75rem; font-weight:700;">${label}</div><div class="stat-num">${fJ(sumJ(list))}</div><div class="text-muted" style="font-size:0.78rem;">約 ${fT(sumJ(list) * twdPerJpy)}・${list.length} 項</div></div>`;
+      document.getElementById('giftStats').innerHTML = stat('全部預算', gifts) + stat('已買', done) + stat('還沒買', todo);
+
+      // 對象清單（datalist／篩選／分人小計）
+      const whoOf = g => (g.who || '').trim() || '（未填對象）';
+      const people = [...new Set(gifts.map(whoOf))];
+      const dl = document.getElementById('gfWhoList');
+      if (dl) dl.innerHTML = people.filter(x => x !== '（未填對象）').map(x => `<option value="${esc(x)}">`).join('');
+      const fw = document.getElementById('gfFilterWho');
+      if (fw) {
+        const cur = fw.value || 'all';
+        fw.innerHTML = '<option value="all">全部對象</option>' + people.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+        fw.value = people.includes(cur) || cur === 'all' ? cur : 'all';
+      }
+      const byEl = document.getElementById('giftByPerson');
+      if (byEl) {
+        if (!gifts.length) { byEl.innerHTML = ''; }
+        else {
+          const rows = people.map(pn => {
+            const list = gifts.filter(g => whoOf(g) === pn);
+            const kinds = [...new Set(list.map(g => g.kind || '送禮'))].join('／');
+            const pending = list.filter(g => !g.bought);
+            return `<tr><td>${esc(pn)}<div class="text-muted" style="font-size:0.72rem;">${esc(kinds)}</div></td><td style="text-align:right;">${list.length}（還沒買 ${pending.length}）</td><td style="text-align:right; font-weight:800;">${fJ(sumJ(list))}<div class="text-muted" style="font-size:0.72rem; font-weight:600;">${fT(sumJ(list) * twdPerJpy)}</div></td></tr>`;
+          }).join('');
+          const daigou = gifts.filter(g => g.kind === '代購');
+          const dgNote = daigou.length ? `<div class="text-muted" style="font-size:0.82rem;">🧾 代購合計 <strong>${fJ(sumJ(daigou))}</strong>（約 ${fT(sumJ(daigou) * twdPerJpy)}），回台後可依對象向對方收款。</div>` : '';
+          byEl.innerHTML = `<div style="font-weight:800; font-size:0.9rem;">依對象小計</div>
+            <div style="overflow-x:auto;"><table style="width:100%; font-size:0.86rem; border-collapse:collapse;"><thead><tr class="text-muted" style="font-size:0.75rem; text-align:left;"><th>對象</th><th style="text-align:right;">項目數</th><th style="text-align:right;">金額</th></tr></thead><tbody>${rows}</tbody></table></div>${dgNote}`;
+        }
+      }
+
+      // 篩選＋清單
+      const fs = (document.getElementById('gfFilterStatus') || {}).value || 'all';
+      const fk = (document.getElementById('gfFilterKind') || {}).value || 'all';
+      const fwv = (document.getElementById('gfFilterWho') || {}).value || 'all';
+      const shown = gifts.filter(g => (fs === 'all' || (fs === 'done') === !!g.bought) && (fk === 'all' || (g.kind || '送禮') === fk) && (fwv === 'all' || whoOf(g) === fwv))
+        .sort((a, b) => (a.bought === b.bought ? a.ts - b.ts : a.bought ? 1 : -1));
+      if (!shown.length) {
+        listEl.innerHTML = `<p class="text-muted" style="font-size:0.88rem;">${gifts.length ? '沒有符合篩選條件的項目。' : '還沒有項目。先在上面新增一項，例如「東京香蕉」「同事」「¥1,000」。'}</p>`;
+        return;
+      }
+      listEl.innerHTML = '<div>' + shown.map(g => {
+        const meta = [g.kind || '送禮', g.who ? '👤 ' + g.who : '', g.where ? '📍 ' + g.where : '', (g.qty || 1) > 1 ? '× ' + g.qty : ''].filter(Boolean).map(esc).join('　');
+        const jp = g.cur === 'TWD' ? `<div class="text-muted" style="font-size:0.74rem;">約 ${fJ(gTotalJ(g))}</div>` : `<div class="text-muted" style="font-size:0.74rem;">約 ${fT(gTotalT(g))}</div>`;
+        return `<div class="lg-row${giftEditId === g.id ? ' editing' : ''}">
+          <div>
+            <div style="font-weight:800; ${g.bought ? 'text-decoration:line-through; opacity:0.65;' : ''}">${g.bought ? '✅ ' : '🛍️ '}${esc(g.item)}</div>
+            <div class="text-muted" style="font-size:0.8rem;">${meta}</div>
+            ${g.memo ? `<div class="text-muted" style="font-size:0.78rem;">📝 ${esc(g.memo)}</div>` : ''}
+          </div>
+          <div style="text-align:right;"><div style="font-weight:800; font-variant-numeric:tabular-nums;">${giftFmtOrig(g)}</div>${jp}</div>
+          <div class="lg-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="giftToggle('${g.id}')">${g.bought ? '改回還沒買' : '標示已買'}</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="giftEdit('${g.id}')">編輯</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="giftDelete('${g.id}')">刪除</button>
+          </div>
+        </div>`;
+      }).join('') + '</div>';
+    }
+    function exportGifts() {
+      if (!gifts.length) { showToast('沒有資料可匯出'); return; }
+      const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
+      const rows = [['品項', '用途', '送禮對象／代購人', '單價', '幣別', '數量', '小計（原幣）', '折合日圓', '折合台幣', '購買地點', '已買', '備註']];
+      gifts.forEach(g => rows.push([g.item, g.kind || '送禮', g.who || '', g.amt, g.cur, g.qty || 1, (g.amt || 0) * (g.qty || 1), Math.round(gTotalJ(g)), Math.round(gTotalT(g)), g.where || '', g.bought ? '是' : '', g.memo || '']));
+      const csv = '﻿' + rows.map(r => r.map(q).join(',')).join('\r\n');
+      try {
+        const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+        const a = document.createElement('a');
+        a.href = url; a.download = '2027京阪奈伴手禮清單.csv';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('已匯出 CSV');
+      } catch (err) { showToast('此瀏覽器無法下載，請改用 Safari 或 Chrome 開啟'); }
+    }
 
     // ==================== 打卡＋拍照 ====================
     const CK_KEY = 'jp2027_checkins';
@@ -7685,7 +7888,7 @@
     }
 
     // ==================== BACKUP / RESTORE ====================
-    const BACKUP_KEYS = ['jp2027_myspots', 'jp2027_cash_budget', 'jp2027_trmark', 'jp2027_checkins', 'jp2027_ledger', 'jp2027_ledger_seeded', 'jp2027_rate', 'jp2027_checklist', 'jp2027_pass', 'jp2027_sos', 'jp2027_theme', 'jp2027_font', 'jp2027_tt', 'jp2027_lang', 'jp2027_fx', 'jp2027_motion', 'jp2027_rem', 'jp2027_voice_mode', 'jp2027_voice_pitch'];
+    const BACKUP_KEYS = ['jp2027_myspots', 'jp2027_cash_budget', 'jp2027_trmark', 'jp2027_checkins', 'jp2027_ledger', 'jp2027_ledger_seeded', 'jp2027_gifts', 'jp2027_rate', 'jp2027_checklist', 'jp2027_pass', 'jp2027_sos', 'jp2027_theme', 'jp2027_font', 'jp2027_tt', 'jp2027_lang', 'jp2027_fx', 'jp2027_motion', 'jp2027_rem', 'jp2027_voice_mode', 'jp2027_voice_pitch'];
     const BACKUP_TS_KEY = 'jp2027_last_backup';
     function renderBackupReminder() {
       const el = document.getElementById('backupReminderBar');

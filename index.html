@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="2027 京阪奈" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%232F6647%27/%3E%3Ctext x=%2750%27 y=%2772%27 text-anchor=%27middle%27 font-size=%2764%27%3E%E2%9A%BE%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 180 180%27%3E%3Crect width=%27180%27 height=%27180%27 rx=%2740%27 fill=%27%232F6647%27/%3E%3Ccircle cx=%2790%27 cy=%2790%27 r=%2770%27 fill=%27%23FDF6F7%27/%3E%3Ctext x=%2790%27 y=%27118%27 text-anchor=%27middle%27 font-size=%2796%27%3E%E2%9A%BE%3C/text%3E%3C/svg%3E" />
-  <title>2027 京阪奈 5 天 4 夜獨旅手冊｜Alan 棒球工坊朝聖版(GitHub版)</title>
+  <title>2027 京阪奈 5 天 4 夜獨旅手冊｜Alan 棒球工坊朝聖版</title>
   <style>
     /* ==================== 6 THEMES CSS VARIABLES ==================== */
     /* 1. 🌸 櫻花抹茶 (Sakura White × Uji Matcha Light Japanese Theme) */
@@ -1835,7 +1835,8 @@
           <div class="title-row">
             <h1 class="site-title" data-i18n="siteTitle">2027 京阪奈 5 天 4 夜獨旅手冊</h1>
             <span class="badge badge-accent" data-i18n="editionBadge">⚾ Alan 棒球工坊朝聖版</span>
-            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v84・2026/12/30</span>
+            <button type="button" id="siteTag" class="badge badge-sec" onclick="editSiteTag()" title="點一下修改：這份手冊放在哪（NAS／GitHub）" style="cursor:pointer; font:inherit; font-size:0.78rem; font-weight:800;"></button>
+            <span class="badge badge-hotel" id="verBadge" data-i18n="verBadge">版本 v86・2026/12/30</span>
           </div>
           <p class="subtitle hdr-sub" data-i18n="subtitle">2027/01/09（六）～ 01/13（三）｜點擊行程中任何藍框車站，直接開啟該站時刻表（可切換 Google／Yahoo! 來源）</p>
         </div>
@@ -3076,7 +3077,7 @@
   <div id="toastMsg" class="toast hidden">已複製日文到剪貼簿！</div>
 
   <footer class="site-footer" data-i18n="siteFooter">
-    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・5 款主題・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v84（2026/12/30）
+    2027 京阪奈 5 天 4 夜獨旅手冊（Alan 專屬離線自包含版）｜點擊藍框車站直達時刻表・5 款主題・球具店日文語音大字卡・美食｜祝旅途平安順心 ⚾🇯🇵｜版本 v86（2026/12/30）
   </footer>
 
   <script>
@@ -7197,6 +7198,35 @@
     }
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { refreshFormDate(); renderLedger(); } });
 
+    // ==================== 標題旁的來源標籤（NAS／GitHub，自己填） ====================
+    const SITE_TAG_KEY = 'jp2027_site_tag';
+    const SITE_TAG_DEFAULT = ''; // 想讓檔案本身帶預設標籤，可直接改這裡，例如 'NAS'
+    const SITE_TITLE_BASE = document.title.replace(/\s*[（(][^）)]*[）)]\s*$/, '');
+    function siteTagValue() {
+      let v = null;
+      try { v = localStorage.getItem(SITE_TAG_KEY); } catch (e) {}
+      if (v !== null) return v;
+      if (SITE_TAG_DEFAULT) return SITE_TAG_DEFAULT;
+      return /github\.io$/i.test(location.hostname) ? 'GitHub' : '';
+    }
+    function siteTagFmt(v) { v = (v || '').trim(); if (!v) return ''; return /^[（(].*[）)]$/.test(v) ? v : '(' + v + ')'; }
+    function renderSiteTag() {
+      const el = document.getElementById('siteTag'); if (!el) return;
+      const t = siteTagFmt(siteTagValue());
+      el.textContent = t || '✏️ 填來源';
+      el.classList.toggle('badge-warn', !t);
+      el.classList.toggle('badge-sec', !!t);
+      document.title = SITE_TITLE_BASE + (t ? ' ' + t : '');
+    }
+    function editSiteTag() {
+      const cur = siteTagValue();
+      const r = prompt('這份手冊放在哪？\n例如：NAS、GitHub（會顯示在標題旁，只存在這個網址的瀏覽器）\n留空＝清除', cur);
+      if (r === null) return;
+      try { localStorage.setItem(SITE_TAG_KEY, r.trim()); } catch (e) {}
+      renderSiteTag();
+    }
+    renderSiteTag();
+
     // ==================== 伴手禮・代購 ====================
     const GIFT_KEY = 'jp2027_gifts';
     let gifts = [], giftEditId = null;
@@ -7888,7 +7918,7 @@
     }
 
     // ==================== BACKUP / RESTORE ====================
-    const BACKUP_KEYS = ['jp2027_myspots', 'jp2027_cash_budget', 'jp2027_trmark', 'jp2027_checkins', 'jp2027_ledger', 'jp2027_ledger_seeded', 'jp2027_gifts', 'jp2027_rate', 'jp2027_checklist', 'jp2027_pass', 'jp2027_sos', 'jp2027_theme', 'jp2027_font', 'jp2027_tt', 'jp2027_lang', 'jp2027_fx', 'jp2027_motion', 'jp2027_rem', 'jp2027_voice_mode', 'jp2027_voice_pitch'];
+    const BACKUP_KEYS = ['jp2027_myspots', 'jp2027_cash_budget', 'jp2027_trmark', 'jp2027_checkins', 'jp2027_ledger', 'jp2027_ledger_seeded', 'jp2027_gifts', 'jp2027_site_tag', 'jp2027_rate', 'jp2027_checklist', 'jp2027_pass', 'jp2027_sos', 'jp2027_theme', 'jp2027_font', 'jp2027_tt', 'jp2027_lang', 'jp2027_fx', 'jp2027_motion', 'jp2027_rem', 'jp2027_voice_mode', 'jp2027_voice_pitch'];
     const BACKUP_TS_KEY = 'jp2027_last_backup';
     function renderBackupReminder() {
       const el = document.getElementById('backupReminderBar');
